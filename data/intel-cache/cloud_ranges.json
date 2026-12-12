@@ -1,0 +1,25 @@
+{
+  "updated": "2026-11-01T00:00:00Z",
+  "providers": {
+    "AWS": [
+      { "prefix": "13.32.0.0/15", "service": "CLOUDFRONT", "region": "GLOBAL" },
+      { "prefix": "52.92.0.0/15", "service": "S3", "region": "us-east-1" },
+      { "prefix": "54.239.0.0/16", "service": "EC2", "region": "us-east-1" }
+    ],
+    "Azure": [
+      { "prefix": "20.190.128.0/18", "service": "AzureCloud", "region": "eastus" },
+      { "prefix": "40.126.0.0/18", "service": "AzureActiveDirectory", "region": "global" }
+    ],
+    "GCP": [
+      { "prefix": "34.64.0.0/11", "service": "GoogleCloud", "region": "us-central1" },
+      { "prefix": "35.184.0.0/13", "service": "GoogleCloud", "region": "us-central1" },
+      { "prefix": "142.250.0.0/15", "service": "GoogleServices", "region": "global" }
+    ],
+    "M365": [
+      { "prefix": "13.107.6.152/31", "service": "Exchange", "region": "global" },
+      { "prefix": "52.96.0.0/12", "service": "Outlook", "region": "global" },
+      { "prefix": "13.107.136.0/22", "service": "SharePoint", "region": "global" }
+    ]
+  }
+}
+

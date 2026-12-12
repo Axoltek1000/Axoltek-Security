@@ -1,0 +1,247 @@
+{
+  "_comment": "Italian display text for SOC2-TSC control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "CC1.1": {
+    "title": "La direzione stabilisce e mantiene un clima etico e onesto",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC1.2": {
+    "title": "Il consiglio è indipendente dal management e supervisiona il controllo interno",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC1.3": {
+    "title": "Il management definisce strutture, linee di riporto e responsabilità",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC1.4": {
+    "title": "L'organizzazione attrae, sviluppa e trattiene persone competenti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC1.5": {
+    "title": "Le persone rispondono dei propri compiti di controllo interno",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC2.1": {
+    "title": "Vengono prodotte informazioni pertinenti e di buona qualità a supporto dei controlli",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC2.2": {
+    "title": "Obiettivi e compiti di controllo vengono comunicati all'interno dell'organizzazione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC2.3": {
+    "title": "Le questioni di controllo vengono comunicate alle parti esterne",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC3.1": {
+    "title": "Gli obiettivi sono definiti con chiarezza sufficiente a identificare i rischi correlati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC3.2": {
+    "title": "I rischi per gli obiettivi vengono identificati e analizzati in tutta l'organizzazione",
+    "assess_note": "I rilievi della scansione alimentano la parte tecnica dell'identificazione dei rischi; la valutazione dei rischi a livello di organizzazione richiede una revisione documentale"
+  },
+  "CC3.3": {
+    "title": "Il rischio di frode viene considerato nella valutazione dei rischi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC3.4": {
+    "title": "I cambiamenti significativi che possono influire sui controlli vengono individuati e valutati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC4.1": {
+    "title": "Valutazioni continue e separate confermano che i controlli esistono e funzionano",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC4.2": {
+    "title": "Le carenze dei controlli vengono segnalate e corrette in tempo utile",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC5.1": {
+    "title": "Le attività di controllo sono scelte e realizzate per portare il rischio a livelli accettabili",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC5.2": {
+    "title": "I controlli tecnologici generali sono scelti e realizzati a supporto degli obiettivi",
+    "assess_note": "La scansione mostra se i controlli tecnologici di base sono presenti; il modo in cui sono stati scelti richiede una revisione documentale"
+  },
+  "CC5.3": {
+    "title": "I controlli vengono attuati tramite politiche e procedure",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC6.1": {
+    "title": "I controlli di accesso logico limitano chi e cosa può raggiungere sistemi e dati",
+    "assess_note": "La scansione mostra servizi esposti, impostazioni di autenticazione e restrizioni di accesso; l'architettura degli accessi richiede una revisione documentale"
+  },
+  "CC6.2": {
+    "title": "Gli account utente vengono approvati prima del rilascio e rimossi quando non servono più",
+    "assess_note": "I controlli con credenziali possono mostrare account obsoleti, predefiniti o inutilizzati; i registri delle approvazioni richiedono una revisione documentale"
+  },
+  "CC6.3": {
+    "title": "Gli accessi vengono concessi, modificati e revocati in base al ruolo, con il privilegio minimo",
+    "assess_note": "I controlli con credenziali possono mostrare privilegi e appartenenze a gruppi eccessivi; la definizione dei ruoli e le revisioni richiedono una revisione documentale"
+  },
+  "CC6.4": {
+    "title": "L'accesso fisico a strutture e beni protetti è limitato",
+    "assess_note": "L'accesso fisico non è osservabile con una scansione di rete o degli host; i controlli sul sito richiedono osservazione e registri"
+  },
+  "CC6.5": {
+    "title": "Le protezioni vengono rimosse in sicurezza quando beni o dati vengono dismessi",
+    "assess_note": "La scansione può rivelare sistemi dismessi ancora raggiungibili o archivi di dati obsoleti; i registri di smaltimento richiedono una revisione documentale"
+  },
+  "CC6.6": {
+    "title": "Le protezioni perimetrali difendono dalle minacce esterne al sistema",
+    "assess_note": "La scansione mostra i servizi esposti e il filtraggio perimetrale; la progettazione del perimetro richiede una revisione documentale"
+  },
+  "CC6.7": {
+    "title": "I dati in transito e i dati spostati o rimossi sono limitati e protetti",
+    "assess_note": "La scansione mostra la robustezza della cifratura del trasporto; le regole per spostare o rimuovere i dati richiedono una revisione documentale"
+  },
+  "CC6.8": {
+    "title": "Il software non autorizzato o dannoso viene bloccato o rilevato",
+    "assess_note": "I controlli con credenziali e sugli host mostrano lo stato dell'anti-malware e del controllo delle applicazioni"
+  },
+  "CC7.1": {
+    "title": "Le modifiche di configurazione e le nuove vulnerabilità vengono rilevate e tracciate",
+    "assess_note": "Le scansioni di vulnerabilità e configurazione mostrano patch mancanti e impostazioni deboli; la frequenza del monitoraggio richiede una revisione documentale"
+  },
+  "CC7.2": {
+    "title": "I componenti del sistema sono monitorati per individuare segni di attacco, errore o guasto",
+    "assess_note": "I controlli sugli host mostrano le impostazioni di registrazione e monitoraggio; la gestione degli avvisi richiede una revisione dei log e dei documenti"
+  },
+  "CC7.3": {
+    "title": "Gli eventi di sicurezza vengono valutati per decidere se sono incidenti",
+    "assess_note": "I controlli sulla preparazione agli incidenti mostrano parte della preparazione tecnica; la prassi di triage richiede revisione documentale e colloqui"
+  },
+  "CC7.4": {
+    "title": "Gli incidenti vengono gestiti tramite un programma di risposta definito",
+    "assess_note": "I controlli sulla preparazione agli incidenti mostrano parte della preparazione tecnica; il programma di risposta richiede una revisione documentale"
+  },
+  "CC7.5": {
+    "title": "Il ripristino dopo gli incidenti di sicurezza viene pianificato ed eseguito",
+    "assess_note": "I controlli su backup e ripristino mostrano parte della preparazione tecnica; le attività di ripristino richiedono una revisione documentale"
+  },
+  "CC8.1": {
+    "title": "Le modifiche a sistemi, software e procedure vengono autorizzate, testate e approvate",
+    "assess_note": "I controlli su CI/CD e configurazione mostrano alcune misure di controllo delle modifiche; i registri delle approvazioni richiedono una revisione documentale"
+  },
+  "CC9.1": {
+    "title": "Le misure di mitigazione dei rischi di interruzione dell'attività vengono individuate e sviluppate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "CC9.2": {
+    "title": "I rischi legati a fornitori e partner commerciali vengono valutati e gestiti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A1.1": {
+    "title": "La capacità viene monitorata e gestita per rispettare gli impegni di disponibilità",
+    "assess_note": "La pianificazione della capacità e l'andamento dell'utilizzo non sono osservabili con una scansione puntuale; servono revisione dei log e dei documenti"
+  },
+  "A1.2": {
+    "title": "Sono presenti protezioni ambientali, backup e infrastruttura di ripristino",
+    "assess_note": "I controlli sui backup mostrano parte della configurazione di backup e ripristino; le protezioni ambientali richiedono osservazione e registri"
+  },
+  "A1.3": {
+    "title": "I piani di ripristino vengono testati per confermare che i sistemi possono essere ripristinati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "C1.1": {
+    "title": "Le informazioni riservate vengono identificate e mantenute protette",
+    "assess_note": "I controlli sulla postura dei dati mostrano dove possono trovarsi i dati sensibili e come sono protetti; la classificazione dei dati richiede una revisione documentale"
+  },
+  "C1.2": {
+    "title": "Le informazioni riservate vengono smaltite quando non servono più",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PI1.1": {
+    "title": "Obiettivi di elaborazione, definizioni dei dati e specifiche sono documentati e utilizzati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PI1.2": {
+    "title": "I dati in ingresso vengono verificati per completezza e accuratezza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PI1.3": {
+    "title": "L'elaborazione è completa, accurata e tempestiva",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PI1.4": {
+    "title": "I risultati sono completi, accurati e raggiungono solo i destinatari previsti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PI1.5": {
+    "title": "Dati in ingresso archiviati, lavori in corso e risultati restano completi e accurati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P1.1": {
+    "title": "Le persone vengono informate su come sono trattate le loro informazioni personali",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P2.1": {
+    "title": "Scelte e consenso sulle informazioni personali vengono offerti e registrati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P3.1": {
+    "title": "Le informazioni personali vengono raccolte solo nella misura necessaria agli scopi dichiarati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P3.2": {
+    "title": "Si ottiene il consenso esplicito quando la raccolta lo richiede",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P4.1": {
+    "title": "L'uso delle informazioni personali è limitato agli scopi dichiarati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P4.2": {
+    "title": "Le informazioni personali vengono conservate solo per il tempo necessario",
+    "assess_note": "I controlli sulla postura dei dati possono mostrare archivi di dati personali vecchi o dimenticati; il piano di conservazione richiede una revisione documentale"
+  },
+  "P4.3": {
+    "title": "Le informazioni personali vengono smaltite in modo sicuro quando non servono più",
+    "assess_note": "I controlli sulla postura dei dati possono mostrare dati personali rimasti in archivi dismessi; i registri di smaltimento richiedono una revisione documentale"
+  },
+  "P5.1": {
+    "title": "Le persone possono accedere alle informazioni personali che le riguardano",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P5.2": {
+    "title": "Le persone possono ottenere la correzione delle proprie informazioni personali",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P6.1": {
+    "title": "Le informazioni personali vengono condivise con terzi solo se consentito",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P6.2": {
+    "title": "Le comunicazioni autorizzate di informazioni personali vengono registrate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P6.3": {
+    "title": "Le divulgazioni non autorizzate, violazioni comprese, vengono registrate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P6.4": {
+    "title": "Fornitori e terzi si impegnano a rispettare gli obblighi di privacy",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P6.5": {
+    "title": "Fornitori e terzi si impegnano a segnalare le divulgazioni non autorizzate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P6.6": {
+    "title": "Le persone interessate e le autorità vengono informate delle violazioni come richiesto",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P6.7": {
+    "title": "Le persone possono ottenere un resoconto delle informazioni personali detenute e condivise",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P7.1": {
+    "title": "Le informazioni personali vengono mantenute esatte, complete e pertinenti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "P8.1": {
+    "title": "Domande, reclami e controversie sulla privacy vengono gestiti e monitorati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  }
+}

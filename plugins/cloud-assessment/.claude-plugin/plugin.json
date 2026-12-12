@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "cloud-assessment",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Cloud and edge posture: AWS/Azure/GCP IaaS misconfiguration and public-exposure review, external attack-surface, DDoS and bot resilience review, and email anti-spoofing / domain hygiene (SPF, DKIM, DMARC, MTA-STS, TLS-RPT, DNSSEC).",
+  "keywords": ["cloud", "aws", "azure", "gcp", "ddos", "bots", "attack-surface", "dmarc", "email"]
+}

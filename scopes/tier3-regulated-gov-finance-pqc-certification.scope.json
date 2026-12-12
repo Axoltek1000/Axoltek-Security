@@ -1,0 +1,76 @@
+{
+  "$comment": "AXOLTEK SCOPE PRESET 08 — TIER 3 (Heavily Restricted Dual-Approval) | Digital Government, Public Sector & Regulated Financial/Healthcare Enclave Readiness Review (NZISM / PCI-DSS 4.0 / CNBV / ISO 27001 / NIST FIPS 203 PQC). BEFORE USE: inScopeDomains match exactly, so hosts inside a zone need an explicit '*.<domain>' entry and every address a name resolves to must lie inside inScopeCidrs/inScopeHosts; an outOfScope hostname that does not resolve blocks EVERY scan until it resolves or is replaced by its IPv4 address(es) (the example names below do not resolve).",
+  "presetId": "tier3-regulated-gov-finance-pqc-certification",
+  "recommendedTier": 3,
+  "organizationProfile": "Public Sector / Digital Government / Regulated Finance & Healthcare Enclave",
+  "engagement": "Regulated Enclave Hardening, PKI/e-Signature & Post-Quantum (PQC) Readiness Review",
+  "authorizedBy": "REPLACE - Chief Risk Officer / Departmental CISO",
+  "window": {
+    "$comment": "Mandatory. Fill in the signed rules-of-engagement window with an explicit time zone offset, e.g. 2026-08-01T18:00:00+12:00 to 2026-08-15T06:00:00+12:00 (31 days max). Optional blackouts: [{\"start\": ..., \"end\": ..., \"reason\": ...}].",
+    "start": "",
+    "end": ""
+  },
+  "stopFlagPath": "./engagement/STOP",
+  "maxRatePps": 350,
+  "inScopeCidrs": [
+    "10.240.10.0/24",
+    "10.240.20.0/24"
+  ],
+  "inScopeHosts": [
+    "10.240.10.10",
+    "10.240.20.15"
+  ],
+  "inScopeDomains": [
+    "cde-enclave.agency-example.govt.nz",
+    "citizens-portal.agency-example.govt.nz"
+  ],
+  "outOfScope": [
+    "10.240.0.0/28",
+    "hsm-mgmt.agency-example.govt.nz",
+    "10.240.254.0/24"
+  ],
+  "prohibitedPatterns": [
+    "nse-brute",
+    "--fuzz"
+  ],
+  "tier3Governance": {
+    "$comment": "Regulated enclave Tier-3 accreditation gate. Requires active Change Advisory Board (CAB) ticket, SOC watch notification, and dual Admin + CISO/CRO sign-off.",
+    "enabled": false,
+    "socNotified": false,
+    "changeWindowTicket": "",
+    "isolatedOrHardenedTargetConfirmed": false,
+    "cisoSignoffRequired": true,
+    "maxDurationMinutes": 90
+  },
+  "authorization": {
+    "$comment": "Credentialed-access authorization record (credentialed Windows/Linux checks refuse to run without a valid one). Fill in every placeholder value from the signed rules-of-engagement: who approved (authority_basis owner or delegated; delegated needs delegation_ref), the signed document's reference, SHA-256 and date, the zone-qualified validity period, and the exact hosts/CIDRs per platform (windows method: winrm-https | winrm-kerberos | winrm-negotiate; linux method: ssh-key | ssh-agent). List systems run by a third party under third_party_systems with their consent reference. No passwords, user names or key paths ever go here.",
+    "schema": "axoltek.authorization/1",
+    "authorizer": {"name": "REPLACE - approver name", "role": "REPLACE - approver role", "organisation": "REPLACE - client organisation", "contact": ""},
+    "authority_basis": "REPLACE - owner or delegated",
+    "delegation_ref": null,
+    "signed_document": {"ref": "REPLACE - signed RoE reference", "sha256": "REPLACE - 64 lowercase hex SHA-256 of the signed document", "date": "REPLACE - yyyy-MM-dd"},
+    "valid_from": "REPLACE - e.g. 2026-08-01T18:00:00+12:00",
+    "valid_to": "REPLACE - e.g. 2026-08-15T06:00:00+12:00",
+    "credentialed": {
+      "windows": {"hosts": [], "cidrs": [], "account_label": "REPLACE - read-only service account label (not the password)", "method": "REPLACE - winrm-https"},
+      "linux": {"hosts": [], "cidrs": [], "account_label": "REPLACE - scan account label", "method": "REPLACE - ssh-agent"}
+    },
+    "third_party_systems": [],
+    "aup_text_version": "REPLACE - acceptable-use text version",
+    "recorded_by": "REPLACE - operator",
+    "recorded_at": "REPLACE - e.g. 2026-07-31T15:00:00+12:00"
+  },
+  "reporting": {
+    "credentialDisclosure": "masked",
+    "classification": "IN CONFIDENCE // REGULATED ACCREDITATION EVIDENCE",
+    "disclosureApprovedBy": "",
+    "requireResetBeforeDisclosure": true,
+    "aiProcessing": {
+      "allowed": "none",
+      "providers": [],
+      "approvedBy": "",
+      "notes": "local = loopback Ollama only; set allowed=cloud, list providers and approvedBy to permit redacted cloud synthesis"
+    }
+  },
+  "notes": "Built for Digital Government agencies (NZISM / PSR / e-Signature PKI) and regulated Financial/Healthcare enclaves (PCI-DSS 4.0 CDE / CNBV / NOM / HIPAA / ISO 27001). Enforces strict 'masked' credential handling, conservative 350 pps rate cap, hardware HSM management out-of-scope protection, full TLS 1.3 & NIST FIPS 203/204 Post-Quantum Cryptography (X25519MLKEM768) verification, ADCS/PKI certificate issuance auditing, and printable Tier-3 Authorization Certificate generation for external auditors."
+}

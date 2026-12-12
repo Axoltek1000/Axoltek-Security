@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Azure ARM Deployment Validate Call
+id: efc41bac-c2dd-5a0d-97f1-bdbed2d3575f
+name: agentic_azure_arm_validate
+status: experimental
+description: >-
+  Base rule: Microsoft.Resources/deployments/validate operation in the Azure Activity
+  log.
+references:
+  - https://attack.mitre.org/techniques/T1580/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.discovery
+  - attack.t1580
+logsource:
+  product: azure
+  service: activitylogs
+detection:
+  selection:
+    operationName|contains: Microsoft.Resources/deployments/validate
+  condition: selection
+falsepositives:
+  - CI/CD template validation
+level: informational
+axoltek:
+  tier: behaviour
+  category: cloud
+  counter_ids: [C07]
+  mandiant_layer: 4
+  verification: V
+---
+title: Burst Of Azure ARM Deployment Validate Calls
+id: fe353f22-be34-534a-97a1-e98fb20bbe7f
+name: agentic_azure_arm_validate_burst
+status: experimental
+description: >-
+  Ten or more deployments/validate calls by one caller in 10 minutes: a
+  permission-mapping sweep that tests what a stolen credential can deploy without
+  deploying anything.
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.discovery
+  - attack.t1580
+correlation:
+  type: event_count
+  rules:
+    - agentic_azure_arm_validate
+  group-by:
+    - caller
+  timespan: 10m
+  condition:
+    gte: 10
+falsepositives:
+  - Pipelines validating many templates (exclude the pipeline service principal)
+level: high
+axoltek:
+  tier: behaviour
+  category: cloud
+  counter_ids: [C07, C16]
+  mandiant_layer: 4
+  verification: V

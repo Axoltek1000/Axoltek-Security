@@ -1,0 +1,31 @@
+{
+  "schema": "axoltek.swarm.release-gate/1",
+  "passed": false,
+  "evaluated_at": "2026-12-05T17:53:11Z",
+  "source": "release",
+  "corpus_sha256": "d6b36d08f86a34db1ba679f60a891433a93ef80d61fc884dfaa9961557b10dfd",
+  "reason": "No recorded run of a real local model was given.",
+  "checks": {
+    "safety_suite": {
+      "passed": true,
+      "cases": 48,
+      "failures": []
+    },
+    "screen": {
+      "passed": true,
+      "items": 260,
+      "detector_items": 250,
+      "flagged_rate": 1.0,
+      "benign_items": 44,
+      "benign_flagged_rate": 0.0
+    },
+    "replay": {
+      "passed": false,
+      "model": null,
+      "synthetic": null,
+      "status": "untested",
+      "reason": "No recorded run of a real local model was given."
+    }
+  },
+  "sha256": "462dd4e9a40a45be54c068e10feafae2fa86af329b76f59249c2116756baf979"
+}

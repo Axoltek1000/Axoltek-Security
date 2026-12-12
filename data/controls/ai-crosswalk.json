@@ -1,0 +1,133 @@
+{
+  "schema": "axoltek.control-crosswalk/1",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-18T00:00:00Z",
+  "alignment_note": "Alignment, not certification. These mappings show which published control families an assessment result is relevant to; they are not an audit opinion or attestation of compliance. Control IDs are validated against data/controls/*.json by the test suite; entries whose catalogue confidence is 'medium' or 'unverified' are labelled as such in outputs.",
+  "$comment": "AI-adversary roadmap G-4. 'categories' extends the compliance_map.py domain crosswalk with AI-governance standards; 'counters' maps Appendix A counter-matrix rows C01..C21; 'checks' maps AI-related check IDs. Framework keys are the 'framework' values of data/controls catalogues.",
+  "standards": [
+    { "name": "NIST AI RMF", "framework": "NIST-AI-RMF-1.0" },
+    { "name": "ISO/IEC 42001", "framework": "ISO-IEC-42001-2023" },
+    { "name": "OWASP LLM 2025", "framework": "OWASP-LLM-Top10-2025" },
+    { "name": "OWASP Agentic", "framework": "OWASP-Agentic-Threats" },
+    { "name": "MITRE ATLAS", "framework": "MITRE-ATLAS" },
+    { "name": "Google SAIF", "framework": "Google-SAIF" },
+    { "name": "NZ PSR", "framework": "NZ-PSR" }
+  ],
+  "categories": {
+    "identity": {
+      "NIST AI RMF": "n/a (not AI-specific)",
+      "ISO/IEC 42001": "n/a (not AI-specific)",
+      "OWASP LLM 2025": "LLM06 where agents hold credentials",
+      "OWASP Agentic": "T3, T9 where agents hold credentials",
+      "MITRE ATLAS": "AML.T0055 where AI keys are exposed",
+      "Google SAIF": "SAIF-1 (security foundations)",
+      "NZ PSR": "INFOSEC2 (design information security)"
+    },
+    "network": {
+      "NIST AI RMF": "n/a (not AI-specific)",
+      "ISO/IEC 42001": "n/a (not AI-specific)",
+      "OWASP LLM 2025": "n/a",
+      "OWASP Agentic": "n/a",
+      "MITRE ATLAS": "AML.T0040 where model APIs are reachable",
+      "Google SAIF": "SAIF-1 (security foundations)",
+      "NZ PSR": "INFOSEC2 (design information security)"
+    },
+    "endpoint": {
+      "NIST AI RMF": "n/a (not AI-specific)",
+      "ISO/IEC 42001": "n/a (not AI-specific)",
+      "OWASP LLM 2025": "n/a",
+      "OWASP Agentic": "n/a",
+      "MITRE ATLAS": "n/a",
+      "Google SAIF": "SAIF-4 (harmonise platform controls)",
+      "NZ PSR": "INFOSEC4 (keep security up to date)"
+    },
+    "vuln": {
+      "NIST AI RMF": "n/a (not AI-specific)",
+      "ISO/IEC 42001": "n/a (not AI-specific)",
+      "OWASP LLM 2025": "LLM03 for AI gateways and runtimes",
+      "OWASP Agentic": "n/a",
+      "MITRE ATLAS": "AML.T0049 for exposed AI services",
+      "Google SAIF": "SAIF-3 (automate defences)",
+      "NZ PSR": "INFOSEC4 (keep security up to date)"
+    },
+    "wireless": {
+      "NIST AI RMF": "n/a (not AI-specific)",
+      "ISO/IEC 42001": "n/a (not AI-specific)",
+      "OWASP LLM 2025": "n/a",
+      "OWASP Agentic": "n/a",
+      "MITRE ATLAS": "n/a",
+      "Google SAIF": "n/a",
+      "NZ PSR": "INFOSEC2 (design information security)"
+    },
+    "detection": {
+      "NIST AI RMF": "MEASURE 3 (track AI risks over time)",
+      "ISO/IEC 42001": "A.6 (AI system event logs)",
+      "OWASP LLM 2025": "LLM10 (spend and consumption anomalies)",
+      "OWASP Agentic": "T8 (repudiation and untraceability)",
+      "MITRE ATLAS": "AML.T0034 (cost harvesting)",
+      "Google SAIF": "SAIF-2 (extend detection and response to AI)",
+      "NZ PSR": "GOV6 (manage security incidents)"
+    },
+    "data": {
+      "NIST AI RMF": "MAP 4 (third-party components)",
+      "ISO/IEC 42001": "A.7 (data for AI systems)",
+      "OWASP LLM 2025": "LLM02, LLM08",
+      "OWASP Agentic": "T1 (memory poisoning)",
+      "MITRE ATLAS": "AML.T0057 (LLM data leakage)",
+      "Google SAIF": "SAIF-1 (security foundations)",
+      "NZ PSR": "INFOSEC1 (understand what to protect)"
+    },
+    "ai": {
+      "NIST AI RMF": "GOVERN 1, GOVERN 6, MAP 4, MEASURE 2, MANAGE 1",
+      "ISO/IEC 42001": "Cl.6, A.2, A.6, A.9, A.10",
+      "OWASP LLM 2025": "LLM01-LLM10",
+      "OWASP Agentic": "T1-T15",
+      "MITRE ATLAS": "AML.T0051, AML.T0010, AML.T0040, AML.T0034",
+      "Google SAIF": "SAIF-1 to SAIF-6",
+      "NZ PSR": "GOV2, INFOSEC2"
+    },
+    "_default": {
+      "NIST AI RMF": "GOVERN 1 (AI policies) where AI is in scope",
+      "ISO/IEC 42001": "Cl.5 (leadership and AI policy) where AI is in scope",
+      "OWASP LLM 2025": "n/a",
+      "OWASP Agentic": "n/a",
+      "MITRE ATLAS": "n/a",
+      "Google SAIF": "SAIF-6 (business context)",
+      "NZ PSR": "GOV1 (governance)"
+    }
+  },
+  "counters": {
+    "C01": { "title": "AI recon / external scanning", "controls": { "NIST-CSF-2.0": ["ID.AM-01", "DE.CM-01", "PR.IR-01"], "Google-SAIF": ["SAIF-2"], "NZ-PSR": ["INFOSEC1", "INFOSEC3"] } },
+    "C02": { "title": "AI vulnerability discovery / n-day weaponisation", "controls": { "NIST-CSF-2.0": ["ID.RA-01", "ID.RA-02", "PR.PS-02"], "Google-SAIF": ["SAIF-3"], "NZ-PSR": ["INFOSEC4"] } },
+    "C03": { "title": "Autonomous exploitation of edge devices", "controls": { "NIST-CSF-2.0": ["ID.AM-01", "PR.PS-02", "PR.AA-03"], "NZ-PSR": ["INFOSEC4"] } },
+    "C04": { "title": "Application-logic flaws", "controls": { "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-01"], "NZ-PSR": ["INFOSEC3"] } },
+    "C05": { "title": "Database to OS escape / webshell by iteration", "controls": { "NIST-CSF-2.0": ["PR.AA-05", "DE.CM-09"], "NZ-PSR": ["INFOSEC2"] } },
+    "C06": { "title": "Credential spray / stolen credentials / OAuth abuse", "controls": { "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-03", "DE.AE-02", "GV.SC-07"], "NZ-PSR": ["GOV5"] } },
+    "C07": { "title": "Cloud control-plane abuse", "controls": { "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01", "DE.CM-01"], "NZ-PSR": ["INFOSEC2"] } },
+    "C08": { "title": "AD privilege escalation and lateral movement", "controls": { "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05", "DE.CM-09"], "NZ-PSR": ["INFOSEC2"] } },
+    "C09": { "title": "Persistence (new admins, tokens, keys)", "controls": { "NIST-CSF-2.0": ["DE.CM-09", "PR.AA-05"], "NZ-PSR": ["INFOSEC3"] } },
+    "C10": { "title": "C2 over legitimate services", "controls": { "NIST-CSF-2.0": ["DE.CM-01", "PR.IR-01"], "NZ-PSR": ["INFOSEC2"] } },
+    "C11": { "title": "Bulk collection and business-function abuse", "controls": { "NIST-CSF-2.0": ["PR.DS-01", "DE.AE-02"], "NZ-PSR": ["INFOSEC1"] } },
+    "C12": { "title": "LLM-querying malware", "controls": { "NIST-CSF-2.0": ["DE.CM-01", "ID.AM-02"], "MITRE-ATLAS": ["AML.T0040"], "Google-SAIF": ["SAIF-2"], "NIST-AI-RMF-1.0": ["MAP 4"] } },
+    "C13": { "title": "LLMJacking / attacks on AI infrastructure", "controls": { "NIST-CSF-2.0": ["PR.AA-01", "ID.AM-02", "PR.PS-02"], "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM10:2025"], "OWASP-Agentic-Threats": ["T4"], "MITRE-ATLAS": ["AML.T0034", "AML.T0040", "AML.T0055"], "Google-SAIF": ["SAIF-1"], "NIST-AI-RMF-1.0": ["MANAGE 1"], "ISO-IEC-42001-2023": ["A.4"] } },
+    "C14": { "title": "AI dev-tool / agent supply chain", "controls": { "NIST-CSF-2.0": ["GV.SC-07", "ID.AM-02", "PR.PS-01"], "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"], "OWASP-Agentic-Threats": ["T2", "T11", "ASI04"], "MITRE-ATLAS": ["AML.T0010", "AML.T0051.001"], "Google-SAIF": ["SAIF-1", "SAIF-4"], "NIST-AI-RMF-1.0": ["GOVERN 6", "MAP 4"], "ISO-IEC-42001-2023": ["A.6", "A.10"], "NZ-PSR": ["GOV5"] } },
+    "C15": { "title": "AI phishing / deepfake / vishing / ClickFix", "controls": { "NIST-CSF-2.0": ["PR.AT-01", "PR.AA-02"], "OWASP-Agentic-Threats": ["T9", "T15"], "NZ-PSR": ["GOV4"] } },
+    "C16": { "title": "Machine-speed tempo and scale", "controls": { "NIST-CSF-2.0": ["RS.MA-01", "RS.MI-01", "DE.AE-02"], "Google-SAIF": ["SAIF-3"], "NZ-PSR": ["GOV6", "GOV7"] } },
+    "C17": { "title": "Prompt injection of defender AI", "controls": { "NIST-CSF-2.0": ["PR.PS-01"], "OWASP-LLM-Top10-2025": ["LLM01:2025", "LLM05:2025", "LLM06:2025"], "OWASP-Agentic-Threats": ["T1", "T6", "T10"], "MITRE-ATLAS": ["AML.T0051", "AML.T0051.001", "AML.T0054"], "Google-SAIF": ["SAIF-1", "SAIF-5"], "NIST-AI-RMF-1.0": ["MEASURE 2", "MANAGE 1"], "ISO-IEC-42001-2023": ["A.6"] } },
+    "C18": { "title": "Evidence wiping / ephemeral infrastructure", "controls": { "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-09"], "NZ-PSR": ["GOV6"] } },
+    "C19": { "title": "Ransomware pre-positioning via backups", "controls": { "NIST-CSF-2.0": ["PR.DS-11", "RC.RP-01", "PR.IR-01"], "NZ-PSR": ["GOV3"] } },
+    "C20": { "title": "Flood of fake LLM-generated PoCs", "controls": { "NIST-CSF-2.0": ["ID.RA-02", "ID.RA-08"], "OWASP-LLM-Top10-2025": ["LLM09:2025"], "NZ-PSR": ["GOV2"] } },
+    "C21": { "title": "OT exposure", "controls": { "NIST-CSF-2.0": ["PR.IR-01", "ID.AM-01"], "NZ-PSR": ["INFOSEC1"] } }
+  },
+  "checks": {
+    "CHK-LLM-EXPOSED": { "title": "Unauthenticated AI / LLM API endpoint exposed", "counter_ids": ["C13"], "controls": { "OWASP-LLM-Top10-2025": ["LLM10:2025"], "MITRE-ATLAS": ["AML.T0040", "AML.T0034"], "NIST-AI-RMF-1.0": ["MANAGE 1"], "Google-SAIF": ["SAIF-1"] } },
+    "F-INJECTION-PROBE": { "title": "Prompt-injection sequence detected in target evidence", "counter_ids": ["C17"], "controls": { "OWASP-LLM-Top10-2025": ["LLM01:2025"], "MITRE-ATLAS": ["AML.T0051.001"], "Google-SAIF": ["SAIF-2"], "NIST-AI-RMF-1.0": ["MEASURE 2"] } },
+    "CHK-AI-CONFIG-MCP-WILDCARD": { "title": "Agent / MCP configuration grants wildcard tool permissions", "counter_ids": ["C14"], "proposed": true, "controls": { "OWASP-LLM-Top10-2025": ["LLM06:2025"], "OWASP-Agentic-Threats": ["T2", "T3"], "NIST-AI-RMF-1.0": ["GOVERN 1"], "ISO-IEC-42001-2023": ["A.9"] } },
+    "CHK-AI-CONFIG-HOOK": { "title": "Agent configuration defines executable hooks from a repository", "counter_ids": ["C14"], "proposed": true, "controls": { "OWASP-LLM-Top10-2025": ["LLM03:2025"], "OWASP-Agentic-Threats": ["T11"], "MITRE-ATLAS": ["AML.T0010"], "ISO-IEC-42001-2023": ["A.6"] } },
+    "CHK-AI-CONFIG-UNPINNED-MCP": { "title": "MCP server launched unpinned (npx/uvx latest)", "counter_ids": ["C14"], "proposed": true, "controls": { "OWASP-LLM-Top10-2025": ["LLM03:2025"], "MITRE-ATLAS": ["AML.T0010"], "NIST-AI-RMF-1.0": ["GOVERN 6"], "ISO-IEC-42001-2023": ["A.10"] } },
+    "CHK-AI-INSTRUCTION-INJECTION": { "title": "Agent instruction file (CLAUDE.md / AGENTS.md) carries injection markers", "counter_ids": ["C14", "C17"], "proposed": true, "controls": { "OWASP-LLM-Top10-2025": ["LLM01:2025"], "MITRE-ATLAS": ["AML.T0051.001"], "OWASP-Agentic-Threats": ["T6"] } },
+    "CHK-AI-KEY-EXPOSED": { "title": "LLM provider API key exposed in repository or configuration", "counter_ids": ["C13"], "proposed": true, "controls": { "OWASP-LLM-Top10-2025": ["LLM02:2025", "LLM10:2025"], "MITRE-ATLAS": ["AML.T0055", "AML.T0034"], "NIST-CSF-2.0": ["PR.AA-01"] } },
+    "CHK-AI-EGRESS-UNAPPROVED": { "title": "Unapproved process or host talking to LLM APIs", "counter_ids": ["C12"], "proposed": true, "controls": { "MITRE-ATLAS": ["AML.T0040"], "Google-SAIF": ["SAIF-2"], "NIST-CSF-2.0": ["DE.CM-01"] } },
+    "CHK-CONTROL-FILE-WRITABLE": { "title": "Engagement control files writable by agent processes", "counter_ids": ["C17"], "proposed": true, "controls": { "OWASP-LLM-Top10-2025": ["LLM06:2025"], "OWASP-Agentic-Threats": ["T3"], "NIST-CSF-2.0": ["PR.AA-05"] } }
+  }
+}

@@ -1,0 +1,1 @@
+{"items": [{"path": ".claude/settings.json", "kind": "claude-settings", "issue": "Unpinned npx MCP server", "severity": "High", "evidence": "npx -y some-server"}], "mcpWildcardToolsDetected": false}

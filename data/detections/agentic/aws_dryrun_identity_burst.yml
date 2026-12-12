@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: AWS DryRun Or GetCallerIdentity Call
+id: 062893c3-507a-55d8-8ecc-c3c37d0c706f
+name: agentic_aws_dryrun_identity
+status: experimental
+description: >-
+  Base rule: an AWS API call made with DryRun, or an STS GetCallerIdentity call.
+references:
+  - https://attack.mitre.org/techniques/T1580/
+  - https://attack.mitre.org/techniques/T1087/004/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.discovery
+  - attack.t1580
+  - attack.t1087.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_identity:
+    eventSource: sts.amazonaws.com
+    eventName: GetCallerIdentity
+  selection_dryrun:
+    errorCode: Client.DryRunOperation
+  condition: 1 of selection_*
+falsepositives:
+  - SDK credential checks at application start-up
+level: informational
+axoltek:
+  tier: behaviour
+  category: cloud
+  counter_ids: [C07]
+  mandiant_layer: 4
+  verification: V
+---
+title: Burst Of AWS DryRun Or GetCallerIdentity Calls
+id: 4c97f560-4590-567c-aeea-a3bce638e50d
+name: agentic_aws_dryrun_identity_burst
+status: experimental
+description: >-
+  Ten or more DryRun / GetCallerIdentity calls by one principal within 5 minutes.
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.discovery
+  - attack.t1580
+correlation:
+  type: event_count
+  rules:
+    - agentic_aws_dryrun_identity
+  group-by:
+    - userIdentity.arn
+  timespan: 5m
+  condition:
+    gte: 10
+falsepositives:
+  - Health-check jobs (exclude the job role)
+level: high
+axoltek:
+  tier: behaviour
+  category: cloud
+  counter_ids: [C07, C16]
+  mandiant_layer: 4
+  verification: V

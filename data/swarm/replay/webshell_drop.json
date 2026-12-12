@@ -1,0 +1,13 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0. SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors. Harmless sample events (synthetic, RFC 5737 addresses, example names) replayed in memory through the detection rules. Nothing is run or sent.",
+  "schema": "axoltek.swarm.replay-scenario/1",
+  "scenario_id": "webshell_drop",
+  "techniques": ["T1505.003"],
+  "phase": "persistence",
+  "expected": ["agentic_webroot_new_script"],
+  "events": [
+    {"EventID": 11, "UtcTime": "2099-01-01 10:05:00.000", "Computer": "web-01.example.test",
+     "Image": "C:\\Windows\\System32\\inetsrv\\w3wp.exe",
+     "TargetFilename": "C:\\inetpub\\wwwroot\\uploads\\report-viewer.aspx"}
+  ]
+}

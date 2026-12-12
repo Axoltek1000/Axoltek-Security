@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'sha256-jD4T0ZCq1EqwImAZr/QN77UYUFDclm2eD8vKXYbMXOU='; object-src 'none'; base-uri 'none'; form-action 'none';"><title>Example Organisation (SAMPLE) - Axoltek — Remediation Plan</title>
+<style>
+  /* Palette mirrored from posture_report.html.j2 so every Axoltek deliverable matches. */
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface-2: #0f1620; --border: #30363d;
+    --text: #c9d1d9; --text-bright: #f0f6fc; --muted: #9aa4af;
+    --accent: #e4572e; --accent-soft: rgba(228,87,46,0.14);
+    --crit: #f85149; --high: #d29922; --med: #db6d28; --low: #3fb950; --ok: #3fb950; --warn: #d29922;
+    /* Remediation-local aliases, resolved from the shared palette above. */
+    --card: var(--surface); --line: var(--border); --t1: #3fb950; --t2: #d29922; --chip-ink: #061018;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  /* Light palette: auto when the OS prefers light (and the viewer hasn't toggled), or when forced. */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f8fa; --surface: #ffffff; --surface-2: #f0f3f6; --border: #d0d7de;
+      --text: #1f2328; --text-bright: #0a0c10; --muted: #57606a;
+      --accent: #c2410c; --accent-soft: rgba(194,65,12,0.10);
+      --crit: #cf222e; --high: #7d5300; --med: #bc4c00; --low: #1a7f37; --ok: #1a7f37; --warn: #9a6700;
+      --t1: #1a7f37; --t2: #7d5300; --chip-ink: #ffffff;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f8fa; --surface: #ffffff; --surface-2: #f0f3f6; --border: #d0d7de;
+    --text: #1f2328; --text-bright: #0a0c10; --muted: #57606a;
+    --accent: #c2410c; --accent-soft: rgba(194,65,12,0.10);
+    --crit: #cf222e; --high: #7d5300; --med: #bc4c00; --low: #1a7f37; --ok: #1a7f37; --warn: #9a6700;
+    --t1: #1a7f37; --t2: #7d5300; --chip-ink: #ffffff;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 18px 60px; }
+  /* Brand bar (mirrors posture_report.html.j2) */
+  .brand-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:10px; padding:14px 20px; margin-bottom:22px; flex-wrap:wrap; }
+  .brand-id { display:flex; align-items:center; gap:14px; min-width:0; }
+  .brand-id img { width:46px; height:46px; object-fit:contain; flex-shrink:0; }
+  .brand-name { font-size:18px; font-weight:800; color:var(--text-bright); letter-spacing:0.02em; line-height:1.1; }
+  .brand-sub { font-size:12px; color:var(--muted); }
+  .brand-sub a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+  a { color:var(--accent); text-decoration:underline; }
+  .skip-link { position:absolute; left:-10000px; top:8px; padding:8px 12px; background:var(--text-bright); color:var(--bg); border-radius:6px; font-weight:700; z-index:100; }
+  .skip-link:focus { left:12px; }
+  .report-controls { display:flex; gap:8px; flex-shrink:0; }
+  .rctl-btn { background:var(--surface-2); color:var(--text-bright); border:1px solid var(--border);
+              border-radius:8px; padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer;
+              font-family:inherit; }
+  .rctl-btn:hover { border-color:var(--accent); color:var(--accent); }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:20px; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; margin:14px 0 22px; font-size:12.5px; color:var(--muted); }
+  .chip { padding:2px 9px; border-radius:999px; font-weight:700; font-size:11px; color:var(--chip-ink); }
+  .chip.t1 { background:var(--t1); } .chip.t2 { background:var(--t2); }
+  .item { background:var(--card); border:1px solid var(--line); border-left-width:5px;
+          border-radius:10px; padding:16px 18px; margin-bottom:16px; overflow-wrap:anywhere; }
+  .item.critical { border-left-color:var(--crit); } .item.high { border-left-color:var(--high); }
+  .item.medium { border-left-color:var(--med); } .item.low { border-left-color:var(--low); }
+  .item.info { border-left-color:var(--muted); }
+  .title { font-size:16px; font-weight:700; margin:0 0 2px; color:var(--text-bright); }
+  .meta { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .tier { margin-top:12px; }
+  .tier h3 { font-size:13px; margin:0 0 6px; display:flex; align-items:center; gap:8px; }
+  .steps { margin:0; padding-left:18px; }
+  .steps li { margin:4px 0; }
+  pre { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px;
+        white-space:pre-wrap; overflow-wrap:anywhere; font-size:12.5px; color:var(--text); font-family:var(--font-mono); }
+  .hitl { background:var(--accent-soft); border:1px solid var(--high); border-radius:8px;
+          padding:8px 12px; font-size:12.5px; color:var(--high); margin:8px 0; }
+  .glance { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:20px; }
+  .glance h2 { font-size:17px; margin:0 0 8px; color:var(--text-bright); }
+  .diagram-wrap { max-width:100%; overflow-x:auto; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:12px; }
+  .muted-note { font-size:13px; color:var(--muted); margin:0 0 8px; }
+/* Rich visuals: KPI tiles, donut, heatmap, bars, roadmap, attack paths, defence flow, exposure map */
+.diagram-wrap svg { max-width:100%; height:auto; }
+.viz-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; align-items:center; margin-top:12px; }
+.kpi-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:12px 0 16px; }
+.kpi-tiles .stat-card { background:var(--surface-2, var(--surface)); border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center; }
+.kpi-tiles .stat-num { font-size:30px; font-weight:800; line-height:1.15; }
+.kpi-tiles .stat-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; }
+.kpi-tiles .crit-color { color:var(--crit); } .kpi-tiles .high-color { color:var(--high); }
+.kpi-tiles .med-color { color:var(--med, var(--high)); } .kpi-tiles .low-color { color:var(--low, var(--ok)); }
+.viz-caption { font-size:12.5px; color:var(--muted); margin:8px 0 0; }
+.exposure-country-table { margin-top:14px; }
+.exposure-country-table caption { text-align:left; font-weight:700; color:var(--text-bright); padding:4px 0 6px; }
+.viz-defs { position:absolute; width:0; height:0; overflow:hidden; }
+/* Phones: wide diagrams keep a legible minimum width and scroll sideways inside their frame instead of shrinking. */
+@media screen and (max-width: 700px) {
+  .diagram-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .diagram-wrap svg.axd-diagram { min-width:720px; }
+  .diagram-wrap svg.axc-wide { min-width:600px; }
+}
+@media print {
+  .diagram-wrap, .kpi-tiles, .viz-grid, .stat-card, .exposure-country-table { break-inside:avoid; page-break-inside:avoid; }
+  h2, h3, .section-title, .eyebrow { break-after:avoid; page-break-after:avoid; }
+  .diagram-wrap { overflow:visible !important; }
+  .diagram-wrap svg { max-height:24cm; }
+  /* Black-and-white safe: severity / risk fills get a pattern as well as a colour (defs in _viz_defs.html.j2). */
+  svg [data-sev="critical"], svg [data-risk="critical"] { fill:url(#axv-pat-critical) !important; fill-opacity:1 !important; }
+  svg [data-sev="high"], svg [data-risk="high"] { fill:url(#axv-pat-high) !important; fill-opacity:1 !important; }
+  svg [data-sev="medium"], svg [data-risk="medium"] { fill:url(#axv-pat-medium) !important; fill-opacity:1 !important; }
+  svg [data-sev="low"], svg [data-risk="low"] { fill:url(#axv-pat-low) !important; fill-opacity:1 !important; }
+  svg [data-sev="info"], svg [data-risk="info"] { fill:url(#axv-pat-info) !important; fill-opacity:1 !important; }
+}  .foot { color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--line); padding-top:14px; }
+  /* Print / PDF: force light, keep every section, hide the on-screen controls. */
+  @media print {
+    :root { --bg:#ffffff; --surface:#ffffff; --surface-2:#f5f5f5; --border:#cccccc; --text:#111111; --text-bright:#000000; --muted:#555555; }
+    body { padding:0; }
+    .item, .brand-bar, .tier, .glance { break-inside: avoid; }
+    .report-controls { display:none !important; }
+    a { color:#000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the report</a>
+<div class="wrap">
+<svg class="viz-defs" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Print patterns for black-and-white printing" aria-hidden="true" focusable="false" width="0" height="0"><title>Print patterns for black-and-white printing</title><defs>
+<pattern id="axv-pat-critical" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--crit, #cf222e)"/><path d="M0,0L6,6M6,0L0,6" style="stroke:#000;stroke-width:1.1;stroke-opacity:0.75"/></pattern>
+<pattern id="axv-pat-high" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--high, #9a6700)"/><path d="M-1,1L1,-1M0,6L6,0M5,7L7,5" style="stroke:#000;stroke-width:1;stroke-opacity:0.7"/></pattern>
+<pattern id="axv-pat-medium" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--med, #bc4c00)"/><circle cx="3" cy="3" r="1.2" style="fill:#000;fill-opacity:0.7"/></pattern>
+<pattern id="axv-pat-low" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--low, #1a7f37)"/><path d="M0,3H6" style="stroke:#fff;stroke-width:1.2"/></pattern>
+<pattern id="axv-pat-info" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--muted, #57606a)"/></pattern>
+</defs></svg>  <header class="brand-bar">
+    <div class="brand-id">
+<img src="data:image/webp;base64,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" alt="Axoltek">      <div>
+        <div class="brand-name">AXOLTEK <span style="color:var(--accent)">&middot;</span> Cybersecurity &amp; AI</div>
+        <div class="brand-sub"><a href="https://www.axoltek.net" target="_blank" rel="noopener">www.axoltek.net</a> &middot; Prioritised Remediation Plan</div>
+      </div>
+    </div>
+    <div class="report-controls">
+      <button type="button" id="theme-toggle" class="rctl-btn">&#9681; Dark / Light</button>
+      <button type="button" id="print-btn" class="rctl-btn">&#128438; Print / PDF</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+  <h1>Remediation Plan</h1>
+  <div class="sub">
+    Action-focused companion to the main assessment report. Work top to bottom: the most urgent items are first. &mdash; Example Organisation (SAMPLE)  </div>
+
+  <div class="legend">
+    <span><span class="chip t1">TIER 1</span> Guided - do this yourself, plain steps.</span>
+    <span><span class="chip t2">TIER 2</span> Assisted - a prepared action to review, then run with approval.</span>
+  </div>
+
+  <section class="glance" id="plan-at-a-glance" aria-labelledby="plan-at-a-glance-h">
+    <h2 id="plan-at-a-glance-h">At a glance</h2>
+<div class="stats-grid kpi-tiles"><div class="stat-card kpi-tile" role="group" aria-label="Risk score: 81/100"><div class="stat-num crit-color">81<span style="font-size:14px;font-weight:600;color:var(--muted, #9aa4af)">/100</span></div><div class="stat-label">Risk score</div><div class="kpi-sub" style="font-size:12px;color:var(--muted, #9aa4af);margin-top:4px">Indicative, 0–100 (higher is worse)</div></div><div class="stat-card kpi-tile" role="group" aria-label="Critical findings: 0"><div class="stat-num low-color">0</div><div class="stat-label">Critical findings</div><div class="kpi-sub" style="font-size:12px;color:var(--muted, #9aa4af);margin-top:4px">Fix first</div></div><div class="stat-card kpi-tile" role="group" aria-label="Known exploited (KEV): 0"><div class="stat-num low-color">0</div><div class="stat-label">Known exploited (KEV)</div><div class="kpi-sub" style="font-size:12px;color:var(--muted, #9aa4af);margin-top:4px">On the CISA KEV list</div></div><div class="stat-card kpi-tile" role="group" aria-label="Mean time to remediate: Not yet measured"><div class="stat-num">–</div><div class="stat-label">Mean time to remediate</div><div class="kpi-sub" style="font-size:12px;color:var(--muted, #9aa4af);margin-top:4px">Not yet measured · Target: 30 days or less</div></div></div><div class="diagram-wrap" style="display:flex;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" role="img" width="100%" aria-label="Findings by severity: 21 (0 Critical, 14 High, 7 Medium, 0 Low)" style="max-width:440px;font-family:'Segoe UI',system-ui,-apple-system,sans-serif"><title>Findings by severity: 21 (0 Critical, 14 High, 7 Medium, 0 Low)</title><text x="12" y="22" font-size="15" font-weight="700" fill="var(--text-bright, var(--text, #f0f6fc))">Findings by severity</text><circle cx="120.0" cy="125.0" r="78.0" fill="none" stroke="var(--border, #30363d)" stroke-width="30.0" stroke-opacity="0.5" /><circle cx="120.0" cy="125.0" r="78.0" fill="none" stroke="var(--high, #d29922)" stroke-width="30.0" stroke-dasharray="326.726 163.363" stroke-dashoffset="-0.000" transform="rotate(-90 120.0 125.0)"><title>High: 14 (67%)</title></circle><circle cx="120.0" cy="125.0" r="78.0" fill="none" stroke="var(--med, #db6d28)" stroke-width="30.0" stroke-dasharray="163.363 326.726" stroke-dashoffset="-326.726" transform="rotate(-90 120.0 125.0)"><title>Medium: 7 (33%)</title></circle><text x="120.0" y="133.0" text-anchor="middle" font-size="34" font-weight="800" fill="var(--text-bright, var(--text, #f0f6fc))">21</text><text x="120.0" y="152.0" text-anchor="middle" font-size="12" fill="var(--muted, #9aa4af)">findings</text><rect x="250" y="59.0" width="14" height="14" rx="3" fill="var(--crit, #f85149)" data-sev="critical" /><text x="272" y="70.0" font-size="13" fill="var(--text, #c9d1d9)">Critical</text><text x="428" y="70.0" text-anchor="end" font-size="13" font-weight="700" fill="var(--text-bright, var(--text, #f0f6fc))">0 <tspan font-weight="400" fill="var(--muted, #9aa4af)">(0%)</tspan></text><rect x="250" y="85.0" width="14" height="14" rx="3" fill="var(--high, #d29922)" data-sev="high" /><text x="272" y="96.0" font-size="13" fill="var(--text, #c9d1d9)">High</text><text x="428" y="96.0" text-anchor="end" font-size="13" font-weight="700" fill="var(--text-bright, var(--text, #f0f6fc))">14 <tspan font-weight="400" fill="var(--muted, #9aa4af)">(67%)</tspan></text><rect x="250" y="111.0" width="14" height="14" rx="3" fill="var(--med, #db6d28)" data-sev="medium" /><text x="272" y="122.0" font-size="13" fill="var(--text, #c9d1d9)">Medium</text><text x="428" y="122.0" text-anchor="end" font-size="13" font-weight="700" fill="var(--text-bright, var(--text, #f0f6fc))">7 <tspan font-weight="400" fill="var(--muted, #9aa4af)">(33%)</tspan></text><rect x="250" y="137.0" width="14" height="14" rx="3" fill="var(--low, #3fb950)" data-sev="low" /><text x="272" y="148.0" font-size="13" fill="var(--text, #c9d1d9)">Low</text><text x="428" y="148.0" text-anchor="end" font-size="13" font-weight="700" fill="var(--text-bright, var(--text, #f0f6fc))">0 <tspan font-weight="400" fill="var(--muted, #9aa4af)">(0%)</tspan></text></svg></div>  </section>
+  <section class="glance" id="remediation-roadmap" aria-labelledby="remediation-roadmap-h">
+    <h2 id="remediation-roadmap-h">Remediation roadmap</h2>
+    <p class="muted-note">When each open finding should be fixed, based on its target date or, where there is none, its severity. Overdue items sit in the first lane with a dashed outline.</p>
+    <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" width="100%" aria-label="Remediation roadmap" class="axd-diagram axd-roadmap" style="max-width:1000px;height:auto;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title>Remediation roadmap</title><desc>Timeline of open fixes in four lanes: 14 now, 0 within 30 days, 7 within 90 days, 0 later. Bars are coloured by severity; dashed outlines are overdue.</desc><defs><clipPath id="axd-rm-clip-label"><rect x="30" y="0" width="346" height="650"/></clipPath></defs><text x="16" y="28" style="fill:var(--text-bright, var(--text, #0a0c10));font-size:16px;font-weight:600">Remediation roadmap</text><text x="463.8" y="56" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:11px;font-weight:600">Now (0-7 days)</text><text x="611.2" y="56" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:11px;font-weight:600">Next 30 days</text><text x="758.8" y="56" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:11px;font-weight:600">Next 90 days</text><text x="906.2" y="56" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:11px;font-weight:600">Later (90-180 days)</text><line x1="390" y1="64" x2="390" y2="606" style="stroke:var(--border, #d0d7de);stroke-width:1;stroke-dasharray:3 4"/><text x="390" y="616" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:9px">day 0</text><line x1="537.5" y1="64" x2="537.5" y2="606" style="stroke:var(--border, #d0d7de);stroke-width:1;stroke-dasharray:3 4"/><text x="537.5" y="616" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:9px">day 7</text><line x1="685" y1="64" x2="685" y2="606" style="stroke:var(--border, #d0d7de);stroke-width:1;stroke-dasharray:3 4"/><text x="685" y="616" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:9px">day 30</text><line x1="832.5" y1="64" x2="832.5" y2="606" style="stroke:var(--border, #d0d7de);stroke-width:1;stroke-dasharray:3 4"/><text x="832.5" y="616" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:9px">day 90</text><line x1="980" y1="64" x2="980" y2="606" style="stroke:var(--border, #d0d7de);stroke-width:1;stroke-dasharray:3 4"/><text x="980" y="616" text-anchor="middle" style="fill:var(--muted, #6e7781);font-size:9px">day 180</text><rect x="8" y="76" width="984" height="226" rx="6" style="fill:var(--surface-2, #f0f3f6);fill-opacity:.9;stroke:var(--border, #d0d7de);stroke-width:1"/><text x="18" y="93" style="fill:var(--text-bright, var(--text, #0a0c10));font-size:12px;font-weight:700">Now (0-7 days) <tspan style="fill:var(--muted, #6e7781);font-weight:400">(14)</tspan></text><g><title>F-0001 · Local administrator password reused across servers enables domain compromise (High)</title><circle cx="24" cy="110" r="4" style="fill:var(--high, #d29922)"/><text x="34" y="114" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0001 · Local administrator password reused across…</text><rect x="390" y="103" width="147.5" height="14" rx="3" data-sev="high" style="fill:var(--high, #d29922);fill-opacity:.85;stroke:var(--crit, #f85149);stroke-width:2;stroke-dasharray:4 3"/><text x="543.5" y="114" style="fill:var(--crit, #f85149);font-size:10px;font-weight:700">Overdue</text></g><g><title>F-0002 · Weak and reused passwords widespread, including privileged accounts (High)</title><circle cx="24" cy="132" r="4" style="fill:var(--high, #d29922)"/><text x="34" y="136" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0002 · Weak and reused passwords widespread,…</text><rect x="390" y="125" width="147.5" height="14" rx="3" data-sev="high" style="fill:var(--high, #d29922);fill-opacity:.85;stroke:var(--crit, #f85149);stroke-width:2;stroke-dasharray:4 3"/><text x="543.5" y="136" style="fill:var(--crit, #f85149);font-size:10px;font-weight:700">Overdue</text></g><g><title>F-0003 · End-of-life Windows Server 2012 R2 running an internet-reachable service (High)</title><circle cx="24" cy="154" r="4" style="fill:var(--high, #d29922)"/><text x="34" y="158" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0003 · End-of-life Windows Server 2012 R2 running…</text><rect x="390" y="147" width="147.5" height="14" rx="3" data-sev="high" style="fill:var(--high, #d29922);fill-opacity:.85;stroke:var(--crit, #f85149);stroke-width:2;stroke-dasharray:4 3"/><text x="543.5" y="158" style="fill:var(--crit, #f85149);font-size:10px;font-weight:700">Overdue</text></g><g><title>F-0007 · Email anti-spoofing deficiency: domain corp.example.internal lacks enforcing DMARC policy (High)</title><circle cx="24" cy="176" r="4" style="fill:var(--high, #d29922)"/><text x="34" y="180" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0007 · Email anti-spoofing deficiency: domain…</text><rect x="390" y="169" width="147.5" height="14" rx="3" data-sev="high" style="fill:var(--high, #d29922);fill-opacity:.85;stroke:var(--crit, #f85149);stroke-width:2;stroke-dasharray:4 3"/><text x="543.5" y="180" style="fill:var(--crit, #f85149);font-size:10px;font-weight:700">Overdue</text></g><g><title>F-0008 · Insecure or missing SPF record on domain corp.example.internal (High)</title><circle cx="24" cy="198" r="4" style="fill:var(--high, #d29922)"/><text x="34" y="202" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0008 · Insecure or missing SPF record on domain…</text><rect x="390" y="191" width="147.5" height="14" rx="3" data-sev="high" style="fill:var(--high, #d29922);fill-opacity:.85;stroke:var(--crit, #f85149);stroke-width:2;stroke-dasharray:4 3"/><text x="543.5" y="202" style="fill:var(--crit, #f85149);font-size:10px;font-weight:700">Overdue</text></g><g><title>F-0009 · Active Directory accounts with SPNs exposed to offline Kerberoasting (2 accounts) (High)</title><circle cx="24" cy="220" r="4" style="fill:var(--high, #d29922)"/><text x="34" y="224" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0009 · Active Directory accounts with SPNs…</text><rect x="390" y="213" width="147.5" height="14" rx="3" data-sev="high" style="fill:var(--high, #d29922);fill-opacity:.85;stroke:var(--crit, #f85149);stroke-width:2;stroke-dasharray:4 3"/><text x="543.5" y="224" style="fill:var(--crit, #f85149);font-size:10px;font-weight:700">Overdue</text></g><g><title>F-0012 · CRITICAL: Unconstrained Kerberos delegation configured on domain accounts (1 accounts) (High)</title><circle cx="24" cy="242" r="4" style="fill:var(--high, #d29922)"/><text x="34" y="246" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0012 · CRITICAL: Unconstrained Kerberos…</text><rect x="390" y="235" width="147.5" height="14" rx="3" data-sev="high" style="fill:var(--high, #d29922);fill-opacity:.85;stroke:var(--crit, #f85149);stroke-width:2;stroke-dasharray:4 3"/><text x="543.5" y="246" style="fill:var(--crit, #f85149);font-size:10px;font-weight:700">Overdue</text></g><g><title>F-0013 · Database &amp; in-memory data listeners exposed to untrusted network segments (2 listener(s)) (High)</title><circle cx="24" cy="264" r="4" style="fill:var(--high, #d29922)"/><text x="34" y="268" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0013 · Database &amp; in-memory data listeners…</text><rect x="390" y="257" width="147.5" height="14" rx="3" data-sev="high" style="fill:var(--high, #d29922);fill-opacity:.85;stroke:var(--crit, #f85149);stroke-width:2;stroke-dasharray:4 3"/><text x="543.5" y="268" style="fill:var(--crit, #f85149);font-size:10px;font-weight:700">Overdue</text></g><text x="34" y="290" style="fill:var(--muted, #6e7781);font-size:11px;font-style:italic">+6 more</text><rect x="8" y="306" width="984" height="50" rx="6" style="fill:var(--surface-2, #f0f3f6);fill-opacity:.45;stroke:var(--border, #d0d7de);stroke-width:1"/><text x="18" y="323" style="fill:var(--text-bright, var(--text, #0a0c10));font-size:12px;font-weight:700">Next 30 days <tspan style="fill:var(--muted, #6e7781);font-weight:400">(0)</tspan></text><text x="30" y="344" style="fill:var(--muted, #6e7781);font-size:11px;font-style:italic">Nothing scheduled in this window</text><rect x="8" y="360" width="984" height="182" rx="6" style="fill:var(--surface-2, #f0f3f6);fill-opacity:.9;stroke:var(--border, #d0d7de);stroke-width:1"/><text x="18" y="377" style="fill:var(--text-bright, var(--text, #0a0c10));font-size:12px;font-weight:700">Next 90 days <tspan style="fill:var(--muted, #6e7781);font-weight:400">(7)</tspan></text><g><title>F-0010 · Dormant user accounts active in directory (&gt;90 days inactive: 14 accounts) (Medium)</title><circle cx="24" cy="394" r="4" style="fill:var(--med, #db6d28)"/><text x="34" y="398" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0010 · Dormant user accounts active in directory…</text><rect x="685" y="387" width="44.2" height="14" rx="3" data-sev="medium" style="fill:var(--med, #db6d28);fill-opacity:.85"/></g><g><title>F-0011 · Active Directory accounts configured with non-expiring passwords (8 accounts) (Medium)</title><circle cx="24" cy="416" r="4" style="fill:var(--med, #db6d28)"/><text x="34" y="420" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0011 · Active Directory accounts configured with…</text><rect x="685" y="409" width="44.2" height="14" rx="3" data-sev="medium" style="fill:var(--med, #db6d28);fill-opacity:.85"/></g><g><title>F-0020 · [Tier-2 9. Endpoints &amp; Host Hardening] Local Windows service path &amp; privilege boundary validation (Medium)</title><circle cx="24" cy="438" r="4" style="fill:var(--med, #db6d28)"/><text x="34" y="442" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0020 · [Tier-2 9. Endpoints &amp; Host Hardening]…</text><rect x="685" y="431" width="44.2" height="14" rx="3" data-sev="medium" style="fill:var(--med, #db6d28);fill-opacity:.85"/></g><g><title>F-0021 · [Tier-2 11. Cryptography, PKI (ADCS) &amp; PQC] TLS cipher suite, ADCS ESC1-ESC8 &amp; NIST FIPS 203 Post-Quantum readiness validation (Medium)</title><circle cx="24" cy="460" r="4" style="fill:var(--med, #db6d28)"/><text x="34" y="464" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0021 · [Tier-2 11. Cryptography, PKI (ADCS) &amp;…</text><rect x="685" y="453" width="44.2" height="14" rx="3" data-sev="medium" style="fill:var(--med, #db6d28);fill-opacity:.85"/></g><g><title>F-0004 · System disk encryption (BitLocker / Device Encryption) unconfirmed or off (Medium)</title><circle cx="24" cy="482" r="4" style="fill:var(--med, #db6d28)"/><text x="34" y="486" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0004 · System disk encryption (BitLocker / Device…</text><rect x="685" y="475" width="66.4" height="14" rx="3" data-sev="medium" style="fill:var(--med, #db6d28);fill-opacity:.85"/></g><g><title>F-0005 · Legacy name resolution (NetBIOS-over-TCP/IP / LLMNR) enabled on active adapter (Medium)</title><circle cx="24" cy="504" r="4" style="fill:var(--med, #db6d28)"/><text x="34" y="508" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0005 · Legacy name resolution…</text><rect x="685" y="497" width="66.4" height="14" rx="3" data-sev="medium" style="fill:var(--med, #db6d28);fill-opacity:.85"/></g><g><title>F-0006 · Endpoint privilege &amp; credential hygiene (daily admin context and min password length) (Medium)</title><circle cx="24" cy="526" r="4" style="fill:var(--med, #db6d28)"/><text x="34" y="530" clip-path="url(#axd-rm-clip-label)" style="fill:var(--text, #24292f);font-size:11px">F-0006 · Endpoint privilege &amp; credential hygiene…</text><rect x="685" y="519" width="66.4" height="14" rx="3" data-sev="medium" style="fill:var(--med, #db6d28);fill-opacity:.85"/></g><rect x="8" y="546" width="984" height="50" rx="6" style="fill:var(--surface-2, #f0f3f6);fill-opacity:.45;stroke:var(--border, #d0d7de);stroke-width:1"/><text x="18" y="563" style="fill:var(--text-bright, var(--text, #0a0c10));font-size:12px;font-weight:700">Later (90-180 days) <tspan style="fill:var(--muted, #6e7781);font-weight:400">(0)</tspan></text><text x="30" y="584" style="fill:var(--muted, #6e7781);font-size:11px;font-style:italic">Nothing scheduled in this window</text><g class="axd-legend"><rect x="16" y="631" width="14" height="10" rx="2" data-sev="critical" style="fill:var(--crit, #f85149)"/><text x="36" y="637" style="fill:var(--text, #24292f);font-size:11px" dominant-baseline="middle">Critical</text><rect x="114" y="631" width="14" height="10" rx="2" data-sev="high" style="fill:var(--high, #d29922)"/><text x="134" y="637" style="fill:var(--text, #24292f);font-size:11px" dominant-baseline="middle">High</text><rect x="184" y="631" width="14" height="10" rx="2" data-sev="medium" style="fill:var(--med, #db6d28)"/><text x="204" y="637" style="fill:var(--text, #24292f);font-size:11px" dominant-baseline="middle">Medium</text><rect x="268" y="631" width="14" height="10" rx="2" data-sev="low" style="fill:var(--low, #3fb950)"/><text x="288" y="637" style="fill:var(--text, #24292f);font-size:11px" dominant-baseline="middle">Low</text><rect x="331" y="631" width="14" height="10" rx="2" style="fill:var(--crit, #f85149);fill-opacity:.25;stroke:var(--crit, #f85149);stroke-dasharray:3 2"/><text x="351" y="637" style="fill:var(--text, #24292f);font-size:11px" dominant-baseline="middle">Overdue</text></g></svg></div>
+  </section>
+
+
+  <div class="item high">
+    <h2 class="title">1. Local administrator password reused across servers enables domain compromise</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Accounts and sign-in
+&bull; Affects: 6 servers in 10.50.20.0/24 share one local admin password (masked)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Deploy Windows LAPS (unique local admin password per host)</li><li>restrict tier-0 logon</li><li>enforce authentication policy silos for Domain Admins.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0001
+# Title: Local administrator password reused across servers enables domain compromise
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+[CmdletBinding(SupportsShouldProcess)]
+param()
+
+Write-Host &#34;[Axoltek Hardening] Evaluating Windows LAPS Configuration...&#34; -ForegroundColor Cyan
+
+# 1. Verify Active Directory Schema Extension for LAPS
+try {
+    $schema = (Get-ADRootDSE).schemaNamingContext
+    $lapsAttr = Get-ADObject -SearchBase $schema -Filter {name -like &#34;msLAPS*&#34;} -ErrorAction SilentlyContinue
+    if (-not $lapsAttr) {
+        Write-Warning &#34;Windows LAPS schema extensions not detected in Active Directory.&#34;
+        Write-Host &#34;Action Required: Update-LapsADSchema (requires Schema Admin privileges)&#34;
+    } else {
+        Write-Host &#34;[PASS] Windows LAPS AD Schema is present.&#34; -ForegroundColor Green
+    }
+} catch {
+    Write-Warning &#34;Unable to query AD Schema. Ensure ActiveDirectory module is available.&#34;
+}
+
+# 2. Local Policy Recommendation for Non-Domain Endpoints
+Write-Host @&#34;
+[Remediation Steps]:
+1. Configure Group Policy: Computer Configuration -&gt; Administrative Templates -&gt; System -&gt; LAPS:
+   - Enable &#39;Configure password backup directory&#39; -&gt; Active Directory / Microsoft Entra ID
+   - Enable &#39;Password Settings&#39; -&gt; Complexity, Length &gt;= 16, Expiration &lt;= 30 days
+   - Enable &#39;Name of administrator account to manage&#39; -&gt; specify custom local admin or default RID-500
+2. Enforce Authentication Policy Silos to restrict Domain Admin accounts from logging onto member servers.
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">2. CRITICAL: Unconstrained Kerberos delegation configured on domain accounts (1 accounts)</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Accounts and sign-in
+&bull; Affects: Domain CORP.EXAMPLE.INTERNAL (1 account(s): ACCT-08)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Remove unconstrained delegation immediately from all non-Domain Controller accounts</li><li>convert required delegations to Resource-Based Constrained Delegation (RBCD) and enable &#39;Account is sensitive and cannot be delegated&#39; on all Tier-0/privileged accounts.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0012
+# Title: CRITICAL: Unconstrained Kerberos delegation configured on domain accounts (1 accounts)
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0012]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Remove unconstrained delegation immediately from all non-Domain Controller accounts; convert required delegations to Resource-Based Constrained Delegation (RBCD) and enable &#39;Account is sensitive and cannot be delegated&#39; on all Tier-0/privileged accounts.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">3. Weak and reused passwords widespread, including privileged accounts</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Accounts and sign-in
+&bull; Affects: corp.example.internal — 512 enabled accounts audited (Tier 2, approved)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Enforce phishing-resistant MFA on all accounts (priority: privileged)</li><li>move to long passphrases</li><li>block breached passwords (e.g</li><li>Azure AD Password Protection / on-prem agent)</li><li>use gMSA for service accounts</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0002
+# Title: Weak and reused passwords widespread, including privileged accounts
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0002]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Enforce phishing-resistant MFA on all accounts (priority: privileged); move to long passphrases; block breached passwords (e.g. Azure AD Password Protection / on-prem agent); use gMSA for service accounts; force reset of all cracked accounts (done/scheduled).
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">4. Frontier AI, LLM inference &amp; agentic MCP attack surface lacks authentication and input/output guardrails</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: AI systems
+&bull; Affects: AI Endpoints (0) | Models: Local/Network AI Inference &amp; MCP Agents</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Bind local inference servers (Ollama :11434, vLLM :8000, Qdrant :6333) strictly to 127.0.0.1 or front them with an authenticating API gateway</li><li>enforce human-in-the-loop approval for all state-changing MCP/agent tool calls</li><li>preserve document-level ACLs in vector databases</li><li>deploy runtime AI guardrails (Llama Guard / NeMo Guardrails / Promptfoo CI red-teaming).</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0014
+# Title: Frontier AI, LLM inference &amp; agentic MCP attack surface lacks authentication and input/output guardrails
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0014]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Bind local inference servers (Ollama :11434, vLLM :8000, Qdrant :6333) strictly to 127.0.0.1 or front them with an authenticating API gateway; enforce human-in-the-loop approval for all state-changing MCP/agent tool calls; preserve document-level ACLs in vector databases; deploy runtime AI guardrails (Llama Guard / NeMo Guardrails / Promptfoo CI red-teaming).
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">5. Database &amp; in-memory data listeners exposed to untrusted network segments (2 listener(s))</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Databases
+&bull; Affects: Microsoft SQL Server (MSSQL) (:1433 on 10.50.20.45), Redis In-Memory Store (:6379 on 10.50.20.48)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Identify the device running this service (Microsoft SQL Server (MSSQL) (:1433 on 10.50.20.45), Redis In-Memory Store (:6379 on 10.50.20.48)).</li><li>Bind local database listeners strictly to 127.0.0.1 or isolate database servers inside a dedicated DB VLAN reachable only from authorized application tier IPs; enforce TLS 1.2/1.3 encryption in transit, Transparent Data Encryption (TDE) at rest, disable xp_cmdshell, and require strong authentication (Redis ACLs / Entra Managed Identity).</li><li>Re-check that the service is now closed or limited to trusted users.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0013
+# Title: Database &amp; in-memory data listeners exposed to untrusted network segments (2 listener(s))
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0013]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Bind local database listeners strictly to 127.0.0.1 or isolate database servers inside a dedicated DB VLAN reachable only from authorized application tier IPs; enforce TLS 1.2/1.3 encryption in transit, Transparent Data Encryption (TDE) at rest, disable xp_cmdshell, and require strong authentication (Redis ACLs / Entra Managed Identity).
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">6. End-of-life Windows Server 2012 R2 running an internet-reachable service</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Updates and patches
+&bull; Affects: 1 host (10.50.20.40, masked) — Windows Server 2012 R2 (EOL Oct 2023)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Open Settings and go to Windows Update (or your system&#39;s update tool).</li><li>Click &#39;Check for updates&#39; and install everything offered.</li><li>Restart the device if asked.</li><li>Turn on automatic updates so security patches apply each month.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0003
+# Title: End-of-life Windows Server 2012 R2 running an internet-reachable service
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0003]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Migrate the service to a supported OS; if not immediately possible, isolate the host in a restricted segment with strict allow-listing and heightened monitoring, and record a time-boxed risk acceptance.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">7. Email anti-spoofing deficiency: domain corp.example.internal lacks enforcing DMARC policy</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Cloud services
+&bull; Affects: Domain corp.example.internal (DMARC: missing)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Publish an enforcing DMARC TXT record at &#39;_dmarc.corp.example.internal&#39; progressing from &#39;v=DMARC1</li><li>p=quarantine</li><li>rua=mailto:dmarc-rua@corp.example.internal&#39; to &#39;p=reject&#39;</li><li>ensure SPF and DKIM signing are aligned across all authorized sending relays (M365, Google Workspace, CRM).</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0007
+# Title: Email anti-spoofing deficiency: domain corp.example.internal lacks enforcing DMARC policy
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+# Recommended DNS Hardening Records for F-0007
+
+# 1. Strict DMARC Policy (reject unauthorized spoofed email):
+_dmarc.example.com.    IN    TXT    &#34;v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc-rua@example.com; ruf=mailto:dmarc-ruf@example.com; aspf=s; adkim=s&#34;
+
+# 2. Hardened SPF Record (hard fail for unauthorized senders):
+example.com.           IN    TXT    &#34;v=spf1 include:_spf.google.com include:spf.protection.outlook.com -all&#34;
+
+# 3. Guidance:
+# - Monitor rua reports for 14 days before transitioning from p=none to p=quarantine and p=reject.
+# - Replace example mailto addresses with your authorized SOC / compliance mailbox.
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">8. [Tier-2 2. Identity (AD &amp; Entra)] Password policy &amp; offline credential resilience validation</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Validation checks
+&bull; Affects: 10.50.30.15</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Enforce 14+ character passphrases via Fine-Grained Password Policy, deploy Entra Password Protection banned-password lists, and require FIDO2 MFA.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0016
+# Title: [Tier-2 2. Identity (AD &amp; Entra)] Password policy &amp; offline credential resilience validation
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0016]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Enforce 14+ character passphrases via Fine-Grained Password Policy, deploy Entra Password Protection banned-password lists, and require FIDO2 MFA.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">9. [Tier-2 3. Non-Human Identities (NHI) &amp; OAuth] Non-Human Identity (NHI), Service Principal &amp; OAuth consent scope validation</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Validation checks
+&bull; Affects: 10.50.30.15</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Migrate legacy service accounts to gMSA/dMSA, replace static cloud keys with OIDC Workload Identity Federation, and disable user OAuth app consent.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0017
+# Title: [Tier-2 3. Non-Human Identities (NHI) &amp; OAuth] Non-Human Identity (NHI), Service Principal &amp; OAuth consent scope validation
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0017]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Migrate legacy service accounts to gMSA/dMSA, replace static cloud keys with OIDC Workload Identity Federation, and disable user OAuth app consent.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">10. [Tier-2 4. Databases &amp; DSPM] Safe read-only database listener handshake &amp; unauthenticated access check</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Validation checks
+&bull; Affects: 10.50.30.15</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Bind local databases to 127.0.0.1, restrict network DBs to dedicated database VLANs with mTLS/TLS 1.3, and require Redis ACLs / Entra authentication.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0018
+# Title: [Tier-2 4. Databases &amp; DSPM] Safe read-only database listener handshake &amp; unauthenticated access check
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0018]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Bind local databases to 127.0.0.1, restrict network DBs to dedicated database VLANs with mTLS/TLS 1.3, and require Redis ACLs / Entra authentication.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">11. [Tier-2 6. Email &amp; Public Domain] SMTP STARTTLS, open-relay refusal &amp; DMARC/SPF alignment validation</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Validation checks
+&bull; Affects: 10.50.30.15</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Enforce DMARC p=reject, SPF -all, DKIM 2048-bit signing, and publish MTA-STS + TLS-RPT DNS records.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0019
+# Title: [Tier-2 6. Email &amp; Public Domain] SMTP STARTTLS, open-relay refusal &amp; DMARC/SPF alignment validation
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+# Recommended DNS Hardening Records for F-0019
+
+# 1. Strict DMARC Policy (reject unauthorized spoofed email):
+_dmarc.example.com.    IN    TXT    &#34;v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc-rua@example.com; ruf=mailto:dmarc-ruf@example.com; aspf=s; adkim=s&#34;
+
+# 2. Hardened SPF Record (hard fail for unauthorized senders):
+example.com.           IN    TXT    &#34;v=spf1 include:_spf.google.com include:spf.protection.outlook.com -all&#34;
+
+# 3. Guidance:
+# - Monitor rua reports for 14 days before transitioning from p=none to p=quarantine and p=reject.
+# - Replace example mailto addresses with your authorized SOC / compliance mailbox.
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">12. Active Directory accounts with SPNs exposed to offline Kerberoasting (2 accounts)</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Accounts and sign-in
+&bull; Affects: Domain CORP.EXAMPLE.INTERNAL (2 account(s): ACCT-01, ACCT-02)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Migrate interactive user accounts running services to Group Managed Service Accounts (gMSA) with automated 120-character password rotation</li><li>for accounts where gMSA is unsupported, enforce 30+ character random passphrases and AES-256 Kerberos encryption.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0009
+# Title: Active Directory accounts with SPNs exposed to offline Kerberoasting (2 accounts)
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0009]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Migrate interactive user accounts running services to Group Managed Service Accounts (gMSA) with automated 120-character password rotation; for accounts where gMSA is unsupported, enforce 30+ character random passphrases and AES-256 Kerberos encryption.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">13. Cryptographic agility, internal PKI (ADCS) template hygiene &amp; Post-Quantum (PQC) readiness gaps</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Encryption
+&bull; Affects: Enterprise PKI / Schannel TLS / SMB Transport (PQC Hybrid KEM: False, SMB Encryption: False)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Audit ADCS templates with Certipy/PKIAudit and disable ENROLLEE_SUPPLIES_SUBJECT on client-authentication templates unless Manager Approval is required</li><li>disable HTTP /certsrv/ (ESC8) and enforce EPA</li><li>enable SMBv3 encryption</li><li>publish a Cryptographic Bill of Materials (CBOM) and enable hybrid PQC key exchange (X25519MLKEM768) on external TLS 1.3 gateways per NIST FIPS 203/204.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0015
+# Title: Cryptographic agility, internal PKI (ADCS) template hygiene &amp; Post-Quantum (PQC) readiness gaps
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0015]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Audit ADCS templates with Certipy/PKIAudit and disable ENROLLEE_SUPPLIES_SUBJECT on client-authentication templates unless Manager Approval is required; disable HTTP /certsrv/ (ESC8) and enforce EPA; enable SMBv3 encryption; publish a Cryptographic Bill of Materials (CBOM) and enable hybrid PQC key exchange (X25519MLKEM768) on external TLS 1.3 gateways per NIST FIPS 203/204.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item high">
+    <h2 class="title">14. Insecure or missing SPF record on domain corp.example.internal</h2>
+    <div class="meta">Priority: Important - do soon &bull; Area: Cloud services
+&bull; Affects: Domain corp.example.internal (SPF: insecure (+all))</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Publish an explicit SPF TXT record at &#39;corp.example.internal&#39; listing authorized mail relays and ending with a hardfail &#39;-all&#39; or softfail &#39;~all&#39;</li><li>ensure DNS lookup count does not exceed the RFC limit of 10.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0008
+# Title: Insecure or missing SPF record on domain corp.example.internal
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+# Recommended DNS Hardening Records for F-0008
+
+# 1. Strict DMARC Policy (reject unauthorized spoofed email):
+_dmarc.example.com.    IN    TXT    &#34;v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc-rua@example.com; ruf=mailto:dmarc-ruf@example.com; aspf=s; adkim=s&#34;
+
+# 2. Hardened SPF Record (hard fail for unauthorized senders):
+example.com.           IN    TXT    &#34;v=spf1 include:_spf.google.com include:spf.protection.outlook.com -all&#34;
+
+# 3. Guidance:
+# - Monitor rua reports for 14 days before transitioning from p=none to p=quarantine and p=reject.
+# - Replace example mailto addresses with your authorized SOC / compliance mailbox.
+</pre>
+    </div>
+  </div>
+  <div class="item medium">
+    <h2 class="title">15. System disk encryption (BitLocker / Device Encryption) unconfirmed or off</h2>
+    <div class="meta">Priority: Worth doing &bull; Area: Computers and servers
+&bull; Affects: HOST-01 (System volume C:)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Verify TPM 2.0 readiness (&#39;Get-Tpm&#39; in an elevated shell), enable BitLocker or Windows Device Encryption with XTS-AES-256 on all fixed drives, and escrow recovery keys to Entra ID / Active Directory or your secure vault.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0004
+# Title: System disk encryption (BitLocker / Device Encryption) unconfirmed or off
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0004]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Verify TPM 2.0 readiness (&#39;Get-Tpm&#39; in an elevated shell), enable BitLocker or Windows Device Encryption with XTS-AES-256 on all fixed drives, and escrow recovery keys to Entra ID / Active Directory or your secure vault.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item medium">
+    <h2 class="title">16. [Tier-2 9. Endpoints &amp; Host Hardening] Local Windows service path &amp; privilege boundary validation</h2>
+    <div class="meta">Priority: Worth doing &bull; Area: Validation checks
+&bull; Affects: 10.50.30.15</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Enclose all Windows service ImagePath registry entries containing spaces in double quotes and enforce WDAC/AppLocker executable allowlisting.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0020
+# Title: [Tier-2 9. Endpoints &amp; Host Hardening] Local Windows service path &amp; privilege boundary validation
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0020]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Enclose all Windows service ImagePath registry entries containing spaces in double quotes and enforce WDAC/AppLocker executable allowlisting.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item medium">
+    <h2 class="title">17. [Tier-2 11. Cryptography, PKI (ADCS) &amp; PQC] TLS cipher suite, ADCS ESC1-ESC8 &amp; NIST FIPS 203 Post-Quantum readiness validation</h2>
+    <div class="meta">Priority: Worth doing &bull; Area: Validation checks
+&bull; Affects: 10.50.30.15</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Disable TLS 1.0/1.1, harden ADCS templates against ESC1/ESC8, and enable hybrid Post-Quantum key exchange (X25519MLKEM768) on edge TLS 1.3 gateways.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0021
+# Title: [Tier-2 11. Cryptography, PKI (ADCS) &amp; PQC] TLS cipher suite, ADCS ESC1-ESC8 &amp; NIST FIPS 203 Post-Quantum readiness validation
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0021]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Disable TLS 1.0/1.1, harden ADCS templates against ESC1/ESC8, and enable hybrid Post-Quantum key exchange (X25519MLKEM768) on edge TLS 1.3 gateways.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item medium">
+    <h2 class="title">18. Legacy name resolution (NetBIOS-over-TCP/IP / LLMNR) enabled on active adapter</h2>
+    <div class="meta">Priority: Worth doing &bull; Area: Computers and servers
+&bull; Affects: HOST-01 (127.0.0.1)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Disable NetBIOS-over-TCP/IP on all network adapters (set TcpipNetbiosOptions = 2 via DHCP option or WMI/Group Policy) and disable Multicast Name Resolution (LLMNR) via HKLM\Software\Policies\Microsoft\Windows NT\DNSClient\EnableMulticast = 0.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0005
+# Title: Legacy name resolution (NetBIOS-over-TCP/IP / LLMNR) enabled on active adapter
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+[CmdletBinding(SupportsShouldProcess)]
+param()
+
+Write-Host &#34;[Axoltek Hardening] Disabling Insecure Legacy Name Resolution (NetBIOS &amp; LLMNR)...&#34; -ForegroundColor Cyan
+
+# Disable NetBIOS over TCP/IP on all active IPv4 interfaces
+Get-NetAdapter | Where-Object { $_.Status -eq &#34;Up&#34; } | ForEach-Object {
+    $adapter = $_
+    Write-Host &#34;Hardening Interface: $($adapter.Name)...&#34;
+    try {
+        # NetBIOS Options: 0 = Default (DHCP), 1 = Enable, 2 = Disable
+        Set-ItemProperty -Path &#34;HKLM:\SYSTEM\CurrentControlSet\Services\NetBT\Parameters\Interfaces\Tcpip_$($adapter.InterfaceGuid)&#34; -Name &#34;NetbiosOptions&#34; -Value 2 -ErrorAction Stop
+        Write-Host &#34;  [OK] NetBIOS disabled on $($adapter.Name)&#34; -ForegroundColor Green
+    } catch {
+        Write-Warning &#34;  [FAIL] Failed to update NetBIOS registry for $($adapter.Name): $_&#34;
+    }
+}
+
+# Disable LLMNR via Local Group Policy / Registry
+$llmnrPath = &#34;HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient&#34;
+if (-not (Test-Path $llmnrPath)) {
+    New-Item -Path $llmnrPath -Force | Out-Null
+}
+Set-ItemProperty -Path $llmnrPath -Name &#34;EnableMulticast&#34; -Value 0 -Force
+Write-Host &#34;[OK] LLMNR Disabled (EnableMulticast=0)&#34; -ForegroundColor Green
+</pre>
+    </div>
+  </div>
+  <div class="item medium">
+    <h2 class="title">19. Dormant user accounts active in directory (&gt;90 days inactive: 14 accounts)</h2>
+    <div class="meta">Priority: Worth doing &bull; Area: Accounts and sign-in
+&bull; Affects: Domain CORP.EXAMPLE.INTERNAL (14 account(s): ACCT-03, ACCT-04, ACCT-05, ACCT-06, ACCT-07)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Implement an automated deprovisioning workflow that disables accounts inactive for over 90 days and removes them after 180 days</li><li>review all flagged dormant accounts and disable immediately.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0010
+# Title: Dormant user accounts active in directory (&gt;90 days inactive: 14 accounts)
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0010]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Implement an automated deprovisioning workflow that disables accounts inactive for over 90 days and removes them after 180 days; review all flagged dormant accounts and disable immediately.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item medium">
+    <h2 class="title">20. Active Directory accounts configured with non-expiring passwords (8 accounts)</h2>
+    <div class="meta">Priority: Worth doing &bull; Area: Accounts and sign-in
+&bull; Affects: Domain CORP.EXAMPLE.INTERNAL (8 accounts)</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Audit all accounts with DONT_EXPIRE_PASSWORD</li><li>remove the flag for human users and convert service accounts to gMSA or enforce periodic credential rotation with Entra Password Protection.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0011
+# Title: Active Directory accounts configured with non-expiring passwords (8 accounts)
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0011]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Audit all accounts with DONT_EXPIRE_PASSWORD; remove the flag for human users and convert service accounts to gMSA or enforce periodic credential rotation with Entra Password Protection.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+  <div class="item medium">
+    <h2 class="title">21. Endpoint privilege &amp; credential hygiene (daily admin context and min password length)</h2>
+    <div class="meta">Priority: Worth doing &bull; Area: Accounts and sign-in
+&bull; Affects: HOST-01</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> Guided steps (do it yourself)
+      </h3>
+      <ol class="steps">
+<li>Separate daily-use standard accounts from dedicated local elevation accounts</li><li>set local minimum password length to 14+ characters (&#39;net accounts /minpwlen:14&#39;)</li><li>enforce Windows Hello PIN/biometrics and enable Wi-Fi MAC address randomization.</li>      </ol>
+    </div>
+
+
+
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> Prepared script (review, then run with approval)</h3>
+      <div class="hitl">⚠ Review every line before running. Run it yourself, or approve it in the tool when the assisted/HITL runner is enabled. Nothing runs automatically.</div>
+      <pre aria-label="Prepared script (review, then run with approval)"># ==============================================================================
+# REVIEW-BEFORE-RUN - DO NOT EXECUTE AUTOMATICALLY
+# Generated by Axoltek Security Suite for Finding: F-0006
+# Title: Endpoint privilege &amp; credential hygiene (daily admin context and min password length)
+#
+# WARNING: Review and test in a staging environment prior to execution.
+# Axoltek NEVER automatically executes remediation scripts in customer estates.
+# Reference: Safety Invariant 5 (LOCKED DECISION)
+# ==============================================================================
+
+Write-Host &#34;[Axoltek Hardening Guidance: F-0006]&#34; -ForegroundColor Cyan
+Write-Host @&#34;
+Summary:
+Separate daily-use standard accounts from dedicated local elevation accounts; set local minimum password length to 14+ characters (&#39;net accounts /minpwlen:14&#39;); enforce Windows Hello PIN/biometrics and enable Wi-Fi MAC address randomization.
+
+Manual Operator Checklist:
+1. Validate change in non-production lab or test environment.
+2. Confirm rollback procedure and backup state prior to application.
+3. Review related detection telemetry to verify alerting during testing.
+4. Execute re-assessment scan to verify finding resolution (VERIFIED_FIXED).
+&#34;@
+</pre>
+    </div>
+  </div>
+
+  <div class="foot">
+    Generated by Axoltek. This remediation plan is a companion to the main posture report; Tier 2 scripts are review-before-run and never execute without your approval. Fully automated device/router reconfiguration is intentionally not included.
+  </div>
+  </main>
+<footer class="legal-footer" style="margin-top:28px;padding-top:12px;border-top:1px solid var(--border, var(--line, #d0d7de));font-size:11.5px;color:var(--muted, #57606a);line-height:1.55">
+  <div><strong>Based on Axoltek (axoltek.net) - Apache-2.0 - https://github.com/axoltek/axoltek</strong></div>
+  <div>Copyright (C) 2026 Axoltek (axoltek.net) and contributors &middot; Licensed under the Apache License 2.0 (Apache-2.0). Provided as is, with NO WARRANTY. &middot; Source code: https://github.com/axoltek/axoltek</div>
+  <div>Point-in-time assessment. This report is not legal advice and not a certification or attestation.</div>
+  <div class="data-attributions">Data sources: <span lang="en" data-source="nvd">This product uses data from the NVD API but is not endorsed or certified by the NVD.</span> &middot; <span lang="en" data-source="epss">See EPSS at https://www.first.org/epss</span> &middot; <span lang="en" data-source="attack">(c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. ATT&amp;CK(R) is a registered trademark of The MITRE Corporation.</span></div>
+</footer></div>
+<script>
+// Single CSP-hashed control block: theme toggle + print (mirrors posture_report.html.j2).
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem("axoltek_report_theme");
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  } catch (e) {}
+  function currentTheme() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t;
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark"; } catch (e) { return "dark"; }
+  }
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("axoltek_report_theme", next); } catch (e) {}
+  });
+  var printBtn = document.getElementById("print-btn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

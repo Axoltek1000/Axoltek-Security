@@ -1,0 +1,207 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for nzism.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "NZISM-2.4": {
+    "title": "Preparação para a migração para criptografia pós-quântica",
+    "assess_note": "Apenas o inventário de algoritmos vulneráveis à computação quântica vistos no escopo; o plano de migração precisa de evidências organizativas"
+  },
+  "NZISM-4.3": {
+    "title": "Auditorias de segurança aos sistemas face aos controles documentados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-5.5": {
+    "title": "Procedimentos operacionais normalizados para operar os sistemas em segurança",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-6.1": {
+    "title": "Revisões regulares da segurança da informação",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-6.2": {
+    "title": "Análise de vulnerabilidades e correção dos sistemas",
+    "assess_note": "Evidências da análise de vulnerabilidades e de correções com credenciais para o escopo testado"
+  },
+  "NZISM-6.3": {
+    "title": "Gestão controlada de alterações aos sistemas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-6.4": {
+    "title": "Capacidade de continuidade do negócio e de recuperação de desastres",
+    "assess_note": "Apenas evidências da configuração de cópias de segurança; os planos e testes de continuidade precisam de evidências organizativas"
+  },
+  "NZISM-7.1": {
+    "title": "Detecção de incidentes de segurança da informação",
+    "assess_note": "Apenas os pré-requisitos de telemetria de detecção observados no escopo"
+  },
+  "NZISM-7.2": {
+    "title": "Comunicação de incidentes de segurança da informação",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-7.3": {
+    "title": "Gestão de incidentes de segurança da informação",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-9.1": {
+    "title": "Sensibilização e formação em segurança para o pessoal",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-10.8": {
+    "title": "Concepção e arquitetura da rede e gestão de endereços IP",
+    "assess_note": "Apenas a topologia e o endereçamento descobertos; a documentação do desenho precisa de evidências organizativas"
+  },
+  "NZISM-11.8": {
+    "title": "Segurança de dispositivos multifunções e impressoras de rede",
+    "assess_note": "Apenas os serviços expostos de impressoras e dispositivos multifunções encontrados no escopo"
+  },
+  "NZISM-12.1": {
+    "title": "Seleção e aquisição de produtos de segurança avaliados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-12.2": {
+    "title": "Instalação e configuração seguras dos produtos",
+    "assess_note": "Verificações de configuração e de configurações padrão para o escopo testado"
+  },
+  "NZISM-12.4": {
+    "title": "Correção e atualização de produtos e firmware",
+    "assess_note": "Evidências de correções em falta e de fim de vida para o escopo testado"
+  },
+  "NZISM-12.7": {
+    "title": "Risco da cadeia de fornecimento em produtos e serviços",
+    "assess_note": "Apenas achados de composição de software e de dependências; a gestão do risco de fornecedores precisa de evidências organizativas"
+  },
+  "NZISM-13.4": {
+    "title": "Limpeza de mídias e equipamentos de informática antes da reutilização ou doação",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZISM-14.1": {
+    "title": "Ambientes operativos normalizados e reforçados para postos de trabalho e servidores",
+    "assess_note": "Verificações de proteção dos hosts para o escopo testado"
+  },
+  "NZISM-14.2": {
+    "title": "Listas de permissões de aplicações em postos de trabalho e servidores",
+    "assess_note": "Apenas a configuração de listas de permissões observada nos hosts analisados"
+  },
+  "NZISM-14.3": {
+    "title": "Proteção das aplicações web e da sua configuração",
+    "assess_note": "Verificações de aplicações web e de API para o escopo testado"
+  },
+  "NZISM-14.4": {
+    "title": "Práticas de desenvolvimento de software seguro",
+    "assess_note": "Apenas achados de pipelines, repositórios e configuração de agentes; o processo de desenvolvimento precisa de evidências organizativas"
+  },
+  "NZISM-14.5": {
+    "title": "Desenvolvimento seguro de aplicações web",
+    "assess_note": "Apenas resultados de testes de aplicações web; o processo de desenvolvimento precisa de evidências organizativas"
+  },
+  "NZISM-15.2": {
+    "title": "Proteções da infraestrutura de e-mail, incluindo a autenticação do remetente",
+    "assess_note": "Registros SPF, DKIM e DMARC verificados para os domínios dentro do escopo"
+  },
+  "NZISM-16.1": {
+    "title": "Identificação, autenticação e autorização dos usuários",
+    "assess_note": "Verificações da configuração de autenticação e de credenciais fracas para o escopo testado"
+  },
+  "NZISM-16.3": {
+    "title": "Restrição e controle do acesso de usuários privilegiados",
+    "assess_note": "Verificações de contas e grupos privilegiados para o escopo testado"
+  },
+  "NZISM-16.4": {
+    "title": "Processos e ferramentas de gestão de acessos privilegiados",
+    "assess_note": "Apenas indicadores técnicos (por exemplo, a gestão de senhas do administrador local)"
+  },
+  "NZISM-16.5": {
+    "title": "Proteção do acesso remoto aos sistemas",
+    "assess_note": "Serviços de acesso remoto expostos e a sua autenticação para o escopo testado"
+  },
+  "NZISM-16.6": {
+    "title": "Monitorização, registro e auditoria de eventos",
+    "assess_note": "Pré-requisitos de política de auditoria, reencaminhamento de registros e sincronização da hora para o escopo testado"
+  },
+  "NZISM-16.7": {
+    "title": "Autenticação multifator",
+    "assess_note": "Apenas a configuração de MFA do diretório e da nuvem observada no escopo"
+  },
+  "NZISM-17.1": {
+    "title": "Fundamentos de criptografia, incluindo a criptografia de dados em repouso",
+    "assess_note": "Verificações de criptografia de disco e de armazenamento para o escopo testado"
+  },
+  "NZISM-17.2": {
+    "title": "Utilização de algoritmos criptográficos aprovados",
+    "assess_note": "Algoritmos oferecidos pelos serviços analisados"
+  },
+  "NZISM-17.3": {
+    "title": "Utilização de protocolos criptográficos aprovados",
+    "assess_note": "Versões de protocolo oferecidas pelos serviços analisados"
+  },
+  "NZISM-17.4": {
+    "title": "Configuração do Transport Layer Security",
+    "assess_note": "Verificações da versão de TLS e das cifras para o escopo testado"
+  },
+  "NZISM-17.5": {
+    "title": "Configuração do Secure Shell",
+    "assess_note": "Verificações da configuração do servidor SSH para o escopo testado"
+  },
+  "NZISM-17.9": {
+    "title": "Gestão de chaves criptográficas",
+    "assess_note": "Apenas achados de chaves TLS, expiração e segredos expostos; os processos de gestão de chaves precisam de evidências organizativas"
+  },
+  "NZISM-18.1": {
+    "title": "Gestão da rede, incluindo interfaces de gestão e segmentação",
+    "assess_note": "Interfaces de gestão expostas e acessibilidade entre zonas para o escopo testado"
+  },
+  "NZISM-18.2": {
+    "title": "Segurança das redes locais sem fio",
+    "assess_note": "Resultados da avaliação sem fio para o escopo testado"
+  },
+  "NZISM-18.4": {
+    "title": "Detecção e prevenção de intrusões",
+    "assess_note": "Apenas indicadores de cobertura de detecção"
+  },
+  "NZISM-19.3": {
+    "title": "Filtragem por firewall entre domínios de segurança",
+    "assess_note": "Serviços expostos e estado da firewall dos hosts para o escopo testado"
+  },
+  "NZISM-20.1": {
+    "title": "Controles sobre a transferência de dados entre sistemas e domínios de segurança",
+    "assess_note": "Apenas os serviços de transferência não criptografados ou sem restrições encontrados no escopo; as aprovações de transferência precisam de evidências organizativas"
+  },
+  "NZISM-20.4": {
+    "title": "Segurança de bases de dados",
+    "assess_note": "Verificações da exposição e da configuração de bases de dados apenas para o escopo testado"
+  },
+  "NZISM-21.1": {
+    "title": "Segurança dos dispositivos móveis da agência",
+    "assess_note": "Apenas o estado de gestão e de criptografia dos dispositivos observado no escopo"
+  },
+  "NZISM-22.1": {
+    "title": "Gestão do risco dos serviços de computação na nuvem",
+    "assess_note": "Apenas achados da postura na nuvem; a avaliação de risco dos serviços precisa de evidências organizativas"
+  },
+  "NZISM-22.2": {
+    "title": "Segurança da virtualização",
+    "assess_note": "Apenas achados de hipervisores e contentores"
+  },
+  "NZISM-22.3": {
+    "title": "Separação por LAN virtual",
+    "assess_note": "Verificações de acessibilidade entre VLAN para o escopo testado"
+  },
+  "NZISM-23.3": {
+    "title": "Gestão de identidades e controle de acesso na nuvem pública",
+    "assess_note": "Verificações da postura de identidade na nuvem para o escopo testado"
+  },
+  "NZISM-23.4": {
+    "title": "Proteção de dados na nuvem pública",
+    "assess_note": "Apenas as configurações de exposição e criptografia do armazenamento"
+  },
+  "NZISM-23.5": {
+    "title": "Registro e alertas na nuvem pública",
+    "assess_note": "Verificações da configuração dos registros de auditoria na nuvem para o escopo testado"
+  },
+  "NZPA-IPP-5": {
+    "title": "Proteger as informações pessoais armazenadas com salvaguardas de segurança razoáveis (obsoleto aqui)",
+    "assess_note": "Obsoleto: use NZ-Privacy-Act-2020 NZPA-IPP-5"
+  },
+  "NZPA-IPP-10": {
+    "title": "Usar informações pessoais apenas para a finalidade da coleta (obsoleto aqui)",
+    "assess_note": "Obsoleto: use NZ-Privacy-Act-2020 NZPA-IPP-10"
+  }
+}

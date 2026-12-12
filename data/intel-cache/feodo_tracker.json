@@ -1,0 +1,39 @@
+[
+  {
+    "ip_address": "198.51.100.23",
+    "port": 443,
+    "status": "online",
+    "hostname": "c2.qakbot-sample.net",
+    "as_number": 64500,
+    "as_name": "Sample Host AS",
+    "country": "US",
+    "first_seen": "2026-10-15 12:00:00",
+    "last_online": "2026-11-01 02:00:00",
+    "malware": "QakBot"
+  },
+  {
+    "ip_address": "203.0.113.88",
+    "port": 8080,
+    "status": "online",
+    "hostname": "node12.dridex-sample.org",
+    "as_number": 64501,
+    "as_name": "Sample Bulletproof AS",
+    "country": "NL",
+    "first_seen": "2026-10-20 09:30:00",
+    "last_online": "2026-11-01 03:00:00",
+    "malware": "Dridex"
+  },
+  {
+    "ip_address": "192.0.2.14",
+    "port": 443,
+    "status": "online",
+    "hostname": "relay.emotet-sample.cc",
+    "as_number": 64502,
+    "as_name": "Sample Fast Flux AS",
+    "country": "RU",
+    "first_seen": "2026-10-25 18:00:00",
+    "last_online": "2026-11-01 04:00:00",
+    "malware": "Emotet"
+  }
+]
+

@@ -1,0 +1,208 @@
+[
+      {
+            "ip": "198.51.100.10",
+            "hostname": "lb-1.cloud.example",
+            "ports": [
+                  80,
+                  443
+            ],
+            "services": [
+                  "80/http (nginx 1.25.3)",
+                  "443/https (nginx 1.25.3)"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "198.51.100.11",
+            "hostname": "lb-2.cloud.example",
+            "ports": [
+                  80,
+                  443
+            ],
+            "services": [
+                  "80/http (nginx 1.25.3)",
+                  "443/https (nginx 1.25.3)"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "198.51.100.20",
+            "hostname": "api-1.cloud.example",
+            "ports": [
+                  443,
+                  8443
+            ],
+            "services": [
+                  "443/https (Example API gateway)",
+                  "8443/https-alt"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "198.51.100.21",
+            "hostname": "api-2.cloud.example",
+            "ports": [
+                  443,
+                  8080
+            ],
+            "services": [
+                  "443/https (Example API gateway)",
+                  "8080/http-proxy"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "198.51.100.30",
+            "hostname": "bastion.cloud.example",
+            "ports": [
+                  22
+            ],
+            "services": [
+                  "22/ssh (OpenSSH 9.6p1 Ubuntu)"
+            ],
+            "class": "host",
+            "notes": "",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "198.51.100.40",
+            "hostname": "db-1.cloud.example",
+            "ports": [
+                  22,
+                  5432
+            ],
+            "services": [
+                  "5432/postgresql (PostgreSQL DB 15)",
+                  "22/ssh (OpenSSH 9.6p1 Ubuntu)"
+            ],
+            "class": "host",
+            "notes": "",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "198.51.100.41",
+            "hostname": "cache-1.cloud.example",
+            "ports": [
+                  6379
+            ],
+            "services": [
+                  "6379/redis (Redis key-value store 7.2)"
+            ],
+            "class": "host",
+            "notes": "",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "198.51.100.50",
+            "hostname": "ci.cloud.example",
+            "ports": [
+                  22,
+                  443,
+                  8080
+            ],
+            "services": [
+                  "22/ssh",
+                  "443/https (Example CI server)",
+                  "8080/http (Jetty 10.0)"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "203.0.113.10",
+            "hostname": "mail.cloud.example",
+            "ports": [
+                  25,
+                  465,
+                  587,
+                  993
+            ],
+            "services": [
+                  "25/smtp (Postfix smtpd)",
+                  "465/smtps",
+                  "587/submission",
+                  "993/imaps (Dovecot imapd)"
+            ],
+            "class": "host",
+            "notes": "",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "203.0.113.20",
+            "hostname": "vpn.cloud.example",
+            "ports": [
+                  443,
+                  1194
+            ],
+            "services": [
+                  "443/https (Example VPN portal)",
+                  "1194/openvpn"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "203.0.113.30",
+            "hostname": "monitor.cloud.example",
+            "ports": [
+                  3000,
+                  9090
+            ],
+            "services": [
+                  "3000/http (Grafana)",
+                  "9090/http (Prometheus)"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      },
+      {
+            "ip": "203.0.113.40",
+            "hostname": "legacy-ftp.cloud.example",
+            "ports": [
+                  21,
+                  22
+            ],
+            "services": [
+                  "21/ftp (vsftpd 3.0.3)",
+                  "22/ssh"
+            ],
+            "class": "host",
+            "notes": "",
+            "evidence": [
+                  "services_cloud.txt"
+            ]
+      }
+]

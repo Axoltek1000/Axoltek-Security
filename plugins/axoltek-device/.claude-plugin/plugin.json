@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "axoltek-device",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Wireless, radio and physical security checks with the Axoltek handheld device, plus home and small-office assessments. Covers the platform side only: the USB device bridge, the wireless and physical security score (domain 13), turning device capture verdicts into report findings, the step-by-step device guide, and Smart Home Assist (home remotes, heat pump / AC remote, remote-code library and imports) with its transmit safety rules. The device firmware is proprietary, unpublished and not part of this plugin; it is not covered by the Apache License 2.0.",
+  "keywords": ["wireless", "rf", "sub-ghz", "infrared", "nfc", "ble", "wifi", "physical-security", "home", "small-office", "smart-home", "axoltek-device"]
+}

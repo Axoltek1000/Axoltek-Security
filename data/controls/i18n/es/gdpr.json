@@ -1,0 +1,99 @@
+{
+  "_comment": "Spanish (es) display text for gdpr.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "Art.5(1)(f)": {
+    "title": "Mantener los datos personales protegidos frente a usos no autorizados, pérdidas o daños",
+    "assess_note": "Solo salvaguardas técnicas; las medidas organizativas requieren evidencias"
+  },
+  "Art.5(2)": {
+    "title": "El responsable rinde cuentas del cumplimiento de los principios y puede demostrarlo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.24(1)": {
+    "title": "El responsable aplica medidas adecuadas y puede demostrar que funcionan",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.25(1)": {
+    "title": "Integrar la protección de datos en el diseño del tratamiento y de los sistemas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.25(2)": {
+    "title": "Por defecto, tratar solo los datos necesarios y no exponerlos a todo el mundo",
+    "assess_note": "Los almacenes de datos expuestos públicamente y los accesos predeterminados demasiado amplios hallados en el alcance son solo indicativos"
+  },
+  "Art.28(1)": {
+    "title": "Recurrir solo a encargados que ofrezcan garantías de seguridad suficientes",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.28(3)(c)": {
+    "title": "El contrato obliga al encargado a aplicar las medidas de seguridad del Art.32",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.29": {
+    "title": "Quienes actúan para un responsable o encargado tratan los datos solo según sus instrucciones",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.30": {
+    "title": "Llevar un registro de las actividades de tratamiento",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.32(1)(a)": {
+    "title": "Seudonimizar y cifrar los datos personales cuando proceda",
+    "assess_note": "Cifrado en reposo y en tránsito observado en los hosts escaneados; la seudonimización requiere evidencias de la organización"
+  },
+  "Art.32(1)(b)": {
+    "title": "Mantener los sistemas de tratamiento confidenciales, íntegros, disponibles y resilientes en el tiempo",
+    "assess_note": "Evidencia técnica solo para el alcance probado"
+  },
+  "Art.32(1)(c)": {
+    "title": "Poder restablecer con rapidez la disponibilidad y el acceso a los datos personales",
+    "assess_note": "Solo evidencia de la configuración de copias de seguridad; las pruebas de restauración requieren evidencias de la organización"
+  },
+  "Art.32(1)(d)": {
+    "title": "Probar, valorar y evaluar con regularidad la eficacia de las medidas de seguridad",
+    "assess_note": "Esta intervención es una única prueba; la organización debe aportar evidencias del proceso periódico"
+  },
+  "Art.32(2)": {
+    "title": "Fijar el nivel de seguridad sopesando los riesgos que presenta el tratamiento",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.32(4)": {
+    "title": "Quienes acceden a datos personales los tratan solo según las instrucciones del responsable",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.33(1)": {
+    "title": "Notificar a la autoridad de control una violación de datos personales sin dilación indebida",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.33(3)": {
+    "title": "Incluir los datos exigidos en la notificación de la violación a la autoridad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.33(5)": {
+    "title": "Documentar cada violación de datos personales, sus efectos y las medidas correctoras",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.34(1)": {
+    "title": "Informar a las personas afectadas de una violación que probablemente las exponga a un riesgo alto",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.35(1)": {
+    "title": "Realizar una evaluación de impacto en la protección de datos para tratamientos de alto riesgo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.35(7)": {
+    "title": "Cubrir el contenido mínimo exigido en una evaluación de impacto",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.37": {
+    "title": "Designar un delegado de protección de datos cuando sea obligatorio",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "Art.44": {
+    "title": "Transferir datos personales fuera del EEE solo en las condiciones del Capítulo V",
+    "assess_note": "La salida de datos observada hacia IA o la nube y las regiones de alojamiento son solo indicativas; la base de la transferencia requiere evidencias de la organización"
+  },
+  "Art.46": {
+    "title": "Aplicar garantías adecuadas a las transferencias sin decisión de adecuación",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  }
+}

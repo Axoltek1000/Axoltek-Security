@@ -1,0 +1,9 @@
+{
+  "hosts": [
+    {"ip": "203.0.113.10", "hostname": "web-edge", "ports": [80, 443], "services": ["80/http (Apache httpd 2.4.49)", "443/https (Apache httpd 2.4.49)"]},
+    {"ip": "10.0.0.20", "hostname": "intranet", "ports": [80], "services": ["80/http (Apache httpd 2.4.57)"]},
+    {"ip": "10.0.0.30", "hostname": "jump", "ports": [22], "services": ["22/ssh (OpenSSH 8.9p1 Ubuntu)"]},
+    {"ip": "10.0.0.5", "hostname": "dc01", "class": "domain controller", "ports": [22], "services": ["22/ssh (OpenSSH 9.0)"]},
+    {"ip": "10.0.0.40", "hostname": "printer", "ports": [9100], "services": ["9100/jetdirect"]}
+  ]
+}

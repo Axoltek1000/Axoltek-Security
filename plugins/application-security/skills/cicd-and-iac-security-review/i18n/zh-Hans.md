@@ -1,0 +1,79 @@
+<!-- translation: lang=zh-Hans source=plugins/application-security/skills/cicd-and-iac-security-review/SKILL.md source-sha256=129b9f7eea06 status=machine reviewed-by= -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -->
+
+# CI/CD 流水线、IaC 与开发环境安全审查
+
+> 机器翻译，待母语人士审校。以英文 `SKILL.md` 为准。命令、参数、文件名和技能名称保留英文。
+
+现代攻击者会把目标对准工程流水线和开发人员的工作站，因为只要一个 GitHub Action 被攻陷、一个 Terraform 状态文件被投毒，或者一个 `.kube/config` 令牌被盗，就足以获得生产云基础设施的完整管理控制权。
+
+**前提条件**：已通过 `scope-and-authorization`，并在 `safety-ruleset` 的约束下操作。
+
+## 第 1 级——自主只读的流水线、IaC 与工作站审计
+1. **CI/CD 工作流与流水线安全状况（OWASP CI/CD Top 10）：**
+   - 检查 `.github/workflows/*.yml`、`.gitlab-ci.yml`、`azure-pipelines.yml` 和 `Jenkinsfile` 定义。
+   - 标记那些检出不受信任的 fork 代码（`actions/checkout` 使用 PR 的 head ref），或把不受信任的输入直接传入 `run:` shell 代码块（命令注入）的 `pull_request_target` 工作流。
+   - 标记固定在可变标签（`@main`、`@v3`）上，而不是固定在不可变的完整 40 位提交 SHA 上的第三方 GitHub Actions。
+   - 确认工作流中的 `permissions:` 代码块遵循最小权限原则（默认 `contents: read`，而不是拥有全部写权限的 `GITHUB_TOKEN`）。
+   - 审计自托管运行器：标记在公共和私有仓库之间共享的常驻自托管运行器。
+2. **基础设施即代码（IaC）静态安全状况（`trivy config` / `checkov` / `semgrep`）：**
+   - 扫描 Terraform（`.tf`）、Bicep、ARM、CloudFormation、Dockerfile 和 Kubernetes YAML 清单，查找公开的存储桶、带通配符的 IAM 策略、未加密的磁盘、缺失的网络策略，以及以 `root` 身份运行的容器（`privileged: true`）。
+   - 确认 Terraform 状态后端（`terraform.tfstate`）存放在启用状态锁的加密远程存储中，绝不提交到 Git，也不能被普通开发人员读取。
+3. **开发人员终端的凭证卫生：**
+   - 审计本地开发环境的安全状况（只读的元数据检查）：发现存放在 `~/.aws/credentials`、`~/.azure/`、`~/.config/gcloud/`、`~/.kube/config`、`~/.npmrc`、`~/.pypirc`、`.env` 文件中的明文凭证，或未加密的 SSH 私钥（没有密码短语的 `id_rsa`、`id_ed25519`）。
+
+## 第 2 级——经操作员批准的流水线验证
+需要操作员在 `approvals.json` 中明确批准：
+1. **分支保护与机密屏蔽验证：**
+   - 查询仓库的 API 设置（使用只读令牌），确认生产部署分支上已启用必需的拉取请求审查、签名提交、状态检查和环境审批关卡。
+
+## 第 3 级——严格受限的流水线遥测与诱饵验证
+需要管理员 + CISO 双重签批、通知 SOC，并在变更窗口内进行：
+1. **诱饵机密与 CI/CD 蜜标验证：**
+   - 在隔离的测试工作流中触发一次无害的诱饵令牌读取，确认 SIEM/GitGuardian/Defender 告警能在约定时限（SLA）内触发。
+
+## 框架参考
+- **OWASP Top 10 CI/CD Security Risks：** CICD-SEC-1（Insufficient Flow Control，流程控制不足）、CICD-SEC-2（Inadequate Identity & Access Management，身份与访问管理不足）、CICD-SEC-4（Poisoned Pipeline Execution - PPE，流水线投毒执行）、CICD-SEC-6（Insufficient Credential Hygiene，凭证卫生不足）、CICD-SEC-8（Ungoverned Usage of 3rd Party Services，第三方服务使用缺乏治理）
+- **SLSA（Supply-chain Levels for Software Artifacts）v1.0 与 NIST SSDF（SP 800-218）**
+- **CIS Software Supply Chain Security Guide v1.0**
+
+## 使用 Axoltek 运行
+
+**层级**：静态读取属于第 1 级。有两部分已实现自动化：
+1. AI 代理配置扫描器会读取仓库，查找有风险的代理和编辑器设置（例如 `.claude/settings*.json`、MCP 配置、`.vscode/tasks.json`、`.github/copilot*`、devcontainer 和 compose 文件）。它只解析文件，绝不运行读取到的任何内容。
+2. Trivy 的 `config` 模式通过范围保护检查 Terraform、CloudFormation、Dockerfile、Kubernetes YAML 和 Helm。
+
+工作流审查（`pull_request_target`、未固定版本的 Actions、`permissions:`）、Checkov、Semgrep 和分支保护检查**仅为方法论**。`T2-APPSEC-SCAN-01` 报告的是 nuclei 的 Web 结果，并不审查流水线。`T3-APPSEC-CANARY-01` 只会在 `deception/` 中规划一个蜜标；在操作员实际放置它并记录 SOC 的结果之前，它始终保持 `NOT_EXECUTED`。
+
+**图形界面路径**：目前还没有用于仓库扫描的卡片。当 `scope.json` 在 `aiConfigScan.paths` 下列出了文件夹，或者这台电脑本身在范围内时，代理配置扫描会在一次正常评估中运行（“运行安全评估”，`gui.btn_run`，帮助 ID `run.controls`）。扫描会读取 `aiConfigScan.paths` 中列出的文件夹。当 `aiConfigScan.userProfile` 为 `true` 时，或者未设置该项但这台电脑本身在范围内时，它还会读取这台电脑上按用户存放的代理配置。把 `aiConfigScan.userProfile` 设为 `false` 即可跳过这些配置。其他情况请使用 CLI。
+
+**CLI**（在 `tools` 文件夹中运行 Python）：
+- `python -m axoltek.aiconfig.scanner --engagement <engagement> --path <repo folder>`（每个仓库重复一次 `--path`；加上 `--user-profile` 可同时读取这台电脑上按用户存放的代理配置）。
+- `tools/runner/Invoke-SafeScan.ps1 -Tool trivy -Target <repo folder> -ToolArgs config -EngagementDir <engagement> -ScopePath <engagement>/scope.json`（该文件夹需列在 `inScopePaths` 中）。
+
+**结果存放位置**：代理配置扫描的结果在 `findings/ai-config-scan.json`（明文凭证只以键名和简短指纹的形式出现）；Trivy JSON 在 `evidence/defensive/trivy/`；报告在 `report/posture-report.html`。添加证据后，请重新生成发现项和报告：先运行 `tools/ConvertTo-Findings.ps1 -EngagementDir <engagement>`，再运行 `tools/build-report.ps1 -EngagementDir <engagement>`。
+
+**关于通过范围保护运行的工具结果（已知缺口）**。范围保护会把每个工具的 JSON 保存在 `evidence/defensive/<tool>/` 下，但 `tools/ConvertTo-Findings.ps1` 目前只从 `evidence/` 的顶层读取工具 JSON，而且只读取文件名中包含工具名称的文件（例如 `evidence/gitleaks-repo.json`、`evidence/trivy-image.json`、`evidence/osv-scanner.json`、`evidence/testssl-host.json`）。在这个问题修复之前，请把文件复制到上一级目录，文件名中保留工具名称，然后重新生成发现项和报告。请告诉用户您做了这一步，不要隐瞒。要复制，不要移动。`evidence/defensive/<tool>/` 下的原始文件仍是记入清单的证据。请在 `activity-log.md` 中记录这份副本及其 SHA-256（`Get-FileHash`）。
+
+**如何检查**：打开 `findings/ai-config-scan.json`。每一项都会给出路径、问题和一行简短的已脱敏证据。未列出的文件夹没有被扫描，运行日志中会写明“not assessed”（未评估）。请如实转告这一点，不要暗示已完整覆盖。
+
+要把发现项对应到 ISO 27001、SOC 2、PCI DSS 或某部隐私法规，请在“04 · 交付物与管理层中心”卡片（`gui.card_deliverables`，帮助 ID `deliverables`）中使用“Frameworks in the report”（报告中的框架；`wiz.fw_title`，帮助 ID `frameworks`）。如需提供给审计人员，请生成“Auditor evidence pack”（审计证据包；`wiz.pack_title`，帮助 ID `auditorpack`），或在 `tools` 文件夹中运行 `python -m axoltek.report.cli auditor-pack <engagement> --frameworks ISO-27001-2022,PCI-DSS-4.0.1`。这种对应关系仅供参考，切勿把它描述为认证或合规。
+
+## 界面标签
+
+下表列出 Axoltek 界面以简体中文显示的确切标签（尚未翻译的标签按英文显示）。
+
+<!-- labels:start -->
+<!-- Generated by: python -m axoltek.i18n_tools skill-labels zh-Hans (do not edit by hand) -->
+| Key | English | 简体中文 |
+|---|---|---|
+| `gui.btn_run` | Run Security Assessment | 运行安全评估 |
+| `help.run.controls.title` | Run, Emergency Stop and Start Fresh | 运行、紧急停止与重新开始 |
+| `wiz.fw_title` | Frameworks in the report | 报告中的框架 |
+| `help.frameworks.title` | Frameworks in the report | 报告中的框架 |
+| `gui.card_deliverables` | 04 · Deliverables & Executive Hub | 04 · 交付物与管理层中心 |
+| `help.deliverables.title` | 04 · Deliverables (reports) | 04 · 交付物（报告） |
+| `wiz.pack_title` | Findings pack for an auditor | 供审计人员的发现包 |
+| `help.auditorpack.title` | Auditor evidence pack | 审计证据包 |
+<!-- labels:end -->

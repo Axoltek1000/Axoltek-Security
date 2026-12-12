@@ -1,0 +1,41 @@
+﻿{
+    "domainJoined":  true,
+    "domainName":  "CORP.EXAMPLE.INTERNAL",
+    "collectedAt":  "2026-10-30T17:50:59+00:00",
+    "dormantAccountsCount":  14,
+    "dormantAccounts":  [
+                            "jdoe_contractor",
+                            "tstark_temp",
+                            "bwayne_consultant",
+                            "msmith_former",
+                            "svc_legacy_sql"
+                        ],
+    "passwordsNeverExpireCount":  8,
+    "passwordsNeverExpire":  [
+                                 "svc-backup",
+                                 "svc-mon",
+                                 "admin_service_task",
+                                 "exec_guest"
+                             ],
+    "blankPasswordAllowedCount":  0,
+    "kerberoastableAccountsCount":  2,
+    "kerberoastableAccounts":  [
+                                   "svc-sql-reporting (MSSQLSvc/db01.corp.example.internal:1433)",
+                                   "svc-backup (BackupSvc/bkp01.corp.example.internal)"
+                               ],
+    "unconstrainedDelegationCount":  1,
+    "unconstrainedDelegation":  [
+                                    "APP-SRV-01$"
+                                ],
+    "staleAdminAccountsCount":  2,
+    "staleAdminAccounts":  [
+                               "adm_breakglass_2022",
+                               "adm_migration_temp"
+                           ],
+    "missingLapsComputersCount":  5,
+    "missingLapsComputers":  [
+                                 "WS-101",
+                                 "WS-104",
+                                 "SRV-TEST-02"
+                             ]
+}

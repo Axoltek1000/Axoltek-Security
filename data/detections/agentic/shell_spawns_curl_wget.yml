@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Command Shell Spawning curl Or wget On Server
+id: 7700742e-c101-599c-bb30-bf12be016cd6
+name: agentic_shell_spawns_downloader
+status: experimental
+description: >-
+  Detects cmd.exe or PowerShell launching curl or wget. Agentic operators used
+  cmd -> curl on database servers to stage tools and exfiltrate to webhook services.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.command_and_control
+  - attack.t1105
+  - attack.execution
+  - attack.t1059.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - \cmd.exe
+      - \powershell.exe
+      - \pwsh.exe
+  selection_child:
+    Image|endswith:
+      - \curl.exe
+      - \wget.exe
+  condition: all of selection_*
+falsepositives:
+  - Administrative scripts that download packages (scope to server groups and baseline)
+level: medium
+axoltek:
+  tier: behaviour
+  category: execution
+  counter_ids: [C10, C05]
+  mandiant_layer: 2
+  verification: V

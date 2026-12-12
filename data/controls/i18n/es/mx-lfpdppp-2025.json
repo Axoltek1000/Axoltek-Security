@@ -1,0 +1,39 @@
+{
+  "_comment": "Spanish (es) display text for mx-lfpdppp-2025.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "MX-PRINCIPLES": {
+    "title": "Seguir los principios de protección de datos al tratar datos personales",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "Entregar un aviso de privacidad antes o en el momento de tratar los datos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "Mantener medidas de seguridad administrativas, técnicas y físicas para los datos personales",
+    "assess_note": "Solo medidas técnicas; las medidas administrativas y físicas requieren evidencias de la organización"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "Informar sin demora a las personas afectadas de una vulneración que las afecte de forma significativa",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "Mantener la confidencialidad de los datos personales, también al terminar la relación",
+    "assess_note": "Solo evidencias de control de acceso y exposición; las obligaciones de confidencialidad del personal requieren evidencias de la organización"
+  },
+  "MX-PROCESSOR": {
+    "title": "Obligar a los encargados a seguir las instrucciones y los deberes de seguridad del responsable",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "MX-TRANSFERS": {
+    "title": "Transferir datos personales a terceros solo en las condiciones permitidas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "MX-ARCO": {
+    "title": "Atender las solicitudes de acceso, rectificación, cancelación y oposición",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "Bloquear y después suprimir los datos personales cuando ya no se necesiten",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  }
+}

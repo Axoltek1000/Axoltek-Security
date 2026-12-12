@@ -1,0 +1,60 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{% extends "variant_base.html.j2" %}
+{% set verdict_pill = {"likely": "pill-gap", "possible": "pill-partial", "unlikely": "pill-met", "not_assessed": "pill-na", "not_scored": "pill-na"} %}
+{% block doc_title %}{{ t("board.title", "Board one-pager") }}{% endblock %}
+{% block heading %}{{ t("board.title", "Board one-pager") }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ t("board.headline", "Where we stand") }}</h2>
+  <div class="grid">
+    <div class="stat"><div class="big">{{ board.summary.critical or 0 }}</div><div class="muted">{{ t("stat.critical") }}</div></div>
+    <div class="stat"><div class="big">{{ board.summary.high or 0 }}</div><div class="muted">{{ t("stat.high") }}</div></div>
+    <div class="stat"><div class="big">{{ (board.sla_compliance_pct|string + "%") if board.sla_compliance_pct is not none else "—" }}</div><div class="muted">{{ t("trend.sla_card", "Within SLA") }}</div></div>
+    <div class="stat"><div class="big">{{ board.kev_open if board.kev_open is not none else "—" }}</div><div class="muted">{{ t("board.kev_open", "Known-exploited items open") }}</div></div>
+  </div>
+  {% if kpi_tiles_html %}{{ kpi_tiles_html | safe }}{% endif %}
+  <p class="muted">{{ t("board.tempo_context", "AI-driven attackers now move from a foothold to deep access in 15 minutes to 4 hours, and build exploits for newly disclosed flaws within about a day. Time is the risk measure used below.") }}</p>
+</div>
+
+{% if severity_donut_svg or maturity_radar_svg %}
+<div class="card" id="board-picture">
+  <h2>{{ t("viz.board_picture", "The picture in two charts") }}</h2>
+  {% if severity_donut_svg %}<div class="diagram-wrap" style="display:flex;justify-content:center;">{{ severity_donut_svg | safe }}</div>{% endif %}
+  {% if maturity_radar_svg %}<div class="diagram-wrap" style="display:flex;justify-content:center;">{{ maturity_radar_svg | safe }}</div>{% endif %}
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>{{ t("board.decisions", "Top 5 decisions for the board") }}</h2>
+  {% if board.decisions %}
+  <ol>
+  {% for d in board.decisions %}
+    <li><strong>{{ t("board.decision_" + d.decision, d.decision) }}:</strong> {{ d.title }}
+      <div class="muted">
+        {% if d.age_days is not none %}{{ t("board.open_for", "Open for") }} {{ d.age_days }} {{ t("board.days", "days") }}. {% endif %}
+        {% if d.due %}{{ t("board.due", "Target date") }}: {{ d.due }}{% if d.overdue %} <span class="pill-gap">{{ t("adv.overdue", "overdue") }}</span>{% endif %}. {% endif %}
+        {% if d.impact %}{{ t("board.impact", "Impact") }}: {{ d.impact }}{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+  {% else %}
+  <p>{{ t("board.no_decisions", "No open high-impact items need a board decision.") }}</p>
+  {% endif %}
+  {% if roadmap_svg %}<div class="diagram-wrap">{{ roadmap_svg | safe }}</div>{% endif %}
+</div>
+
+<div class="card">
+  <h2>{{ t("air.title", "Would an automated AI attacker succeed here?") }}</h2>
+  <div class="tbl-wrap" role="region" tabindex="0" aria-label="{{ t("report.table_label", "Table") }}">
+  <table>
+    <thead><tr><th>{{ t("air.col_layer", "Defence layer") }}</th><th>{{ t("air.col_verdict", "Would an agent get through?") }}</th></tr></thead>
+    <tbody>{% for l in board.layers %}<tr><td>{{ t("air.layer_" ~ l.key ~ "_title", l.title) }}</td><td><span class="{{ verdict_pill.get(l.verdict, 'pill-na') }}">{{ t("air.verdict_" + l.verdict, l.verdict) }}</span></td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% set tp = board.tempo or {} %}
+  <p class="muted">{{ t("air.tempo_title", "Time to contain vs agent tempo") }}:
+  {% if tp.provenance == "measured" or tp.provenance == "estimate" %}{{ tp.total_minutes }} min ({{ t("air.measured", "Measured") if tp.provenance == "measured" else t("air.estimate", "Operator estimate - not measured") }}) - {{ t("air.tempo_" + tp.verdict, tp.verdict) }}{% else %}{{ t("mat.not_assessed") }}{% endif %}</p>
+</div>
+{% endblock %}

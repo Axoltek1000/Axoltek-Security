@@ -1,0 +1,11 @@
+{
+  "engagement": "Ownership fixture (synthetic)",
+  "authorizedBy": "Fixture Owner",
+  "window": { "start": "2000-01-01T00:00:00Z", "end": "2099-12-31T23:59:59Z" },
+  "ownership": { "token": "axv-0123456789abcdef0123456789abcdef", "domains": ["example.org"] },
+  "inScopeCidrs": ["192.168.50.0/24", "100.128.0.0/24"],
+  "inScopeHosts": ["10.30.1.10", "100.128.9.9", "portal.example.net"],
+  "inScopeDomains": ["*.example.org"],
+  "outOfScope": [],
+  "cloudAccounts": [{ "provider": "aws", "accountId": "123456789012" }]
+}

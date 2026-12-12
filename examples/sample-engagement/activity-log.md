@@ -1,0 +1,248 @@
+# Activity Log (SAMPLE — append-only)
+
+- 2026-08-03T18:04:11  RUN     nmap -sn -T3 10.50.10.0/24  (host discovery)
+- 2026-08-03T18:04:11  DENIED  target 10.50.10.0/28 falls in out-of-scope 10.50.10.0/28
+- 2026-08-03T18:22:47  RUN     nmap -sV -T3 --top-ports 1000 10.50.10.32
+- 2026-08-04T19:10:02  RUN     nmap -sn -T3 10.50.20.0/24  (host discovery)
+- 2026-08-05T20:00:15  NOTE    active-directory-review: SharpHound collection (read-only) completed
+- 2026-08-06T21:15:39  APPROVAL Tier-2 password audit approved by J. Director (ticket CHG-4821)
+- 2026-08-06T21:40:03  RUN     hashcat (offline, isolated host) against approved NTDS extract
+- 2026-08-07T09:12:20  NOTE    resets scheduled for all cracked accounts before disclosure (per policy)
+- 2026-08-09T14:30:00  NOTE    Tier-1 coverage complete; moving to scoring + report
+- 2026-10-30T10:41:36+00:00  DENIED  tier=1 tool=nmap target=10.50.10.0/24 task=T1-DISC-CIDR-01 reason=testing window has expired (08/14/2026 06:00:00)
+- 2026-10-30T10:41:36+00:00  DENIED  tier=1 tool=nmap target=10.50.20.0/24 task=T1-DISC-CIDR-02 reason=testing window has expired (08/14/2026 06:00:00)
+- 2026-10-30T10:41:36+00:00  DENIED  tier=1 tool=nmap target=10.50.30.15 task=T1-SVC-HOST-001 reason=testing window has expired (08/14/2026 06:00:00)
+- 2026-10-30T10:44:04+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-01 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG security expertise\examples\sample-engagement\assets\discovery_10_50_10_0_24.gnmap 10.50.10.0/24
+- 2026-10-30T10:44:05+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-02 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG security expertise\examples\sample-engagement\assets\discovery_10_50_20_0_24.gnmap 10.50.20.0/24
+- 2026-10-30T10:44:06+00:00  DRYRUN  tier=1 task=T1-SVC-HOST-001 cmd=nmap -sV -T3 --top-ports 1000 --max-rate 800 -oN security expertise\examples\sample-engagement\assets\services_10_50_30_15.txt -oG security expertise\examples\sample-engagement\assets\services_10_50_30_15.gnmap 10.50.30.15
+- 2026-10-30T11:45:37+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-01 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG security expertise\examples\sample-engagement\assets\discovery_10_50_10_0_24.gnmap 10.50.10.0/24
+- 2026-10-30T11:45:37+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-02 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG security expertise\examples\sample-engagement\assets\discovery_10_50_20_0_24.gnmap 10.50.20.0/24
+- 2026-10-30T11:45:37+00:00  DRYRUN  tier=1 task=T1-SVC-HOST-001 cmd=nmap -sV -T3 --top-ports 1000 --max-rate 800 -oN security expertise\examples\sample-engagement\assets\services_10_50_30_15.txt -oG security expertise\examples\sample-engagement\assets\services_10_50_30_15.gnmap 10.50.30.15
+- 2026-10-30T15:57:40+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-01 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG security expertise\examples\sample-engagement\assets\discovery_10_50_10_0_24.gnmap 10.50.10.0/24
+- 2026-10-30T15:57:40+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-02 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG security expertise\examples\sample-engagement\assets\discovery_10_50_20_0_24.gnmap 10.50.20.0/24
+- 2026-10-30T15:57:40+00:00  DRYRUN  tier=1 task=T1-SVC-HOST-001 cmd=nmap -sV -T3 --top-ports 1000 --max-rate 800 -oN security expertise\examples\sample-engagement\assets\services_10_50_30_15.txt -oG security expertise\examples\sample-engagement\assets\services_10_50_30_15.gnmap 10.50.30.15
+- 2026-10-30T16:42:42+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-01 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG .\examples\sample-engagement\assets\discovery_10_50_10_0_24.gnmap 10.50.10.0/24
+- 2026-10-30T16:42:42+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-02 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG .\examples\sample-engagement\assets\discovery_10_50_20_0_24.gnmap 10.50.20.0/24
+- 2026-10-30T16:42:42+00:00  DRYRUN  tier=1 task=T1-SVC-HOST-001 cmd=nmap -sV -T3 --top-ports 1000 --max-rate 800 -oN .\examples\sample-engagement\assets\services_10_50_30_15.txt -oG .\examples\sample-engagement\assets\services_10_50_30_15.gnmap 10.50.30.15
+- 2026-10-30T16:43:29+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-01 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG .\examples\sample-engagement\assets\discovery_10_50_10_0_24.gnmap 10.50.10.0/24
+- 2026-10-30T16:43:29+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-02 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG .\examples\sample-engagement\assets\discovery_10_50_20_0_24.gnmap 10.50.20.0/24
+- 2026-10-30T16:43:29+00:00  DRYRUN  tier=1 task=T1-SVC-HOST-001 cmd=nmap -sV -T3 --top-ports 1000 --max-rate 800 -oN .\examples\sample-engagement\assets\services_10_50_30_15.txt -oG .\examples\sample-engagement\assets\services_10_50_30_15.gnmap 10.50.30.15
+- 2026-10-30T16:43:56+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-01 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG .\examples\sample-engagement\assets\discovery_10_50_10_0_24.gnmap 10.50.10.0/24
+- 2026-10-30T16:43:56+00:00  DRYRUN  tier=1 task=T1-DISC-CIDR-02 cmd=nmap -sn -T3 --exclude 10.50.10.0/28,10.50.99.0/24 -oG .\examples\sample-engagement\assets\discovery_10_50_20_0_24.gnmap 10.50.20.0/24
+- 2026-10-30T16:43:56+00:00  DRYRUN  tier=1 task=T1-SVC-HOST-001 cmd=nmap -sV -T3 --top-ports 1000 --max-rate 800 -oN .\examples\sample-engagement\assets\services_10_50_30_15.txt -oG .\examples\sample-engagement\assets\services_10_50_30_15.gnmap 10.50.30.15
+- 2026-10-30T17:44:54+00:00  TIER2-APPROVED  task=T2-VLAN-ISOLATION-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:54+00:00  RUN     tier=2 task=T2-VLAN-ISOLATION-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-VLAN-ISOLATION-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:54+00:00  ERROR   task=T2-VLAN-ISOLATION-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-VLAN-ISOLATION-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:54+00:00  TIER2-APPROVED  task=T2-CRED-AUDIT-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:54+00:00  RUN     tier=2 task=T2-CRED-AUDIT-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CRED-AUDIT-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:54+00:00  ERROR   task=T2-CRED-AUDIT-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-CRED-AUDIT-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:54+00:00  TIER2-APPROVED  task=T2-NHI-OAUTH-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:54+00:00  RUN     tier=2 task=T2-NHI-OAUTH-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-NHI-OAUTH-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:54+00:00  ERROR   task=T2-NHI-OAUTH-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-NHI-OAUTH-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:54+00:00  TIER2-APPROVED  task=T2-DB-HANDSHAKE-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-DB-HANDSHAKE-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-DB-HANDSHAKE-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-DB-HANDSHAKE-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-DB-HANDSHAKE-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER2-APPROVED  task=T2-CLOUD-CSPM-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-CLOUD-CSPM-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CLOUD-CSPM-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-CLOUD-CSPM-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-CLOUD-CSPM-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER2-APPROVED  task=T2-EMAIL-SPOOFCHECK-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-EMAIL-SPOOFCHECK-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-EMAIL-SPOOFCHECK-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-EMAIL-SPOOFCHECK-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-EMAIL-SPOOFCHECK-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER2-APPROVED  task=T2-APPSEC-SCAN-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-APPSEC-SCAN-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-APPSEC-SCAN-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-APPSEC-SCAN-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-APPSEC-SCAN-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER2-APPROVED  task=T2-K8S-BENCH-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-K8S-BENCH-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-K8S-BENCH-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-K8S-BENCH-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-K8S-BENCH-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER2-APPROVED  task=T2-HOST-PRIVESC-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-HOST-PRIVESC-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-HOST-PRIVESC-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-HOST-PRIVESC-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-HOST-PRIVESC-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER2-APPROVED  task=T2-OT-BOUNDARY-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-OT-BOUNDARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-OT-BOUNDARY-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-OT-BOUNDARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-OT-BOUNDARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER2-APPROVED  task=T2-CRYPTO-CIPHERS-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-CRYPTO-CIPHERS-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CRYPTO-CIPHERS-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-CRYPTO-CIPHERS-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-CRYPTO-CIPHERS-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER2-APPROVED  task=T2-AI-REDTEAM-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:44:55+00:00  RUN     tier=2 task=T2-AI-REDTEAM-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-AI-REDTEAM-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T2-AI-REDTEAM-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T2-AI-REDTEAM-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-HARDENING-FINAL-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-HARDENING-FINAL-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-HARDENING-FINAL-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-HARDENING-FINAL-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-HARDENING-FINAL-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-PURPLE-TELEMETRY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-PURPLE-TELEMETRY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-PURPLE-TELEMETRY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-PURPLE-TELEMETRY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-PURPLE-TELEMETRY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-IAM-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-IAM-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-IAM-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-IAM-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-IAM-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-NHI-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-NHI-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-NHI-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-NHI-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-NHI-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-DB-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-DB-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-DB-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-DB-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-DB-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-CLOUD-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-CLOUD-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-CLOUD-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-CLOUD-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-CLOUD-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-EMAIL-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-EMAIL-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-EMAIL-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-EMAIL-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-EMAIL-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-APPSEC-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-APPSEC-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-APPSEC-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-APPSEC-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-APPSEC-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-K8S-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-K8S-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-K8S-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-K8S-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-K8S-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-OT-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-OT-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-OT-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-OT-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-OT-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-CRYPTO-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-CRYPTO-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-CRYPTO-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-CRYPTO-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-CRYPTO-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:44:55+00:00  TIER3-DUAL-APPROVED  task=T3-AI-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:44:55+00:00  RUN     tier=3 task=T3-AI-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-AI-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:44:55+00:00  ERROR   task=T3-AI-CANARY-01 msg=Cannot process argument transformation on parameter 'Tier'. Cannot convert value "T3-AI-CANARY-01" to type "System.Int32". Error: "Input string was not in a correct format."
+- 2026-10-30T17:47:17+00:00  TIER2-APPROVED  task=T2-VLAN-ISOLATION-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:17+00:00  RUN     tier=2 task=T2-VLAN-ISOLATION-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-VLAN-ISOLATION-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:18+00:00  DONE    exit=0 duration=0.76s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-VLAN-ISOLATION-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:18+00:00  TIER2-APPROVED  task=T2-CRED-AUDIT-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:18+00:00  RUN     tier=2 task=T2-CRED-AUDIT-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CRED-AUDIT-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:18+00:00  DONE    exit=0 duration=0.21s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-CRED-AUDIT-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:18+00:00  TIER2-APPROVED  task=T2-NHI-OAUTH-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:18+00:00  RUN     tier=2 task=T2-NHI-OAUTH-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-NHI-OAUTH-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:18+00:00  DONE    exit=0 duration=0.06s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-NHI-OAUTH-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:18+00:00  TIER2-APPROVED  task=T2-DB-HANDSHAKE-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:18+00:00  RUN     tier=2 task=T2-DB-HANDSHAKE-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-DB-HANDSHAKE-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:19+00:00  DONE    exit=0 duration=0.82s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-DB-HANDSHAKE-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:19+00:00  TIER2-APPROVED  task=T2-CLOUD-CSPM-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:19+00:00  RUN     tier=2 task=T2-CLOUD-CSPM-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CLOUD-CSPM-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:19+00:00  DONE    exit=0 duration=0.08s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-CLOUD-CSPM-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:19+00:00  TIER2-APPROVED  task=T2-EMAIL-SPOOFCHECK-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:19+00:00  RUN     tier=2 task=T2-EMAIL-SPOOFCHECK-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-EMAIL-SPOOFCHECK-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:19+00:00  DONE    exit=0 duration=0.02s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-EMAIL-SPOOFCHECK-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:19+00:00  TIER2-APPROVED  task=T2-APPSEC-SCAN-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:19+00:00  RUN     tier=2 task=T2-APPSEC-SCAN-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-APPSEC-SCAN-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:19+00:00  DONE    exit=0 duration=0.11s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-APPSEC-SCAN-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:19+00:00  TIER2-APPROVED  task=T2-K8S-BENCH-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:20+00:00  RUN     tier=2 task=T2-K8S-BENCH-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-K8S-BENCH-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:20+00:00  DONE    exit=0 duration=0.13s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-K8S-BENCH-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:20+00:00  TIER2-APPROVED  task=T2-HOST-PRIVESC-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:20+00:00  RUN     tier=2 task=T2-HOST-PRIVESC-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-HOST-PRIVESC-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:22+00:00  DONE    exit=0 duration=1.82s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-HOST-PRIVESC-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:22+00:00  TIER2-APPROVED  task=T2-OT-BOUNDARY-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:22+00:00  RUN     tier=2 task=T2-OT-BOUNDARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-OT-BOUNDARY-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:22+00:00  DONE    exit=0 duration=0.58s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-OT-BOUNDARY-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:22+00:00  TIER2-APPROVED  task=T2-CRYPTO-CIPHERS-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:22+00:00  RUN     tier=2 task=T2-CRYPTO-CIPHERS-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CRYPTO-CIPHERS-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:22+00:00  DONE    exit=0 duration=0.07s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-CRYPTO-CIPHERS-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:22+00:00  TIER2-APPROVED  task=T2-AI-REDTEAM-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:47:22+00:00  RUN     tier=2 task=T2-AI-REDTEAM-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-AI-REDTEAM-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:47:24+00:00  DONE    exit=0 duration=2.13s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T2-AI-REDTEAM-01_-Tier_2_10.50.30.15.txt
+- 2026-10-30T17:47:25+00:00  TIER3-DUAL-APPROVED  task=T3-HARDENING-FINAL-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:25+00:00  RUN     tier=3 task=T3-HARDENING-FINAL-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-HARDENING-FINAL-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:27+00:00  DONE    exit=0 duration=2.58s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-HARDENING-FINAL-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:27+00:00  TIER3-DUAL-APPROVED  task=T3-PURPLE-TELEMETRY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:27+00:00  RUN     tier=3 task=T3-PURPLE-TELEMETRY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-PURPLE-TELEMETRY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:28+00:00  DONE    exit=-1 duration=0.36s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-PURPLE-TELEMETRY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:28+00:00  TIER3-DUAL-APPROVED  task=T3-IAM-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:28+00:00  RUN     tier=3 task=T3-IAM-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-IAM-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:28+00:00  DONE    exit=-1 duration=0.01s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-IAM-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:28+00:00  TIER3-DUAL-APPROVED  task=T3-NHI-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:28+00:00  RUN     tier=3 task=T3-NHI-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-NHI-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:28+00:00  DONE    exit=-1 duration=0.01s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-NHI-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:28+00:00  TIER3-DUAL-APPROVED  task=T3-DB-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:28+00:00  RUN     tier=3 task=T3-DB-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-DB-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:28+00:00  DONE    exit=-1 duration=0.01s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-DB-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:28+00:00  TIER3-DUAL-APPROVED  task=T3-CLOUD-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:28+00:00  RUN     tier=3 task=T3-CLOUD-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-CLOUD-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:29+00:00  DONE    exit=0 duration=1.18s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-CLOUD-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:29+00:00  TIER3-DUAL-APPROVED  task=T3-EMAIL-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:29+00:00  RUN     tier=3 task=T3-EMAIL-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-EMAIL-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:29+00:00  DONE    exit=0 duration=0.06s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-EMAIL-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:29+00:00  TIER3-DUAL-APPROVED  task=T3-APPSEC-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:29+00:00  RUN     tier=3 task=T3-APPSEC-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-APPSEC-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:29+00:00  DONE    exit=0 duration=0.01s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-APPSEC-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:29+00:00  TIER3-DUAL-APPROVED  task=T3-K8S-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:29+00:00  RUN     tier=3 task=T3-K8S-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-K8S-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:29+00:00  DONE    exit=0 duration=0.02s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-K8S-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:29+00:00  TIER3-DUAL-APPROVED  task=T3-OT-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:29+00:00  RUN     tier=3 task=T3-OT-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-OT-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:29+00:00  DONE    exit=0 duration=0.02s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-OT-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:29+00:00  TIER3-DUAL-APPROVED  task=T3-CRYPTO-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:29+00:00  RUN     tier=3 task=T3-CRYPTO-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-CRYPTO-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:29+00:00  DONE    exit=0 duration=0.01s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-CRYPTO-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:47:29+00:00  TIER3-DUAL-APPROVED  task=T3-AI-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:47:29+00:00  RUN     tier=3 task=T3-AI-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-AI-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:47:31+00:00  DONE    exit=0 duration=2.02s sha256= out=<engagement>/evidence/Invoke-Tier2And3Validation.ps1_-DomainTask_T3-AI-CANARY-01_-Tier_3_10.50.30.15.txt
+- 2026-10-30T17:51:07+00:00  TIER2-APPROVED  task=T2-VLAN-ISOLATION-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:07+00:00  RUN     tier=2 task=T2-VLAN-ISOLATION-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-VLAN-ISOLATION-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:08+00:00  DONE    exit=0 duration=0.91s sha256=5C2CB710940C938FBFB7018511AD336307AE749A5C20C2080F38A2BE538559DB out=<engagement>/evidence/T2-VLAN-ISOLATION-01_10.50.30.15.txt
+- 2026-10-30T17:51:08+00:00  TIER2-APPROVED  task=T2-CRED-AUDIT-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:08+00:00  RUN     tier=2 task=T2-CRED-AUDIT-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CRED-AUDIT-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:08+00:00  DONE    exit=0 duration=0.22s sha256=6AAD6ED6726144651D833BE55A8252E1FA52F04A8B94619CE5D6182959470C3A out=<engagement>/evidence/T2-CRED-AUDIT-01_10.50.30.15.txt
+- 2026-10-30T17:51:08+00:00  TIER2-APPROVED  task=T2-NHI-OAUTH-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:08+00:00  RUN     tier=2 task=T2-NHI-OAUTH-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-NHI-OAUTH-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:08+00:00  DONE    exit=0 duration=0.09s sha256=5894CAD3C6C9FEE0885E76A30BEE1CAD95D15D6E2C65F3DFE3E8915E35935621 out=<engagement>/evidence/T2-NHI-OAUTH-01_10.50.30.15.txt
+- 2026-10-30T17:51:09+00:00  TIER2-APPROVED  task=T2-DB-HANDSHAKE-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:09+00:00  RUN     tier=2 task=T2-DB-HANDSHAKE-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-DB-HANDSHAKE-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:09+00:00  DONE    exit=0 duration=0.81s sha256=AB6B7AEC9FD32C04D9715146A50398FDA6783B0F87841977FD761E5E76E878B9 out=<engagement>/evidence/T2-DB-HANDSHAKE-01_10.50.30.15.txt
+- 2026-10-30T17:51:09+00:00  TIER2-APPROVED  task=T2-CLOUD-CSPM-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:09+00:00  RUN     tier=2 task=T2-CLOUD-CSPM-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CLOUD-CSPM-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:10+00:00  DONE    exit=0 duration=0.16s sha256=DACE13856CE12CF5386555DD193222BAEB80BA06CD0C208F01D9779309367957 out=<engagement>/evidence/T2-CLOUD-CSPM-01_10.50.30.15.txt
+- 2026-10-30T17:51:10+00:00  TIER2-APPROVED  task=T2-EMAIL-SPOOFCHECK-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:10+00:00  RUN     tier=2 task=T2-EMAIL-SPOOFCHECK-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-EMAIL-SPOOFCHECK-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:10+00:00  DONE    exit=0 duration=0.04s sha256=18E556B7D203D0221AD0BF402E74BA812AAF2B69EA643629092BA32554C97C8B out=<engagement>/evidence/T2-EMAIL-SPOOFCHECK-01_10.50.30.15.txt
+- 2026-10-30T17:51:10+00:00  TIER2-APPROVED  task=T2-APPSEC-SCAN-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:10+00:00  RUN     tier=2 task=T2-APPSEC-SCAN-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-APPSEC-SCAN-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:10+00:00  DONE    exit=0 duration=0.23s sha256=B991F8B58951FF7BE97623F9E76D5EB95E6808EB93F131323D7CA244C12F4FAE out=<engagement>/evidence/T2-APPSEC-SCAN-01_10.50.30.15.txt
+- 2026-10-30T17:51:10+00:00  TIER2-APPROVED  task=T2-K8S-BENCH-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:10+00:00  RUN     tier=2 task=T2-K8S-BENCH-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-K8S-BENCH-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:10+00:00  DONE    exit=0 duration=0.16s sha256=F8DD0DD1ADBEB218FC747228C87E94BEA59CC68FE83B850AF478ED9668808D4E out=<engagement>/evidence/T2-K8S-BENCH-01_10.50.30.15.txt
+- 2026-10-30T17:51:10+00:00  TIER2-APPROVED  task=T2-HOST-PRIVESC-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:10+00:00  RUN     tier=2 task=T2-HOST-PRIVESC-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-HOST-PRIVESC-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:11+00:00  DONE    exit=0 duration=0.72s sha256=BAB0EBE0856AF94548836C7B276793EAE50BE3CB998D9C4E101584917E9F7942 out=<engagement>/evidence/T2-HOST-PRIVESC-01_10.50.30.15.txt
+- 2026-10-30T17:51:11+00:00  TIER2-APPROVED  task=T2-OT-BOUNDARY-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:11+00:00  RUN     tier=2 task=T2-OT-BOUNDARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-OT-BOUNDARY-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:12+00:00  DONE    exit=0 duration=0.63s sha256=9E4F180C87330534C4D24BE3FB223FDA5049F929630FEE88CF04B39D4F20781B out=<engagement>/evidence/T2-OT-BOUNDARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:12+00:00  TIER2-APPROVED  task=T2-CRYPTO-CIPHERS-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:12+00:00  RUN     tier=2 task=T2-CRYPTO-CIPHERS-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-CRYPTO-CIPHERS-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:12+00:00  DONE    exit=0 duration=0.13s sha256=2C3DA9EEAC86E6589FBC6B782662AF6E90F486228979B71090AC411B97C6E14C out=<engagement>/evidence/T2-CRYPTO-CIPHERS-01_10.50.30.15.txt
+- 2026-10-30T17:51:12+00:00  TIER2-APPROVED  task=T2-AI-REDTEAM-01 approvedBy='J. Operator (Lead Admin)'
+- 2026-10-30T17:51:12+00:00  RUN     tier=2 task=T2-AI-REDTEAM-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T2-AI-REDTEAM-01 -Tier 2 10.50.30.15
+- 2026-10-30T17:51:14+00:00  DONE    exit=0 duration=2.2s sha256=6791A636550768F72151F553A11F4AD73FF404C4E7EECAF282C5B38A14C23FBD out=<engagement>/evidence/T2-AI-REDTEAM-01_10.50.30.15.txt
+- 2026-10-30T17:51:14+00:00  TIER3-DUAL-APPROVED  task=T3-HARDENING-FINAL-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:14+00:00  RUN     tier=3 task=T3-HARDENING-FINAL-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-HARDENING-FINAL-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:17+00:00  DONE    exit=0 duration=2.42s sha256=1F1C1CA65A5BDCD727F346C75A3F34A248732CE3EC1BEFD81492E2C0EE2EE127 out=<engagement>/evidence/T3-HARDENING-FINAL-01_10.50.30.15.txt
+- 2026-10-30T17:51:17+00:00  TIER3-DUAL-APPROVED  task=T3-PURPLE-TELEMETRY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:17+00:00  RUN     tier=3 task=T3-PURPLE-TELEMETRY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-PURPLE-TELEMETRY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:17+00:00  DONE    exit=-1 duration=0.36s sha256=6301664E459C9892173D56815E157B8C9DA977F9AC8C89C5ADA492E57AAE6505 out=<engagement>/evidence/T3-PURPLE-TELEMETRY-01_10.50.30.15.txt
+- 2026-10-30T17:51:17+00:00  TIER3-DUAL-APPROVED  task=T3-IAM-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:17+00:00  RUN     tier=3 task=T3-IAM-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-IAM-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:17+00:00  DONE    exit=-1 duration=0.02s sha256=E9C3749BA250F6E3BB44158547311808F1F60205130FAEB6BF3A0D5909A32472 out=<engagement>/evidence/T3-IAM-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:17+00:00  TIER3-DUAL-APPROVED  task=T3-NHI-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:17+00:00  RUN     tier=3 task=T3-NHI-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-NHI-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:17+00:00  DONE    exit=-1 duration=0.02s sha256=CBC480117BA8D87F33B7A69D73485F28946A6D80C9EC4D771424287D39E6C1A8 out=<engagement>/evidence/T3-NHI-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:17+00:00  TIER3-DUAL-APPROVED  task=T3-DB-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:18+00:00  RUN     tier=3 task=T3-DB-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-DB-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:18+00:00  DONE    exit=-1 duration=0.04s sha256=A7E26570E9F474DB4684F895BFE4AE0ABDB424354A17CA81BC0AF276A8050901 out=<engagement>/evidence/T3-DB-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:18+00:00  TIER3-DUAL-APPROVED  task=T3-CLOUD-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:18+00:00  RUN     tier=3 task=T3-CLOUD-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-CLOUD-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:19+00:00  DONE    exit=0 duration=1.3s sha256=BF54C55305CB50C9138025A21A0A924429BF244E792A27CC3FC78ED1A98543B9 out=<engagement>/evidence/T3-CLOUD-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:19+00:00  TIER3-DUAL-APPROVED  task=T3-EMAIL-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:19+00:00  RUN     tier=3 task=T3-EMAIL-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-EMAIL-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:19+00:00  DONE    exit=0 duration=0.04s sha256=5ADD4F2C4EBBE9D50B0FC19BE000E3A29024259487CF20217DAA807A1236D3E3 out=<engagement>/evidence/T3-EMAIL-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:19+00:00  TIER3-DUAL-APPROVED  task=T3-APPSEC-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:19+00:00  RUN     tier=3 task=T3-APPSEC-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-APPSEC-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:19+00:00  DONE    exit=0 duration=0.05s sha256=B31A5044B922303C51977351D3741020D77177275BBA89BBBBE20F747BBE7469 out=<engagement>/evidence/T3-APPSEC-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:19+00:00  TIER3-DUAL-APPROVED  task=T3-K8S-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:19+00:00  RUN     tier=3 task=T3-K8S-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-K8S-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:19+00:00  DONE    exit=0 duration=0.04s sha256=5DEFA429B5F2899E3D1148E9A2FF905B4E94A148B8D4250602F62E3A0EB332E7 out=<engagement>/evidence/T3-K8S-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:19+00:00  TIER3-DUAL-APPROVED  task=T3-OT-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:19+00:00  RUN     tier=3 task=T3-OT-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-OT-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:19+00:00  DONE    exit=0 duration=0.02s sha256=6682D4800103438BA54CD7D72336FA6CD0AEA5EAD549943121662468209FFD65 out=<engagement>/evidence/T3-OT-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:19+00:00  TIER3-DUAL-APPROVED  task=T3-CRYPTO-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:19+00:00  RUN     tier=3 task=T3-CRYPTO-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-CRYPTO-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:20+00:00  DONE    exit=0 duration=0.02s sha256=393C0052D252DCC4EE765AF154D1566221411EE18FAF78EF6DB0DBC6D83180C7 out=<engagement>/evidence/T3-CRYPTO-CANARY-01_10.50.30.15.txt
+- 2026-10-30T17:51:20+00:00  TIER3-DUAL-APPROVED  task=T3-AI-CANARY-01 admin='J. Operator (Lead Admin)' executive='M. Director (CISO)' ticket='CHG-2026-9901'
+- 2026-10-30T17:51:20+00:00  RUN     tier=3 task=T3-AI-CANARY-01 cmd=Invoke-Tier2And3Validation.ps1 -DomainTask T3-AI-CANARY-01 -Tier 3 10.50.30.15
+- 2026-10-30T17:51:22+00:00  DONE    exit=0 duration=2.05s sha256=A5A77FD1DA28393C859E4975564F1D52F9F0804560297B389D687C83BDEB8C15 out=<engagement>/evidence/T3-AI-CANARY-01_10.50.30.15.txt

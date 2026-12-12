@@ -1,0 +1,95 @@
+{
+  "_license": "Apache-2.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axoltek.net/schemas/warroom-card-1.json",
+  "title": "Axoltek war-room decision card (swarm/incidents/<INC>/cards/WC-<8hex>[.v<n>].json)",
+  "description": "Every text field is a message key with validated parameters (numbers, ISO times, validated identifiers or keys). Verbs, bundle, targets and needs_override come only from the plan file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "card_id", "version", "incident_id", "plan_id", "queue_card_id", "kind", "detection_class",
+               "bundle", "verbs", "targets", "fields", "undo", "reversible", "assets", "evidence_ids", "signals",
+               "independent_sources", "attack", "escalation", "approvals", "state", "needs_override",
+               "template_version", "card_sha256"],
+  "properties": {
+    "schema": {"const": "axoltek.swarm.warroom-card/1"},
+    "card_id": {"type": "string", "pattern": "^WC-[0-9a-f]{8}$"},
+    "version": {"type": "integer", "minimum": 1, "maximum": 10000},
+    "incident_id": {"type": "string", "pattern": "^INC-[0-9]{8}-[0-9A-F]{8}$"},
+    "plan_id": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^LP-[0-9a-f]{8}$"}]},
+    "queue_card_id": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^C-[0-9a-f]{8}$"}]},
+    "kind": {"enum": ["containment", "rollback", "advice"]},
+    "detection_class": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,39}$"}]},
+    "bundle": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,39}$"}]},
+    "verbs": {"type": "array", "maxItems": 8,
+              "items": {"type": "string", "pattern": "^[a-z][a-z_]{0,30}\\.[a-z][a-z_]{0,40}$"}},
+    "targets": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/target"}},
+    "fields": {
+      "type": "object", "additionalProperties": false,
+      "required": ["what_happening", "analogy", "what_go_does", "risk_go", "risk_wait", "why_recommended"],
+      "properties": {
+        "what_happening": {"$ref": "#/$defs/msg"},
+        "analogy": {"$ref": "#/$defs/msg"},
+        "what_go_does": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/msg"}},
+        "risk_go": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/msg"}},
+        "risk_wait": {"$ref": "#/$defs/msg"},
+        "why_recommended": {"$ref": "#/$defs/msg"}
+      }
+    },
+    "undo": {"$ref": "#/$defs/msg"},
+    "reversible": {"enum": ["yes", "no", "partial"]},
+    "assets": {"type": "array", "maxItems": 16, "items": {
+      "type": "object", "additionalProperties": false, "required": ["asset_class", "label_key", "why_key"],
+      "properties": {"asset_class": {"type": "string", "pattern": "^[a-z_]{1,32}$"},
+                     "label_key": {"type": "string", "pattern": "^wr\\.asset\\.[a-z_]{1,32}\\.label$"},
+                     "why_key": {"type": "string", "pattern": "^wr\\.asset\\.[a-z_]{1,32}\\.why$"}}}},
+    "evidence_ids": {"type": "array", "maxItems": 20, "items": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,80}$"}},
+    "signals": {"type": "integer", "minimum": 0},
+    "independent_sources": {"type": "integer", "minimum": 0},
+    "attack": {"type": "array", "maxItems": 20, "items": {"type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"}},
+    "escalation": {"anyOf": [{"type": "null"}, {
+      "type": "object", "additionalProperties": false,
+      "required": ["started_at", "deadline_at", "breakout_budget_s", "seal_expires_at", "remind_at", "page_backups_at",
+                   "stage"],
+      "properties": {"started_at": {"$ref": "#/$defs/time"}, "deadline_at": {"$ref": "#/$defs/time"},
+                     "breakout_budget_s": {"type": "integer", "minimum": 0},
+                     "seal_expires_at": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/time"}]},
+                     "remind_at": {"$ref": "#/$defs/time"}, "page_backups_at": {"$ref": "#/$defs/time"},
+                     "stage": {"enum": ["waiting", "reminded", "backups_paged", "decided", "expired"]}}}]},
+    "approvals": {
+      "type": "object", "additionalProperties": false, "required": ["needed", "have"],
+      "properties": {"needed": {"const": 2},
+                     "have": {"type": "array", "maxItems": 2, "items": {
+                       "type": "object", "additionalProperties": false, "required": ["name", "surface"],
+                       "properties": {"name": {"type": "string", "minLength": 1, "maxLength": 120},
+                                      "surface": {"enum": ["desktop-gui", "phone"]}}}}}
+    },
+    "state": {"enum": ["waiting", "waiting_second", "approved", "running", "done", "refused", "expired", "advice",
+                       "watching"]},
+    "needs_override": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z_]{1,40}$"}]},
+    "template_version": {"const": 1},
+    "card_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "time": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "msg": {
+      "type": "object", "additionalProperties": false, "required": ["key", "params"],
+      "properties": {
+        "key": {"type": "string", "pattern": "^wr\\.[a-z0-9_]+(\\.[a-z0-9_]+){1,4}$"},
+        "params": {"type": "object", "maxProperties": 8,
+                   "propertyNames": {"enum": ["who", "what", "where", "minutes", "count", "signals", "sources", "ttl",
+                                              "key_tail", "steps", "hours", "since", "app", "detector", "asns",
+                                              "baseline_days", "scopes_count", "minutes_silent", "drivers", "tool",
+                                              "hosts", "deletes"]},
+                   "additionalProperties": {"anyOf": [{"type": "integer"}, {"type": "number"},
+                                                      {"type": "string", "pattern": "^[A-Za-z0-9._:@/+=…-]{1,254}$"}]}}
+      }
+    },
+    "target": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "display", "asset_class"],
+      "properties": {"kind": {"enum": ["user", "mailbox", "ip", "host", "access_key", "grant", "service_principal",
+                                       "machine", "vpn_user", "webhook_target"]},
+                     "display": {"type": "string", "pattern": "^[A-Za-z0-9._:@/+=…-]{1,254}$"},
+                     "asset_class": {"type": "string", "pattern": "^[a-z_]{1,32}$"}}
+    }
+  }
+}

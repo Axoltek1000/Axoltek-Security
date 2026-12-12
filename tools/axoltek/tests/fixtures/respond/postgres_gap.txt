@@ -1,0 +1,6 @@
+AXO|version|16.2
+AXO|superuser|postgres|true
+AXO|superuser|billing_app|true
+AXO|member|etl_job|pg_execute_server_program
+AXO|member|billing_app|pg_read_server_files
+AXO|whoami|axo_readonly

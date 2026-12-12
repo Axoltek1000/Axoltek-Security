@@ -1,0 +1,268 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+# {{ "[DEMO DATA] " if model.demo_mode else "" }}{{ t("report.default_target", "Assessment Target") if model.company_name == "Assessment Target" else model.company_name }} — {{ t("hdr.exec_assessment", "Executive Security Posture Assessment") }}
+
+{% if model.demo_mode %}
+> **{{ t("demo.banner") }}**
+> This report contains synthetic and fixture data for demonstration purposes only.
+{% endif %}
+
+- **{{ t("hdr.engagement_id") }}:** `{{ model.engagement_id }}`
+- **{{ t("hdr.authorized_by") }}:** {{ model.authorized_by or t("hdr.operator_signoff") }}
+- **{{ t("hdr.generated") }}:** {{ model.generated_at[:10] }}
+- **{{ t("hdr.evidence_head") }}:** `{{ model.evidence_integrity.chain_head_hash or "Chain verified" }}`
+{% if lang and lang != 'en' and (body_in_lang is defined and body_in_lang) %}
+
+> _{{ t("report.translation_notice", "Machine-translated from English. The English version is the reference version; if they differ, the English version prevails.") }}_
+{% endif %}
+{% if lang and lang != 'en' and not (body_in_lang is defined and body_in_lang) %}
+
+> _{{ t("report.body_english_note", "Finding details (titles, descriptions and fix steps) are shown in English, except for some standard checks that have a prepared translation. Headings, labels and explanations are in your chosen language. The English version is the reference version; if they differ, the English version prevails.") }}_
+{% endif %}
+{% if lang and lang != 'en' and body_in_lang is defined and body_in_lang %}
+
+> _{{ t("legal.rpt_mt_label", "Parts of this report (finding text and the AI narrative) were machine-translated from English. The English version is authoritative.") }}_
+{% endif %}
+
+---
+
+## {{ t("md.exec_summary") }}
+
+| {{ t("fnd.severity") }} | {{ t("md.col_count") }} |
+|:---|:---:|
+| **{{ t("sev.critical") }}** | {{ model.findings_summary.critical }} |
+| **{{ t("sev.high") }}** | {{ model.findings_summary.high }} |
+| **{{ t("sev.medium") }}** | {{ model.findings_summary.medium }} |
+| **{{ t("sev.low") }}** | {{ model.findings_summary.low }} |
+| **{{ t("md.total") }}** | {{ model.findings_summary.total }} |
+
+{% if model.synthetic_excluded and model.synthetic_excluded > 0 and not model.demo_mode %}
+> _{{ model.synthetic_excluded }} {{ t("synthetic.excluded", "synthetic demo record(s) were excluded because this is not a demo engagement.") }}_
+{% endif %}
+{% if model.unreadable_findings %}
+> **{{ model.unreadable_findings|length }} {{ t("findings.unreadable", "finding file(s) could not be read and are NOT included in this report; check the findings folder.") }}**
+{% endif %}
+
+---
+
+{% if ai_sections and ai_sections.sections %}
+{% for sec in ai_sections.sections %}
+## {{ sec.title }}
+
+_{{ t("legal.rpt_ai_label", "Written by AI ({provider} / {model}). Its citations were checked against the findings; have a person review it before relying on it.")|replace("{provider}", ai_sections.provider or "?")|replace("{model}", ai_sections.model or "?") }}_
+
+{% for b in sec.blocks %}
+{% if b.type == "heading" %}
+### {{ b.text }}
+{% elif b.type == "paragraph" %}
+{{ b.text }}
+
+{% elif b.type == "claim" %}
+{{ b.text }}
+
+{% elif b.type == "callout" %}
+> **{{ b.title or t("insight.plain") }}**: {{ b.text }}
+
+{% elif b.type == "list" %}
+{% for item in b.items %}
+- {{ item }}
+{% endfor %}
+
+{% endif %}
+{% endfor %}
+---
+{% endfor %}
+{% endif %}
+
+{% set plainsev = {"Critical": t("sev.critical"), "High": t("sev.high"), "Medium": t("sev.medium"), "Low": t("sev.low"), "Info": t("sev.info")} %}
+## {{ t("report.common_title") }}
+
+{{ t("report.common_intro") }}
+
+{% if not model.findings %}
+{{ t("report.nothing_found") }}
+{% endif %}
+{% for f in model.findings %}
+{% if loop.index <= 10 %}
+### {{ plainsev.get(f.severity_normalized, f.severity_normalized) }}: {{ f.title }}
+
+**{{ t("report.what_means") }}:** {{ f.business_impact if f.business_impact else f.description }}
+
+{% if f.remediation %}**{{ t("report.what_todo") }}:** {{ f.remediation }}
+{% endif %}
+{% endif %}
+{% endfor %}
+{% if model.findings and model.findings|length > 10 %}
+*{{ t("report.and_more") }}*
+{% endif %}
+
+{% set cs = model.credentialed_summary if model.credentialed_summary is defined and model.credentialed_summary else {} %}
+{% if cs.assessed %}
+### {{ t("report.cred_exec_title") }}
+
+{{ t("report.cred_exec_sentence")|replace("{checked}", cs.hosts_checked|string)|replace("{total}", cs.hosts_total|string)|replace("{vulnerable}", cs.hosts_vulnerable|string)|replace("{disproved}", cs.disproved|string) }}
+
+{% endif %}
+---
+
+{% include "_ai_sections.md.j2" %}
+
+## {{ t("report.technical_findings") }}
+
+{% if not model.findings %}
+*{{ t("fnd.zero") }}*
+{% endif %}
+{% for f in model.findings %}
+### [{{ f.severity_normalized.upper() }}] {{ f.id }}: {{ f.title }}
+
+- **{{ t("fnd.severity") }}:** {{ f.severity_normalized }} (CVSS: {{ f.cvss_score if f.cvss_score is not none else "n/a" }})
+{% if f.in_cisa_kev %}
+- **{{ t("md.kev_status") }}:** **{{ t("md.kev_known") }}** ({{ t("md.kev_itw") }})
+{% endif %}
+{% if f.epss_score is defined and f.epss_score is not none and f.epss_score > 0 %}
+- **{{ t("md.epss_like") }}:** {{ "%.2f"|format(f.epss_score * 100) }}% ({{ "%.1f"|format(f.epss_percentile * 100) }}th {{ t("md.percentile") }}) &bull; **{{ t("md.ssvc") }}:** `{{ f.ssvc_decision }}`
+{% endif %}
+{% if f.confidence_badge in ("confirmed_cred", "likely_cred", "potential") %}
+- **{{ t("report.badge_" ~ f.confidence_badge) }}**
+{% endif %}
+{% if f.merged_from %}
+- *{{ t("report.merged_from")|replace("{ids}", f.merged_from|mdcell) }}*
+{% endif %}
+- **{{ t("fnd.workstream") }}:** {{ code_label(t, "fnd.ws_", f.workstream)|mdcell }}
+- **{{ t("fnd.assets") }}:** {{ f.assets }}
+- **{{ t("fnd.status") }}:** {{ code_label(t, "fnd.st_", f.status)|mdcell }}
+
+**{{ t("fnd.description") }}:**
+{{ f.description }}
+
+{% if f.credentialed_note %}
+*{{ (t(f.credentialed_note_key, f.credentialed_note) if f.credentialed_note_key else f.credentialed_note)|mdcell }}*
+
+{% endif %}
+{% if f.remediation %}
+**{{ t("fnd.remediation") }}:**
+{{ f.remediation }}
+{% endif %}
+
+---
+{% endfor %}
+
+{% if model.host_patch_status %}
+## {{ t("report.hp_title") }}
+
+{{ t("report.hp_intro") }}
+
+| {{ t("report.hp_col_host") }} | {{ t("report.hp_col_os") }} | {{ t("report.hp_col_build") }} | {{ t("report.hp_col_last_patch") }} | {{ t("report.hp_col_pending") }} | {{ t("report.hp_col_reboot") }} | {{ t("report.hp_col_eol") }} | {{ t("report.hp_col_confirmed") }} | {{ t("report.hp_col_kev") }} | {{ t("report.hp_col_ruled_out") }} | {{ t("report.hp_col_method") }} | {{ t("report.hp_col_result") }} |
+|:---|:---|:---|:---|:---:|:---:|:---|:---:|:---:|:---:|:---|:---|
+{% for h in model.host_patch_status %}
+| `{{ h.ip|mdcell }}`{% if h.hostname %} {{ h.hostname|mdcell }}{% endif %} | {{ (h.os or "-")|mdcell }} | {{ (h.build_or_kernel or "-")|mdcell }} | {{ (h.last_patch_date or "-")|mdcell }} | {{ h.pending_updates if h.pending_updates is not none else "-" }} | {% if h.reboot_required is sameas true %}{{ t("report.hp_yes") }}{% elif h.reboot_required is sameas false %}{{ t("report.hp_no") }}{% else %}{{ t("report.hp_not_checked") }}{% endif %} | {% if h.eol_state in ("eol", "eol_soon") %}{{ t("report.hp_eol_" ~ h.eol_state) }}{% else %}-{% endif %} | {{ h.confirmed.critical }}/{{ h.confirmed.high }}/{{ h.confirmed.medium }}/{{ h.confirmed.low }} | {{ h.kev_count }} | {{ h.ruled_out_count }} | {{ (h.collector or "-")|mdcell }} | {% if h.reach_status in ("ok", "auth_failed", "hostkey_mismatch", "timeout", "unreachable", "error", "not_attempted") %}{{ t("report.hp_reach_" ~ h.reach_status) }}{% else %}{{ t("report.hp_reach_not_attempted") }}{% endif %} |
+{% endfor %}
+
+**{{ t("report.hp_legend_title") }}**
+
+{% for rs in ("ok", "auth_failed", "hostkey_mismatch", "timeout", "unreachable", "error", "not_attempted") %}
+- {{ t("report.hp_legend_" ~ rs) }}
+{% endfor %}
+
+---
+{% endif %}
+
+{% if model.tier2_validations %}
+## {{ t("tier2.title", "Tier-2 Validation & Tier-3 Purple-Team Canary Telemetry") }} ({{ model.tier2_validations|length }} {{ t("tier2.tasks", "task(s) recorded") }})
+
+{% for r in model.tier2_validations %}
+- **{{ r.title }}** — {{ t("tier2.col_domain", "Domain") }}: {{ r.domain }} · {{ t("tier2.col_outcome", "Outcome") }}: {{ r.outcome }}{% if r.summary %} · {{ r.summary }}{% endif %}
+{% endfor %}
+
+---
+{% endif %}
+
+{% if model.call_home_summary and model.call_home_summary.total_flows > 0 %}
+## {{ t("ch.title_md") }}
+
+{{ t("ch.intro_md") }}
+
+- **{{ t("ch.flows") }}:** {{ model.call_home_summary.total_flows }}
+- **{{ t("ch.endpoints") }}:** {{ model.call_home_summary.distinct_external_endpoints }}
+- **{{ t("ch.asns") }}:** {{ model.call_home_summary.distinct_asns }}
+- **{{ t("ch.beacons") }}:** {{ model.call_home_summary.beacons_detected }}
+- **{{ t("ch.intel_hits") }}:** {{ model.call_home_summary.verdict_counts.malicious }}
+- **{{ t("fnd.status") }}:** {{ t("ch.status_crit") if model.call_home_summary.has_critical_indicators else t("ch.status_ok") }}
+
+### {{ t("ch.inventory_md") }}
+
+| {{ t("ch.col_process") }} | {{ t("ch.col_dest") }} | {{ t("ch.col_asn") }} | {{ t("ch.col_country") }} | {{ t("ch.col_verdict") }} | {{ t("ch.col_details") }} |
+|:---|:---|:---|:---|:---|:---|
+{% for fl in model.call_home_flows %}
+| `{{ fl.process_name }}` ({{ fl.pid }}) | `{{ fl.dst_ip }}:{{ fl.dst_port }}` | AS{{ fl.asn }} {{ fl.org }} | {{ fl.country_name }} | **{{ fl.verdict }}** | {{ fl.rationale }} |
+{% endfor %}
+
+> *{{ t("ch.geo_attrib") }}*
+
+---
+{% endif %}
+
+## {{ t("mat.title") }}
+
+| {{ t("mat.col_domain") }} | {{ t("mat.col_status") }} | {{ t("mat.col_score") }} | {{ t("mat.col_e8_level") }} | {{ t("mat.col_findings") }} |
+|:---|:---|:---:|:---:|:---:|
+{% for domain_name, data in model.maturity_scorecard.items() %}
+| {{ domain_name }} | {{ t("mat.assessed") if data.status == "assessed" else t("mat.not_assessed") }} | {{ data.score if data.score is not none else "—" }} | {{ (t("mat.level") + " " + (data.essential_eight_level|string)) if data.essential_eight_level is not none else "—" }} | {{ data.findings_count }} |
+{% endfor %}
+
+---
+{# Framework gap views for the selected frameworks (C5-report-frameworks) #}
+{% for gv in (gap_views if gap_views is defined and gap_views else []) %}
+{% include "_framework_gap.md.j2" %}
+---
+{% endfor %}
+
+## {{ t("ag.title_md") }}
+
+{% if model.attack_graph_summary %}
+- **{{ t("ag.total_nodes") }}:** {{ model.attack_graph_summary.total_nodes }}
+- **{{ t("ag.det_edges") }}:** {{ model.attack_graph_summary.deterministic_edges }}
+- **{{ t("ag.hyp_edges") }}:** {{ model.attack_graph_summary.hypothesis_edges }}
+- **{{ t("ag.artifact") }}:** {{ t("ag.artifact_note") }}
+{% endif %}
+
+---
+
+## {{ t("det.title_md") }}
+
+{% if model.detections %}
+Total Sigma rules and SIEM queries generated: **{{ model.detections|length }} rules (KQL + SPL)**.
+
+| {{ t("det.col_finding") }} | {{ t("det.col_rule") }} | Sigma Rule Path | Sentinel KQL | Splunk SPL |
+|:---|:---|:---|:---|:---|
+{% for d in model.detections %}
+| `{{ d.finding_id }}` | {{ d.title }} | `assets/detections/sigma/{{ d.finding_id|lower }}.yml` | `assets/detections/sentinel/{{ d.finding_id|lower }}.kql` | `assets/detections/splunk/{{ d.finding_id|lower }}.spl` |
+{% endfor %}
+
+> **{{ t("det.safety_note") }}**
+{% endif %}
+
+---
+
+{% if model.disproved_findings %}
+## {{ t("report.ruled_out_title") }}
+
+{{ t("report.ruled_out_intro") }}
+
+| {{ t("report.ruled_out_col_host") }} | {{ t("report.ruled_out_col_cve") }} | {{ t("report.ruled_out_col_banner") }} | {{ t("report.ruled_out_col_installed") }} | {{ t("report.ruled_out_col_fixed") }} | {{ t("report.ruled_out_col_source") }} |
+|:---|:---|:---|:---|:---|:---|
+{% for d in model.disproved_findings %}
+| `{{ d.host|mdcell }}` | `{{ d.cve|mdcell }}` | {{ d.title|mdcell }}{% if d.id %} ({{ d.id|mdcell }}){% endif %} | `{{ d.installed|mdcell }}` | `{{ d.fixed|mdcell }}` | {{ d.source|mdcell }}{% if d.advisory %} · {{ d.advisory|mdcell }}{% endif %}{% if d.content_as_of %} ({{ d.content_as_of[:10]|mdcell }}){% endif %} |
+{% endfor %}
+
+---
+{% endif %}
+
+{% include "_adaptive.md.j2" %}
+## {{ t("ev.title") }}
+
+{{ t("ev.intro") }}
+
+- **{{ t("ev.total") }}:** {{ model.evidence_integrity.total_evidence_entries }}
+- **{{ t("ev.chain_head") }}:** `{{ model.evidence_integrity.chain_head_hash or "Manifest initialized" }}`
+{% include "_legal_footer.md.j2" %}

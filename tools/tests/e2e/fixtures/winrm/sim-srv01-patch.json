@@ -1,0 +1,10 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date.",
+ "osCaption": "Microsoft Windows Server 2022 Standard",
+ "osVersion": "10.0.20348",
+ "osBuild": "20348",
+ "hotfixCount": 47,
+ "lastHotfix": "KB5990102",
+ "lastInstalledOn": "2026-11-18",
+ "pendingUpdates": 0
+}

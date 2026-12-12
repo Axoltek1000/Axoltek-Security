@@ -1,0 +1,24 @@
+{
+  "schema": "axoltek.aiconfig-watchlist/1",
+  "version": "2026-11-18",
+  "$comment": "Names of offensive AI-agent frameworks and offensive container images. Used ONLY to flag their presence in dependency manifests, lockfiles and compose files of in-scope repos (S-4 / AI-1). Matching is by exact package or image name, never by executing anything. verification: V = verified in a primary source, S = secondary source only, U = unverified (shipped labelled, not hidden). Presence is a review prompt, not proof of malice: red teams may use some of these legitimately.",
+  "packages": [
+    {"name": "villager", "aliases": ["villager-ai"], "ecosystems": ["pypi"], "verification": "S", "source": "Axoltek AI-adversary defence watchlist (unverified name)", "note": "AI-orchestrated offensive framework distributed via PyPI."},
+    {"name": "hexstrike-ai", "aliases": ["hexstrike", "hexstrike_ai"], "ecosystems": ["pypi", "npm", "git"], "verification": "V", "source": "public threat reporting (GTIG Nov 2026)", "note": "MCP-integrated harness wrapping 150+ offensive tools."},
+    {"name": "pentagi", "aliases": ["vxcontrol-pentagi"], "ecosystems": ["pypi", "npm", "go", "git"], "verification": "V", "source": "public threat reporting (GTIG Nov 2026)", "note": "Autonomous pentest agent; observed in real intrusions."},
+    {"name": "cyberstrikeai", "aliases": ["cyberstrike-ai", "cyberstrike"], "ecosystems": ["go", "git", "pypi", "npm"], "verification": "S", "source": "public threat reporting (sources disagree)", "note": "Go C2/orchestration layer for LLM-driven offensive tooling."},
+    {"name": "artex", "aliases": ["artex-pro", "scopeweaver"], "ecosystems": ["go", "git", "npm"], "verification": "S", "source": "public threat reporting (GTIG Oct 2026, Check Point Nov 2026)", "note": "Autonomous multi-agent offensive C2 platform. The bare name may collide with unrelated packages; review before acting."},
+    {"name": "cairn-agent", "aliases": ["cairn-ooda"], "ecosystems": ["git", "pypi"], "verification": "U", "source": "public threat reporting (package name not published)", "note": "OODA-loop offensive framework; distribution name unverified."},
+    {"name": "kali-driver", "aliases": [], "ecosystems": ["pypi"], "verification": "U", "source": "Axoltek AI-adversary defence watchlist (unverified name)", "note": "Named in the roadmap watchlist; unverified."},
+    {"name": "exploit-agent", "aliases": ["exploit_agent"], "ecosystems": ["pypi", "git"], "verification": "U", "source": "Axoltek AI-adversary defence watchlist (unverified name)", "note": "Patch-diff n-day agent; distribution name unverified."}
+  ],
+  "images": [
+    {"pattern": "kalilinux/", "verification": "V", "note": "Kali Linux offensive distribution image."},
+    {"pattern": "vxcontrol/pentagi", "verification": "V", "note": "PentAGI agent image."},
+    {"pattern": "vxcontrol/kali", "verification": "S", "note": "PentAGI Kali sandbox image."},
+    {"pattern": "hexstrike", "verification": "S", "note": "HexStrike AI image."},
+    {"pattern": "villager", "verification": "U", "note": "Villager framework image."},
+    {"pattern": "cyberstrike", "verification": "U", "note": "CyberStrikeAI image."},
+    {"pattern": "parrotsec/", "verification": "V", "note": "Parrot Security offensive distribution image."}
+  ]
+}

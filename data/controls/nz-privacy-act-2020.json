@@ -1,0 +1,417 @@
+{
+  "schema": "axoltek.control-catalog/2",
+  "framework": "NZ-Privacy-Act-2020",
+  "title": "New Zealand Privacy Act 2020 - information privacy principles and breach duties",
+  "version": "2020",
+  "version_note": "Editorial (not shown to users): Privacy Amendment Act 2025 changes to verify; see verify_items.",
+  "edition_date": null,
+  "source": "https://www.legislation.govt.nz/act/public/2020/0031/latest/",
+  "jurisdiction": "NZ",
+  "alignment_note": "Alignment indicator only, not certification or attestation, and not legal advice. Titles are short own-words paraphrases, not the legislation's or standard's text; IDs are referenced for interoperability only.",
+  "attribution": "Privacy Act 2020 (New Zealand), Crown copyright, reusable New Zealand legislation (legislation.govt.nz). Principle and section numbers referenced; titles are Axoltek's own paraphrases. No endorsement by the New Zealand Government or the Privacy Commissioner is implied. Not a legal interpretation.",
+  "licence_note": "Principle numbers and own-words titles only; statutory text is not reproduced.",
+  "title_policy": "own-words-paraphrase",
+  "completeness": {
+    "scope": "IPP 1-13, IPP 3A and the Part 6 notifiable privacy breach duties (assess, notify Commissioner, notify affected people)",
+    "expected_count": 17
+  },
+  "allow_hub_inheritance": true,
+  "verify_items": [
+    "IPP 3A (indirect collection notice) was added by the Privacy Amendment Act 2025; commencement reported as 1 May 2026 - confirm commencement and final wording.",
+    "Part 6 ids are deliberately section-free; the section numbers in article_ref (ss 113-115) need confirmation against the current reprint.",
+    "The NZPA-IPP-5 and NZPA-IPP-10 entries in nzism.json (NZISM-NZPA) are deprecated for one release in favour of this catalogue.",
+    "Only IPP 5, IPP 9 and IPP 12 have any technical evidence; every other principle needs organisational evidence."
+  ],
+  "last_reviewed": "2026-11-28",
+  "reviewed_by": "maintainer",
+  "controls": [
+    {
+      "id": "NZPA-IPP-1",
+      "title": "Collect personal information only for a lawful purpose and only when needed",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-1",
+        "IPP1"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 1",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-2",
+      "title": "Collect personal information directly from the person where practicable",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-2",
+        "IPP2"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 2",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-3",
+      "title": "Tell people about a collection, why it happens and what their rights are",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-3",
+        "IPP3"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 3",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-3A",
+      "title": "Tell people when their information was collected from someone else",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Added by the Privacy Amendment Act 2025; reported in force 1 May 2026 (verify commencement and wording)",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-3A",
+        "IPP3A"
+      ],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "s 22, IPP 3A",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-4",
+      "title": "Collect personal information lawfully, fairly and without undue intrusion",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-4",
+        "IPP4"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 4",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-5",
+      "title": "Protect held personal information with reasonable security safeguards",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Technical safeguards only (patching, encryption, access control, exposure); policy and people safeguards need organisational evidence",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.AA-05",
+        "PR.PS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [
+        "IPP-5",
+        "IPP5"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 5",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-6",
+      "title": "Give people access to personal information held about them on request",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-6",
+        "IPP6"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 6",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-7",
+      "title": "Let people ask for their personal information to be corrected",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-7",
+        "IPP7"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 7",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-8",
+      "title": "Check personal information is accurate and current before using it",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-8",
+        "IPP8"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 8",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-9",
+      "title": "Keep personal information no longer than it is needed",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "partial",
+      "assess_note": "Stale or forgotten data stores found in scope are indicative only; the retention schedule needs organisational evidence",
+      "hub_refs": [
+        "ID.AM-07",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [
+        "IPP-9",
+        "IPP9"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 9",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-10",
+      "title": "Use personal information only for its collection purpose, with limited exceptions",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-10",
+        "IPP10"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 10",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-11",
+      "title": "Disclose personal information to others only within limited grounds",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-11",
+        "IPP11"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 11",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-12",
+      "title": "Send personal information overseas only where comparable protection applies",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "partial",
+      "assess_note": "Observed AI or cloud egress and data-hosting regions are indicative only; the legal basis for each transfer needs organisational evidence",
+      "hub_refs": [
+        "ID.AM-03",
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [
+        "IPP-12",
+        "IPP12"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 12",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-13",
+      "title": "Assign and use unique identifiers only within the permitted limits",
+      "group": "IPP",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "IPP-13",
+        "IPP13"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "s 22, IPP 13",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-P6-ASSESS",
+      "title": "Assess promptly whether a privacy breach is likely to cause serious harm",
+      "group": "Part 6",
+      "kind": "requirement",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Breach-response duty; the organisation needs to evidence its process and any notifications",
+      "hub_refs": [
+        "RS.AN-03",
+        "RS.MA-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "s 113 (verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-P6-NOTIFY-COMMISSIONER",
+      "title": "Notify the Privacy Commissioner of a notifiable privacy breach as soon as practicable",
+      "group": "Part 6",
+      "kind": "requirement",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Breach-response duty; the organisation needs to evidence its process and any notifications",
+      "hub_refs": [
+        "RS.CO-02",
+        "RS.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "s 114 (verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-P6-NOTIFY-INDIVIDUALS",
+      "title": "Notify affected people, or give public notice, of a notifiable privacy breach",
+      "group": "Part 6",
+      "kind": "requirement",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Breach-response duty; the organisation needs to evidence its process and any notifications",
+      "hub_refs": [
+        "RS.CO-02",
+        "RS.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "s 115 (verify)",
+      "legacy_refs": []
+    }
+  ]
+}

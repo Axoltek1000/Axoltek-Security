@@ -1,0 +1,39 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for mx-lfpdppp-2025.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "MX-PRINCIPLES": {
+    "title": "Seguir os princípios de proteção de dados ao tratar dados pessoais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "Entregar às pessoas um aviso de privacidade antes ou no momento em que os seus dados são tratados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "Manter medidas de segurança administrativas, técnicas e físicas para os dados pessoais",
+    "assess_note": "Apenas medidas técnicas; as medidas administrativas e físicas precisam de evidências organizativas"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "Informar rapidamente as pessoas afetadas de uma violação que as afete de forma significativa",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "Manter a confidencialidade dos dados pessoais, mesmo depois de terminada a relação",
+    "assess_note": "Apenas evidências de controle de acesso e de exposição; os deveres de confidencialidade do pessoal precisam de evidências organizativas"
+  },
+  "MX-PROCESSOR": {
+    "title": "Vincular os operadores às instruções e aos deveres de segurança do responsável pelo tratamento",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "MX-TRANSFERS": {
+    "title": "Transferir dados pessoais para terceiros apenas dentro das condições permitidas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "MX-ARCO": {
+    "title": "Tratar os pedidos de acesso, retificação, cancelamento e oposição",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "Bloquear e depois eliminar os dados pessoais quando deixarem de ser necessários",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  }
+}

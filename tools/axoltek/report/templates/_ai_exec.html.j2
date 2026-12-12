@@ -1,0 +1,147 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{# AI-Adversary Defence executive sections (roadmap Rep-2, Rep-1, Rep-4). Included by
+   posture_report.html.j2. Every value is autoescaped; no inline script is added here. #}
+{% set verdict_pill = {"likely": "pill-gap", "possible": "pill-partial", "unlikely": "pill-met", "not_assessed": "pill-na", "not_scored": "pill-na"} %}
+{% set adv = model.advisories or {} %}
+{% set air = model.ai_readiness or {} %}
+{% set lc = model.lifecycle or {} %}
+{% set lm = lc.metrics or {} %}
+
+{# ---------------- Rep-2: advisories ---------------- #}
+<div class="section-card" id="advisories">
+  <div class="eyebrow">{{ t("adv.eyebrow", "Threat Intelligence") }}</div>
+  <h2 class="section-title">{{ t("adv.title", "This week's advisories: does it affect you?") }}</h2>
+  {% if not adv.assessed %}
+  <p class="muted-note">{{ t("adv.not_assessed", "Not assessed: no advisory matches were produced for this engagement (intel/advisory-matches.json). Update the threat-intelligence feeds and re-run matching to fill this section.") }}</p>
+  {% else %}
+    {% if adv.freshness == "not_current" %}
+    <div class="banner-warn" id="intel-not-current"><strong>{{ t("adv.not_current_title", "Threat intelligence is NOT current.") }}</strong> {{ t("adv.not_current_body", "The advisory data is more than 7 days old, so this section cannot show what affects you this week. Update the intel feeds before relying on it.") }}{% if adv.age_hours is not none %} ({{ t("adv.age", "age") }}: {{ adv.age_hours }} h){% endif %}</div>
+    {% elif adv.freshness == "stale" %}
+    <div class="banner-warn" id="intel-stale"><strong>{{ t("adv.stale_title", "Threat intelligence may be stale.") }}</strong> {{ t("adv.stale_body", "The advisory data is more than 24 hours old or was marked stale by the feed manager. Refresh the feeds for the latest view.") }}{% if adv.age_hours is not none %} ({{ t("adv.age", "age") }}: {{ adv.age_hours }} h){% endif %}</div>
+    {% endif %}
+    {% if adv.rows %}
+    <table class="tbl-compact">
+      <thead><tr><th>{{ t("adv.col_advisory", "Advisory") }}</th><th>{{ t("adv.col_cve", "CVE") }}</th><th>{{ t("adv.col_assets", "Matched assets") }}</th><th>{{ t("adv.col_status", "Status") }}</th><th>{{ t("adv.col_action", "Action") }}</th><th>{{ t("adv.col_due", "Due") }}</th></tr></thead>
+      <tbody>
+      {% for r in adv.rows %}
+        <tr>
+          <td>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.advisory_id or r.title }}</a>{% else %}{{ r.advisory_id or r.title }}{% endif %}
+            <br><span class="muted-sm">{{ r.source }} &middot; {{ r.title }}</span>
+            {% if r.kev %}<span class="tag-kev">KEV</span>{% endif %}
+            {% if r.verification == "U" %}<span class="tag-unverified">{{ t("adv.unverified", "unverified") }}</span>{% endif %}{% if r.confirm_version %}<br><span class="muted-sm">{{ t("adv.confirm_version", "Product match only: confirm the installed version") }}</span>{% endif %}</td>
+          <td class="code-mono">{{ r.cves|join(", ") if r.cves else "—" }}</td>
+          <td>{{ r.matched_assets|join(", ") }}</td>
+          <td>{{ t("adv.status_" + r.status, r.status) }}</td>
+          <td>{{ t("adv.action_" + r.action, r.action) }}</td>
+          <td>{{ r.due_by or "—" }}{% if r.overdue %} <span class="pill-gap">{{ t("adv.overdue", "overdue") }}</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted-note">{{ t("adv.none_match", "No advisory in the matching window matched your asset inventory.") }}</p>
+    {% endif %}
+    {% if adv.unmatched_count %}<p class="muted-sm">{{ adv.unmatched_count }} {{ t("adv.unmatched", "other advisories were checked and did not match your inventory.") }}</p>{% endif %}
+    {% if adv.has_unverified %}<p class="muted-sm">{{ t("adv.unverified_note", "Items labelled unverified come from secondary reporting that has not been confirmed against a primary source.") }}</p>{% endif %}
+    {% if adv.kev_rows %}
+    <h3 class="sub-h">{{ t("kev.title", "Known-exploited (KEV) emergency patch clock") }}</h3>
+    <table class="tbl-compact">
+      <thead><tr><th>{{ t("adv.col_cve", "CVE") }}</th><th>{{ t("kev.col_asset", "Asset") }}</th><th>{{ t("kev.col_product", "Product") }}</th><th>{{ t("kev.col_state", "State") }}</th><th>{{ t("kev.col_sla", "SLA (h)") }}</th><th>{{ t("adv.col_due", "Due") }}</th></tr></thead>
+      <tbody>
+      {% for k in adv.kev_rows %}
+        <tr><td class="code-mono">{{ k.cve }}</td><td>{{ k.asset }}</td><td>{{ k.product }}</td><td>{{ t("kev.state_" + k.state, k.state) }}{% if not k.still_detected %}<br><span class="muted-sm">{{ t("kev.not_detected", "no longer detected; not verified fixed") }}</span>{% endif %}</td>
+          <td>{{ k.sla_hours if k.sla_hours is not none else "—" }}</td>
+          <td>{{ k.due_date or "—" }}{% if k.overdue %} <span class="pill-gap">{{ t("adv.overdue", "overdue") }}</span>{% elif k.hours_left is not none %} <span class="muted-sm">({{ k.hours_left }} h {{ t("kev.left", "left") }})</span>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  {% endif %}
+</div>
+
+{# ---------------- Rep-1: AI-Adversary Readiness ---------------- #}
+<div class="section-card" id="ai-readiness">
+  <div class="eyebrow">{{ t("air.eyebrow", "AI-Adversary Readiness") }}</div>
+  <h2 class="section-title">{{ t("air.title", "Would an automated AI attacker succeed here?") }}</h2>
+  <p class="muted-note">{{ t("air.intro", "AI agent frameworks seen in real intrusions run known techniques at machine speed: 15 minutes to 4 hours from a foothold to deep access. Google's own assessment is that detecting the attack in time does little to stop it, so this scorecard is written in prevention terms: for each of Mandiant's five defence layers, do we see gaps an agent could use?") }}</p>
+  {% if air.layers %}
+  <table class="tbl-compact">
+    <thead><tr><th>{{ t("air.col_layer", "Defence layer") }}</th><th>{{ t("air.col_verdict", "Would an agent get through?") }}</th><th>{{ t("air.col_gaps", "Counter rows with gaps") }}</th><th>{{ t("air.col_open", "Open findings") }}</th></tr></thead>
+    <tbody>
+    {% for l in air.layers %}
+      <tr>
+        <td><strong>{{ l.layer }}. {{ t("air.layer_" ~ l.key ~ "_title", l.title) }}</strong><br><span class="muted-sm">{{ t("air.layer_" ~ l.key ~ "_prev", l.prevention) }}</span></td>
+        <td><span class="{{ verdict_pill.get(l.verdict, 'pill-na') }}">{{ t("air.verdict_" + l.verdict, l.verdict) }}</span>
+          {% if l.reason %}<br><span class="muted-sm">{{ t("air.reason_" + l.reason, l.reason) }}</span>{% endif %}</td>
+        <td class="code-mono">{{ l.gap_rows|join(", ") if l.gap_rows else "—" }}</td>
+        <td>{{ l.open_findings }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if air_radar_svg %}<div class="diagram-wrap" style="margin-top:14px;display:flex;justify-content:center;">{{ air_radar_svg | safe }}</div>
+  <p class="muted-sm">{{ t("air.radar_note", "Indicative only: 1 = an agent would likely succeed, 2.5 = lower-severity gaps, 4.5 = no gap observed. Layers that were not assessed or not scored sit at 0.") }}</p>{% endif %}
+  <p class="muted-sm">{{ air.mapped_findings }} {{ t("air.mapped", "finding(s) map to the 21-row AI-adversary counter matrix") }}; {{ air.unmapped_findings }} {{ t("air.unmapped", "do not map to an agentic counter.") }}</p>
+  {% endif %}
+
+  {% set tp = air.tempo or {} %}
+  <h3 class="sub-h">{{ t("air.tempo_title", "Time to contain vs agent tempo") }}</h3>
+  {% if tp.provenance == "measured" or tp.provenance == "estimate" %}
+  <p>
+    {% if tp.provenance == "measured" %}<span class="tag-measured">{{ t("air.measured", "Measured") }}</span>{% else %}<span class="tag-unverified">{{ t("air.estimate", "Operator estimate - not measured") }}</span>{% if tp.estimated_by %} <span class="muted-sm">({{ tp.estimated_by }})</span>{% endif %}{% endif %}
+    {{ t("air.mttd", "Time to detect") }}: <strong>{{ tp.mttd_minutes if tp.mttd_minutes is not none else "—" }}</strong> min &middot;
+    {{ t("air.mttc", "Time to contain") }}: <strong>{{ tp.mttc_minutes if tp.mttc_minutes is not none else "—" }}</strong> min &middot;
+    {{ t("air.total", "Total") }}: <strong>{{ tp.total_minutes }}</strong> min {{ t("air.vs_window", "against an attacker window of 15-240 min") }}.
+  </p>
+  <p><span class="{{ {'inside': 'pill-met', 'partial': 'pill-partial', 'outside': 'pill-gap'}.get(tp.verdict, 'pill-na') }}">{{ t("air.tempo_" + tp.verdict, tp.verdict) }}</span>
+  {% if tp.partial %}<span class="muted-sm"> {{ t("air.tempo_partial_data", "(only one of detect / contain was available)") }}</span>{% endif %}</p>
+  {% else %}
+  <p class="muted-note">{{ t("air.tempo_not_assessed", "Not assessed: no measured time to detect / contain (findings/tempo.json) and no operator estimate (assets/tempo-estimate.json). Run a benign detection exercise to measure it.") }}</p>
+  {% endif %}
+  {% if tp.attacker_tempo %}{% set at = tp.attacker_tempo %}
+  <p class="muted-sm"><span class="tag-measured">{{ t("air.measured", "Measured") }}</span> {{ t("air.attacker_tempo", "Attacker tempo measured in imported logs (findings/tempo.json)") }}: {{ at.identities }} {{ t("air.tempo_identities", "identities") }}, {{ at.agent_like_identities }} {{ t("air.tempo_agent_like", "agent-like") }}; {{ t("air.tempo_fastest", "fastest anomaly to privilege change") }}: <strong>{{ at.fastest_anomaly_to_privilege_minutes if at.fastest_anomaly_to_privilege_minutes is not none else "—" }}</strong> min.{% if tp.provenance != "measured" %} {{ t("air.org_tempo_not_measured", "The organisation's own time to detect / contain is not measured by these logs.") }}{% endif %}</p>
+  {% endif %}
+  {% if tp.remediation %}
+  <p class="muted-sm">{{ t("air.remediation_velocity", "Measured mean time to remediate a finding") }}: <strong>{{ tp.remediation.mttr_hours }} h</strong> {{ t("air.vs_exploit", "vs about 24 h for AI-assisted exploit development after disclosure") }} ({{ tp.remediation.ratio }}x).</p>
+  {% endif %}
+
+  <details class="gtig-context">
+    <summary>{{ t("air.gtig_title", "Context: GTIG's 7-stage model of AI use by attackers") }}</summary>
+    <ol>
+    {% for s in (air.gtig or {}).stages or [] %}
+      <li{% if loop.index == (air.gtig or {}).current_stage %} class="gtig-now"{% endif %}>{{ s }}{% if loop.index == (air.gtig or {}).current_stage %} &larr; {{ t("air.gtig_now", "where activity is now (Nov 2026)") }}{% endif %}</li>
+    {% endfor %}
+    </ol>
+    <p class="muted-sm">{{ t("air.gtig_sources", "Sources") }}:
+    {% for src in (air.gtig or {}).sources or [] %}<a href="{{ src.url }}" target="_blank" rel="noopener noreferrer">{{ src.title }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</p>
+  </details>
+</div>
+
+{# ---------------- Rep-4: trends ---------------- #}
+<div class="section-card" id="remediation-trends">
+  <div class="eyebrow">{{ t("trend.eyebrow", "Remediation Trends") }}</div>
+  <h2 class="section-title">{{ t("trend.title", "SLA, time to remediate and KEV exposure") }}</h2>
+  {% if lm and lm.total %}
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">{{ (lm.sla_compliance_pct|string + "%") if lm.sla_compliance_pct is not none else "—" }}</div><div class="stat-label">{{ t("trend.sla_card", "Within SLA") }}</div></div>
+    <div class="stat-card"><div class="stat-num">{{ lm.mttr_days if lm.mttr_days is not none else "—" }}</div><div class="stat-label">{{ t("trend.mttr_card", "Mean days to verified fix") }}</div></div>
+    <div class="stat-card"><div class="stat-num">{{ lm.open }}</div><div class="stat-label">{{ t("trend.open_card", "Open") }} ({{ lm.overdue_count }} {{ t("trend.overdue", "overdue") }})</div></div>
+    <div class="stat-card"><div class="stat-num">{{ lm.kev_exposure_window_hours_max if lm.kev_exposure_window_hours_max is not none else "—" }}</div><div class="stat-label">{{ t("trend.kev_card", "Longest open KEV exposure (h)") }}</div></div>
+  </div>
+  {% if lm.mttr_days is none %}<p class="muted-sm">{{ t("trend.no_mttr", "No finding has been verified fixed by a retest yet, so time to remediate is not measured.") }}</p>{% endif %}
+  <p class="muted-sm">{{ t("trend.age_buckets", "Open findings by age (days)") }}: {% for k, v in (lm.open_age_buckets or {}).items() %}{{ k }}: <strong>{{ v }}</strong>{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+  {% if trend_sla_svg or trend_open_svg or trend_mttr_svg or trend_kev_svg %}
+  <div class="trend-grid">
+    {% if trend_sla_svg %}<div class="diagram-wrap">{{ trend_sla_svg | safe }}</div>{% endif %}
+    {% if trend_open_svg %}<div class="diagram-wrap">{{ trend_open_svg | safe }}</div>{% endif %}
+    {% if trend_mttr_svg %}<div class="diagram-wrap">{{ trend_mttr_svg | safe }}</div>{% endif %}
+    {% if trend_kev_svg %}<div class="diagram-wrap">{{ trend_kev_svg | safe }}</div>{% endif %}
+  </div>
+  {% else %}
+  <p class="muted-sm">{{ t("trend.need_runs", "Trend charts appear once two or more assessment runs have been recorded.") }}</p>
+  {% endif %}
+  {% else %}
+  <p class="muted-note">{{ t("trend.not_assessed", "Not assessed: no finding lifecycle has been recorded yet (lifecycle/triage.json).") }}</p>
+  {% endif %}
+</div>

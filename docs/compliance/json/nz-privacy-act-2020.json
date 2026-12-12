@@ -1,0 +1,243 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "NZ-Privacy-Act-2020",
+  "display": "NZ Privacy Act 2020 (IPPs and Part 6)",
+  "catalogue_file": "data/controls/nz-privacy-act-2020.json",
+  "catalogue_version": "2020",
+  "version_note": "Privacy Act 2020 as amended, including the Privacy Amendment Act 2025 (IPP 3A). Part 6 (sections 112-122): an agency must notify the Privacy Commissioner, and affected people, of a notifiable privacy breach as soon as practicable after becoming aware of it.",
+  "status_note": "Only the agency can decide whether a breach is notifiable (likely to cause serious harm) and when it notifies. The war room and the audit evidence pack help that decision: the incident timeline shows when the agency became aware, what was contained and when, and a worksheet lists the serious-harm factors the Act names. It is not legal advice.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "Privacy Act 2020 (New Zealand), Crown copyright, reusable New Zealand legislation (legislation.govt.nz). Principle and section numbers referenced; titles are Axoltek's own paraphrases. No endorsement by the New Zealand Government or the Privacy Commissioner is implied. Not a legal interpretation.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 17,
+    "operate": 1,
+    "assess": 0,
+    "evidence": 4,
+    "out_of_scope": 12
+  },
+  "controls": [
+    {
+      "id": "NZPA-IPP-1",
+      "title": "Collect personal information only for a lawful purpose and only when needed",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-IPP-2",
+      "title": "Collect personal information directly from the person where practicable",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-IPP-3",
+      "title": "Tell people about a collection, why it happens and what their rights are",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-IPP-3A",
+      "title": "Tell people when their information was collected from someone else",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-IPP-4",
+      "title": "Collect personal information lawfully, fairly and without undue intrusion",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-IPP-5",
+      "title": "Protect held personal information with reasonable security safeguards",
+      "coverage": [
+        "assess",
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-IDENTITY",
+        "F-VULN",
+        "F-CRYPTO",
+        "F-DATA",
+        "F-SECRETS",
+        "F-BACKUP",
+        "F-LIVE-DETECT",
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": "Checks many of the technical safeguards and supports incident containment. Whether safeguards are reasonable is the agency's judgement.",
+      "tool_controls": [
+        "T-NO-TELEMETRY",
+        "T-MASK"
+      ]
+    },
+    {
+      "id": "NZPA-IPP-6",
+      "title": "Give people access to personal information held about them on request",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": [
+        "T-OWN-DATA-PRIVACY"
+      ]
+    },
+    {
+      "id": "NZPA-IPP-7",
+      "title": "Let people ask for their personal information to be corrected",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": [
+        "T-OWN-DATA-PRIVACY"
+      ]
+    },
+    {
+      "id": "NZPA-IPP-8",
+      "title": "Check personal information is accurate and current before using it",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-IPP-9",
+      "title": "Keep personal information no longer than it is needed",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": "Axoltek enforces retention on its own engagement data only (tool's own controls).",
+      "tool_controls": [
+        "T-OWN-DATA-PRIVACY"
+      ]
+    },
+    {
+      "id": "NZPA-IPP-10",
+      "title": "Use personal information only for its collection purpose, with limited exceptions",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-IPP-11",
+      "title": "Disclose personal information to others only within limited grounds",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": [
+        "T-NO-TELEMETRY"
+      ]
+    },
+    {
+      "id": "NZPA-IPP-12",
+      "title": "Send personal information overseas only where comparable protection applies",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": "The cloud review can show where data is stored; whether overseas protection is comparable is a legal judgement.",
+      "tool_controls": [
+        "T-NO-TELEMETRY"
+      ]
+    },
+    {
+      "id": "NZPA-IPP-13",
+      "title": "Assign and use unique identifiers only within the permitted limits",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-P6-ASSESS",
+      "title": "Assess promptly whether a privacy breach is likely to cause serious harm",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM",
+        "F-LIVE-DETECT"
+      ],
+      "reason": null,
+      "note": "The incident timeline (first detection, war-room opening, containment, decisions) and the breach decision worksheet in the audit evidence pack support a prompt serious-harm assessment.",
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "NZPA-P6-NOTIFY-COMMISSIONER",
+      "title": "Notify the Privacy Commissioner of a notifiable privacy breach as soon as practicable",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "The timeline gives the facts the Commissioner's notification asks for; the agency decides and notifies (for example through NotifyUs).",
+      "tool_controls": []
+    },
+    {
+      "id": "NZPA-P6-NOTIFY-INDIVIDUALS",
+      "title": "Notify affected people, or give public notice, of a notifiable privacy breach",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Facts for the notice; writing and sending it is the agency's.",
+      "tool_controls": []
+    }
+  ]
+}

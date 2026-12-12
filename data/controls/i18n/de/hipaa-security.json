@@ -1,0 +1,255 @@
+{
+  "_comment": "German (de) display text for hipaa-security.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "164.308(a)(1)": {
+    "title": "Laufender Prozess, um Risiken für ePHI zu finden, einzustufen und zu verringern",
+    "assess_note": "Scan-Befunde fließen in den technischen Teil der Risikoarbeit ein; der Gesamtprozess erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(1)(ii)(A)": {
+    "title": "Risikoanalyse zu Bedrohungen und Schwachstellen für ePHI",
+    "assess_note": "Der Scan liefert Angaben zu Schwachstellen; die schriftliche, organisationsweite Risikoanalyse erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(1)(ii)(B)": {
+    "title": "Maßnahmen, die ePHI-Risiken auf ein angemessenes Maß senken",
+    "assess_note": "Der Scan zeigt offene Patch- und Konfigurationslücken; der Risikobehandlungsplan erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(1)(ii)(C)": {
+    "title": "Sanktionen gegen Mitarbeitende, die gegen die Sicherheitsrichtlinie verstoßen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(1)(ii)(D)": {
+    "title": "Regelmäßige Prüfung von Systemaktivitätsaufzeichnungen wie Protokollen und Zugriffsberichten",
+    "assess_note": "Der Scan zeigt, ob die Protokollierung aktiv ist; ob jemand die Aufzeichnungen prüft, erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(2)": {
+    "title": "Eine benannte Person ist für die Sicherheit verantwortlich",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(3)": {
+    "title": "Mitarbeitende erhalten nur den ePHI-Zugriff, den ihre Rolle erfordert",
+    "assess_note": "Authentifizierte Prüfungen können veraltete oder überzählige Konten zeigen; Personalprozesse erfordern eine Dokumentenprüfung"
+  },
+  "164.308(a)(3)(ii)(A)": {
+    "title": "Mitarbeitende, die mit ePHI arbeiten, sind berechtigt oder werden beaufsichtigt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(3)(ii)(B)": {
+    "title": "Vor der Vergabe wird geprüft, ob der ePHI-Zugriff einer Person angemessen ist",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(3)(ii)(C)": {
+    "title": "Zugriff wird entzogen, wenn das Arbeitsverhältnis oder die Rolle endet",
+    "assess_note": "Authentifizierte Prüfungen können ruhende, aber aktivierte Konten zeigen; der Austrittsprozess erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(4)": {
+    "title": "Genehmigen und Begrenzen, wer auf ePHI zugreifen kann",
+    "assess_note": "Authentifizierte Prüfungen zeigen Gruppen- und Berechtigungseinstellungen; die Zugriffsrichtlinie erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(4)(ii)(A)": {
+    "title": "Clearinghouse-Funktionen werden von der übrigen Organisation getrennt gehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(4)(ii)(B)": {
+    "title": "Prozess zur Vergabe von Zugriff auf ePHI-Systeme",
+    "assess_note": "Der Scan zeigt, wer Zugriff hat; der Genehmigungsprozess erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(4)(ii)(C)": {
+    "title": "Prozess zum Einrichten, Überprüfen und Ändern von Benutzerzugriffen",
+    "assess_note": "Der Scan zeigt den aktuellen Kontostatus; Überprüfungs- und Änderungsaufzeichnungen erfordern eine Dokumentenprüfung"
+  },
+  "164.308(a)(5)": {
+    "title": "Programm für Sicherheitsbewusstsein und Schulung aller Mitarbeitenden",
+    "assess_note": "Der Scan deckt die technischen Punkte ab (Schadsoftware, Anmeldung, Passwörter); Schulungen erfordern eine Dokumentenprüfung"
+  },
+  "164.308(a)(5)(ii)(A)": {
+    "title": "Regelmäßige Sicherheitserinnerungen an die Mitarbeitenden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(5)(ii)(B)": {
+    "title": "Schutz vor Schadsoftware sowie deren Erkennung und Meldung",
+    "assess_note": "Der Scan zeigt, ob ein Virenschutz vorhanden, aktiv und aktuell ist; das Verfahren zum Melden von Schadsoftware erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(5)(ii)(C)": {
+    "title": "Anmeldeversuche beobachten und auffällige Muster melden",
+    "assess_note": "Der Scan zeigt, ob Anmeldeereignisse aufgezeichnet werden; Überwachung und Berichterstattung erfordern eine Dokumentenprüfung"
+  },
+  "164.308(a)(5)(ii)(D)": {
+    "title": "Regeln für das Erstellen, Ändern und Schützen von Passwörtern",
+    "assess_note": "Der Scan zeigt die Einstellungen der Passwortrichtlinie; Hinweise für Benutzer erfordern eine Dokumentenprüfung"
+  },
+  "164.308(a)(6)": {
+    "title": "Verfahren für Sicherheitsvorfälle sind vorhanden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(6)(ii)": {
+    "title": "Vorfälle werden erkannt, bearbeitet, eingedämmt und dokumentiert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(7)": {
+    "title": "Notfallplan für Ereignisse, die ePHI-Systeme schädigen",
+    "assess_note": "Der Scan kann die Backup-Konfiguration zeigen; der Notfallplan erfordert eine Dokumentenprüfung"
+  },
+  "164.308(a)(7)(ii)(A)": {
+    "title": "Abrufbare exakte Kopien von ePHI werden erstellt und aufbewahrt",
+    "assess_note": "Der Scan kann zeigen, dass Backup-Aufträge existieren; die Wiederherstellbarkeit erfordert Testaufzeichnungen"
+  },
+  "164.308(a)(7)(ii)(B)": {
+    "title": "Plan zur Wiederherstellung verlorener Daten nach einer Katastrophe",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(7)(ii)(C)": {
+    "title": "Kritische Sicherheitsfunktionen im Notbetrieb aufrechterhalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(7)(ii)(D)": {
+    "title": "Notfallpläne werden von Zeit zu Zeit getestet und überarbeitet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(7)(ii)(E)": {
+    "title": "Wie kritisch jede Anwendung und jeder Datenbestand für die Notfallarbeit ist",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(a)(8)": {
+    "title": "Regelmäßige technische und nichttechnische Bewertung der Sicherheit",
+    "assess_note": "Ein Scan-Durchlauf liefert technische Bewertungsnachweise; das regelmäßige Programm erfordert eine Dokumentenprüfung"
+  },
+  "164.308(b)(1)": {
+    "title": "Geschäftspartner sichern schriftlich zu, dass sie ePHI schützen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.308(b)(3)": {
+    "title": "Diese Zusicherungen sind in einem schriftlichen Vertrag oder einer Vereinbarung festgehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(a)(1)": {
+    "title": "Zutritt zu Einrichtungen ist auf berechtigte Personen beschränkt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(a)(2)(i)": {
+    "title": "Zutrittsregelungen, die die Wiederherstellung im Notfall unterstützen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(a)(2)(ii)": {
+    "title": "Plan zum Schutz von Einrichtung und Ausrüstung vor unbefugtem Zutritt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(a)(2)(iii)": {
+    "title": "Zutritt von Personen anhand ihrer Rolle prüfen, Besucher eingeschlossen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(a)(2)(iv)": {
+    "title": "Aufzeichnungen über Reparaturen und Änderungen an physischen Sicherheitskomponenten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(b)": {
+    "title": "Regeln, wie und wo Arbeitsplatzrechner mit ePHI-Zugriff genutzt werden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(c)": {
+    "title": "Arbeitsplatzrechner mit ePHI-Zugriff sind physisch geschützt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(d)(1)": {
+    "title": "Kontrolle über Hardware und Datenträger mit ePHI, wenn sie bewegt werden oder das Haus verlassen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(d)(2)(i)": {
+    "title": "Sichere endgültige Entsorgung von ePHI und der zugehörigen Datenträger",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(d)(2)(ii)": {
+    "title": "ePHI wird vor der Wiederverwendung von Datenträgern gelöscht",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(d)(2)(iii)": {
+    "title": "Aufzeichnung der Bewegungen von Hardware und Datenträgern und der Verantwortlichen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.310(d)(2)(iv)": {
+    "title": "Exakte ePHI-Kopie wird erstellt, bevor Geräte bewegt werden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.312(a)(1)": {
+    "title": "Technische Zugriffskontrolle, damit nur berechtigte Benutzer und Software auf ePHI zugreifen",
+    "assess_note": "Der Scan zeigt Konto-, Berechtigungs- und Erreichbarkeitseinstellungen; die Zugriffsrichtlinie erfordert eine Dokumentenprüfung"
+  },
+  "164.312(a)(2)(i)": {
+    "title": "Jeder Benutzer hat zur Nachverfolgung einen eindeutigen Namen oder eine eindeutige Nummer",
+    "assess_note": "Authentifizierte Prüfungen können gemeinsam genutzte oder Standardkonten zeigen; vollständige Identitätsaufzeichnungen müssen geprüft werden"
+  },
+  "164.312(a)(2)(ii)": {
+    "title": "Möglichkeit, im Notfall auf benötigte ePHI zuzugreifen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.312(a)(2)(iii)": {
+    "title": "Inaktive Sitzungen werden automatisch beendet oder gesperrt",
+    "assess_note": "Authentifizierte Prüfungen zeigen Einstellungen zur Bildschirmsperre und zum Leerlauf-Timeout"
+  },
+  "164.312(a)(2)(iv)": {
+    "title": "ePHI wird mit einem geeigneten Verfahren ver- und entschlüsselt",
+    "assess_note": "Authentifizierte Prüfungen zeigen, ob die Festplattenverschlüsselung auf gescannten Endgeräten aktiv ist; die Verschlüsselung von ePHI in Datenbanken, Anwendungen und Backups erfordert eine Dokumentenprüfung"
+  },
+  "164.312(b)": {
+    "title": "Audit-Mechanismen zeichnen Aktivitäten auf ePHI-Systemen auf und ermöglichen deren Prüfung",
+    "assess_note": "Authentifizierte Prüfungen zeigen Überwachungsrichtlinie, auditd und Protokollgröße; die Praxis der Protokollauswertung erfordert eine Dokumentenprüfung"
+  },
+  "164.312(c)(1)": {
+    "title": "ePHI ist vor unzulässiger Änderung oder Vernichtung geschützt",
+    "assess_note": "Der Scan zeigt einige Integritätseinstellungen; Maßnahmen zum Umgang mit Daten erfordern eine Dokumentenprüfung"
+  },
+  "164.312(c)(2)": {
+    "title": "Elektronische Mittel bestätigen, dass ePHI nicht verändert oder vernichtet wurde",
+    "assess_note": "Der Scan zeigt vorhandene Integritätswerkzeuge; Prüfungen auf Anwendungsebene müssen überprüft werden"
+  },
+  "164.312(d)": {
+    "title": "Die Identität von Personen oder Systemen wird vor dem ePHI-Zugriff bestätigt",
+    "assess_note": "Der Scan zeigt schwache oder veraltete Authentifizierung; die vollständige Abdeckung, etwa MFA, muss überprüft werden"
+  },
+  "164.312(e)(1)": {
+    "title": "ePHI ist bei der Übertragung über Netzwerke geschützt",
+    "assess_note": "Der Scan zeigt TLS-Versionen, unverschlüsselte Dienste und Signatureinstellungen"
+  },
+  "164.312(e)(2)(i)": {
+    "title": "Änderungen an übertragenen ePHI sind bis zu deren Entsorgung erkennbar",
+    "assess_note": "Der Scan zeigt Nachrichtensignierung und Integritätsschutz bei Netzwerkprotokollen"
+  },
+  "164.312(e)(2)(ii)": {
+    "title": "ePHI wird bei der Übertragung verschlüsselt, wo angemessen",
+    "assess_note": "Der Scan zeigt, ob Dienste aktuelles TLS oder eine andere Verschlüsselung verwenden"
+  },
+  "164.314(a)(1)": {
+    "title": "Verträge oder Vereinbarungen mit Geschäftspartnern erfüllen die Vorgaben der Regel",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.314(a)(2)": {
+    "title": "Vertragsbedingungen für Geschäftspartner, andere Vereinbarungen und Unterauftragnehmer",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.314(b)(1)": {
+    "title": "Planunterlagen der Gruppenkrankenversicherung schützen ePHI, die der Planträger verarbeitet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.314(b)(2)": {
+    "title": "Bedingungen der Planunterlagen zu Schutzmaßnahmen, Trennung, Beauftragten und Vorfallsmeldung",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.316(a)": {
+    "title": "Angemessene schriftliche Sicherheitsrichtlinien und -verfahren sind eingeführt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.316(b)(1)": {
+    "title": "Richtlinien, Maßnahmen und Bewertungen werden schriftlich oder elektronisch aufbewahrt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.316(b)(2)(i)": {
+    "title": "Dokumentation wird sechs Jahre ab Erstellung oder letztem Gültigkeitsdatum aufbewahrt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.316(b)(2)(ii)": {
+    "title": "Dokumentation steht den Personen zur Verfügung, die sie anwenden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "164.316(b)(2)(iii)": {
+    "title": "Dokumentation wird bei Bedarf überprüft und aktualisiert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  }
+}

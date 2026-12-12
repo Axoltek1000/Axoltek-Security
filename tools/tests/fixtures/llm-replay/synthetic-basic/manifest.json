@@ -1,0 +1,6 @@
+{
+  "schema": "axoltek.llm-replay/1",
+  "model": "example-model:8b",
+  "synthetic": true,
+  "note": "Hand-written test set (synthetic). It can never make the release gate pass."
+}

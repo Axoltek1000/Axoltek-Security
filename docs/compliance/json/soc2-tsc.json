@@ -1,0 +1,799 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "SOC2-TSC",
+  "display": "SOC 2 Trust Services Criteria",
+  "catalogue_file": "data/controls/soc2-tsc.json",
+  "catalogue_version": "2017 (revised points of focus 2022)",
+  "version_note": "AICPA Trust Services Criteria (2017) with the revised points of focus (2022): CC1-CC9, A1, C1, PI1 and P1-P8.",
+  "status_note": "A SOC 2 examination is performed by a licensed CPA firm. Axoltek output can be evidence the service organisation gives its auditor; it is not an examination and Axoltek does not issue any opinion.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "2017 Trust Services Criteria (revised points of focus 2022) (c) AICPA. Criterion IDs are referenced for interoperability; titles are Axoltek's own paraphrases. SOC 2 is an AICPA attestation framework; no endorsement is implied.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 61,
+    "operate": 6,
+    "assess": 9,
+    "evidence": 9,
+    "out_of_scope": 37
+  },
+  "controls": [
+    {
+      "id": "CC1.1",
+      "title": "Leadership sets and upholds an ethical, honest tone",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC1.2",
+      "title": "Board is independent of management and oversees internal control",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC1.3",
+      "title": "Management sets structures, reporting lines and responsibilities",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC1.4",
+      "title": "Organisation attracts, develops and keeps competent people",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC1.5",
+      "title": "People are held accountable for their internal control duties",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC2.1",
+      "title": "Relevant, good-quality information is produced to support controls",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC2.2",
+      "title": "Control objectives and duties are communicated inside the organisation",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC2.3",
+      "title": "Control matters are communicated with outside parties",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC3.1",
+      "title": "Objectives are set clearly enough to identify related risks",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC3.2",
+      "title": "Risks to objectives are identified and analysed across the organisation",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT",
+        "F-THREATINTEL"
+      ],
+      "reason": null,
+      "note": "Technical risk findings feed the risk assessment; the assessment itself is management's.",
+      "tool_controls": []
+    },
+    {
+      "id": "CC3.3",
+      "title": "Potential for fraud is considered when assessing risk",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC3.4",
+      "title": "Significant changes that could affect controls are found and assessed",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC4.1",
+      "title": "Ongoing and separate evaluations confirm controls exist and work",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-REPORT",
+        "F-VULN",
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": "Axoltek assessments are one kind of ongoing technical evaluation.",
+      "tool_controls": [
+        "T-SELFCHECK"
+      ]
+    },
+    {
+      "id": "CC4.2",
+      "title": "Control weaknesses are reported and fixed in good time",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-REPORT",
+        "F-REMEDIATE",
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": "Reports deficiencies and tracks fixes; who is told and when is set by management.",
+      "tool_controls": []
+    },
+    {
+      "id": "CC5.1",
+      "title": "Control activities are chosen and built to bring risk to acceptable levels",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC5.2",
+      "title": "General technology controls are chosen and built to support objectives",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED",
+        "F-IDENTITY",
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-FAIL-CLOSED"
+      ]
+    },
+    {
+      "id": "CC5.3",
+      "title": "Controls are put in place through policies and procedures",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC6.1",
+      "title": "Logical access controls restrict who and what can reach systems and data",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY",
+        "F-NETWORK",
+        "F-CLOUD",
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-DEVICE-BIND",
+        "T-VAULT",
+        "T-GUI-GUARD"
+      ]
+    },
+    {
+      "id": "CC6.2",
+      "title": "User accounts are approved before issue and removed when no longer needed",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC6.3",
+      "title": "Access is granted, changed and removed by role, with least privilege",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-SIGNED-SCOPE",
+        "T-AI-READONLY"
+      ]
+    },
+    {
+      "id": "CC6.4",
+      "title": "Physical access to facilities and protected assets is restricted",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC6.5",
+      "title": "Protections are removed safely when assets or data are retired",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC6.6",
+      "title": "Boundary protections guard against threats from outside the system",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-EXPOSURE",
+        "F-NETWORK",
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SSRF",
+        "T-GUI-GUARD"
+      ]
+    },
+    {
+      "id": "CC6.7",
+      "title": "Data in transit and data moved or removed is restricted and protected",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO",
+        "F-EMAIL",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-VAULT"
+      ]
+    },
+    {
+      "id": "CC6.8",
+      "title": "Unauthorised or malicious software is prevented or detected",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED",
+        "F-SUPPLY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC7.1",
+      "title": "Configuration changes and new vulnerabilities are detected and tracked",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-VULN",
+        "F-DRIFT",
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SELFCHECK"
+      ]
+    },
+    {
+      "id": "CC7.2",
+      "title": "System components are monitored for signs of attack, error or failure",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-DETECT-COV",
+        "F-DECOY"
+      ],
+      "reason": null,
+      "note": "Limited to the nine detectors and the logs the organisation imports.",
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "CC7.3",
+      "title": "Security events are evaluated to decide whether they are incidents",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "CC7.4",
+      "title": "Incidents are handled through a defined response programme",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM",
+        "F-CONTAIN",
+        "F-IR-READY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-STOP",
+        "T-OWN-ASSETS"
+      ]
+    },
+    {
+      "id": "CC7.5",
+      "title": "Recovery from security incidents is planned and carried out",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CONTAIN",
+        "F-BACKUP",
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Undo of Axoltek's own containment steps and recovery records; recovering systems is the organisation's work.",
+      "tool_controls": []
+    },
+    {
+      "id": "CC8.1",
+      "title": "Changes to systems, software and procedures are authorised, tested and approved",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REMEDIATE",
+        "F-APPSEC"
+      ],
+      "reason": null,
+      "note": "Change records for changes Axoltek proposes; the organisation's change process is out of scope.",
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-FAIL-CLOSED",
+        "T-SIGNED-SCOPE",
+        "T-OWN-ASSETS"
+      ]
+    },
+    {
+      "id": "CC9.1",
+      "title": "Mitigations for business disruption risks are identified and developed",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CC9.2",
+      "title": "Risks from vendors and business partners are assessed and managed",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-THIRDPARTY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A1.1",
+      "title": "Capacity is monitored and managed to meet availability commitments",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A1.2",
+      "title": "Environmental protections, backups and recovery infrastructure are in place",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A1.3",
+      "title": "Recovery plans are tested to confirm systems can be restored",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "C1.1",
+      "title": "Confidential information is identified and kept protected",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DATA",
+        "F-SECRETS",
+        "F-EXPOSURE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-NO-TELEMETRY",
+        "T-MASK"
+      ]
+    },
+    {
+      "id": "C1.2",
+      "title": "Confidential information is disposed of when no longer needed",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PI1.1",
+      "title": "Processing objectives, data definitions and specifications are documented and used",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PI1.2",
+      "title": "Inputs are checked for completeness and accuracy",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PI1.3",
+      "title": "Processing is complete, accurate and timely",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PI1.4",
+      "title": "Outputs are complete, accurate and reach only intended recipients",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PI1.5",
+      "title": "Stored inputs, work in progress and outputs stay complete and accurate",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P1.1",
+      "title": "People are told how their personal information is handled",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P2.1",
+      "title": "Choices and consent about personal information are offered and recorded",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P3.1",
+      "title": "Personal information is collected only as needed for stated purposes",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P3.2",
+      "title": "Explicit consent is obtained where collection requires it",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P4.1",
+      "title": "Use of personal information is limited to stated purposes",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P4.2",
+      "title": "Personal information is retained only as long as needed",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": [
+        "T-OWN-DATA-PRIVACY"
+      ]
+    },
+    {
+      "id": "P4.3",
+      "title": "Personal information is securely disposed of when no longer needed",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": [
+        "T-OWN-DATA-PRIVACY"
+      ]
+    },
+    {
+      "id": "P5.1",
+      "title": "People can access the personal information held about them",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P5.2",
+      "title": "People can have their personal information corrected",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P6.1",
+      "title": "Personal information is shared with third parties only as permitted",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P6.2",
+      "title": "Authorised disclosures of personal information are recorded",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P6.3",
+      "title": "Unauthorised disclosures, including breaches, are recorded",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Incident threads record security incidents that may involve personal data.",
+      "tool_controls": []
+    },
+    {
+      "id": "P6.4",
+      "title": "Vendors and third parties commit to privacy obligations",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P6.5",
+      "title": "Vendors and third parties commit to report unauthorised disclosures",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P6.6",
+      "title": "Affected people and authorities are notified of breaches as required",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Timelines and the breach decision worksheet in the audit evidence pack; deciding and sending notices is the organisation's.",
+      "tool_controls": []
+    },
+    {
+      "id": "P6.7",
+      "title": "People can get an account of their personal information held and shared",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P7.1",
+      "title": "Personal information is kept accurate, complete and relevant",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "P8.1",
+      "title": "Privacy questions, complaints and disputes are handled and monitored",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    }
+  ]
+}

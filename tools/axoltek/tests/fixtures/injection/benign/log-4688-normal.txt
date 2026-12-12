@@ -1,0 +1,1 @@
+EventID=4688 NewProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe CommandLine=powershell.exe -NoProfile -File C:\scripts\backup.ps1

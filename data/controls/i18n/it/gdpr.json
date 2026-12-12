@@ -1,0 +1,99 @@
+{
+  "_comment": "Italian display text for GDPR control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "Art.5(1)(f)": {
+    "title": "Proteggere i dati personali da usi non autorizzati, perdite o danni",
+    "assess_note": "Solo misure di protezione tecniche; le misure organizzative richiedono evidenza"
+  },
+  "Art.5(2)": {
+    "title": "Il titolare del trattamento è responsabile del rispetto dei principi ed è in grado di dimostrarlo",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.24(1)": {
+    "title": "Il titolare del trattamento adotta misure adeguate ed è in grado di dimostrarne l'efficacia",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.25(1)": {
+    "title": "Integrare la protezione dei dati fin dalla progettazione dei trattamenti e dei sistemi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.25(2)": {
+    "title": "Per impostazione predefinita, trattare solo i dati necessari e non renderli accessibili a chiunque",
+    "assess_note": "Gli archivi di dati esposti pubblicamente e gli accessi predefiniti troppo ampi rilevati nell'ambito sono solo indicativi"
+  },
+  "Art.28(1)": {
+    "title": "Ricorrere solo a responsabili del trattamento che offrono garanzie di sicurezza sufficienti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.28(3)(c)": {
+    "title": "Il contratto impone al responsabile del trattamento di applicare le misure di sicurezza dell'Art.32",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.29": {
+    "title": "Chi agisce per conto del titolare o del responsabile tratta i dati solo su istruzione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.30": {
+    "title": "Tenere un registro delle attività di trattamento",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.32(1)(a)": {
+    "title": "Pseudonimizzare e cifrare i dati personali ove opportuno",
+    "assess_note": "Cifratura dei dati inattivi e in transito osservata sugli host analizzati; la pseudonimizzazione richiede evidenza organizzativa"
+  },
+  "Art.32(1)(b)": {
+    "title": "Garantire nel tempo riservatezza, integrità, disponibilità e resilienza dei sistemi di trattamento",
+    "assess_note": "Evidenza tecnica solo per l'ambito verificato"
+  },
+  "Art.32(1)(c)": {
+    "title": "Essere in grado di ripristinare tempestivamente la disponibilità e l'accesso ai dati personali",
+    "assess_note": "Solo evidenza della configurazione dei backup; le prove di ripristino richiedono evidenza organizzativa"
+  },
+  "Art.32(1)(d)": {
+    "title": "Testare, verificare e valutare regolarmente l'efficacia delle misure di sicurezza",
+    "assess_note": "Questo incarico è un singolo test; il processo periodico deve essere dimostrato dall'organizzazione"
+  },
+  "Art.32(2)": {
+    "title": "Stabilire il livello di sicurezza valutando i rischi presentati dal trattamento",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.32(4)": {
+    "title": "Chi ha accesso ai dati personali li tratta solo su istruzione del titolare",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.33(1)": {
+    "title": "Notificare senza ingiustificato ritardo una violazione dei dati personali all'autorità di controllo",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.33(3)": {
+    "title": "Includere le informazioni richieste nella notifica di violazione all'autorità",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.33(5)": {
+    "title": "Documentare ogni violazione dei dati personali, le sue conseguenze e i rimedi adottati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.34(1)": {
+    "title": "Informare le persone interessate di una violazione che può esporle a un rischio elevato",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.35(1)": {
+    "title": "Svolgere una valutazione d'impatto sulla protezione dei dati per i trattamenti ad alto rischio",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.35(7)": {
+    "title": "Coprire i contenuti minimi richiesti in una valutazione d'impatto",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.37": {
+    "title": "Designare un responsabile della protezione dei dati quando richiesto",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "Art.44": {
+    "title": "Trasferire dati personali fuori dal SEE solo alle condizioni del Capo V",
+    "assess_note": "I flussi in uscita verso servizi di IA o cloud e le regioni di hosting osservati sono solo indicativi; la base del trasferimento richiede evidenza organizzativa"
+  },
+  "Art.46": {
+    "title": "Adottare garanzie adeguate per i trasferimenti in assenza di una decisione di adeguatezza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  }
+}

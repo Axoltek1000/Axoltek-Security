@@ -1,0 +1,33 @@
+{
+ "agentic_egress_webhook_oast_tunnel": {
+  "positive": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 22,
+    "QueryName": "abc123.webhook.site",
+    "Image": "C:\\Windows\\System32\\cmd.exe",
+    "Computer": "db01"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 3,
+    "DestinationHostname": "x1.oast.fun",
+    "Image": "C:\\tools\\curl.exe"
+   }
+  ],
+  "negative": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 22,
+    "QueryName": "webhook.site",
+    "Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 22,
+    "QueryName": "www.example.com",
+    "Image": "C:\\Windows\\System32\\svchost.exe"
+   }
+  ]
+ }
+}

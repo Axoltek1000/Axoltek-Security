@@ -1,0 +1,63 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{% extends "variant_base.html.j2" %}
+{% block doc_title %}{{ t("ita.title", "Do this Monday: IT-admin checklist") }}{% endblock %}
+{% block heading %}{{ t("ita.title", "Do this Monday: IT-admin checklist") }}{% endblock %}
+{% block content %}
+<div class="card">
+  <p class="muted">{{ t("ita.note", "Most urgent first. These are plain-language tasks for a person to carry out and confirm; nothing here runs automatically, and domain controllers, backup servers, hypervisors and OT are never changed by automation.") }}</p>
+  {% if checklist %}
+  <ol class="checklist">
+  {% for i in checklist %}
+    <li><strong>{{ i.action }}</strong>{% if i.overdue %} <span class="pill-gap">{{ t("adv.overdue", "overdue") }}</span>{% endif %}
+      <div class="muted">{% if i.target %}{{ t("ita.target", "Where") }}: {{ i.target }}. {% endif %}{% if i.due %}{{ t("adv.col_due", "Due") }}: {{ i.due }}. {% endif %}{{ t("ita.why", "Why") }}: {{ i.why }}</div></li>
+  {% endfor %}
+  </ol>
+  {% else %}
+  <p>{{ t("ita.none", "Nothing urgent this week: no open known-exploited items, matching advisories or high-severity findings.") }}</p>
+  {% endif %}
+</div>
+{% if roadmap_svg or asset_bars_svg %}
+<div class="card" id="itadmin-plan">
+  <h2>{{ t("viz.rm_heading", "Remediation roadmap") }}</h2>
+  <p class="muted">{{ t("viz.rm_intro", "When each open finding should be fixed, based on its target date or, where there is none, its severity. Overdue items sit in the first lane with a dashed outline.") }}</p>
+  {% if roadmap_svg %}<div class="diagram-wrap">{{ roadmap_svg | safe }}</div>{% endif %}
+  {% if asset_bars_svg %}<div class="diagram-wrap">{{ asset_bars_svg | safe }}</div>{% endif %}
+</div>
+{% endif %}
+{# Credentialed depth (design 10): per-host patch status from the same facts model #}
+{% if model.host_patch_status %}
+<div class="card" id="host-patch-status">
+  <h2>{{ t("report.hp_title") }}</h2>
+  <p class="muted">{{ t("report.hp_intro") }}</p>
+  <div class="tbl-wrap" tabindex="0">
+  <table>
+    <thead><tr>
+      <th>{{ t("report.hp_col_host") }}</th><th>{{ t("report.hp_col_os") }}</th><th>{{ t("report.hp_col_last_patch") }}</th>
+      <th>{{ t("report.hp_col_pending") }}</th><th>{{ t("report.hp_col_reboot") }}</th><th>{{ t("report.hp_col_eol") }}</th>
+      <th>{{ t("report.hp_col_confirmed") }}</th><th>{{ t("report.hp_col_kev") }}</th><th>{{ t("report.hp_col_ruled_out") }}</th>
+      <th>{{ t("report.hp_col_result") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for h in model.host_patch_status %}
+      <tr>
+        <td><span class="code">{{ h.ip }}</span>{% if h.hostname %} {{ h.hostname }}{% endif %}</td>
+        <td>{{ h.os or "-" }}{% if h.build_or_kernel %} ({{ h.build_or_kernel }}){% endif %}</td>
+        <td>{{ h.last_patch_date or "-" }}</td>
+        <td>{{ h.pending_updates if h.pending_updates is not none else "-" }}</td>
+        <td>{% if h.reboot_required is sameas true %}{{ t("report.hp_yes") }}{% elif h.reboot_required is sameas false %}{{ t("report.hp_no") }}{% else %}{{ t("report.hp_not_checked") }}{% endif %}</td>
+        <td>{% if h.eol_state in ("eol", "eol_soon") %}{{ t("report.hp_eol_" ~ h.eol_state) }}{% else %}-{% endif %}</td>
+        <td>{{ h.confirmed.critical }}/{{ h.confirmed.high }}/{{ h.confirmed.medium }}/{{ h.confirmed.low }}</td>
+        <td>{{ h.kev_count }}</td>
+        <td>{{ h.ruled_out_count }}</td>
+        <td>{% if h.reach_status in ("ok", "auth_failed", "hostkey_mismatch", "timeout", "unreachable", "error", "not_attempted") %}{{ t("report.hp_reach_" ~ h.reach_status) }}{% else %}{{ t("report.hp_reach_not_attempted") }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">{{ t("report.hp_legend_title") }}:</p>
+  <ul class="muted">{% for rs in ("ok", "auth_failed", "hostkey_mismatch", "timeout", "unreachable", "error", "not_attempted") %}<li>{{ t("report.hp_legend_" ~ rs) }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% endblock %}

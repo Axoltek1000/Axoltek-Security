@@ -1,0 +1,150 @@
+{
+  "_comment": "Traditional Chinese (zh-Hant, Taiwan usage) display text for hardening rules in windows.json. Commands, setting names and paths unchanged.",
+  "AXH-WIN-001": {
+    "title": "Microsoft Defender 即時保護已關閉",
+    "what": "內建的防毒軟體不會在檔案被開啟、下載或執行時對其進行掃描。",
+    "why": "沒有即時掃描，勒索軟體等惡意軟體可能在任何人察覺之前就已啟動並擴散，因為在檔案被使用的那一刻沒有任何檢查。",
+    "fix": "在 Windows 安全中心（病毒和威脅防護設定）中或透過您的管理工具重新開啟即時保護，並查明它被關閉的原因。如果計畫由其他防毒產品取代 Defender，請確認該產品已安裝並正在執行。",
+    "verify": "在 PowerShell 中執行 Get-MpComputerStatus，確認 RealTimeProtectionEnabled 顯示為 True，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-002": {
+    "title": "防毒定義已超過一週未更新",
+    "what": "此電腦上的 Microsoft Defender 惡意軟體定義最後一次更新是在 7 天以前。",
+    "why": "每天都有新的惡意軟體出現。即使防毒軟體正在執行，過時的定義也會使電腦無法識別最近的威脅。",
+    "fix": "確認電腦能夠存取 Windows Update 或您的更新伺服器，然後更新定義（透過 Windows 安全中心，或在 PowerShell 中執行 Update-MpSignature）。同時解決根本原因，例如更新源被阻止或更新服務已停止。",
+    "verify": "執行 Get-MpComputerStatus，確認 AntivirusSignatureAge 為 1 或更小，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-003": {
+    "title": "Defender 防竄改保護已關閉",
+    "what": "防竄改保護未啟用。該功能可阻止程式悄悄變更 Defender 的安全設定。",
+    "why": "攻擊者通常會在執行勒索軟體之前先關閉防毒軟體。防竄改保護可大大增加這樣做的難度，即使對於以系統管理員權限執行的程式也是如此。",
+    "fix": "在 Windows 安全中心（病毒和威脅防護設定）中，或透過 Microsoft Intune 或 Defender for Endpoint 集中開啟防竄改保護。",
+    "verify": "執行 Get-MpComputerStatus，確認 IsTamperProtected 顯示為 True，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-004": {
+    "title": "舊式 SMBv1 檔案共用已開啟",
+    "what": "此電腦仍接受透過 SMB 第 1 版建立的連線。這是一種 20 世紀 80 年代的檔案共用協定，Microsoft 已將其淘汰。",
+    "why": "SMBv1 沒有任何現代保護措施，WannaCry 和 NotPetya 等蠕蟲正是利用它在幾分鐘內傳遍整個網路。",
+    "fix": "刪除 SMB 1.0/CIFS 功能（透過 Windows 功能，或執行 Disable-WindowsOptionalFeature -FeatureName SMB1Protocol），或將 SMB1 伺服器值設定為 0。請先確認沒有舊的印表機、掃描器或儲存裝置仍依賴它。",
+    "verify": "執行 Get-SmbServerConfiguration，確認 EnableSMB1Protocol 顯示為 False，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-005": {
+    "title": "工作站的系統磁碟機未使用 BitLocker 加密",
+    "what": "這台桌上型電腦或筆記型電腦上安裝 Windows 的磁碟機未受到 BitLocker 磁碟加密的保護。",
+    "why": "如果裝置丟失或被盜，任何人都可以取出磁碟，讀取其中的檔案、已保存的密碼和快取的公司資料。",
+    "fix": "使用 TPM 保護器為系統磁碟機開啟 BitLocker，並在加密之前妥善保存修復金鑰（例如保存在 Entra ID 或 Active Directory 中）。",
+    "verify": "執行 manage-bde -status C:，確認 Protection Status 顯示為 Protection On，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-006": {
+    "title": "LLMNR 名稱查詢仍處於啟用狀態",
+    "what": "此電腦使用 LLMNR。這是一種後備機制，當在 DNS 中找不到某個名稱時，它會請求本機網路上的所有裝置進行應答。",
+    "why": "同一網路上的任何裝置都可以應答這些請求，誘騙電腦向其傳送使用者的密碼雜湊，這是內部攻擊中常見的第一步。",
+    "fix": "在確認 DNS 能夠解析所有內部名稱之後，透過群組原則（DNS 用戶端設定）或將 EnableMulticast 原則值設定為 0 來關閉多點傳送名稱解析。",
+    "verify": "確認 DNSClient 原則機碼下的登錄值 EnableMulticast 為 0，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-007": {
+    "title": "至少有一種網路類型的 Windows 防火牆已關閉",
+    "what": "Windows 防火牆的一個或多個設定檔（網域、私人或公用網路）已關閉。",
+    "why": "防火牆關閉後，該網路上的其他裝置可以存取此電腦上的所有服務，攻擊者或蠕蟲入侵會容易得多。",
+    "fix": "為全部三個設定檔開啟防火牆，盡可能透過群組原則或 Intune 集中管理。如果由第三方防火牆替代，請確認該產品處於啟用狀態。",
+    "verify": "執行 Get-NetFirewallProfile，確認 Domain、Private 和 Public 的 Enabled 均顯示為 True，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-008": {
+    "title": "Windows 防火牆預設允許未經請求的連線",
+    "what": "至少有一種網路類型的防火牆會允許沒有任何規則要求的傳入連線，而不是將其阻止。",
+    "why": "預設允許意味著任何新的或被遺忘的服務都會暴露在網路中，而沒有人決定是否應該這樣做。",
+    "fix": "將網域、私人和公用設定檔的預設傳入操作設定為阻止，只為此電腦確實需要提供的服務新增明確的允許規則。",
+    "verify": "執行 Get-NetFirewallProfile，確認每個設定檔的 DefaultInboundAction 均為 Block 或 NotConfigured，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-009": {
+    "title": "本機系統管理員密碼未由 LAPS 管理",
+    "what": "此電腦上內建本機系統管理員的密碼既未由 Windows LAPS 管理，也未由舊版 Microsoft LAPS 管理。",
+    "why": "沒有 LAPS 時，許多電腦上的本機系統管理員密碼往往相同，因此只要竊取一個密碼或雜湊，攻擊者就能登入所有這些電腦。",
+    "fix": "透過政策啟用 Windows LAPS，使每台電腦都擁有各自隨機的系統管理員密碼，該密碼會自動輪換並儲存在 Entra ID 或 Active Directory 中。",
+    "verify": "執行 Get-LapsDiagnostics，或確認 LAPS 政策已應用且已為此電腦儲存密碼，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-010": {
+    "title": "遠端桌面已開啟，但未啟用網路層級驗證（NLA）",
+    "what": "遠端桌面已啟用，並且會在使用者證明其身分之前就接受連線（網路層級驗證已關閉）。",
+    "why": "沒有這一提前登入步驟，任何能存取此電腦的人都能看到完整的登入介面，使其面臨密碼猜測和登入前安全弱點的風險。",
+    "fix": "為遠端桌面要求網路層級驗證（在系統屬性的「遠端」索引標籤中設定，或將 UserAuthentication 原則值設定為 1）。在不需要遠端桌面的地方將其關閉。",
+    "verify": "確認 RDP-Tcp 機碼下的登錄值 UserAuthentication 為 1，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-011": {
+    "title": "PowerShell 指令碼區塊日誌記錄已關閉",
+    "what": "Windows 未記錄在此電腦上執行的 PowerShell 命令和指令碼。",
+    "why": "攻擊者大量使用 PowerShell。沒有這些記錄，事後很難弄清入侵者執行了什麼，從而拖慢調查進度。",
+    "fix": "透過群組原則（Windows PowerShell 設定）開啟 PowerShell 指令碼區塊日誌記錄，並確保您的監控系統會收集 PowerShell Operational 日誌。",
+    "verify": "確認 ScriptBlockLogging 原則機碼下的 EnableScriptBlockLogging 為 1，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-012": {
+    "title": "舊版 PowerShell 2.0 引擎仍已安裝",
+    "what": "此電腦上除目前版本外，仍存在過時的 PowerShell 2.0 引擎。",
+    "why": "攻擊者會特意啟動 PowerShell 2.0，以繞過新版本提供的日誌記錄和惡意軟體掃描。",
+    "fix": "在確認沒有舊指令碼需要它之後，刪除 Windows PowerShell 2.0 功能（透過 Windows 功能，或執行 Disable-WindowsOptionalFeature -FeatureName MicrosoftWindowsPowerShellV2Root）。",
+    "verify": "執行 Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root，確認 State 為 Disabled，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-013": {
+    "title": "擁有本機系統管理員權限的額外帳戶過多",
+    "what": "除內建系統管理員和 Domain Admins 外，本機 Administrators 組中還有兩個以上的帳戶或組。",
+    "why": "每多一個系統管理員，攻擊者就多一個可竊取並借此完全控制電腦的帳戶，而廣泛的系統管理員權限也會助長惡意軟體擴散。",
+    "fix": "審查本機 Administrators 組，刪除不需要該權限的帳戶，並為相關人員提供僅用於管理工作的單獨系統管理員帳戶。盡可能集中管理群組成員。",
+    "verify": "執行 Get-LocalGroupMember -SID S-1-5-32-544，確認只保留了經核准的成員，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-014": {
+    "title": "WDigest 使登入密碼在記憶體中可被讀取",
+    "what": "WDigest 設定已開啟，因此 Windows 會以可還原為明文的形式在記憶體中保存已登入使用者的密碼。",
+    "why": "常見的攻擊工具可以直接從記憶體中讀取這些密碼，使一台被攻陷的電腦變成在此登入過的每個使用者的密碼外洩源。",
+    "fix": "透過群組原則或登錄檔將 WDigest 機碼下的 UseLogonCredential 設定為 0，然後讓受影響的使用者登出或重新啟動電腦，以清除已保存的密碼。",
+    "verify": "確認 WDigest 機碼下的登錄值 UseLogonCredential 為 0 或不存在，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-015": {
+    "title": "保存登入機密的 LSA 保護已關閉",
+    "what": "保存登入機密的本機安全機構（LSA）處理程序未作為受保護處理程序執行。",
+    "why": "沒有這項保護，具有系統管理員權限的惡意程式可以從記憶體中讀取密碼雜湊和票證，並重複使用它們存取其他系統。",
+    "fix": "開啟 LSA 保護（將 RunAsPPL 值設定為 1 或 2，或在 Windows 安全中心中開啟「本機安全機構保護」設定），並在大範圍推廣之前測試驅動程式和安全工具。",
+    "verify": "確認 Lsa 機碼下的 RunAsPPL 為 1 或 2 且電腦已重新啟動，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-016": {
+    "title": "仍接受舊式 LM 和 NTLMv1 登入方式",
+    "what": "LAN Manager 驗證等級低於 5，因此此電腦可能仍會傳送或接受過時的 LM 和 NTLMv1 登入方式。",
+    "why": "LM 和 NTLMv1 回應可以被快速破解，因此任何在網路上截獲它們的人都能還原或重複使用密碼。",
+    "fix": "在確認沒有需要舊方式的非常老舊裝置之後，透過群組原則將 LAN Manager 驗證等級設定為僅傳送 NTLMv2 並拒絕 LM 和 NTLM（LmCompatibilityLevel 5）。",
+    "verify": "確認 Lsa 機碼下的 LmCompatibilityLevel 為 5，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-017": {
+    "title": "檔案伺服器未要求 SMB 簽名",
+    "what": "這台 Windows 伺服器接受檔案共用（SMB）連線，但不要求對每條訊息進行簽名。",
+    "why": "沒有簽名，網路上的攻擊者可以中繼或竄改 SMB 流量，例如冒充他人登入伺服器。",
+    "fix": "在確認連線的用戶端支援之後，透過群組原則在伺服器上要求 SMB 簽名（「Microsoft 網路伺服器：對通訊進行數位簽章（始終）」，或 RequireSecuritySignature 1）。",
+    "verify": "執行 Get-SmbServerConfiguration，確認 RequireSecuritySignature 顯示為 True，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-018": {
+    "title": "網域控制站上正在執行 Print Spooler 服務",
+    "what": "這台網域控制站上正在執行 Print Spooler 服務，而網域控制站通常沒有理由共享印表機。",
+    "why": "列印多工緩衝處理程式曾出現嚴重弱點（例如 PrintNightmare），並可能被濫用來讓網域控制站向攻擊者進行身分驗證，進而導致整個網域被接管。",
+    "fix": "在網域控制站上停止 Print Spooler 服務並將其啟動類型設定為停用，透過群組原則應用到所有網域控制站。",
+    "verify": "執行 Get-Service Spooler，確認 Status 為 Stopped 且 StartType 為 Disabled，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-019": {
+    "title": "使用者帳戶控制已關閉",
+    "what": "使用者帳戶控制（UAC）已停用，因此系統管理員啟動的程式會在沒有任何提示的情況下以完全權限執行。",
+    "why": "使用者開啟的任何惡意軟體都會立即獲得對電腦的完全控制，許多依賴 UAC 的 Windows 保護功能也會失效。",
+    "fix": "重新開啟使用者帳戶控制（透過群組原則或登錄檔將 EnableLUA 值設定為 1），然後重新啟動電腦。",
+    "verify": "重新啟動後確認 Policies System 機碼下的 EnableLUA 為 1，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-020": {
+    "title": "Windows 正在等待重新啟動以完成更新安裝",
+    "what": "此 Windows 電腦已安裝更新但尚未重新啟動，因此部分修復尚未生效。",
+    "why": "在重新啟動之前，即使電腦看起來已安裝修補程式，它仍可能面臨這些更新所修復弱點的風險。",
+    "fix": "在下一個維護時段重新啟動電腦，並在更新政策中設定自動重新啟動截止時間，避免這種情況長期存在。",
+    "verify": "重新啟動後確認 WindowsUpdate 的 RebootRequired 登錄機碼已不存在，然後重新執行認證式檢查。"
+  },
+  "AXH-WIN-021": {
+    "title": "安全事件日誌太小，無法保存足夠的歷史記錄",
+    "what": "Windows 安全事件日誌的上限小於 192 MB，因此較早的登入和安全事件很快就會被覆寫。",
+    "why": "當事件在數天或數週後才被發現時，查明發生經過所需的記錄可能已經消失。",
+    "fix": "透過群組原則（事件日誌設定）將安全日誌的最大大小提高到至少 196608 KB，並將安全事件轉發到集中式日誌儲存。",
+    "verify": "執行 wevtutil gl Security，確認 maxSize 至少為 201326592 位元組，然後重新執行認證式檢查。"
+  }
+}

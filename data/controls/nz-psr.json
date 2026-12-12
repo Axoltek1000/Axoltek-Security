@@ -1,0 +1,24 @@
+{
+  "schema": "axoltek.control-catalog/1",
+  "framework": "NZ-PSR",
+  "title": "New Zealand Protective Security Requirements (PSR) - governance and information security requirements",
+  "version": "PSR (protectivesecurity.govt.nz)",
+  "attribution": "NZ Protective Security Requirements (NZSIS), Crown copyright, licensed under CC BY 4.0. Requirement IDs referenced; titles are Axoltek's own paraphrases. Attribution: New Zealand Government. No endorsement is implied.",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text. 'confidence' marks how sure the maintainers are that the ID and scope are exact; verify 'medium' or 'unverified' entries against the published standard before relying on them.",
+  "source": "https://www.protectivesecurity.govt.nz/",
+  "id_note": "PSR requirement IDs as published by the NZ Protective Security Requirements; verify against the current PSR site, which has been restructured over time.",
+  "controls": [
+    {"id": "GOV1", "domain": "Governance", "title": "Establish and maintain the right governance", "confidence": "medium"},
+    {"id": "GOV2", "domain": "Governance", "title": "Take a risk-based approach", "confidence": "medium"},
+    {"id": "GOV3", "domain": "Governance", "title": "Prepare for business continuity", "confidence": "medium"},
+    {"id": "GOV4", "domain": "Governance", "title": "Build security awareness", "confidence": "medium"},
+    {"id": "GOV5", "domain": "Governance", "title": "Manage risks when working with others", "confidence": "medium"},
+    {"id": "GOV6", "domain": "Governance", "title": "Manage security incidents", "confidence": "medium"},
+    {"id": "GOV7", "domain": "Governance", "title": "Be able to respond to increased threat levels", "confidence": "medium"},
+    {"id": "GOV8", "domain": "Governance", "title": "Assess your capability", "confidence": "medium"},
+    {"id": "INFOSEC1", "domain": "Information security", "title": "Understand what you need to protect", "confidence": "medium"},
+    {"id": "INFOSEC2", "domain": "Information security", "title": "Design your information security", "confidence": "medium"},
+    {"id": "INFOSEC3", "domain": "Information security", "title": "Validate your security measures", "confidence": "medium"},
+    {"id": "INFOSEC4", "domain": "Information security", "title": "Keep your security up to date", "confidence": "medium"}
+  ]
+}

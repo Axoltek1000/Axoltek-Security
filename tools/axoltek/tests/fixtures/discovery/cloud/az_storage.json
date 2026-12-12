@@ -1,0 +1,5 @@
+{"count": 3, "data": [
+  {"id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/rawdata", "name": "rawdata", "type": "microsoft.storage/storageaccounts", "properties": {"networkAcls": {"defaultAction": "Allow"}}},
+  {"id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/internal", "name": "internal", "type": "microsoft.storage/storageaccounts", "properties": {"allowSharedKeyAccess": true, "publicNetworkAccess": "Disabled", "networkAcls": {"defaultAction": "Deny"}}},
+  {"id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/hardened", "name": "hardened", "type": "microsoft.storage/storageaccounts", "properties": {"allowSharedKeyAccess": false}}
+]}

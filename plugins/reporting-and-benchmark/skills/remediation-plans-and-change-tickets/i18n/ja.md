@@ -1,0 +1,119 @@
+<!-- translation: lang=ja source=plugins/reporting-and-benchmark/skills/remediation-plans-and-change-tickets/SKILL.md source-sha256=2c7affae17b9 status=machine reviewed-by= -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -->
+
+# 対処プランと変更チケット（`remediation-plans-and-change-tickets`）
+
+> 機械翻訳です（ネイティブによるレビュー待ち）。正式な内容は英語の `SKILL.md` です。コマンド、フラグ、
+> ファイル名、スキル名は英語のままにしています。GUI の正確な表示名は末尾の「GUI ラベル」の表を
+> 参照してください。本文と表が異なる場合は表を優先してください。
+
+問題を見つけるのは仕事の半分です。このスキルでは、Axoltek が指摘事項をプランに変え、さらに IT チームが
+承認できる変更依頼に変える方法を扱います。**Axoltek が自分で修正を適用することは決してありません。**
+ここにあるものはすべて、助言、人がレビューするためのファイル、または名前のある人間の承認を待つ依頼の
+いずれかです。
+
+## 3 つのレベル
+
+| レベル | ユーザーが受け取るもの | 実施する人 |
+|---|---|---|
+| **Tier 1、ガイド付き** | 優先順位の高い順に並んだ、わかりやすい手順（「設定を開き、… をオンにします」） | ユーザーが手作業で |
+| **Tier 2、支援付き** | 署名済みのカタログにある固定のコマンドで、事前チェック、ドライラン、事後チェック、ロールバックを含み、レビューのために表示されます | 人が承認し、その後に人が介在する（human-in-the-loop）経路で実行します |
+| **Tier 3** | Tier 2 と同じものに、変更チケットの参照と CISO の承認を加えたもの | 変更委員会 |
+
+ツールが守らせるルール：
+
+- **コマンドはカタログ（`data/remediation-commands.json`）からだけ取得し**、AI モデルから取得する
+  ことは決してありません。ローカルのモデルが言い換えてよいのは Tier 1 の手順だけで、それも
+  `AXOLTEK_REMEDIATION_LLM=1` が設定され、ローカルの Ollama が動作している場合に限ります。
+- **カタログには署名が必要です。** 署名がない、または署名の検証に失敗した場合、Tier 2 の実行は拒否
+  され、Tier 1 のガイドだけが提供されます。
+- **承認は正確なコマンドに結び付けられます。** 各依頼には、正確な引数リスト、ロールバック、カタログの
+  SHA-256 が保存されます。承認後にそのどれかが変わると、実行されません。
+- **自動で触れてはならない資産**（ドメインコントローラー、バックアップサーバー、ハイパーバイザー、OT）は
+  常に Tier 3 に引き上げられ、あらゆる自動化から除外されます。
+- **名前のある人だけ。** 依頼と承認には実名が必要で、「admin」のような仮の名前は拒否されます。承認者は、
+  コマンドとそのロールバックをレビューしたことを確認する必要があります。
+
+## 変更チケット（レビュー専用）
+
+対処項目ごとに、次の内容を含むチケットが作成されます：要約、深刻度、KEV フラグ（KEV の場合は緊急変更に
+なります）、CVE、資産、SLA から決まる期限、カタログのエントリとその argv の SHA-256、実施計画、テスト
+計画、ロールバック計画、空欄の承認者欄（依頼者、技術承認者、変更承認者。Tier 3 ではさらに CISO と変更
+チケットの参照）。すべてのチケットに **REVIEW-BEFORE-RUN** の表示が付きます。
+
+出力は CSV（一括インポート用）と、**Jira**、**ServiceNow**、**TheHive** 向けの JSON です。Axoltek が
+これらのシステムを呼び出すことは決してありません。ユーザーが自分のツールでファイルをインポートします。
+セルは、表計算ソフトの数式インジェクションから保護されています。
+
+## 設定のエクスポート（レビュー専用）
+
+カタログに裏付けられた項目から、Axoltek は次のものも書き出せます：**Ansible** のプレイブック
+（レビュー後に `-e axoltek_review_ack=true` を渡すまで実行を拒否します）、**GPO / Intune** の
+レジストリのベースライン（`.reg` のテキストと JSON）、**Azure Policy** の定義（まず監査、後で拒否）、
+**AWS SCP**、**WSUS** の承認リスト。何かがプッシュされたり適用されたりすることはありません。
+
+## Axoltek で実行する
+
+- **GUI：** 実行（`gui.btn_run`、help id `run.controls`）の後、カード `gui.card_deliverables`
+  （help id `deliverables`）にある `gui.deliv_remediation`「対処プラン（Tier 1 & 2）」を開きます。
+  チケットと設定のエクスポート、Tier 2 の承認依頼には、まだ GUI のボタンがありません（ローカルの GUI
+  サーバーには、他のツールから呼び出せるエンドポイント `/api/remediation/catalogue`、
+  `/api/remediation/approval-request`、`/api/remediation/approve` があります）。
+- **CLI**（PowerShell で、リポジトリのルートから、`$env:PYTHONPATH = 'tools'` を設定した後に実行）：
+
+  ```powershell
+  # Rebuild the remediation plan together with the report
+  python -m axoltek.report.cli render ./engagement
+  # Inspect the command catalogue
+  python -m axoltek.remediation list
+  python -m axoltek.remediation validate
+  # Is Tier 2 allowed? Prints the signature status; exit code 1 means Tier 1 only
+  python -m axoltek.remediation verify --engagement ./engagement
+  ```
+
+  変更チケットをエクスポートするには、必要な項目を JSON のリストとして書き（それぞれに `id`、`title`、`asset`、`asset_os`、`entry_id`、`params`、`severity`、`kev`、`cve`、`finding_id`）、`tickets` コマンドを実行します。このコマンドはレビュー用のファイルを 2 つ（`tickets-<system>.csv` と `tickets-<system>.json`）書き出すだけで、Jira、ServiceNow、TheHive に接続することはありません：
+
+  ```powershell
+  # Review-only change tickets: writes tickets-jira.csv and tickets-jira.json, sends nothing
+  python -m axoltek.remediation tickets --items ./items.json --system jira --out-dir ./engagement/report
+  ```
+
+  承認者の欄をあらかじめ埋めるには、`--approvers ./approvers.json`（`requester`、`technical_approver`、`change_approver`、`ciso_approver`、`change_ticket_ref` を持つ JSON オブジェクト）を追加します。指定しない場合、これらの欄は空のままで、担当者が記入します。
+
+  他のシステムには `jira` の代わりに `servicenow` または `thehive` を使います。設定のエクスポートは
+  `axoltek.remediation.exporters`（`export_ansible`、`export_gpo_baseline`、
+  `export_azure_policy`、`export_aws_scp`、`export_wsus`）にあります。
+- **結果の保存先：** `report/remediation-report.html`（プラン）、`assets/remediation/` にある
+  指摘事項ごとのレビュー専用スクリプト、`approvals.json` にある Tier 2 の依頼と承認、そして書き込み先に
+  指定したチケットやエクスポートのファイル（`report/` の下に置いてください）。
+- **Tier：** プランを読むことやチケットを作成することには Tier は不要です。支援付きの修正の実行は
+  Tier 2（自動で触れてはならない資産では Tier 3）で、常に承認された時間枠内での名前のある承認が必要です。
+- **結果の確認：** すべてのチケットの行が `REVIEW-BEFORE-RUN` で始まっていること。
+  `python -m axoltek.remediation verify` が Tier 2 を許可するかどうかを表示すること。名前のある人が
+  承認していない限り、`approvals.json` のどの依頼も承認済みになっていないこと。修正の後は評価を
+  再実行し、指摘事項が `retest_passed` に移ったことを確認します（`posture-drift-monitoring` を参照）。
+
+## ルール
+
+- 生成されたコマンドを、ユーザーの代わりにターミナルに貼り付けることは決してしないでください。また、
+  レビューの表示や Ansible の確認を回避するよう提案することも決してしないでください。
+- 必ずロールバックを含めてください。テスト済みの戻し方がない修正は、まだ準備ができていません。
+- 再テストで示されるまで、修正によって指摘事項が解消すると約束しないでください。
+
+---
+
+**言語。** ユーザーが日本語で書いている場合は日本語で回答してください。このファイルは `SKILL.md` の
+日本語版です。ここでの表現と、下の表にある GUI の正確なラベルを使ってください。コマンド、フラグ、
+ファイル名、スキル名は英語のままにします。
+
+<!-- labels:start -->
+<!-- Generated by: python -m axoltek.i18n_tools skill-labels ja (do not edit by hand) -->
+| Key | English | 日本語 |
+|---|---|---|
+| `gui.btn_run` | Run Security Assessment | セキュリティ評価を実行 |
+| `help.run.controls.title` | Run, Emergency Stop and Start Fresh | 実行、緊急停止、最初からやり直す |
+| `gui.deliv_remediation` | Remediation Plan (Tier 1 & 2) | 対処プラン（Tier 1 & 2） |
+| `gui.card_deliverables` | 04 · Deliverables & Executive Hub | 04 · 成果物 & エグゼクティブハブ |
+| `help.deliverables.title` | 04 · Deliverables (reports) | 04 · 成果物（レポート） |
+<!-- labels:end -->

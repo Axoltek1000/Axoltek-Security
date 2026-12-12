@@ -1,0 +1,99 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for gdpr.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "Art.5(1)(f)": {
+    "title": "Manter os dados pessoais protegidos contra utilização não autorizada, perda ou danos",
+    "assess_note": "Apenas salvaguardas técnicas; as medidas organizativas precisam de evidências"
+  },
+  "Art.5(2)": {
+    "title": "O responsável pelo tratamento responde pelo cumprimento dos princípios e consegue demonstrá-lo",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.24(1)": {
+    "title": "O responsável pelo tratamento aplica medidas adequadas e consegue mostrar que funcionam",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.25(1)": {
+    "title": "Integrar a proteção de dados na concepção do tratamento e dos sistemas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.25(2)": {
+    "title": "Por padrão, tratar apenas os dados necessários e não os expor a todos",
+    "assess_note": "Os repositórios de dados expostos publicamente e os acessos padrão excessivamente amplos encontrados no escopo são apenas indicativos"
+  },
+  "Art.28(1)": {
+    "title": "Recorrer apenas a operadores que ofereçam garantias de segurança suficientes",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.28(3)(c)": {
+    "title": "O contrato com o operador obriga-o a aplicar as medidas de segurança do Art.32",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.29": {
+    "title": "Quem atua em nome de um responsável ou operador só trata dados mediante instruções",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.30": {
+    "title": "Manter um registro das atividades de tratamento",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.32(1)(a)": {
+    "title": "Pseudonimizar e criptografar os dados pessoais quando for adequado",
+    "assess_note": "Criptografia em repouso e em trânsito observada nos hosts analisados; a pseudonimização precisa de evidências organizativas"
+  },
+  "Art.32(1)(b)": {
+    "title": "Manter os sistemas de tratamento confidenciais, íntegros, disponíveis e resilientes ao longo do tempo",
+    "assess_note": "Evidências técnicas apenas para o escopo testado"
+  },
+  "Art.32(1)(c)": {
+    "title": "Conseguir restabelecer rapidamente a disponibilidade e o acesso aos dados pessoais",
+    "assess_note": "Apenas evidências da configuração de cópias de segurança; os testes de restauro precisam de evidências organizativas"
+  },
+  "Art.32(1)(d)": {
+    "title": "Testar, apreciar e avaliar regularmente a eficácia das medidas de segurança",
+    "assess_note": "Este trabalho é uma única instância de teste; o processo regular precisa ser comprovado pela organização"
+  },
+  "Art.32(2)": {
+    "title": "Definir o nível de segurança ponderando os riscos que o tratamento apresenta",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.32(4)": {
+    "title": "Quem tem acesso a dados pessoais só os trata mediante instruções do responsável pelo tratamento",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.33(1)": {
+    "title": "Notificar a autoridade de controle de uma violação de dados pessoais sem demora injustificada",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.33(3)": {
+    "title": "Incluir os elementos exigidos na notificação de uma violação à autoridade",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.33(5)": {
+    "title": "Documentar cada violação de dados pessoais, os seus efeitos e as medidas corretivas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.34(1)": {
+    "title": "Informar as pessoas afetadas de uma violação que possa colocá-las em risco elevado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.35(1)": {
+    "title": "Realizar uma avaliação de impacto sobre a proteção de dados para tratamentos de risco elevado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.35(7)": {
+    "title": "Abranger o conteúdo mínimo exigido em uma avaliação de impacto",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.37": {
+    "title": "Designar um encarregado da proteção de dados quando for obrigatório",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "Art.44": {
+    "title": "Transferir dados pessoais para fora do EEE apenas nas condições do Capítulo V",
+    "assess_note": "As saídas de dados observadas para IA ou nuvem e as regiões de alojamento são apenas indicativas; a base da transferência precisa de evidências organizativas"
+  },
+  "Art.46": {
+    "title": "Aplicar garantias adequadas às transferências sem decisão de adequação",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  }
+}

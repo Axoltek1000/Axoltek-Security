@@ -1,0 +1,4 @@
+{"trailList": [
+  {"Name": "org-trail", "TrailARN": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org-trail", "IsMultiRegionTrail": true},
+  {"Name": "regional", "TrailARN": "arn:aws:cloudtrail:ap-southeast-2:123456789012:trail/regional", "IsMultiRegionTrail": false}
+]}

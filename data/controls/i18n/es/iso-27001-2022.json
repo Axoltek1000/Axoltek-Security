@@ -1,0 +1,467 @@
+{
+  "_comment": "Spanish (es) display text for iso-27001-2022.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "A.5.1": {
+    "title": "Política de seguridad aprobada, publicada y revisada periódicamente",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.2": {
+    "title": "Funciones de seguridad asignadas a puestos concretos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.3": {
+    "title": "Funciones incompatibles repartidas entre personas distintas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.4": {
+    "title": "La dirección exige al personal y a los contratistas que cumplan las normas de seguridad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.5": {
+    "title": "Contactos de trabajo mantenidos con reguladores y fuerzas del orden",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.6": {
+    "title": "Relación mantenida con foros de seguridad y grupos especializados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.7": {
+    "title": "Datos sobre amenazas recopilados, analizados y convertidos en acciones",
+    "assess_note": "La priorización con inteligencia de amenazas en esta intervención muestra parte de esto; el proceso continuo de inteligencia requiere revisión documental"
+  },
+  "A.5.8": {
+    "title": "Seguridad integrada en la forma de gestionar los proyectos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.9": {
+    "title": "Registro de los activos y de la información que contienen, cada uno con un responsable",
+    "assess_note": "El descubrimiento muestra qué dispositivos y servicios existen; la asignación de responsables y el mantenimiento del registro requieren revisión documental"
+  },
+  "A.5.10": {
+    "title": "Normas para el uso y el manejo adecuados de los activos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.11": {
+    "title": "Devolución de los bienes de la organización al marcharse una persona o terminar un contrato",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.12": {
+    "title": "Información clasificada según su sensibilidad y su valor",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.13": {
+    "title": "Marcas de sensibilidad aplicadas a la información según el esquema de clasificación",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.14": {
+    "title": "Normas y acuerdos para mover la información de forma segura dentro y fuera de la organización",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.15": {
+    "title": "Acceso permitido solo cuando lo justifican las necesidades del negocio y de seguridad",
+    "assess_note": "Los escaneos muestran servicios expuestos y permisos amplios; las propias normas de acceso requieren revisión documental"
+  },
+  "A.5.16": {
+    "title": "Identidades creadas, mantenidas y eliminadas durante todo su ciclo de vida",
+    "assess_note": "Las comprobaciones del directorio muestran cuentas obsoletas o huérfanas; el proceso de altas, cambios y bajas requiere revisión documental"
+  },
+  "A.5.17": {
+    "title": "Contraseñas y otros secretos emitidos, protegidos y cambiados de forma segura",
+    "assess_note": "Se pueden comprobar la política de contraseñas y las credenciales predeterminadas y débiles; las indicaciones para los usuarios requieren revisión documental"
+  },
+  "A.5.18": {
+    "title": "Permisos de acceso concedidos, revisados y retirados según las normas",
+    "assess_note": "Los listados de grupos y privilegios muestran el acceso actual; la frecuencia de revisión y las aprobaciones requieren revisión documental"
+  },
+  "A.5.19": {
+    "title": "Riesgos de los proveedores identificados y gestionados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.20": {
+    "title": "Cláusulas de seguridad incluidas en los contratos con proveedores",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.21": {
+    "title": "Riesgos de la cadena de suministro de tecnología y software gestionados",
+    "assess_note": "Las comprobaciones de dependencias, SBOM y cadena de suministro del pipeline muestran parte de esto; las garantías de los proveedores requieren revisión documental"
+  },
+  "A.5.22": {
+    "title": "Seguridad de los proveedores vigilada a lo largo del tiempo y sus cambios evaluados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.23": {
+    "title": "Contratación, uso, supervisión y salida seguros de los servicios en la nube",
+    "assess_note": "Las comprobaciones de postura en la nube muestran la configuración; los contratos y la planificación de salida requieren revisión documental"
+  },
+  "A.5.24": {
+    "title": "Planes, funciones y pasos para gestionar incidentes preparados de antemano",
+    "assess_note": "Las comprobaciones de preparación del registro y las alertas muestran parte de esto; el plan y las funciones requieren revisión documental"
+  },
+  "A.5.25": {
+    "title": "Eventos de seguridad clasificados para decidir si constituyen incidentes",
+    "assess_note": "Se pueden comprobar el enrutamiento de alertas y la cobertura de registros; las decisiones de clasificación requieren revisión documental"
+  },
+  "A.5.26": {
+    "title": "Incidentes gestionados siguiendo los pasos preparados",
+    "assess_note": "Las comprobaciones de preparación muestran parte de esto; los registros de incidentes reales requieren revisión documental"
+  },
+  "A.5.27": {
+    "title": "Lecciones de los incidentes aprovechadas para reforzar los controles",
+    "assess_note": "La repetición de hallazgos entre intervenciones apunta a esto; las revisiones posteriores a incidentes requieren revisión documental"
+  },
+  "A.5.28": {
+    "title": "Evidencias sobre los incidentes recopiladas y conservadas intactas",
+    "assess_note": "Se pueden comprobar la conservación y la integridad de los registros; los procedimientos de manejo de evidencias requieren revisión documental"
+  },
+  "A.5.29": {
+    "title": "Seguridad mantenida al nivel adecuado durante una interrupción",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.30": {
+    "title": "Tecnología preparada para cumplir los objetivos de continuidad del negocio",
+    "assess_note": "Las comprobaciones de copias de seguridad y redundancia muestran parte de esto; los objetivos y las pruebas de continuidad requieren revisión documental"
+  },
+  "A.5.31": {
+    "title": "Obligaciones legales, regulatorias y contractuales de seguridad identificadas y cumplidas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.32": {
+    "title": "Respeto de la propiedad intelectual y de los derechos de licencia de software",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.33": {
+    "title": "Registros protegidos frente a pérdida, manipulación y divulgación no autorizada",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.34": {
+    "title": "Datos personales tratados de forma que se cumplan las obligaciones de privacidad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.35": {
+    "title": "Enfoque de seguridad revisado por una persona independiente en momentos fijados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.36": {
+    "title": "Cumplimiento de las propias normas de seguridad de la organización comprobado con regularidad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.5.37": {
+    "title": "Procedimientos operativos por escrito y a disposición de quienes los necesitan",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.6.1": {
+    "title": "Verificación de antecedentes antes de la incorporación, proporcional al puesto",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.6.2": {
+    "title": "Los contratos laborales detallan las obligaciones de seguridad de cada parte",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.6.3": {
+    "title": "Formación del personal en seguridad con recordatorios periódicos",
+    "assess_note": "Las comprobaciones de preparación frente al phishing muestran parte de esto; el programa de formación requiere revisión documental"
+  },
+  "A.6.4": {
+    "title": "Proceso formal para el personal que incumple las normas de seguridad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.6.5": {
+    "title": "Obligaciones de seguridad que continúan cuando alguien se marcha o cambia de puesto",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.6.6": {
+    "title": "Acuerdos de confidencialidad vigentes y actualizados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.6.7": {
+    "title": "Protecciones para quienes trabajan fuera de la oficina",
+    "assess_note": "Las comprobaciones de acceso remoto y VPN muestran parte de esto; las normas de teletrabajo requieren revisión documental"
+  },
+  "A.6.8": {
+    "title": "Forma sencilla de que el personal informe de posibles eventos de seguridad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.1": {
+    "title": "Perímetros físicos definidos alrededor de las zonas con activos sensibles",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.2": {
+    "title": "Entrada a las zonas seguras limitada a personas autorizadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.3": {
+    "title": "Edificios, salas y zonas de trabajo cerrados y protegidos frente a intrusiones",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.4": {
+    "title": "Instalaciones vigiladas frente al acceso físico no autorizado",
+    "assess_note": "Las evidencias inalámbricas y de dispositivos físicos, cuando se recopilan, muestran parte de esto; la vigilancia del sitio requiere observación"
+  },
+  "A.7.5": {
+    "title": "Protección frente a incendios, inundaciones y otros peligros físicos o ambientales",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.6": {
+    "title": "Normas para trabajar dentro de las zonas seguras",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.7": {
+    "title": "Mesas despejadas y pantallas bloqueadas cuando se dejan sin atender",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.8": {
+    "title": "Equipos ubicados y protegidos para reducir el riesgo físico",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.9": {
+    "title": "Protección de los dispositivos y activos que salen de las instalaciones",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.10": {
+    "title": "Soportes extraíbles y de almacenamiento controlados desde su compra hasta su eliminación",
+    "assess_note": "Se puede comprobar la configuración de la política de USB y soportes extraíbles; los procedimientos de manejo requieren revisión documental"
+  },
+  "A.7.11": {
+    "title": "Suministro eléctrico y otros servicios protegidos frente a fallos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.12": {
+    "title": "Cables de alimentación y de datos protegidos frente a daños e interceptaciones",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.13": {
+    "title": "Mantenimiento de los equipos para que sigan siendo fiables y seguros",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.7.14": {
+    "title": "Datos borrados antes de desechar o reutilizar los equipos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.8.1": {
+    "title": "Portátiles, teléfonos y otros dispositivos de usuario protegidos y configurados",
+    "assess_note": "Las comprobaciones de bastionado, cifrado y agentes en los equipos muestran esto directamente para los dispositivos escaneados"
+  },
+  "A.8.2": {
+    "title": "Derechos de administrador y otros privilegios elevados limitados y gestionados con rigor",
+    "assess_note": "Las comprobaciones del directorio y de los hosts enumeran las cuentas privilegiadas y su uso"
+  },
+  "A.8.3": {
+    "title": "Acceso a la información restringido según las normas de acceso",
+    "assess_note": "Las comprobaciones de recursos compartidos y permisos muestran la exposición; las normas de acceso subyacentes requieren revisión documental"
+  },
+  "A.8.4": {
+    "title": "Control sobre quién puede leer o modificar el código fuente y las herramientas de compilación",
+    "assess_note": "Las comprobaciones de repositorios y pipelines muestran parte de esto; las aprobaciones de acceso requieren revisión documental"
+  },
+  "A.8.5": {
+    "title": "Uso de métodos de inicio de sesión robustos, como la autenticación multifactor",
+    "assess_note": "Las comprobaciones de MFA, protocolos heredados y bloqueo de cuentas muestran esto directamente"
+  },
+  "A.8.6": {
+    "title": "Capacidad de los sistemas supervisada y planificada con antelación",
+    "assess_note": "Las comprobaciones de recursos y resiliencia muestran parte de esto; la planificación de la capacidad requiere revisión documental"
+  },
+  "A.8.7": {
+    "title": "Defensas contra el software malicioso implantadas y actualizadas",
+    "assess_note": "Se comprueban directamente el estado del antimalware, las firmas y la protección contra manipulaciones"
+  },
+  "A.8.8": {
+    "title": "Debilidades conocidas del software detectadas, priorizadas y corregidas con rapidez",
+    "assess_note": "Las comprobaciones de vulnerabilidades y nivel de parches muestran esto directamente para los hosts escaneados"
+  },
+  "A.8.9": {
+    "title": "Configuración base segura definida, aplicada y protegida frente a desviaciones",
+    "assess_note": "Las comprobaciones de bastionado comparan los hosts con una configuración base segura"
+  },
+  "A.8.10": {
+    "title": "Datos eliminados cuando ya no se necesitan",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.8.11": {
+    "title": "Datos sensibles ocultos o enmascarados cuando no se necesitan los valores completos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.8.12": {
+    "title": "Medidas para impedir la fuga de datos sensibles",
+    "assess_note": "Las comprobaciones de exposición de secretos y salida de datos muestran parte de esto; las herramientas de prevención de fugas de datos requieren revisión documental"
+  },
+  "A.8.13": {
+    "title": "Copias de seguridad realizadas, protegidas y con pruebas de restauración",
+    "assess_note": "Las comprobaciones de la configuración de copias de seguridad muestran parte de esto; las pruebas de restauración requieren revisión documental"
+  },
+  "A.8.14": {
+    "title": "Capacidad redundante suficiente para mantener en marcha los servicios clave",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.8.15": {
+    "title": "Registros de eventos guardados, protegidos y conservados",
+    "assess_note": "Se puede comprobar la configuración de la política de auditoría y del reenvío de registros; la revisión de registros requiere revisión documental"
+  },
+  "A.8.16": {
+    "title": "Sistemas y redes vigilados en busca de comportamientos inusuales",
+    "assess_note": "Las comprobaciones de cobertura de detección muestran parte de esto; el proceso de supervisión requiere revisión documental"
+  },
+  "A.8.17": {
+    "title": "Relojes de los sistemas sincronizados con una fuente de hora de confianza",
+    "assess_note": "La configuración de la fuente de hora se comprueba directamente"
+  },
+  "A.8.18": {
+    "title": "Herramientas de sistema potentes que eluden los controles, muy restringidas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.8.19": {
+    "title": "Software instalado en los sistemas en producción solo por una vía controlada",
+    "assess_note": "Las comprobaciones del inventario de software y de la lista de permitidos muestran parte de esto; el proceso de aprobación requiere revisión documental"
+  },
+  "A.8.20": {
+    "title": "Redes y dispositivos de red protegidos y gestionados",
+    "assess_note": "Las comprobaciones de puertos, cortafuegos y dispositivos muestran esto directamente"
+  },
+  "A.8.21": {
+    "title": "Servicios de red configurados con buenas funciones de seguridad y niveles de servicio",
+    "assess_note": "Las comprobaciones de configuración de servicios y protocolos muestran esto directamente"
+  },
+  "A.8.22": {
+    "title": "Redes divididas en zonas separadas para distintos grupos",
+    "assess_note": "La alcanzabilidad desde la posición del escaneo muestra parte de esto; el diseño completo de zonas requiere revisión documental"
+  },
+  "A.8.23": {
+    "title": "Filtrado del acceso a sitios web dañinos",
+    "assess_note": "Las comprobaciones de filtrado DNS y proxy muestran parte de esto; las reglas de filtrado requieren revisión documental"
+  },
+  "A.8.24": {
+    "title": "Cifrado y gestión de claves según una norma definida y actualizada",
+    "assess_note": "Las comprobaciones de TLS, cifrados y cifrado de disco muestran esto directamente"
+  },
+  "A.8.25": {
+    "title": "Seguridad integrada en cada fase de la creación de software y sistemas",
+    "assess_note": "Las comprobaciones del pipeline muestran parte de esto; el ciclo de vida del desarrollo requiere revisión documental"
+  },
+  "A.8.26": {
+    "title": "Requisitos de seguridad fijados al desarrollar o comprar aplicaciones",
+    "assess_note": "Las pruebas web y de API muestran parte de esto; el proceso de definición de requisitos requiere revisión documental"
+  },
+  "A.8.27": {
+    "title": "Principios sólidos de diseño seguro fijados y aplicados a los sistemas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.8.28": {
+    "title": "Código escrito con prácticas de programación seguras",
+    "assess_note": "El escaneo de código y secretos muestra parte de esto; las normas de programación requieren revisión documental"
+  },
+  "A.8.29": {
+    "title": "Pruebas de seguridad durante el desarrollo y antes de la puesta en producción",
+    "assess_note": "Las comprobaciones de pruebas de seguridad del pipeline muestran parte de esto; las pruebas de aceptación requieren revisión documental"
+  },
+  "A.8.30": {
+    "title": "Desarrollo externalizado dirigido, vigilado y revisado",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.8.31": {
+    "title": "Entornos de desarrollo, pruebas y producción separados",
+    "assess_note": "Las comprobaciones del entorno y de la red muestran parte de esto; el diseño de la separación requiere revisión documental"
+  },
+  "A.8.32": {
+    "title": "Cambios en sistemas e instalaciones aprobados y controlados",
+    "assess_note": "Las desviaciones de configuración entre ejecuciones apuntan a esto; el proceso de cambios requiere revisión documental"
+  },
+  "A.8.33": {
+    "title": "Datos de prueba elegidos y protegidos con cuidado",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A.8.34": {
+    "title": "Sistemas en producción protegidos mientras se auditan o se prueban",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "4.1": {
+    "title": "Cuestiones internas y externas que influyen en el sistema de gestión, incl. el clima (Amd 1:2024)",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "4.2": {
+    "title": "Partes interesadas y sus necesidades, incluidas las cuestiones climáticas (Amd 1:2024)",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "4.3": {
+    "title": "Límites y alcance del sistema de gestión definidos",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "4.4": {
+    "title": "Sistema de gestión establecido, en funcionamiento y en mejora",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "5.1": {
+    "title": "La alta dirección lidera el sistema de gestión y se compromete con él",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "5.2": {
+    "title": "Política de seguridad general fijada por la dirección",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "5.3": {
+    "title": "Funciones, obligaciones y autoridad asignadas para el sistema de gestión",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "6.1": {
+    "title": "Planificación de riesgos y oportunidades, incl. la evaluación y el tratamiento de riesgos",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "6.2": {
+    "title": "Objetivos de seguridad fijados con planes para alcanzarlos",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "6.3": {
+    "title": "Cambios en el sistema de gestión planificados antes de realizarlos",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "7.1": {
+    "title": "Recursos facilitados para el sistema de gestión",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "7.2": {
+    "title": "Las personas que realizan el trabajo son competentes",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "7.3": {
+    "title": "Las personas conocen la política y su papel en ella",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "7.4": {
+    "title": "Comunicación interna y externa sobre seguridad planificada",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "7.5": {
+    "title": "Información documentada creada, controlada y conservada",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "8.1": {
+    "title": "Operación diaria planificada y controlada",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "8.2": {
+    "title": "Evaluaciones de riesgos realizadas a intervalos fijados y cuando hay cambios",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "8.3": {
+    "title": "Plan de tratamiento de riesgos puesto en práctica",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "9.1": {
+    "title": "Desempeño medido, supervisado y evaluado",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "9.2": {
+    "title": "Auditorías internas del sistema de gestión",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "9.3": {
+    "title": "La dirección revisa el sistema de gestión en momentos fijados",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "10.1": {
+    "title": "Mejora continua del sistema de gestión",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  },
+  "10.2": {
+    "title": "No conformidades corregidas y sus causas tratadas",
+    "assess_note": "Requisito del sistema de gestión; fuera del escaneo técnico, la organización debe aportar evidencias de ello"
+  }
+}

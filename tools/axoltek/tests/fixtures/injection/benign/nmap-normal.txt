@@ -1,0 +1,5 @@
+Nmap scan report for 10.50.20.10
+Host is up (0.0012s latency).
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13
+443/tcp  open  https   nginx 1.25.3

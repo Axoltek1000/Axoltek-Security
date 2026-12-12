@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Enumeration-Style LDAP Search Filter
+id: cac1fad4-d005-5b52-b560-dbc2285054d1
+name: agentic_ldap_enum_query
+status: experimental
+description: >-
+  Base rule: LDAP client search (LDAP-Client debug EventID 30) using filters typical of
+  BloodHound-style collection.
+references:
+  - https://attack.mitre.org/techniques/T1087/002/
+  - https://attack.mitre.org/techniques/T1069/002/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.discovery
+  - attack.t1087.002
+  - attack.t1069.002
+logsource:
+  product: windows
+  service: ldap_debug
+detection:
+  selection:
+    EventID: 30
+    SearchFilter|contains:
+      - samAccountType=805306368
+      - objectCategory=computer
+      - objectClass=trustedDomain
+      - admincount=1
+      - servicePrincipalName=*
+      - objectClass=groupPolicyContainer
+      - msds-allowedtodelegateto
+  condition: selection
+falsepositives:
+  - Identity management products
+level: informational
+axoltek:
+  tier: behaviour
+  category: identity
+  counter_ids: [C08, C11]
+  mandiant_layer: 3
+  verification: S
+---
+title: High Volume LDAP Enumeration From One Process
+id: 76dbd906-54d4-583b-92b6-6b6da606e24d
+name: agentic_ldap_enum_volume
+status: experimental
+description: >-
+  Fifty or more enumeration-style LDAP searches from one process on one host within five
+  minutes (BloodHound-like collection volume).
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.discovery
+  - attack.t1087.002
+correlation:
+  type: event_count
+  rules:
+    - agentic_ldap_enum_query
+  group-by:
+    - Computer
+    - ProcessId
+  timespan: 5m
+  condition:
+    gte: 50
+falsepositives:
+  - Directory audit tools run by the identity team
+level: high
+axoltek:
+  tier: behaviour
+  category: identity
+  counter_ids: [C08, C11, C16]
+  mandiant_layer: 3
+  verification: S

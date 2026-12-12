@@ -1,0 +1,2 @@
+Review,KB,Title,TargetGroup,Action,Deadline,CVE,Assets
+REVIEW-BEFORE-RUN,KB5046617,Windows CU,Axoltek-Ring-Prod,Install,2026-11-24T00:00:00+00:00,CVE-2026-0005;CVE-2026-0006,2

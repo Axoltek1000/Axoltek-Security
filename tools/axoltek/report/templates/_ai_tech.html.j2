@@ -1,0 +1,52 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{# AI-Adversary Defence technical appendix (roadmap Rep-1): the 21-row counter matrix and
+   detection readiness gated by telemetry prerequisites (requirement row 21). #}
+{% set air = model.ai_readiness or {} %}
+{% set row_pill = {"gap": "pill-gap", "partial": "pill-partial", "no_gap_observed": "pill-met", "not_assessed": "pill-na"} %}
+{% if air.rows %}
+<div class="section-card" id="ai-counter-matrix">
+  <h2 class="section-title">{{ t("acm.title", "AI-Adversary Counter Matrix (21 attacker capabilities)") }}</h2>
+  {% if lang and lang != 'en' %}<p class="muted-note"><em>{{ t("acm.english_note", "The capability, evidence and prevention text in this technical matrix is shown in English.") }}</em></p>{% endif %}
+  <p class="muted-note">{{ t("acm.intro", "Each row is an attacker capability seen in AI-agent intrusions, with the defence it needs (Identify / Protect / Detect / Respond / Recover). Findings are mapped by check ID, ATT&CK technique, workstream or title keywords.") }}</p>
+  <table class="tbl-compact">
+    <thead><tr><th>#</th><th>{{ t("acm.col_capability", "Attacker capability") }}</th><th>{{ t("acm.col_layer", "Layer") }}</th><th>{{ t("acm.col_status", "Status") }}</th><th>{{ t("acm.col_protect", "Prevention needed") }}</th><th>{{ t("acm.col_findings", "Open findings") }}</th></tr></thead>
+    <tbody>
+    {% for r in air.rows %}
+      <tr>
+        <td class="code-mono">{{ r.id }}</td>
+        <td><strong>{{ r.title }}</strong><br><span class="muted-sm">{{ r.evidence }}</span></td>
+        <td>{{ r.layer }}</td>
+        <td><span class="{{ row_pill.get(r.status, 'pill-na') }}">{{ t("acm.status_" + r.status, r.status) }}</span></td>
+        <td class="muted-sm">{{ (r.capability or {}).get("P", "") }}</td>
+        <td>{% for f in r.open %}<span class="code-mono">{{ f.id }}</span>{% if f.kev %} <span class="tag-kev">KEV</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if r.open_count > r.open|length %} (+{{ r.open_count - r.open|length }}){% endif %}{% if not r.open %}—{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="section-card" id="detection-readiness">
+  <h2 class="section-title">{{ t("det_ready.title", "Detection readiness (gated by telemetry prerequisites)") }}</h2>
+  <p class="muted-note">{{ t("det_ready.intro", "Detection readiness is only scored for a domain whose telemetry prerequisites pass (audit policy, Sysmon / script-block logging, log size, time sync, cloud audit logs). Without the logs, a detection claim would be unfounded.") }}</p>
+  {% if not (air.telemetry or {}).present %}
+  <p class="muted-note">{{ t("det_ready.no_prereqs", "Not assessed: telemetry prerequisite checks have not been run (findings/telemetry-prereqs.json), so no detection readiness is claimed.") }}</p>
+  {% endif %}
+  <table class="tbl-compact">
+    <thead><tr><th>{{ t("det_ready.col_domain", "Telemetry domain") }}</th><th>{{ t("det_ready.col_prereq", "Prerequisites") }}</th><th>{{ t("det_ready.col_status", "Detection readiness") }}</th><th>{{ t("det_ready.col_notes", "Notes") }}</th></tr></thead>
+    <tbody>
+    {% for d in air.detection_readiness or [] %}
+      <tr>
+        <td>{{ d.domain }}</td>
+        <td>{{ t("det_ready.prereq_" + d.prereq_status, d.prereq_status) }}</td>
+        <td><span class="{{ {'ready': 'pill-met', 'gaps': 'pill-partial', 'not_scored': 'pill-na', 'not_assessed': 'pill-na'}.get(d.status, 'pill-na') }}">{{ t("det_ready.status_" + d.status, d.status) }}</span></td>
+        <td class="muted-sm">{% if d.failing %}{{ t("det_ready.failing", "Failing checks") }}: {{ d.failing|join(", ") }}{% endif %}{% if d.gap_rows %} {{ t("det_ready.gap_rows", "Detection gaps in rows") }}: {{ d.gap_rows|join(", ") }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if (air.ai_config_scan or {}).present %}
+  <p class="muted-sm">{{ t("det_ready.ai_cfg", "AI dev-tool / agent configuration scan") }}: {{ air.ai_config_scan.items }} {{ t("det_ready.ai_cfg_items", "issue(s)") }}{% if air.ai_config_scan.mcp_wildcard is sameas true %}; {{ t("det_ready.mcp_wildcard", "wildcard MCP tool permissions detected") }}{% endif %}.</p>
+  {% endif %}
+</div>
+{% endif %}

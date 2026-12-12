@@ -1,0 +1,247 @@
+{
+  "_comment": "German (de) display text for soc2-tsc.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CC1.1": {
+    "title": "Die Leitung gibt einen ethischen, ehrlichen Ton vor und lebt ihn vor",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC1.2": {
+    "title": "Das Aufsichtsgremium ist vom Management unabhängig und überwacht die interne Kontrolle",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC1.3": {
+    "title": "Das Management legt Strukturen, Berichtswege und Verantwortlichkeiten fest",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC1.4": {
+    "title": "Die Organisation gewinnt, fördert und hält kompetente Mitarbeitende",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC1.5": {
+    "title": "Personen werden für ihre Aufgaben in der internen Kontrolle zur Verantwortung gezogen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC2.1": {
+    "title": "Relevante, hochwertige Informationen werden zur Unterstützung der Kontrollen erzeugt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC2.2": {
+    "title": "Kontrollziele und -aufgaben werden innerhalb der Organisation kommuniziert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC2.3": {
+    "title": "Kontrollthemen werden mit externen Parteien kommuniziert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC3.1": {
+    "title": "Ziele sind klar genug festgelegt, um die zugehörigen Risiken zu erkennen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC3.2": {
+    "title": "Risiken für die Ziele werden organisationsweit erkannt und analysiert",
+    "assess_note": "Scan-Befunde fließen in den technischen Teil der Risikoerkennung ein; die organisationsweite Risikobewertung erfordert eine Dokumentenprüfung"
+  },
+  "CC3.3": {
+    "title": "Bei der Risikobeurteilung wird das Betrugspotenzial berücksichtigt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC3.4": {
+    "title": "Wesentliche Änderungen, die Kontrollen beeinflussen könnten, werden erkannt und bewertet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC4.1": {
+    "title": "Laufende und gesonderte Bewertungen bestätigen, dass Kontrollen vorhanden sind und wirken",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC4.2": {
+    "title": "Kontrollschwächen werden rechtzeitig gemeldet und behoben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC5.1": {
+    "title": "Kontrollaktivitäten werden so gewählt und gestaltet, dass Risiken auf ein akzeptables Maß sinken",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC5.2": {
+    "title": "Allgemeine IT-Kontrollen werden zur Unterstützung der Ziele gewählt und gestaltet",
+    "assess_note": "Der Scan zeigt, ob grundlegende technische Kontrollen vorhanden sind; wie sie ausgewählt wurden, erfordert eine Dokumentenprüfung"
+  },
+  "CC5.3": {
+    "title": "Kontrollen werden über Richtlinien und Verfahren umgesetzt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC6.1": {
+    "title": "Logische Zugriffskontrollen beschränken, wer und was Systeme und Daten erreichen kann",
+    "assess_note": "Der Scan zeigt erreichbare Dienste, Authentifizierungseinstellungen und Zugriffsbeschränkungen; die Zugriffsarchitektur erfordert eine Dokumentenprüfung"
+  },
+  "CC6.2": {
+    "title": "Benutzerkonten werden vor der Vergabe genehmigt und entfernt, wenn sie nicht mehr nötig sind",
+    "assess_note": "Authentifizierte Prüfungen können veraltete, Standard- oder ungenutzte Konten zeigen; Genehmigungsaufzeichnungen erfordern eine Dokumentenprüfung"
+  },
+  "CC6.3": {
+    "title": "Zugriff wird rollenbasiert und nach dem Prinzip der minimalen Rechte vergeben, geändert und entzogen",
+    "assess_note": "Authentifizierte Prüfungen können überhöhte Berechtigungen und Gruppenmitgliedschaften zeigen; Rollenkonzept und Überprüfungen erfordern eine Dokumentenprüfung"
+  },
+  "CC6.4": {
+    "title": "Physischer Zugang zu Einrichtungen und geschützten Assets ist eingeschränkt",
+    "assess_note": "Physischer Zugang lässt sich durch einen Netzwerk- oder Host-Scan nicht beobachten; Standortmaßnahmen erfordern Begehung und Aufzeichnungen"
+  },
+  "CC6.5": {
+    "title": "Schutzmaßnahmen werden sicher entfernt, wenn Assets oder Daten außer Betrieb gehen",
+    "assess_note": "Der Scan kann noch erreichbare stillgelegte Systeme oder veraltete Datenspeicher aufdecken; Entsorgungsaufzeichnungen erfordern eine Dokumentenprüfung"
+  },
+  "CC6.6": {
+    "title": "Schutzmaßnahmen an der Systemgrenze wehren Bedrohungen von außen ab",
+    "assess_note": "Der Scan zeigt erreichbare Dienste und die Filterung an der Netzgrenze; das Grenzkonzept erfordert eine Dokumentenprüfung"
+  },
+  "CC6.7": {
+    "title": "Übertragene sowie verschobene oder entfernte Daten werden eingeschränkt und geschützt",
+    "assess_note": "Der Scan zeigt die Stärke der Transportverschlüsselung; Regeln zum Verschieben oder Entfernen von Daten erfordern eine Dokumentenprüfung"
+  },
+  "CC6.8": {
+    "title": "Nicht autorisierte oder schädliche Software wird verhindert oder erkannt",
+    "assess_note": "Authentifizierte und Host-Prüfungen zeigen den Status von Virenschutz und Anwendungskontrolle"
+  },
+  "CC7.1": {
+    "title": "Konfigurationsänderungen und neue Schwachstellen werden erkannt und verfolgt",
+    "assess_note": "Schwachstellen- und Konfigurationsscans zeigen fehlende Patches und schwache Einstellungen; der Überwachungsrhythmus erfordert eine Dokumentenprüfung"
+  },
+  "CC7.2": {
+    "title": "Systemkomponenten werden auf Anzeichen von Angriffen, Fehlern oder Ausfällen überwacht",
+    "assess_note": "Host-Prüfungen zeigen Protokollierungs- und Überwachungseinstellungen; die Bearbeitung von Alarmen erfordert eine Protokoll- und Dokumentenprüfung"
+  },
+  "CC7.3": {
+    "title": "Sicherheitsereignisse werden bewertet, um zu entscheiden, ob es sich um Vorfälle handelt",
+    "assess_note": "Prüfungen der Vorfallsbereitschaft zeigen einen Teil der technischen Vorbereitung; die Triage-Praxis erfordert Dokumentenprüfung und Interview"
+  },
+  "CC7.4": {
+    "title": "Vorfälle werden über ein festgelegtes Reaktionsprogramm bearbeitet",
+    "assess_note": "Prüfungen der Vorfallsbereitschaft zeigen einen Teil der technischen Vorbereitung; das Reaktionsprogramm erfordert eine Dokumentenprüfung"
+  },
+  "CC7.5": {
+    "title": "Die Wiederherstellung nach Sicherheitsvorfällen wird geplant und durchgeführt",
+    "assess_note": "Backup- und Wiederherstellungsprüfungen zeigen einen Teil der technischen Vorbereitung; Wiederherstellungsaktivitäten erfordern eine Dokumentenprüfung"
+  },
+  "CC8.1": {
+    "title": "Änderungen an Systemen, Software und Verfahren werden autorisiert, getestet und genehmigt",
+    "assess_note": "CI/CD- und Konfigurationsprüfungen zeigen einige Schutzmaßnahmen der Änderungskontrolle; Genehmigungsaufzeichnungen erfordern eine Dokumentenprüfung"
+  },
+  "CC9.1": {
+    "title": "Maßnahmen gegen Risiken von Betriebsunterbrechungen werden ermittelt und entwickelt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "CC9.2": {
+    "title": "Risiken durch Anbieter und Geschäftspartner werden bewertet und gesteuert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A1.1": {
+    "title": "Kapazität wird überwacht und gesteuert, um Verfügbarkeitszusagen einzuhalten",
+    "assess_note": "Kapazitätsplanung und Nutzungstrends sind mit einem Scan zu einem einzelnen Zeitpunkt nicht erkennbar; erfordert Protokoll- und Dokumentenprüfung"
+  },
+  "A1.2": {
+    "title": "Umgebungsschutz, Backups und Wiederherstellungsinfrastruktur sind vorhanden",
+    "assess_note": "Backup-Prüfungen zeigen einen Teil der Backup- und Wiederherstellungskonfiguration; Schutz vor Umwelteinflüssen erfordert Begehung und Aufzeichnungen"
+  },
+  "A1.3": {
+    "title": "Wiederherstellungspläne werden getestet, um die Wiederherstellbarkeit der Systeme zu bestätigen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "C1.1": {
+    "title": "Vertrauliche Informationen werden erkannt und geschützt gehalten",
+    "assess_note": "Prüfungen des Datenschutzstatus zeigen, wo sensible Daten liegen könnten und wie sie geschützt sind; die Datenklassifizierung erfordert eine Dokumentenprüfung"
+  },
+  "C1.2": {
+    "title": "Vertrauliche Informationen werden entsorgt, wenn sie nicht mehr benötigt werden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PI1.1": {
+    "title": "Verarbeitungsziele, Datendefinitionen und Spezifikationen sind dokumentiert und werden genutzt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PI1.2": {
+    "title": "Eingaben werden auf Vollständigkeit und Richtigkeit geprüft",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PI1.3": {
+    "title": "Die Verarbeitung ist vollständig, richtig und zeitgerecht",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PI1.4": {
+    "title": "Ausgaben sind vollständig, richtig und erreichen nur die vorgesehenen Empfänger",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PI1.5": {
+    "title": "Gespeicherte Eingaben, Zwischenstände und Ausgaben bleiben vollständig und richtig",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P1.1": {
+    "title": "Betroffene werden informiert, wie mit ihren personenbezogenen Informationen umgegangen wird",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P2.1": {
+    "title": "Wahlmöglichkeiten und Einwilligungen zu personenbezogenen Informationen werden angeboten und festgehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P3.1": {
+    "title": "Personenbezogene Informationen werden nur im für die genannten Zwecke nötigen Umfang erhoben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P3.2": {
+    "title": "Wo die Erhebung es erfordert, wird eine ausdrückliche Einwilligung eingeholt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P4.1": {
+    "title": "Die Nutzung personenbezogener Informationen ist auf die genannten Zwecke beschränkt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P4.2": {
+    "title": "Personenbezogene Informationen werden nur so lange wie nötig aufbewahrt",
+    "assess_note": "Prüfungen des Datenschutzstatus können alte oder vergessene Speicher personenbezogener Daten zeigen; der Aufbewahrungsplan erfordert eine Dokumentenprüfung"
+  },
+  "P4.3": {
+    "title": "Personenbezogene Informationen werden sicher entsorgt, wenn sie nicht mehr benötigt werden",
+    "assess_note": "Prüfungen des Datenschutzstatus können personenbezogene Daten in stillgelegten Speichern zeigen; Entsorgungsaufzeichnungen erfordern eine Dokumentenprüfung"
+  },
+  "P5.1": {
+    "title": "Betroffene können auf die über sie gespeicherten personenbezogenen Informationen zugreifen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P5.2": {
+    "title": "Betroffene können ihre personenbezogenen Informationen berichtigen lassen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P6.1": {
+    "title": "Personenbezogene Informationen werden nur wie erlaubt an Dritte weitergegeben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P6.2": {
+    "title": "Autorisierte Offenlegungen personenbezogener Informationen werden festgehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P6.3": {
+    "title": "Unautorisierte Offenlegungen, einschließlich Datenschutzverletzungen, werden festgehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P6.4": {
+    "title": "Anbieter und Dritte verpflichten sich zu Datenschutzpflichten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P6.5": {
+    "title": "Anbieter und Dritte verpflichten sich, unautorisierte Offenlegungen zu melden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P6.6": {
+    "title": "Betroffene und Behörden werden wie vorgeschrieben über Datenschutzverletzungen informiert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P6.7": {
+    "title": "Betroffene erhalten eine Aufstellung ihrer gespeicherten und weitergegebenen personenbezogenen Informationen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P7.1": {
+    "title": "Personenbezogene Informationen werden richtig, vollständig und relevant gehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "P8.1": {
+    "title": "Datenschutzanfragen, Beschwerden und Streitfälle werden bearbeitet und überwacht",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  }
+}

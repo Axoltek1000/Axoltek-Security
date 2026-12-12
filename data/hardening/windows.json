@@ -1,0 +1,287 @@
+{
+  "schema": "axoltek.hardening-rules/1",
+  "license": "Apache-2.0",
+  "provenance": "Original Axoltek check logic and wording. External IDs are cross-references only; no benchmark text is reproduced. Every reference ships with verified false and must be checked by a person against a licensed copy before it is marked verified.",
+  "platform": "windows",
+  "rules": [
+    {
+      "id": "AXH-WIN-001", "platform": "windows", "severity": "High",
+      "title": "Microsoft Defender real-time protection is off",
+      "what": "The built-in antivirus is not scanning files as they are opened, downloaded or run on this computer.",
+      "why": "Without real-time scanning, malware such as ransomware can start and spread before anyone notices, because nothing checks files at the moment they are used.",
+      "fix": "Turn real-time protection back on in Windows Security (Virus and threat protection settings) or through your management tool, and find out why it was switched off. If another antivirus product is meant to replace Defender, confirm that product is installed and running.",
+      "verify": "Run Get-MpComputerStatus in PowerShell and check that RealTimeProtectionEnabled shows True, then re-run the credentialed check.",
+      "test": {"fact": "defender.realtime", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "DisableRealtimeMonitoring"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.7"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-002", "platform": "windows", "severity": "Medium",
+      "title": "Antivirus definitions are more than a week old",
+      "what": "The Microsoft Defender malware definitions on this computer were last updated more than 7 days ago.",
+      "why": "New malware appears every day. Old definitions leave the computer unable to recognise recent threats even though the antivirus is running.",
+      "fix": "Check that the computer can reach Windows Update or your update server, then update definitions (Windows Security, or Update-MpSignature in PowerShell). Fix the cause, for example a blocked update source or a stopped update service.",
+      "verify": "Run Get-MpComputerStatus and check that AntivirusSignatureAge is 1 or less, then re-run the credentialed check.",
+      "test": {"fact": "defender.sigAgeDays", "op": "gt", "value": 7},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.7"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-003", "platform": "windows", "severity": "Medium",
+      "title": "Defender tamper protection is off",
+      "what": "Tamper protection, which stops programs from quietly changing Defender security settings, is not enabled.",
+      "why": "Attackers commonly switch off antivirus before running ransomware. Tamper protection makes that much harder, even for a program running with administrator rights.",
+      "fix": "Turn on tamper protection in Windows Security (Virus and threat protection settings) or centrally through Microsoft Intune or Defender for Endpoint.",
+      "verify": "Run Get-MpComputerStatus and check that IsTamperProtected shows True, then re-run the credentialed check.",
+      "test": {"fact": "defender.tamperProtected", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.7"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-004", "platform": "windows", "severity": "High",
+      "title": "Legacy SMBv1 file sharing is switched on",
+      "what": "The computer still accepts connections over SMB version 1, a file-sharing protocol from the 1980s that Microsoft has retired.",
+      "why": "SMBv1 has no modern protections and was the route used by worms such as WannaCry and NotPetya to spread across whole networks within minutes.",
+      "fix": "Remove the SMB 1.0/CIFS feature (Windows Features, or Disable-WindowsOptionalFeature -FeatureName SMB1Protocol) or set the SMB1 server value to 0. First check that no old printer, scanner or storage device still depends on it.",
+      "verify": "Run Get-SmbServerConfiguration and check that EnableSMB1Protocol shows False, then re-run the credentialed check.",
+      "test": {"fact": "smb1.serverEnabled", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "SMB1"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.20"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-WIN-005", "platform": "windows", "severity": "Medium",
+      "title": "System drive of a workstation is not encrypted with BitLocker",
+      "what": "The drive Windows is installed on is not protected by BitLocker disk encryption on this desktop or laptop.",
+      "why": "If the device is lost or stolen, anyone can remove the disk and read the files, saved passwords and cached company data on it.",
+      "fix": "Turn on BitLocker for the system drive with a TPM protector, and store the recovery key safely (for example in Entra ID or Active Directory) before encrypting.",
+      "verify": "Run manage-bde -status C: and check that Protection Status shows Protection On, then re-run the credentialed check.",
+      "test": {"fact": "bitlocker.osVolumeProtected", "op": "is_false"},
+      "applies": {"fact": "os.installation_type", "op": "eq", "value": "Client"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.1", "ISO-27001-2022:A.8.24"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-WIN-006", "platform": "windows", "severity": "Medium",
+      "title": "LLMNR name lookups are still enabled",
+      "what": "The computer uses LLMNR, a fallback that asks every device on the local network to answer when a name cannot be found in DNS.",
+      "why": "Any device on the same network can answer those requests and trick the computer into sending it a user password hash, a common first step in internal attacks.",
+      "fix": "Turn off multicast name resolution with Group Policy (DNS Client settings) or by setting the EnableMulticast policy value to 0, after making sure DNS works for all internal names.",
+      "verify": "Check that the registry value EnableMulticast under the DNSClient policy key is 0, then re-run the credentialed check.",
+      "test": {"fact": "llmnr.disabled", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "EnableMulticast"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.20"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-007", "platform": "windows", "severity": "High",
+      "title": "Windows Firewall is switched off for at least one network type",
+      "what": "One or more of the Windows Firewall profiles (domain, private or public network) is turned off.",
+      "why": "With the firewall off, every service on the computer can be reached by other devices on that network, which makes it much easier for an attacker or worm to break in.",
+      "fix": "Turn the firewall on for all three profiles, centrally by Group Policy or Intune where possible. If a third-party firewall replaces it, confirm that product is active.",
+      "verify": "Run Get-NetFirewallProfile and check that Enabled shows True for Domain, Private and Public, then re-run the credentialed check.",
+      "test": {"any": [
+        {"fact": "firewall.domain.enabled", "op": "is_false"},
+        {"fact": "firewall.private.enabled", "op": "is_false"},
+        {"fact": "firewall.public.enabled", "op": "is_false"}
+      ]},
+      "refs": {"cis": [
+        {"benchmark": "CIS Microsoft Windows 11 Enterprise Benchmark", "version": "3.0.0", "id": "9.1.1"},
+        {"benchmark": "CIS Microsoft Windows 11 Enterprise Benchmark", "version": "3.0.0", "id": "9.2.1"},
+        {"benchmark": "CIS Microsoft Windows 11 Enterprise Benchmark", "version": "3.0.0", "id": "9.3.1"}
+      ], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "EnableFirewall"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.20"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-008", "platform": "windows", "severity": "Medium",
+      "title": "Windows Firewall lets in unsolicited connections by default",
+      "what": "For at least one network type the firewall allows incoming connections that no rule asked for, instead of blocking them.",
+      "why": "Allowing by default means any new or forgotten service is exposed to the network without anyone deciding it should be.",
+      "fix": "Set the default inbound action to Block for the domain, private and public profiles, and add explicit allow rules only for the services this computer really needs to offer.",
+      "verify": "Run Get-NetFirewallProfile and check that DefaultInboundAction is Block or NotConfigured for every profile, then re-run the credentialed check.",
+      "test": {"any": [
+        {"fact": "firewall.domain.inboundBlock", "op": "is_false"},
+        {"fact": "firewall.private.inboundBlock", "op": "is_false"},
+        {"fact": "firewall.public.inboundBlock", "op": "is_false"}
+      ]},
+      "refs": {"cis": [
+        {"benchmark": "CIS Microsoft Windows 11 Enterprise Benchmark", "version": "3.0.0", "id": "9.1.2"},
+        {"benchmark": "CIS Microsoft Windows 11 Enterprise Benchmark", "version": "3.0.0", "id": "9.2.2"},
+        {"benchmark": "CIS Microsoft Windows 11 Enterprise Benchmark", "version": "3.0.0", "id": "9.3.2"}
+      ], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "DefaultInboundAction"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.20"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-009", "platform": "windows", "severity": "Medium",
+      "title": "Local administrator password is not managed by LAPS",
+      "what": "Neither Windows LAPS nor the older Microsoft LAPS is managing the built-in local administrator password on this computer.",
+      "why": "Without LAPS the local administrator password is often the same on many computers, so one stolen password or hash lets an attacker sign in to all of them.",
+      "fix": "Enable Windows LAPS by policy so each computer gets its own random administrator password that is rotated automatically and stored in Entra ID or Active Directory.",
+      "verify": "Run Get-LapsDiagnostics or check the LAPS policy is applied and a password is stored for this computer, then re-run the credentialed check.",
+      "test": {"fact": "laps.mode", "op": "eq", "value": "none"},
+      "applies": {"fact": "os.is_dc", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.5.17", "ISO-27001-2022:A.8.2"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-WIN-010", "platform": "windows", "severity": "High",
+      "title": "Remote Desktop is on without Network Level Authentication",
+      "what": "Remote Desktop is enabled and accepts connections before the user has proven who they are (Network Level Authentication is off).",
+      "why": "Without that early sign-in step, anyone who can reach the computer gets the full logon screen, which exposes it to password guessing and to pre-login security flaws.",
+      "fix": "Require Network Level Authentication for Remote Desktop (System Properties, Remote tab, or the UserAuthentication policy value 1). Turn Remote Desktop off where it is not needed.",
+      "verify": "Check that the registry value UserAuthentication under the RDP-Tcp key is 1, then re-run the credentialed check.",
+      "test": {"all": [
+        {"fact": "rdp.enabled", "op": "is_true"},
+        {"fact": "rdp.nla", "op": "is_false"}
+      ]},
+      "refs": {"cis": [], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "UserAuthentication"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.5"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-011", "platform": "windows", "severity": "Low",
+      "title": "PowerShell script block logging is off",
+      "what": "Windows is not recording the PowerShell commands and scripts that run on this computer.",
+      "why": "Attackers use PowerShell heavily. Without these records it is very hard to tell afterwards what an intruder ran, which slows down an investigation.",
+      "fix": "Turn on PowerShell script block logging with Group Policy (Windows PowerShell settings) and make sure the PowerShell Operational log is collected by your monitoring system.",
+      "verify": "Check that EnableScriptBlockLogging under the ScriptBlockLogging policy key is 1, then re-run the credentialed check.",
+      "test": {"fact": "ps.scriptBlockLogging", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "EnableScriptBlockLogging"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.15"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-012", "platform": "windows", "severity": "Medium",
+      "title": "Old PowerShell version 2 engine is still installed",
+      "what": "The outdated PowerShell 2.0 engine is still present on this computer next to the current version.",
+      "why": "Attackers start PowerShell 2.0 on purpose to bypass the logging and malware scanning that newer versions provide.",
+      "fix": "Remove the Windows PowerShell 2.0 feature (Windows Features, or Disable-WindowsOptionalFeature -FeatureName MicrosoftWindowsPowerShellV2Root) after checking no old script needs it.",
+      "verify": "Run Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root and check that State is Disabled, then re-run the credentialed check.",
+      "test": {"fact": "ps.v2Present", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.19"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-013", "platform": "windows", "severity": "Medium",
+      "title": "Too many extra accounts have local administrator rights",
+      "what": "More than two accounts or groups, besides the built-in administrator and Domain Admins, are members of the local Administrators group.",
+      "why": "Every extra administrator is another account an attacker can steal to take full control of the computer, and broad admin rights help malware spread.",
+      "fix": "Review the local Administrators group, remove accounts that do not need it, and give people separate admin accounts used only for admin work. Manage membership centrally where possible.",
+      "verify": "Run Get-LocalGroupMember -SID S-1-5-32-544 and confirm only approved members remain, then re-run the credentialed check.",
+      "test": {"fact": "localAdmins.nonDefaultCount", "op": "gt", "value": 2},
+      "applies": {"fact": "os.is_dc", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.2"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-WIN-014", "platform": "windows", "severity": "High",
+      "title": "WDigest keeps sign-in passwords readable in memory",
+      "what": "The WDigest setting is on, so Windows keeps signed-in users passwords in memory in a form that can be read back as plain text.",
+      "why": "Common attack tools read these passwords straight out of memory, turning one compromised computer into stolen passwords for every user who signed in there.",
+      "fix": "Set UseLogonCredential to 0 under the WDigest key (Group Policy or registry), then sign out affected users or restart so the stored passwords are cleared.",
+      "verify": "Check that the registry value UseLogonCredential under the WDigest key is 0 or absent, then re-run the credentialed check.",
+      "test": {"fact": "wdigest.useLogonCredential", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "UseLogonCredential"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.5"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-015", "platform": "windows", "severity": "Medium",
+      "title": "LSA protection for stored sign-in secrets is off",
+      "what": "The Local Security Authority process, which holds sign-in secrets, is not running as a protected process.",
+      "why": "Without this protection, malicious programs with admin rights can read password hashes and tickets from memory and reuse them to reach other systems.",
+      "fix": "Turn on LSA protection (RunAsPPL value 1 or 2, or the Local Security Authority protection setting in Windows Security) and test drivers and security tools before rolling it out widely.",
+      "verify": "Check that RunAsPPL under the Lsa key is 1 or 2 and that the computer has been restarted, then re-run the credentialed check.",
+      "test": {"fact": "lsa.runAsPPL", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "RunAsPPL"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.5"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-WIN-016", "platform": "windows", "severity": "Medium",
+      "title": "Old LM and NTLMv1 sign-in methods are still accepted",
+      "what": "The LAN Manager authentication level is below 5, so the computer may still send or accept the outdated LM and NTLMv1 sign-in methods.",
+      "why": "LM and NTLMv1 responses can be cracked quickly, so anyone who captures them on the network can recover the password or reuse it.",
+      "fix": "Set the LAN Manager authentication level to send NTLMv2 only and refuse LM and NTLM (LmCompatibilityLevel 5) by Group Policy, after checking for very old devices that need the older methods.",
+      "verify": "Check that LmCompatibilityLevel under the Lsa key is 5, then re-run the credentialed check.",
+      "test": {"fact": "lsa.lmCompatibilityLevel", "op": "lt", "value": 5},
+      "refs": {"cis": [{"benchmark": "CIS Microsoft Windows 11 Enterprise Benchmark", "version": "3.0.0", "id": "2.3.11.7"}],
+               "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "LmCompatibilityLevel"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.5"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-WIN-017", "platform": "windows", "severity": "Medium",
+      "title": "File server does not require SMB signing",
+      "what": "This Windows server accepts file-sharing (SMB) connections without requiring each message to be signed.",
+      "why": "Without signing, an attacker on the network can relay or alter SMB traffic, for example to sign in to the server as someone else.",
+      "fix": "Require SMB signing on the server (Microsoft network server: always digitally sign, or RequireSecuritySignature 1) by Group Policy, after confirming that connecting clients support it.",
+      "verify": "Run Get-SmbServerConfiguration and check that RequireSecuritySignature shows True, then re-run the credentialed check.",
+      "test": {"fact": "smb.serverSigningRequired", "op": "is_false"},
+      "applies": {"fact": "os.installation_type", "op": "in", "value": ["Server", "Server Core"]},
+      "refs": {"cis": [{"benchmark": "CIS Microsoft Windows Server 2022 Benchmark", "version": "3.0.0", "id": "2.3.9.2"}],
+               "msBaseline": [{"baseline": "Windows Server 2022 Security Baseline", "setting_id": "RequireSecuritySignature"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.20"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-WIN-018", "platform": "windows", "severity": "High",
+      "title": "Print Spooler service is running on a domain controller",
+      "what": "The Print Spooler service is running on this domain controller, which normally has no reason to share printers.",
+      "why": "The spooler has had serious flaws (such as PrintNightmare) and can be abused to make a domain controller sign in to an attacker, which can lead to full domain takeover.",
+      "fix": "Stop the Print Spooler service on domain controllers and set its startup type to Disabled, by Group Policy for all domain controllers.",
+      "verify": "Run Get-Service Spooler and check that Status is Stopped and StartType is Disabled, then re-run the credentialed check.",
+      "test": {"fact": "spooler.running", "op": "is_true"},
+      "applies": {"fact": "os.is_dc", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.19"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-019", "platform": "windows", "severity": "High",
+      "title": "User Account Control is turned off",
+      "what": "User Account Control (UAC) is disabled, so programs started by administrators run with full rights without any prompt.",
+      "why": "Any malware a user opens immediately gets full control of the computer, and many Windows protections that rely on UAC stop working.",
+      "fix": "Turn User Account Control back on (EnableLUA value 1, by Group Policy or the registry) and restart the computer.",
+      "verify": "Check that EnableLUA under the Policies System key is 1 after a restart, then re-run the credentialed check.",
+      "test": {"fact": "uac.enabled", "op": "is_false"},
+      "refs": {"cis": [{"benchmark": "CIS Microsoft Windows 11 Enterprise Benchmark", "version": "3.0.0", "id": "2.3.17.6"}],
+               "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "EnableLUA"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.2"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-020", "platform": "windows", "severity": "Low",
+      "title": "Windows is waiting for a restart to finish installing updates",
+      "what": "Updates were installed on this Windows computer but it has not been restarted, so some fixes are not active yet.",
+      "why": "Until the restart, the computer may still be exposed to the flaws those updates fix, even though it looks patched.",
+      "fix": "Restart the computer in the next maintenance window and set an automatic restart deadline in your update policy so this does not linger.",
+      "verify": "After the restart, check that the WindowsUpdate RebootRequired registry key no longer exists, then re-run the credentialed check.",
+      "test": {"fact": "updates.rebootRequired", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.8"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-WIN-021", "platform": "windows", "severity": "Low",
+      "title": "Security event log is too small to keep enough history",
+      "what": "The Windows Security event log is limited to less than 192 MB, so older sign-in and security events are overwritten quickly.",
+      "why": "When an incident is discovered days or weeks later, the records needed to see what happened may already be gone.",
+      "fix": "Raise the maximum Security log size to at least 196608 KB by Group Policy (Event Log settings) and forward security events to a central log store.",
+      "verify": "Run wevtutil gl Security and check that maxSize is at least 201326592 bytes, then re-run the credentialed check.",
+      "test": {"fact": "eventlog.securityMaxSizeKB", "op": "lt", "value": 196608},
+      "refs": {"cis": [], "msBaseline": [{"baseline": "Windows 11 Security Baseline", "setting_id": "MaxSize"}], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.15"],
+      "effort": "Low"
+    }
+  ]
+}

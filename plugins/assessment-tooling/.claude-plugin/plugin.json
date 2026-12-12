@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "assessment-tooling",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Installs and inventories the free / open-source tools the assessment skills reference, via a data-driven cross-platform installer (Windows PowerShell + Linux/macOS bash). FOSS-only auto-install; commercial tools listed with guidance.",
+  "keywords": ["tooling", "install", "setup", "opensource", "foss", "winget", "scoop"]
+}

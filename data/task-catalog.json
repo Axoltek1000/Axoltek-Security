@@ -1,0 +1,222 @@
+{
+  "schema": "axoltek.task-catalog/1",
+  "$comment": "Tier-2/3 task catalogue loaded by tools/runner/run-engagement.ps1 (and read by tools/easy-run.ps1 for task-ID discovery). Fails closed: an unknown field, unknown tool, duplicate ID or an ID outside ^T[23]-[A-Z0-9-]+$ stops the runner. Approval state (approver, CISO sign-off, rollback plan, expiry) never lives here: it is recorded in engagement/approvals.json by the runner when a human approves a task.",
+  "tasks": [
+    {
+      "taskId": "T2-VLAN-ISOLATION-01",
+      "tier": 2,
+      "domain": "Network & Perimeter",
+      "title": "Network & Perimeter: Cross-VLAN client isolation & lateral SMB/RDP reachability check",
+      "description": "Controlled Tier-2 cross-VLAN reachability validation (nmap / TCP probe) from workstation/guest segment.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-CRED-AUDIT-01",
+      "tier": 2,
+      "domain": "Identity (AD / Entra ID)",
+      "title": "Identity (AD / Entra ID): Offline password-hash audit & Kerberos encryption downgrade check",
+      "description": "Controlled Tier-2 offline credential audit (John/Hashcat) and Kerberos RC4/DES downgrade verification.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-NHI-OAUTH-01",
+      "tier": 2,
+      "domain": "Non-Human Identity (NHI) & OAuth",
+      "title": "Non-Human Identity (NHI) & OAuth: Service Principal, OAuth consent grant & long-lived secret audit",
+      "description": "Controlled Tier-2 inspection of Entra/cloud OAuth grants, static credentials, and workload identity federation.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-DB-HANDSHAKE-01",
+      "tier": 2,
+      "domain": "Databases & DSPM",
+      "title": "Databases & DSPM: Unauthenticated bind, TLS handshake & network-bound listener validation",
+      "description": "Controlled Tier-2 protocol handshake validation across SQL, PostgreSQL, MySQL, MongoDB, Redis, and Elasticsearch.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-CLOUD-CSPM-01",
+      "tier": 2,
+      "domain": "Multi-Cloud (AWS/Azure/GCP)",
+      "title": "Multi-Cloud (AWS/Azure/GCP): Deep CIS benchmark & IAM privilege-escalation graph validation",
+      "description": "Controlled Tier-2 multi-cloud posture validation (Prowler / ScoutSuite / Steampipe / CLI).",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-EMAIL-SPOOFCHECK-01",
+      "tier": 2,
+      "domain": "Email, DNS & Brand Protection",
+      "title": "Email, DNS & Brand Protection: Authorized SMTP relay, STARTTLS & DMARC alignment check",
+      "description": "Controlled Tier-2 mail gateway open-relay and strict SPF/DKIM/DMARC/MTA-STS enforcement verification.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-APPSEC-SCAN-01",
+      "tier": 2,
+      "domain": "Web, API, SAST/SCA & Supply Chain",
+      "title": "Web, API, SAST/SCA & Supply Chain: OWASP API Top 10, Semgrep SAST & Trivy SBOM validation",
+      "description": "Controlled Tier-2 application & supply-chain security validation (Semgrep / Trivy / Nuclei / OSV-Scanner).",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-K8S-BENCH-01",
+      "tier": 2,
+      "domain": "Containers, Kubernetes & IaC",
+      "title": "Containers, Kubernetes & IaC: CIS Kubernetes Benchmark, Pod Security & Checkov IaC scan",
+      "description": "Controlled Tier-2 container & IaC posture validation (Kubescape / Checkov / Kube-bench).",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-HOST-PRIVESC-01",
+      "tier": 2,
+      "domain": "Endpoint, OS & Wireless",
+      "title": "Endpoint, OS & Wireless: Local privilege-escalation vector, LAPS, WDigest & WPA3 PMF audit",
+      "description": "Controlled Tier-2 endpoint hardening and privilege-escalation surface validation.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-OT-BOUNDARY-01",
+      "tier": 2,
+      "domain": "OT / ICS / IoT & Physical",
+      "title": "OT / ICS / IoT & Physical: IT/OT firewall boundary, Purdue Zone 3.5 DMZ & protocol isolation",
+      "description": "Controlled Tier-2 passive/boundary verification that industrial ports (Modbus/S7/BACnet/OPC-UA) are blocked from IT LAN.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-CRYPTO-CIPHERS-01",
+      "tier": 2,
+      "domain": "Cryptography, PKI (ADCS) & Post-Quantum (PQC)",
+      "title": "Cryptography, PKI (ADCS) & Post-Quantum (PQC): Active TLS cipher, ADCS ESC1-8 & FIPS 203 audit",
+      "description": "Controlled Tier-2 cryptographic suite enumeration (Certipy / nmap ssl-enum-ciphers) and hybrid PQC readiness check.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-AI-REDTEAM-01",
+      "tier": 2,
+      "domain": "Frontier AI, LLM & Agentic Security",
+      "title": "Frontier AI, LLM & Agentic Security: Controlled OWASP LLM prompt-injection & MCP agency red-team",
+      "description": "Controlled Tier-2 AI red-team validation (NVIDIA Garak / Promptfoo / PyRIT / native probes) against local/enterprise AI endpoints.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-DB-RUNTIME-PRIV-01",
+      "tier": 2,
+      "domain": "Databases & DSPM",
+      "title": "Databases & DSPM: Read-only runtime-privilege review (FILE/SUPER, secure_file_priv, xp_cmdshell, CLR, sysadmin, pg_execute_server_program, CREATE ANY DIRECTORY)",
+      "description": "Controlled Tier-2 read-only privilege queries with operator-supplied read-only credentials (dbpriv/connections.json); not assessed when no client or credential is available.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T2-EGRESS-POSTURE-01",
+      "tier": 2,
+      "domain": "Network & Perimeter",
+      "title": "Network & Perimeter: Server egress posture to webhook/OAST/tunnel/paste/LLM-API categories (org-owned canaries, DNS-resolve-only)",
+      "description": "Controlled Tier-2 benign egress test from an owned in-scope host. Requires a SOC deconfliction ticket on the approval record. Sends no data.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-HARDENING-FINAL-01",
+      "tier": 3,
+      "domain": "Network Canary & Final Hardening",
+      "title": "Network Canary & Final Hardening: Full port sweep & zero-exposure perimeter verification",
+      "description": "Heavily restricted Tier-3 final hardening port/protocol verification and perimeter firewall block confirmation.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-PURPLE-TELEMETRY-01",
+      "tier": 3,
+      "domain": "SOC / SIEM / EDR Canary",
+      "title": "SOC / SIEM / EDR Canary: Safe NSE discovery & Windows security audit-policy telemetry check",
+      "description": "Heavily restricted Tier-3 Purple-Team verification that SIEM/EDR log pipelines and audit subcategories actively fire.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-IAM-CANARY-01",
+      "tier": 3,
+      "domain": "Identity (AD / Entra ID) Canary",
+      "title": "Identity (AD / Entra ID) Canary: Benign honey-SPN / Tier-0 lookup to verify ITDR & Event 4769/4662 alerts",
+      "description": "Heavily restricted Tier-3 benign identity canary query to verify Identity Threat Detection & Response (ITDR) alerting.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-NHI-CANARY-01",
+      "tier": 3,
+      "domain": "Non-Human Identity (NHI) Canary",
+      "title": "Non-Human Identity (NHI) Canary: Benign honey-token / canary service-principal telemetry check",
+      "description": "Heavily restricted Tier-3 verification of secret-scanning guardrails and decoy credential alerting.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-DB-CANARY-01",
+      "tier": 3,
+      "domain": "Databases & DSPM Canary",
+      "title": "Databases & DSPM Canary: Benign canary honey-table probe & Database Activity Monitoring (DAM) check",
+      "description": "Heavily restricted Tier-3 verification that database listeners reject unauthorized sessions and trigger DAM/SIEM alerts.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-CLOUD-CANARY-01",
+      "tier": 3,
+      "domain": "Multi-Cloud Canary",
+      "title": "Multi-Cloud Canary: Benign caller-identity canary probe to verify GuardDuty/Defender/SCC alerting",
+      "description": "Heavily restricted Tier-3 cloud control-plane telemetry verification across AWS CloudTrail, Azure Activity, and GCP Audit Logs.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-EMAIL-CANARY-01",
+      "tier": 3,
+      "domain": "Email & Brand Canary",
+      "title": "Email & Brand Canary: Benign spoofing-policy alignment & DMARC forensic/aggregate telemetry check",
+      "description": "Heavily restricted Tier-3 verification that domain spoofing is hard-rejected (SPF -all + DMARC p=reject) with RUA/RUF telemetry.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-APPSEC-CANARY-01",
+      "tier": 3,
+      "domain": "AppSec & Supply-Chain Canary",
+      "title": "AppSec & Supply-Chain Canary: Benign WAF canary signature & CI/CD SLSA provenance enforcement check",
+      "description": "Heavily restricted Tier-3 verification of WAF detection rules and signed CI/CD artifact admission gates.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-K8S-CANARY-01",
+      "tier": 3,
+      "domain": "Containers & Kubernetes Canary",
+      "title": "Containers & Kubernetes Canary: Benign runtime drift & Falco/eBPF/Admission-Controller check",
+      "description": "Heavily restricted Tier-3 verification of Kubernetes admission control and container runtime behavioral telemetry.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-OT-CANARY-01",
+      "tier": 3,
+      "domain": "OT / ICS / IoT Canary",
+      "title": "OT / ICS / IoT Canary: Benign IT-to-OT boundary canary check to verify OT NDR & firewall block",
+      "description": "Heavily restricted Tier-3 zero-payload boundary check confirming IT-to-OT industrial ports are blocked and logged.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-CRYPTO-CANARY-01",
+      "tier": 3,
+      "domain": "Crypto, PKI (ADCS) & PQC Canary",
+      "title": "Crypto, PKI (ADCS) & PQC Canary: ADCS enrollment telemetry (Event 4886/4887) & FIPS 203 PQC check",
+      "description": "Heavily restricted Tier-3 verification of PKI certificate issuance auditing and Post-Quantum Cryptography hybrid KEM readiness.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-AI-CANARY-01",
+      "tier": 3,
+      "domain": "Frontier AI & Agentic Canary",
+      "title": "Frontier AI & Agentic Canary: Benign indirect prompt-injection canary token to verify guardrail block",
+      "description": "Heavily restricted Tier-3 benign MITRE ATLAS canary probe verifying AI guardrails and MCP human-in-the-loop controls.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    },
+    {
+      "taskId": "T3-TELEMETRY-REPLAY-01",
+      "tier": 3,
+      "domain": "Endpoints & EDR Telemetry Replay",
+      "title": "Detection validation by benign telemetry replay (labelled test account with hard TTL, DNS canary, owned-endpoint curl, GetCallerIdentity burst)",
+      "description": "Heavily restricted Tier-3 plan of clearly labelled harmless actions; operator runs it in the approved window and records SIEM alert ids.",
+      "tool": "Invoke-Tier2And3Validation.ps1"
+    }
+  ]
+}

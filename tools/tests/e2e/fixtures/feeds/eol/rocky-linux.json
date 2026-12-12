@@ -1,0 +1,50 @@
+{
+ "schema_version": "1.2.0",
+ "generated_at": "2026-11-20T00:00:00+00:00",
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date.",
+ "result": {
+  "name": "rocky-linux",
+  "label": "Rocky Linux",
+  "category": "os",
+  "releases": [
+   {
+    "name": "9",
+    "label": "9",
+    "releaseDate": "2022-07-14",
+    "isLts": false,
+    "ltsFrom": null,
+    "isEoas": false,
+    "eoasFrom": "2032-05-31",
+    "isEol": false,
+    "eolFrom": "2032-05-31",
+    "isEoes": null,
+    "eoesFrom": null,
+    "isMaintained": true,
+    "latest": {
+     "name": "9.5",
+     "date": null,
+     "link": null
+    }
+   },
+   {
+    "name": "8",
+    "label": "8",
+    "releaseDate": "2021-06-21",
+    "isLts": false,
+    "ltsFrom": null,
+    "isEoas": false,
+    "eoasFrom": "2029-05-31",
+    "isEol": false,
+    "eolFrom": "2029-05-31",
+    "isEoes": null,
+    "eoesFrom": null,
+    "isMaintained": true,
+    "latest": {
+     "name": "8.10",
+     "date": null,
+     "link": null
+    }
+   }
+  ]
+ }
+}

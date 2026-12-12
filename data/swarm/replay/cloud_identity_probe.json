@@ -1,0 +1,25 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0. SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors. Harmless sample events (synthetic, RFC 5737 addresses, example names) replayed in memory through the detection rules. Nothing is run or sent.",
+  "schema": "axoltek.swarm.replay-scenario/1",
+  "scenario_id": "cloud_identity_probe",
+  "techniques": [
+    "T1580",
+    "T1087.004"
+  ],
+  "phase": "recon",
+  "expected": [
+    "agentic_aws_dryrun_identity_burst"
+  ],
+  "events": [
+    {"eventTime": "2099-01-01T09:55:00Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:05Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:10Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:15Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:20Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:25Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:30Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:35Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:40Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}},
+    {"eventTime": "2099-01-01T09:55:45Z", "eventSource": "sts.amazonaws.com", "eventName": "GetCallerIdentity", "sourceIPAddress": "192.0.2.40", "userIdentity": {"arn": "arn:aws:iam::000000000000:user/example.user"}}
+  ]
+}

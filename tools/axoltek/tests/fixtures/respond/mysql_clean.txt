@@ -1,0 +1,7 @@
+AXO|version|8.4.0
+AXO|secure_file_priv|NULL
+AXO|general_log|0|/var/lib/mysql/db02.log
+AXO|priv|'root'@'localhost'|FILE
+AXO|priv|'root'@'localhost'|SUPER
+AXO|priv|'mysql.session'@'localhost'|SUPER
+AXO|whoami|axo_readonly@%

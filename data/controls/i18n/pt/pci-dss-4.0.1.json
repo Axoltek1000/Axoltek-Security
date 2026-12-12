@@ -1,0 +1,491 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for pci-dss-4.0.1.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "1": {
+    "title": "Controles de filtragem de rede e a sua manutenção",
+    "assess_note": "A análise mostra os serviços expostos e os efeitos da filtragem; as revisões dos conjuntos de regras precisam de documentos."
+  },
+  "2": {
+    "title": "Configuração segura dos componentes do sistema",
+    "assess_note": "A análise e as verificações com credenciais mostram a configuração; as normas precisam de documentos."
+  },
+  "3": {
+    "title": "Minimização e proteção dos dados de conta armazenados",
+    "assess_note": "Só se aplica a hosts etiquetados como ambiente de dados do titular do cartão."
+  },
+  "4": {
+    "title": "Criptografia dos dados de cartões que atravessam redes públicas",
+    "assess_note": "As verificações de TLS só dão evidências para os hosts de dados de cartões etiquetados."
+  },
+  "5": {
+    "title": "Defesas contra malware para sistemas e redes",
+    "assess_note": "As verificações com credenciais mostram o estado do antimalware; as decisões de cobertura precisam de documentos."
+  },
+  "6": {
+    "title": "Segurança dos sistemas e do software ao longo da sua vida",
+    "assess_note": "As análises de vulnerabilidades e correções dão evidências; a prática de desenvolvimento precisa de documentos."
+  },
+  "7": {
+    "title": "Limites de acesso aos componentes e aos dados de cartões segundo a necessidade de conhecer",
+    "assess_note": "Os dados de contas e grupos dão evidências parciais; as aprovações de acesso precisam de documentos."
+  },
+  "8": {
+    "title": "Identificação e autenticação dos usuários",
+    "assess_note": "As configurações do diretório e da autenticação dão evidências parciais."
+  },
+  "9": {
+    "title": "Controles de acesso físico aos dados de cartões",
+    "assess_note": "Os controles físicos ficam fora de uma varredura técnica."
+  },
+  "10": {
+    "title": "Registro e monitorização do acesso aos componentes e aos dados de cartões",
+    "assess_note": "A configuração dos registros pode ser verificada; a prática de revisão precisa de evidências."
+  },
+  "11": {
+    "title": "Programa recorrente de testes de segurança",
+    "assess_note": "Este trabalho é uma única instância de teste; o programa regular precisa de evidências."
+  },
+  "12": {
+    "title": "Políticas e programas de segurança da organização",
+    "assess_note": "Em grande parte fora de uma varredura técnica; os achados de descoberta e de fim de vida só apoiam a configuração do escopo e a revisão de ativos."
+  },
+  "1.1": {
+    "title": "Funções de governação e procedimentos para os controles de segurança da rede",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "1.2": {
+    "title": "Configuração e manutenção dos conjuntos de regras de filtragem de rede",
+    "assess_note": "As exportações dos conjuntos de regras podem ser revistas; os registros de alterações precisam de documentos."
+  },
+  "1.3": {
+    "title": "Restrição do tráfego do ambiente de dados de cartões",
+    "assess_note": "As análises feitas fora do segmento etiquetado dão evidências dos serviços acessíveis."
+  },
+  "1.4": {
+    "title": "Filtragem nos limites de confiança entre redes",
+    "assess_note": "As análises de exposição externa dão evidências da filtragem no perímetro."
+  },
+  "1.5": {
+    "title": "Risco dos dispositivos com dupla conexão para o ambiente de dados de cartões",
+    "assess_note": "As configurações da firewall dos terminais nos hosts etiquetados dão evidências parciais."
+  },
+  "2.1": {
+    "title": "Funções de governação e procedimentos para a configuração segura",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "2.2": {
+    "title": "Estado de proteção dos componentes do sistema",
+    "assess_note": "As verificações de proteção dão evidências; as normas de configuração precisam de documentos."
+  },
+  "2.3": {
+    "title": "Configurações de segurança do ambiente sem fio",
+    "assess_note": "A avaliação sem fio dá evidências parciais quando a rede sem fio está no escopo."
+  },
+  "3.1": {
+    "title": "Funções de governação e procedimentos para a proteção dos dados de conta armazenados",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "3.2": {
+    "title": "Minimização dos dados de conta armazenados",
+    "assess_note": "A descoberta de dados pode encontrar dados armazenados; as regras de retenção precisam de documentos."
+  },
+  "3.3": {
+    "title": "Retenção de dados de autenticação sensíveis após a autorização",
+    "assess_note": "A descoberta de dados pode encontrar estes dados; a ausência não pode ser provada por uma análise."
+  },
+  "3.4": {
+    "title": "Mascaramento e limites de cópia dos números de cartão completos",
+    "assess_note": "A revisão do comportamento das aplicações fica fora de uma varredura técnica."
+  },
+  "3.5": {
+    "title": "Proteção dos números de cartão armazenados",
+    "assess_note": "As configurações de criptografia dão evidências parciais nos hosts etiquetados."
+  },
+  "3.6": {
+    "title": "Custódia das chaves dos dados de conta armazenados",
+    "assess_note": "A custódia de chaves fica fora de uma varredura técnica."
+  },
+  "3.7": {
+    "title": "Gestão do ciclo de vida das chaves criptográficas",
+    "assess_note": "Os procedimentos de gestão de chaves ficam fora de uma varredura técnica."
+  },
+  "4.1": {
+    "title": "Funções de governação e procedimentos para a criptografia da transmissão de dados de cartões",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "4.2": {
+    "title": "Criptografia no transporte dos números de cartão",
+    "assess_note": "As verificações de TLS nos hosts etiquetados dão evidências; os canais de mensagens para usuários finais precisam de documentos."
+  },
+  "5.1": {
+    "title": "Funções de governação e procedimentos para o antimalware",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "5.2": {
+    "title": "Prevenção, detecção e resposta a malware",
+    "assess_note": "As verificações com credenciais mostram a presença de antimalware."
+  },
+  "5.3": {
+    "title": "Estado de funcionamento e atualizações do antimalware",
+    "assess_note": "As verificações com credenciais mostram a idade e o estado das assinaturas."
+  },
+  "5.4": {
+    "title": "Proteção das pessoas contra phishing",
+    "assess_note": "As verificações dos domínios de e-mail dão evidências parciais das medidas antiphishing."
+  },
+  "6.1": {
+    "title": "Funções de governação e procedimentos para sistemas e software seguros",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "6.2": {
+    "title": "Desenvolvimento seguro de software próprio e personalizado",
+    "assess_note": "As verificações de pipelines e código dão evidências parciais quando os repositórios estão no escopo."
+  },
+  "6.3": {
+    "title": "Identificação, classificação e correção de vulnerabilidades",
+    "assess_note": "As análises de vulnerabilidades e correções dão evidências; o inventário de software e o processo de classificação precisam de documentos."
+  },
+  "6.4": {
+    "title": "Proteção contra ataques às aplicações expostas na web",
+    "assess_note": "As análises web dão evidências parciais; o desenho da proteção precisa de documentos."
+  },
+  "6.5": {
+    "title": "Controle de alterações dos componentes do sistema",
+    "assess_note": "Os registros de alterações ficam fora de uma varredura técnica."
+  },
+  "7.1": {
+    "title": "Funções de governação e procedimentos para a restrição de acesso",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "7.2": {
+    "title": "Configuração e concessão de direitos de acesso",
+    "assess_note": "Os dados de membros de grupos dão evidências parciais."
+  },
+  "7.3": {
+    "title": "Aplicação através de sistemas de controle de acesso",
+    "assess_note": "As configurações do diretório dão evidências parciais."
+  },
+  "8.1": {
+    "title": "Funções de governação e procedimentos para a identificação e autenticação",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "8.2": {
+    "title": "Gestão da identidade dos usuários e do ciclo de vida das contas",
+    "assess_note": "Os dados das contas do diretório dão evidências parciais."
+  },
+  "8.3": {
+    "title": "Robustez da autenticação para usuários e administradores",
+    "assess_note": "As configurações da política de senhas e de bloqueio dão evidências parciais."
+  },
+  "8.4": {
+    "title": "Cobertura da MFA no acesso ao ambiente de dados de cartões",
+    "assess_note": "A configuração de MFA dá evidências parciais para os hosts etiquetados."
+  },
+  "8.5": {
+    "title": "Resistência do sistema de MFA a utilização indevida",
+    "assess_note": "A configuração de MFA dá evidências parciais."
+  },
+  "8.6": {
+    "title": "Controles de utilização das contas de sistema e de aplicação",
+    "assess_note": "As análises de segredos e os dados das contas de serviço dão evidências parciais."
+  },
+  "9.1": {
+    "title": "Funções de governação e procedimentos para a segurança física",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "9.2": {
+    "title": "Controles de entrada nos locais com dados de cartões",
+    "assess_note": "Os controles físicos ficam fora de uma varredura técnica."
+  },
+  "9.3": {
+    "title": "Autorização de acesso físico para pessoal e visitantes",
+    "assess_note": "Os controles físicos ficam fora de uma varredura técnica."
+  },
+  "9.4": {
+    "title": "Armazenamento, manuseio e destruição de mídias com dados de cartões",
+    "assess_note": "O manuseio de mídias fica fora de uma varredura técnica."
+  },
+  "9.5": {
+    "title": "Salvaguardas contra adulteração e substituição de dispositivos de leitura de cartões",
+    "assess_note": "A inspeção de dispositivos fica fora de uma varredura técnica."
+  },
+  "10.1": {
+    "title": "Funções de governação e procedimentos para o registro e a monitorização",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "10.2": {
+    "title": "Conteúdo dos registros de auditoria sobre a atividade dos usuários e anomalias",
+    "assess_note": "As configurações da política de auditoria dão evidências parciais."
+  },
+  "10.3": {
+    "title": "Salvaguardas de integridade e contra perda dos registros de auditoria",
+    "assess_note": "As permissões e as configurações de reencaminhamento dos registros dão evidências parciais."
+  },
+  "10.4": {
+    "title": "Revisão dos registros de auditoria para detectar anomalias",
+    "assess_note": "As ferramentas de registros podem estar visíveis; a prática de revisão precisa de evidências."
+  },
+  "10.5": {
+    "title": "Retenção dos registros de auditoria",
+    "assess_note": "As configurações de retenção dão evidências parciais."
+  },
+  "10.6": {
+    "title": "Sincronização da hora entre sistemas",
+    "assess_note": "As configurações de sincronização da hora dão evidências parciais."
+  },
+  "10.7": {
+    "title": "Detecção e tratamento de falhas de controles de segurança críticos",
+    "assess_note": "A configuração de alertas dá evidências parciais."
+  },
+  "11.1": {
+    "title": "Funções de governação e procedimentos para os testes de segurança",
+    "assess_note": "A organização deve apresentar evidências: os documentos e as atribuições de funções ficam fora de uma varredura técnica."
+  },
+  "11.2": {
+    "title": "Inventário de pontos de acesso sem fio e detecção de pontos de acesso não autorizados",
+    "assess_note": "A avaliação sem fio dá evidências parciais."
+  },
+  "11.3": {
+    "title": "Periodicidade e correção das análises de vulnerabilidades internas e externas",
+    "assess_note": "Este trabalho é uma única análise interna e não é uma análise de um fornecedor de análises aprovado; a periodicidade precisa de evidências."
+  },
+  "11.4": {
+    "title": "Programa de testes de intrusão e correção",
+    "assess_note": "Os resultados do trabalho dão evidências parciais; o programa regular precisa de documentos."
+  },
+  "11.5": {
+    "title": "Monitorização de intrusões e da integridade de arquivos",
+    "assess_note": "A configuração das ferramentas de detecção dá evidências parciais."
+  },
+  "11.6": {
+    "title": "Detecção de alterações e adulterações nas páginas de pagamento",
+    "assess_note": "Só para hosts de páginas de pagamento etiquetados; as ferramentas precisam de evidências."
+  },
+  "12.1": {
+    "title": "Manutenção e comunicação da política de segurança da informação",
+    "assess_note": "Os documentos de política ficam fora de uma varredura técnica."
+  },
+  "12.2": {
+    "title": "Regras de utilização aceitável das tecnologias dos usuários finais",
+    "assess_note": "Os documentos de política ficam fora de uma varredura técnica."
+  },
+  "12.3": {
+    "title": "Identificação e tratamento de riscos para o ambiente de dados de cartões",
+    "assess_note": "Os achados de fim de vida dão evidências parciais; as análises de risco precisam de documentos."
+  },
+  "12.4": {
+    "title": "Responsabilização da direção pela segurança dos dados de cartões",
+    "assess_note": "A governação fica fora de uma varredura técnica."
+  },
+  "12.5": {
+    "title": "Documentação e confirmação do escopo de segurança dos dados de cartões",
+    "assess_note": "A descoberta apoia a configuração do escopo; a confirmação do escopo precisa de documentos."
+  },
+  "12.6": {
+    "title": "Programa contínuo de sensibilização para a segurança",
+    "assess_note": "Os registros de formação ficam fora de uma varredura técnica."
+  },
+  "12.7": {
+    "title": "Triagem do pessoal face ao risco interno",
+    "assess_note": "Os registros de triagem de pessoal ficam fora de uma varredura técnica."
+  },
+  "12.8": {
+    "title": "Gestão do risco de prestadores de serviços terceiros",
+    "assess_note": "Os registros de fornecedores ficam fora de uma varredura técnica."
+  },
+  "12.9": {
+    "title": "Apoio dos prestadores de serviços à segurança dos dados de cartões dos clientes",
+    "assess_note": "Os acordos com prestadores de serviços ficam fora de uma varredura técnica."
+  },
+  "12.10": {
+    "title": "Preparação para a resposta a incidentes",
+    "assess_note": "Os planos e exercícios de resposta a incidentes ficam fora de uma varredura técnica."
+  },
+  "1.2.1": {
+    "title": "Normas de configuração para os conjuntos de regras de filtragem de rede",
+    "assess_note": "As exportações dos conjuntos de regras podem ser comparadas; as normas precisam de documentos."
+  },
+  "1.3.1": {
+    "title": "Restrição do tráfego de entrada para o ambiente de dados de cartões",
+    "assess_note": "As análises de acessibilidade aos hosts etiquetados dão evidências diretas."
+  },
+  "1.3.2": {
+    "title": "Restrição do tráfego de saída do ambiente de dados de cartões",
+    "assess_note": "Os testes de saída a partir dos hosts etiquetados dão evidências parciais."
+  },
+  "1.4.1": {
+    "title": "Controles de filtragem nos limites entre redes fiáveis e não fiáveis",
+    "assess_note": "As análises externas dão evidências parciais de um perímetro."
+  },
+  "1.4.2": {
+    "title": "Restrição do tráfego de entrada vindo de redes não fiáveis",
+    "assess_note": "As análises de exposição externa dão evidências diretas."
+  },
+  "1.5.1": {
+    "title": "Configurações de segurança em dispositivos informáticos com dupla conexão",
+    "assess_note": "As configurações da firewall dos hosts dão evidências parciais."
+  },
+  "2.2.1": {
+    "title": "Cobertura dos componentes do sistema pelas normas de configuração",
+    "assess_note": "As verificações de proteção mostram desvios; as normas precisam de documentos."
+  },
+  "2.2.2": {
+    "title": "Tratamento das contas padrão do fabricante",
+    "assess_note": "As verificações de credenciais padrão dão evidências diretas."
+  },
+  "2.2.4": {
+    "title": "Exposição de serviços, protocolos e funções desnecessários",
+    "assess_note": "As análises de portas e serviços dão evidências diretas."
+  },
+  "2.2.5": {
+    "title": "Justificação e salvaguardas adicionais para serviços inseguros",
+    "assess_note": "As análises encontram serviços inseguros; a justificação precisa de documentos."
+  },
+  "2.2.7": {
+    "title": "Criptografia do acesso administrativo fora do console",
+    "assess_note": "As verificações dos protocolos de administração remota dão evidências diretas."
+  },
+  "3.5.1": {
+    "title": "Ilegibilidade dos números de cartão armazenados (hash, truncamento, token, criptografia)",
+    "assess_note": "A descoberta de dados e as configurações de criptografia dão evidências parciais."
+  },
+  "4.2.1": {
+    "title": "Robustez da criptografia de transporte e confiança na chave do servidor para dados de cartões",
+    "assess_note": "As verificações do protocolo TLS, das cifras e da confiança na chave do servidor dão evidências diretas."
+  },
+  "5.2.1": {
+    "title": "Cobertura da implementação do antimalware",
+    "assess_note": "As verificações com credenciais mostram a implementação."
+  },
+  "5.3.1": {
+    "title": "Atualização do motor e das assinaturas do antimalware",
+    "assess_note": "As verificações com credenciais mostram o estado das atualizações."
+  },
+  "5.4.1": {
+    "title": "Mecanismos automáticos antiphishing",
+    "assess_note": "Os registros de autenticação de e-mail dão evidências parciais."
+  },
+  "6.3.1": {
+    "title": "Identificação de vulnerabilidades e classificação do risco",
+    "assess_note": "As análises de vulnerabilidades dão evidências diretas para os hosts analisados."
+  },
+  "6.3.3": {
+    "title": "Rapidez na instalação das correções de segurança",
+    "assess_note": "As verificações de correções e de atualizações em falta dão evidências diretas."
+  },
+  "6.4.1": {
+    "title": "Avaliação ou proteção das aplicações expostas na web",
+    "assess_note": "As análises web dão evidências parciais."
+  },
+  "6.4.2": {
+    "title": "Bloqueio automático de ataques às aplicações expostas na web",
+    "assess_note": "A detecção de proteção web dá evidências parciais."
+  },
+  "7.2.1": {
+    "title": "Modelo de controle de acesso com o menor privilégio",
+    "assess_note": "Os dados de grupos privilegiados dão evidências parciais."
+  },
+  "8.2.1": {
+    "title": "Atribuição de um ID de usuário único",
+    "assess_note": "Os dados do diretório dão evidências parciais."
+  },
+  "8.2.2": {
+    "title": "Utilização de contas compartilhadas e genéricas apenas como exceção",
+    "assess_note": "Os dados de nomes e utilização das contas dão evidências parciais."
+  },
+  "8.2.6": {
+    "title": "Limpeza de contas de usuário obsoletas (janela de 90 dias)",
+    "assess_note": "Os dados do último login dão evidências parciais."
+  },
+  "8.3.6": {
+    "title": "Configurações de comprimento e complexidade das senhas das contas de usuário",
+    "assess_note": "As configurações da política de senhas dão evidências parciais."
+  },
+  "8.4.1": {
+    "title": "MFA no acesso administrativo fora do console ao ambiente de dados de cartões",
+    "assess_note": "As configurações de MFA dos hosts etiquetados dão evidências parciais."
+  },
+  "8.4.2": {
+    "title": "MFA em todos os acessos ao ambiente de dados de cartões",
+    "assess_note": "As configurações de MFA dos hosts etiquetados dão evidências parciais."
+  },
+  "8.4.3": {
+    "title": "MFA no acesso remoto a partir de fora da rede",
+    "assess_note": "A exposição e as configurações do acesso remoto dão evidências parciais."
+  },
+  "8.6.1": {
+    "title": "Restrição do login interativo para contas de sistema e de aplicação",
+    "assess_note": "As configurações das contas de serviço dão evidências parciais."
+  },
+  "8.6.2": {
+    "title": "Senhas de contas de sistema fixadas em scripts e no código-fonte",
+    "assess_note": "As análises de segredos dão evidências diretas quando o código e os arquivos estão no escopo."
+  },
+  "8.6.3": {
+    "title": "Proteção e rotação das senhas das contas de sistema e de aplicação",
+    "assess_note": "Os dados da idade das senhas dão evidências parciais."
+  },
+  "10.2.1": {
+    "title": "Ativação do registro de auditoria nos componentes do sistema",
+    "assess_note": "As configurações da política de auditoria dão evidências parciais."
+  },
+  "10.4.1": {
+    "title": "Revisão diária dos eventos de segurança e dos registros principais",
+    "assess_note": "As ferramentas de registros podem estar visíveis; a revisão diária precisa de evidências."
+  },
+  "10.5.1": {
+    "title": "Período de retenção dos registros de auditoria (um ano)",
+    "assess_note": "As configurações de retenção dão evidências parciais."
+  },
+  "10.6.1": {
+    "title": "Tecnologia de sincronização dos relógios",
+    "assess_note": "As configurações de sincronização da hora dão evidências parciais."
+  },
+  "10.7.2": {
+    "title": "Alertas sobre falhas dos sistemas de controle de segurança críticos",
+    "assess_note": "A configuração de alertas dá evidências parciais."
+  },
+  "11.2.1": {
+    "title": "Gestão de pontos de acesso sem fio autorizados e não autorizados",
+    "assess_note": "Os levantamentos sem fio dão evidências diretas no momento da análise."
+  },
+  "11.3.1": {
+    "title": "Análise trimestral de vulnerabilidades internas",
+    "assess_note": "Este trabalho é uma única análise; a periodicidade trimestral precisa de evidências."
+  },
+  "11.3.2": {
+    "title": "Análise externa trimestral por um fornecedor de análises aprovado",
+    "assess_note": "Não é uma análise ASV: os resultados da análise externa são apenas evidências de apoio."
+  },
+  "11.4.1": {
+    "title": "Metodologia dos testes de intrusão",
+    "assess_note": "O método do trabalho dá evidências parciais."
+  },
+  "11.4.5": {
+    "title": "Testes dos controles de segmentação que isolam o ambiente de dados de cartões",
+    "assess_note": "Os testes de acessibilidade aos hosts etiquetados dão evidências parciais."
+  },
+  "11.5.1": {
+    "title": "Cobertura da detecção e prevenção de intrusões na rede",
+    "assess_note": "A configuração dos sensores dá evidências parciais."
+  },
+  "11.6.1": {
+    "title": "Alertas de alterações e adulterações nas páginas de pagamento",
+    "assess_note": "As verificações dos cabeçalhos das páginas de pagamento dão evidências parciais."
+  },
+  "12.3.4": {
+    "title": "Revisão do hardware e software em uso, incluindo o fim do suporte",
+    "assess_note": "Os achados de fim de vida dão evidências parciais."
+  },
+  "12.5.1": {
+    "title": "Inventário dos componentes do sistema dentro do escopo",
+    "assess_note": "A descoberta dá evidências parciais."
+  },
+  "12.5.2": {
+    "title": "Confirmação anual do escopo de segurança dos dados de cartões",
+    "assess_note": "A descoberta apoia a configuração do escopo; a confirmação precisa de documentos."
+  },
+  "12.10.1": {
+    "title": "Preparação do plano de resposta a incidentes",
+    "assess_note": "Os planos e exercícios de resposta a incidentes ficam fora de uma varredura técnica."
+  }
+}

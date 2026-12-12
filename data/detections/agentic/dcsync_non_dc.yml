@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Directory Replication Requested By Non-Machine Account
+id: f69db7a7-0479-5e13-bbeb-885e13088942
+name: agentic_dcsync_non_dc
+status: experimental
+description: >-
+  Detects directory replication rights (DS-Replication-Get-Changes / -All /
+  -In-Filtered-Set) exercised by an account that is not a computer account, the DCSync
+  pattern (Security EventID 4662).
+references:
+  - https://attack.mitre.org/techniques/T1003/006/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.credential_access
+  - attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    Properties|contains:
+      - 1131f6aa-9c07-11d1-f79f-00c04fc2dcd2
+      - 1131f6ad-9c07-11d1-f79f-00c04fc2dcd2
+      - 89e95b76-444d-4c62-991a-0facbeda640c
+  filter_machine:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_machine
+falsepositives:
+  - Entra Connect / Azure AD Connect sync account (add it to the filter)
+level: high
+axoltek:
+  tier: behaviour
+  category: identity
+  counter_ids: [C08]
+  mandiant_layer: 3
+  verification: V

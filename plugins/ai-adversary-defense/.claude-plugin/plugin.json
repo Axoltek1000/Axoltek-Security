@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "ai-adversary-defense",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Defensive readiness against AI-assisted and agentic attackers: an AI-adversary readiness assessment that routes to the counter-matrix checks (telemetry prerequisites, agent/MCP config scan, KEV emergency lane, advisory matching, agentic Sigma pack), an admin pack (AI policies, six AI-era tabletops, comms, deepfake callback and help-desk verification, ClickFix controls, AI-governance crosswalk) and hardening of the defender's own AI against prompt injection. Defence only: no exploit or offensive agent is ever bundled.",
+  "keywords": ["ai-security", "agentic", "llm", "mcp", "prompt-injection", "governance", "tabletop", "nist-ai-rmf", "iso-42001", "owasp-llm", "mitre-atlas", "defense"]
+}

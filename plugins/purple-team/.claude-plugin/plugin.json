@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "purple-team",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Purple-team validation: detection & logging coverage vs MITRE ATT&CK, safe adversary emulation, password/credential-strength auditing, and authorized phishing / social-engineering readiness. Sensitive skills — heavily Tier-2 gated.",
+  "keywords": ["purple-team", "mitre-attack", "detection", "emulation", "phishing", "password-audit"]
+}

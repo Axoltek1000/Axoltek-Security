@@ -1,0 +1,20 @@
+{
+  "schema": "axoltek.control-catalog/1",
+  "framework": "ASD-Essential-Eight",
+  "title": "Australian Cyber Security Centre (ACSC) Essential Eight Maturity Model",
+  "version": "2023",
+  "source": "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text; IDs are referenced for interoperability only. Not an ASD Essential Eight assessment: formal maturity levels need ASD's assessment process and evidence.",
+  "attribution": "Essential Eight (c) Commonwealth of Australia (Australian Signals Directorate), licensed under CC BY 4.0. Strategy names paraphrased by Axoltek; Axoltek checks indicate likely gaps and are not an ASD Essential Eight maturity assessment. No endorsement is implied.",
+  "strategies": [
+    { "id": "E8-APP-CONTROL", "title": "Application control to prevent execution of unapproved software" },
+    { "id": "E8-PATCH-APPS",   "title": "Patch applications (addressing vulnerabilities promptly)" },
+    { "id": "E8-MACRO-SETTINGS","title": "Configure Microsoft Office macro settings to block untrusted macros" },
+    { "id": "E8-USER-HARDENING","title": "User application hardening (browser protections and ad-blocking)" },
+    { "id": "E8-RESTRICT-ADMIN","title": "Restrict administrative privileges (no domain admin on workstations; LAPS)" },
+    { "id": "E8-PATCH-OS",     "title": "Patch operating systems for network devices, servers, and workstations" },
+    { "id": "E8-MFA",          "title": "Multi-factor authentication (MFA) for remote access and sensitive portals" },
+    { "id": "E8-REGULAR-BACKUP","title": "Regular backups with isolated, immutable retention" }
+  ]
+}
+

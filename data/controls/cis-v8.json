@@ -1,0 +1,25 @@
+{
+  "schema": "axoltek.control-catalog/1",
+  "framework": "CIS-Controls-v8",
+  "title": "Center for Internet Security (CIS) Controls Version 8",
+  "version": "8.0",
+  "source": "https://www.cisecurity.org/controls/v8",
+  "title_policy": "own-words-paraphrase",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the CIS Controls text; IDs are referenced for interoperability only. This catalogue lists the 13 controls Axoltek's checks map to, not all 18.",
+  "attribution": "CIS Controls(R) v8 (c) Center for Internet Security, Inc. Control numbers are referenced for interoperability only; titles are Axoltek's own short paraphrases and no CIS text or safeguard wording is reproduced. CIS Controls is a registered trademark of CIS; no endorsement is implied.",
+  "controls": [
+    { "id": "CIS-1",  "title": "Track and govern hardware devices across the estate" },
+    { "id": "CIS-2",  "title": "Track and govern installed software and applications" },
+    { "id": "CIS-3",  "title": "Classify, protect, and control sensitive data", "axoltek_scope": "Classification, encryption at rest and in transit" },
+    { "id": "CIS-4",  "title": "Apply and maintain hardened configurations on devices and software" },
+    { "id": "CIS-5",  "title": "Manage user and service accounts across their lifecycle", "axoltek_scope": "Unique credentials and deprovisioning" },
+    { "id": "CIS-6",  "title": "Enforce least-privilege access and strong authentication", "axoltek_scope": "Least privilege and MFA" },
+    { "id": "CIS-7",  "title": "Continuously identify and remediate security vulnerabilities" },
+    { "id": "CIS-8",  "title": "Collect, retain, and review security audit logs", "axoltek_scope": "Centralisation and review" },
+    { "id": "CIS-9",  "title": "Harden email handling and web browser protections", "axoltek_scope": "DMARC, SPF and filtering" },
+    { "id": "CIS-10", "title": "Deploy and maintain anti-malware and endpoint defences", "axoltek_scope": "Endpoint detection and response" },
+    { "id": "CIS-11", "title": "Maintain tested backups and data recovery procedures" },
+    { "id": "CIS-12", "title": "Harden, segment, and manage network infrastructure", "axoltek_scope": "Segmentation and firewalls" },
+    { "id": "CIS-13", "title": "Monitor network traffic and operate defensive alerting" }
+  ]
+}

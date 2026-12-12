@@ -1,0 +1,721 @@
+{
+ "agentic_ldap_enum_query": {
+  "positive": [
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(&(objectCategory=computer)(operatingSystem=*server*))",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ],
+  "negative": [
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(sAMAccountName=alice)",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ]
+ },
+ "agentic_ldap_enum_volume": {
+  "positive": [
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:02Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:04Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:06Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:08Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:10Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:12Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:14Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:16Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:18Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:20Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:22Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:24Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:26Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:28Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:30Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:32Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:34Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:36Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:38Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:40Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:42Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:44Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:46Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:48Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:50Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:52Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:54Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:00:56Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:00:58Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:00Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:01:02Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:01:04Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:06Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:01:08Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:01:10Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:12Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:01:14Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:01:16Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:18Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:01:20Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:01:22Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:24Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:01:26Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:01:28Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:30Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:01:32Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(servicePrincipalName=*)",
+    "timestamp": "2026-11-17T10:01:34Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:36Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(admincount=1)",
+    "timestamp": "2026-11-17T10:01:38Z"
+   }
+  ],
+  "negative": [
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:02Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:04Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:06Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:08Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:10Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:12Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:14Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:16Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:18Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:20Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:22Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:24Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:26Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:28Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:30Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:32Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:34Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:36Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:38Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:40Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:42Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:44Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:46Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:48Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:50Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:52Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:54Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:56Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:00:58Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:00Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:02Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:04Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:06Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:08Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:10Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:12Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:14Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:16Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:18Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:20Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:22Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:24Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:26Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:28Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:30Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:32Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:34Z"
+   },
+   {
+    "EventID": 30,
+    "Computer": "ws17.example.test",
+    "ProcessId": 4412,
+    "SearchFilter": "(samAccountType=805306368)",
+    "timestamp": "2026-11-17T10:01:36Z"
+   }
+  ]
+ }
+}

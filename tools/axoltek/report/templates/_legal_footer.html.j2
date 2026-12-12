@@ -1,0 +1,19 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{#- LIC-12: legal notices (LICENSE Apache-2.0, NOTICE attribution line) and data attribution for every report.
+    The Axoltek attribution line and the third-party data notices are verbatim strings: they are not translated.
+    Included by every HTML report template; uses t, lang and body_in_lang (posture, remediation and audience reports). -#}
+<footer class="legal-footer" style="margin-top:28px;padding-top:12px;border-top:1px solid var(--border, var(--line, #d0d7de));font-size:11.5px;color:var(--muted, #57606a);line-height:1.55">
+  <div><strong>{{ legal.attribution }}</strong></div>
+  <div>{{ legal.copyright }} &middot; {{ t("legal.rpt_licence", "Licensed under the Apache License 2.0 (Apache-2.0). Provided as is, with NO WARRANTY.") }} &middot; {{ t("legal.rpt_source", "Source code:") }} {{ legal.source_url }}</div>
+  <div>{{ t("legal.rpt_point_in_time", "Point-in-time assessment. This report is not legal advice and not a certification or attestation.") }}</div>
+  {% if lang and lang != 'en' %}<div class="mt-label">{% if body_in_lang is defined and body_in_lang %}{{ t("legal.rpt_mt_label", "Parts of this report (finding text and the AI narrative) were machine-translated from English. The English version is authoritative.") }}{% elif body_in_lang is not defined %}{{ t("legal.rpt_mt_maybe", "Headings use reviewed translations. Any finding text shown in this language was machine-translated from English; the English version is authoritative.") }}{% endif %}</div>{% endif %}
+  {#- W5 review: when the finding text is in English (body_in_lang false), one plain notice says so; it never claims machine translation. -#}
+  {% if lang and lang != 'en' %}<div class="translation-notice">{% if body_in_lang is defined and not body_in_lang %}{{ t("report.body_english_note", "Finding details (titles, descriptions and fix steps) are shown in English, except for some standard checks that have a prepared translation. Headings, labels and explanations are in your chosen language. The English version is the reference version; if they differ, the English version prevails.") }}{% else %}{{ t("report.translation_notice", "Machine-translated from English. The English version is the reference version; if they differ, the English version prevails.") }}{% endif %}</div>{% endif %}
+  {#- C5-report-frameworks: attribution of every framework whose gap view is shown (verbatim catalogue strings, not translated). -#}
+  {% if framework_attributions is defined and framework_attributions %}<div class="fw-attributions">{{ t("report.fw_footer_title", "Framework references") }}:{% for a in framework_attributions %} <span lang="en">{{ a.attribution }}</span>{% if not loop.last %} &middot;{% endif %}{% endfor %}</div>{% endif %}
+  {#- D2-legal-attributions: only the data sources this report used (model.data_sources_used, built by
+      axoltek.legal.data_sources_used); without a model, the core sources. Verbatim, never translated. -#}
+  {% set _ds = model.data_sources_used if (model is defined and model is mapping and model.data_sources_used is defined and model.data_sources_used is iterable and model.data_sources_used is not string and model.data_sources_used is not mapping and model.data_sources_used) else legal.default_data_sources %}
+  <div class="data-attributions">{{ t("legal.rpt_data_sources", "Data sources") }}:{% for s in _ds if s is mapping and s.attribution %} <span lang="en" data-source="{{ s.id }}">{{ s.attribution }}</span>{% if not loop.last %} &middot;{% endif %}{% endfor %}</div>
+</footer>

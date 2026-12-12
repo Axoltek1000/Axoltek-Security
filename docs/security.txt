@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+#
+# RFC 9116 security.txt for the Axoltek project.
+# The maintainer should also publish this file at https://www.axoltek.net/.well-known/security.txt
+# and update "Expires" at least once a year (next review due before 2027-11-18). The repository
+# name "axoltek" below is assumed: change both GitHub URLs if the public repository has another
+# name, and enable GitHub Private Vulnerability Reporting on it.
+Contact: mailto:security@axoltek.net
+Contact: https://github.com/axoltek/axoltek/security/advisories/new
+Expires: 2027-11-18T23:59:00.000Z
+Preferred-Languages: en
+Policy: https://github.com/axoltek/axoltek/blob/main/SECURITY.md
+Canonical: https://www.axoltek.net/.well-known/security.txt

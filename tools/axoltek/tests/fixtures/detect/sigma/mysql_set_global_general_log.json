@@ -1,0 +1,28 @@
+{
+ "agentic_mysql_general_log": {
+  "positive": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "User": "webapp@10.0.0.5",
+    "Statement": "SET GLOBAL general_log_file = '/var/www/html/x.php'"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "User": "webapp@10.0.0.5",
+    "Statement": "set   global general_log = 'ON'"
+   }
+  ],
+  "negative": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "User": "root@localhost",
+    "Statement": "SET GLOBAL general_log = 'ON'"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "User": "webapp@10.0.0.5",
+    "Statement": "SELECT * FROM orders"
+   }
+  ]
+ }
+}

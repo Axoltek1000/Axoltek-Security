@@ -1,0 +1,39 @@
+{
+  "_comment": "Japanese (ja) display text for mx-lfpdppp-2025.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "MX-PRINCIPLES": {
+    "title": "個人データを扱う際はデータ保護の原則に従う",
+    "assess_note": "技術スキャンの対象外です。組織による証拠の提示が必要です"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "データを処理する前または処理する時点で本人にプライバシー通知を提供する",
+    "assess_note": "技術スキャンの対象外です。組織による証拠の提示が必要です"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "個人データについて管理的、技術的、物理的なセキュリティ対策を維持する",
+    "assess_note": "技術的な対策のみが対象です。管理的・物理的な対策には組織による証拠が必要です"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "本人に重大な影響を与える侵害を速やかに本人に知らせる",
+    "assess_note": "技術スキャンの対象外です。組織による証拠の提示が必要です"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "関係が終わった後も含めて個人データの機密を守る",
+    "assess_note": "アクセス制御と公開状態の証拠のみです。職員の守秘義務には組織による証拠が必要です"
+  },
+  "MX-PROCESSOR": {
+    "title": "処理者に管理者の指示とセキュリティ上の義務を守らせる",
+    "assess_note": "技術スキャンの対象外です。組織による証拠の提示が必要です"
+  },
+  "MX-TRANSFERS": {
+    "title": "認められた条件の範囲内でのみ個人データを第三者に移転する",
+    "assess_note": "技術スキャンの対象外です。組織による証拠の提示が必要です"
+  },
+  "MX-ARCO": {
+    "title": "アクセス、訂正、取消、異議の請求に対応する",
+    "assess_note": "技術スキャンの対象外です。組織による証拠の提示が必要です"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "不要になった個人データを利用停止にした後に削除する",
+    "assess_note": "技術スキャンの対象外です。組織による証拠の提示が必要です"
+  }
+}

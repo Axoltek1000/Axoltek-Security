@@ -1,0 +1,39 @@
+{
+  "_comment": "Italian display text for MX-LFPDPPP-2025 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "MX-PRINCIPLES": {
+    "title": "Rispettare i principi di protezione dei dati nel trattamento dei dati personali",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "Fornire alle persone un'informativa sulla privacy prima o al momento del trattamento dei loro dati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "Mantenere misure di sicurezza amministrative, tecniche e fisiche per i dati personali",
+    "assess_note": "Solo misure tecniche; le misure amministrative e fisiche richiedono evidenza organizzativa"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "Informare tempestivamente le persone interessate di una violazione che le riguarda in modo significativo",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "Mantenere riservati i dati personali, anche dopo la fine del rapporto",
+    "assess_note": "Solo evidenze su controllo degli accessi ed esposizione; gli obblighi di riservatezza del personale richiedono evidenza organizzativa"
+  },
+  "MX-PROCESSOR": {
+    "title": "Vincolare i responsabili del trattamento alle istruzioni e agli obblighi di sicurezza del titolare",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "MX-TRANSFERS": {
+    "title": "Trasferire dati personali a terzi solo alle condizioni consentite",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "MX-ARCO": {
+    "title": "Gestire le richieste di accesso, rettifica, cancellazione e opposizione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "Bloccare e poi cancellare i dati personali quando non sono più necessari",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  }
+}

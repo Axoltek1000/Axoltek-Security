@@ -1,0 +1,203 @@
+{
+  "schema": "axoltek.hardening-rules/1",
+  "license": "Apache-2.0",
+  "provenance": "Original Axoltek check logic and wording. External IDs are cross-references only; no benchmark text is reproduced. Every reference ships with verified false and must be checked by a person against a licensed copy before it is marked verified.",
+  "platform": "linux",
+  "rules": [
+    {
+      "id": "AXH-LNX-001", "platform": "linux", "severity": "High",
+      "title": "SSH allows direct sign-in as root",
+      "what": "The SSH server lets people sign in directly as root, the all-powerful account, with any enabled method including passwords.",
+      "why": "Root is the one account name every attacker knows exists. Password guessing against it is constant on reachable servers, and success gives full control at once.",
+      "fix": "Set PermitRootLogin to no (or prohibit-password if key-only root access is truly needed) in the SSH server configuration, have admins sign in with their own accounts and use sudo, then reload sshd.",
+      "verify": "Run sshd -T as an admin and check that permitrootlogin shows no or prohibit-password, then re-run the credentialed check.",
+      "test": {"fact": "ssh.permitRootLogin", "op": "eq", "value": "yes"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.2", "ISO-27001-2022:A.8.5"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-002", "platform": "linux", "severity": "Medium",
+      "title": "SSH accepts password sign-in",
+      "what": "The SSH server accepts sign-in with a password instead of requiring SSH keys.",
+      "why": "Passwords can be guessed, reused from other breaches or phished. Key-based sign-in removes automated password guessing as a way in.",
+      "fix": "Give every user who needs SSH a key, then set PasswordAuthentication to no in the SSH server configuration and reload sshd. Keep a tested console or out-of-band way in before changing it.",
+      "verify": "Run sshd -T as an admin and check that passwordauthentication shows no, then re-run the credentialed check.",
+      "test": {"fact": "ssh.passwordAuthentication", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.5"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-LNX-003", "platform": "linux", "severity": "Critical",
+      "title": "SSH allows sign-in to accounts with an empty password",
+      "what": "The SSH server is set to accept sign-in to accounts that have no password at all.",
+      "why": "Any account left without a password becomes an open door that anyone who can reach the server can walk through.",
+      "fix": "Set PermitEmptyPasswords to no in the SSH server configuration and reload sshd. Also look for and lock accounts that have an empty password.",
+      "verify": "Run sshd -T as an admin and check that permitemptypasswords shows no, then re-run the credentialed check.",
+      "test": {"fact": "ssh.permitEmptyPasswords", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.5"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-004", "platform": "linux", "severity": "Medium",
+      "title": "No host firewall is active",
+      "what": "None of the usual Linux firewalls (ufw, firewalld or nftables) was found running on this computer.",
+      "why": "Without a host firewall, every service listening on the machine can be reached from the network, including ones that were started by mistake or for testing.",
+      "fix": "Enable a host firewall (for example ufw or firewalld) that allows only the services this server is meant to offer, such as SSH from admin networks, and blocks everything else inbound.",
+      "verify": "Run ufw status, firewall-cmd --state or nft list ruleset and check that a firewall is active with rules, then re-run the credentialed check.",
+      "test": {"fact": "fw.active", "op": "eq", "value": "none"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.20"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-LNX-005", "platform": "linux", "severity": "Low",
+      "title": "Automatic security updates are not set up",
+      "what": "Neither unattended-upgrades nor dnf-automatic is set to install security updates on its own.",
+      "why": "Manual patching is often delayed or forgotten, leaving known and actively exploited flaws open for weeks.",
+      "fix": "Enable automatic security updates (unattended-upgrades on Debian and Ubuntu, dnf-automatic on Red Hat family systems), or make sure a patch management tool installs them on a fixed schedule.",
+      "verify": "Check that APT::Periodic::Unattended-Upgrade is 1 or that dnf-automatic.timer is enabled, then re-run the credentialed check.",
+      "test": {"fact": "updates.autoEnabled", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.8"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-006", "platform": "linux", "severity": "Low",
+      "title": "Linux system is waiting for a restart after updates",
+      "what": "Updates were installed that only take effect after a restart, and the system has not been restarted yet.",
+      "why": "Until the restart, fixed libraries or services may still be running in their old, vulnerable form.",
+      "fix": "Restart the server in the next maintenance window, or restart the affected services, and plan regular restart windows.",
+      "verify": "After the restart, check that /var/run/reboot-required no longer exists, then re-run the credentialed check.",
+      "test": {"fact": "updates.rebootRequired", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.8"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-007", "platform": "linux", "severity": "Medium",
+      "title": "A newer kernel is installed but the old kernel is still running",
+      "what": "A newer Linux kernel package is installed, but the machine is still running an older kernel because it has not been restarted.",
+      "why": "Kernel updates often fix serious flaws that let a normal user become root. They do nothing until the new kernel is actually running.",
+      "fix": "Restart the system into the new kernel in a maintenance window, or use a live-patching service if restarts are hard to schedule.",
+      "verify": "Compare uname -r with the newest installed kernel package and check that they match, then re-run the credentialed check.",
+      "test": {"fact": "kernel.rebootPending", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.8"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-008", "platform": "linux", "severity": "High",
+      "title": "More than one account has root user ID 0",
+      "what": "Besides root, at least one other account has user ID 0, which gives it the same full power as root.",
+      "why": "Extra user-ID-0 accounts are a classic hidden backdoor and bypass the normal controls and logging around root access.",
+      "fix": "Find the extra accounts with user ID 0, confirm whether anyone created them on purpose, and remove them or give them a normal user ID. Treat an unexplained one as a possible compromise.",
+      "verify": "Run getent passwd and check that only root has user ID 0, then re-run the credentialed check.",
+      "test": {"fact": "accounts.uid0Count", "op": "gt", "value": 1},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.2"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-009", "platform": "linux", "severity": "Critical",
+      "title": "Password hash file /etc/shadow is readable by every user",
+      "what": "The file that stores the hashed passwords of all local accounts can be read by any user on the system.",
+      "why": "Any user or compromised service can copy the hashes and crack them offline, which often reveals the passwords of administrators.",
+      "fix": "Restore safe permissions on /etc/shadow (owner root, group shadow or root, mode 640 or stricter) and review who could have read it while it was exposed.",
+      "verify": "Run stat -c %a /etc/shadow and check that the last digit is 0, then re-run the credentialed check.",
+      "test": {"fact": "perms.shadowWorldReadable", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.3"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-010", "platform": "linux", "severity": "Low",
+      "title": "No mandatory access control (SELinux or AppArmor) is enforcing",
+      "what": "Neither SELinux in enforcing mode nor AppArmor is active on this system.",
+      "why": "These add-on protections limit what a hacked service can do. Without them, one compromised program can reach much more of the system.",
+      "fix": "Turn on the protection your distribution supports (SELinux enforcing on Red Hat family systems, AppArmor on Debian and Ubuntu) and fix any denials in permissive or complain mode first.",
+      "verify": "Run getenforce or aa-status and check that SELinux is Enforcing or AppArmor profiles are loaded, then re-run the credentialed check.",
+      "test": {"fact": "mac.enabled", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.9"],
+      "effort": "High"
+    },
+    {
+      "id": "AXH-LNX-011", "platform": "linux", "severity": "Low",
+      "title": "The Linux audit service is not running",
+      "what": "auditd, the Linux service that records security-relevant actions such as logins and permission changes, is not active.",
+      "why": "Without audit records it is hard to find out what an intruder or a mistaken admin did, and some compliance programmes expect these records.",
+      "fix": "Install and enable auditd, add rules for the actions you care about (logins, sudo use, changes to key files) and forward the logs to a central store.",
+      "verify": "Run systemctl is-active auditd and check that it shows active, then re-run the credentialed check.",
+      "test": {"fact": "audit.auditdActive", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.15"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-LNX-012", "platform": "linux", "severity": "Low",
+      "title": "IP forwarding is on, so the host can route traffic",
+      "what": "The kernel is set to forward network traffic between interfaces, as a router does.",
+      "why": "On a machine that is not meant to route, forwarding can let an attacker use it to reach networks that would otherwise be separated.",
+      "fix": "If this machine is not a router, VPN gateway or container host, set net.ipv4.ip_forward to 0 in a sysctl configuration file and apply it. If it is meant to route, record that and accept this result.",
+      "verify": "Run sysctl net.ipv4.ip_forward and check that it shows 0 (or that routing is documented as intended), then re-run the credentialed check.",
+      "test": {"fact": "net.ipForward", "op": "is_true"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.22"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-013", "platform": "linux", "severity": "Medium",
+      "title": "Memory address randomisation (ASLR) is weakened or off",
+      "what": "Address space layout randomisation is not at its full setting, so programs load at more predictable memory addresses.",
+      "why": "Predictable memory layouts make it much easier to turn a software bug into working attack code.",
+      "fix": "Set kernel.randomize_va_space to 2 in a sysctl configuration file and apply it with sysctl --system.",
+      "verify": "Run sysctl kernel.randomize_va_space and check that it shows 2, then re-run the credentialed check.",
+      "test": {"fact": "kernel.aslr", "op": "lt", "value": 2},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.9"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-014", "platform": "linux", "severity": "High",
+      "title": "Old unencrypted remote-access services are listening",
+      "what": "At least one outdated service that sends data without encryption, such as telnet, FTP, rsh, rlogin, rexec or TFTP, is listening for connections.",
+      "why": "These services send passwords and data in clear text and have weak or no sign-in checks, so anyone on the network path can capture or abuse them.",
+      "fix": "Stop and remove the old services, and use SSH (with SFTP or SCP for file transfer) instead. If a device truly needs one, limit it to a separate, firewalled network.",
+      "verify": "Run ss -tulnp and check that nothing listens on ports 21, 23, 69, 512, 513 or 514, then re-run the credentialed check.",
+      "test": {"fact": "net.legacyServicesListening", "op": "count_gt", "value": 0},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.20"],
+      "effort": "Medium"
+    },
+    {
+      "id": "AXH-LNX-015", "platform": "linux", "severity": "Low",
+      "title": "System clock is not synchronised",
+      "what": "The system clock is not being kept in step with a reliable time source.",
+      "why": "Wrong clocks break sign-in systems and certificates, and make log times unreliable when piecing together what happened in an incident.",
+      "fix": "Enable a time service such as systemd-timesyncd or chrony pointed at your approved time servers.",
+      "verify": "Run timedatectl and check that System clock synchronized shows yes, then re-run the credentialed check.",
+      "test": {"fact": "time.synchronized", "op": "is_false"},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.17"],
+      "effort": "Low"
+    },
+    {
+      "id": "AXH-LNX-016", "platform": "linux", "severity": "Critical",
+      "title": "Key account or SSH configuration files can be changed by any user",
+      "what": "The account list /etc/passwd or the SSH server configuration can be modified by every user on the system.",
+      "why": "Any local user or compromised service could add a root account or change how SSH sign-in works, which amounts to full control of the machine.",
+      "fix": "Restore safe permissions (owner root, mode 644 for /etc/passwd and 600 or 644 for /etc/ssh/sshd_config) and check both files for changes you did not make.",
+      "verify": "Run stat -c %a on both files and check that the last digit is 4 or 0, then re-run the credentialed check.",
+      "test": {"any": [
+        {"fact": "perms.passwdWorldWritable", "op": "is_true"},
+        {"fact": "perms.sshdConfigWorldWritable", "op": "is_true"}
+      ]},
+      "refs": {"cis": [], "msBaseline": [], "verified": false},
+      "controls_hint": ["ISO-27001-2022:A.8.3"],
+      "effort": "Low"
+    }
+  ]
+}

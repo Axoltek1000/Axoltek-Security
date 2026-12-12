@@ -1,0 +1,16 @@
+{
+ "win01.example.test": {
+  "persistence": [
+   {
+    "kind": "service",
+    "name": "W32Time",
+    "path": "svchost.exe"
+   },
+   {
+    "kind": "scheduled_task",
+    "name": "\\Defrag",
+    "path": "defrag.exe"
+   }
+  ]
+ }
+}

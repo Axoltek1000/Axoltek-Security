@@ -1,0 +1,23 @@
+{
+ "agentic_hunt_jsp_iteration_names": {
+  "positive": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\tomcat\\webapps\\ROOT\\cl1217.jsp"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 11,
+    "TargetFilename": "/opt/tomcat/webapps/ROOT/f1219a.jsp"
+   }
+  ],
+  "negative": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\tomcat\\webapps\\ROOT\\index.jsp"
+   }
+  ]
+ }
+}

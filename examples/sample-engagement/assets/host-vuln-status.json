@@ -1,0 +1,33 @@
+{
+  "$comment": "SAMPLE / FAKE DATA - illustrative only. Credentialed (signed-in, read-only) patch check of fictional hosts in the sample network (10.50.x.x).",
+  "schema": "axoltek.host-vuln-status/1",
+  "generated_at": "2026-11-02T03:10:00Z",
+  "content_as_of": {
+    "osv:Debian:12": "2026-11-01T21:10:00Z"
+  },
+  "hosts": [
+    {
+      "ip": "10.50.20.15",
+      "collector": "ssh",
+      "evaluated_sources": [
+        "osv:Debian:12"
+      ],
+      "source_notes": {
+        "osv:Debian:12": null
+      },
+      "cves": {
+        "CVE-2024-6387": {
+          "status": "patched",
+          "authoritative": true,
+          "source": "osv:Debian:12",
+          "package": "openssh",
+          "installed": "1:9.2p1-2+deb12u3",
+          "fixed": "1:9.2p1-2+deb12u3",
+          "advisory": "DSA-5724-1",
+          "origin": "dpkg",
+          "kb": null
+        }
+      }
+    }
+  ]
+}

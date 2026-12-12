@@ -1,0 +1,54 @@
+{
+ "name": "nz-core",
+ "version": "2026.11.21",
+ "manifest_bytes": 5996,
+ "files": {
+  "index.bin": {
+   "bytes": 5788,
+   "shards": 1
+  },
+  "entries.bin": {
+   "bytes": 178603,
+   "shards": 3
+  },
+  "climate.bin": {
+   "bytes": 2978,
+   "shards": 1
+  },
+  "NOTICE.txt": {
+   "bytes": 10748,
+   "shards": 1
+  },
+  "PROVENANCE.csv": {
+   "bytes": 89148,
+   "shards": 2
+  }
+ },
+ "golden": {
+  "decoded_keys": 1340,
+  "round_trip_ok": 1298,
+  "library_tested": [
+   "JVC",
+   "Kaseikyo48",
+   "LG28",
+   "NEC",
+   "RC5",
+   "RC6",
+   "RCA",
+   "Samsung32",
+   "Sharp",
+   "Sony"
+  ],
+  "unverified": [
+   "NECext",
+   "RC6-32"
+  ]
+ },
+ "payload_bytes": 287265,
+ "installed_fs_bytes": 360448,
+ "shards": 8,
+ "largest_shard": 65536,
+ "peak_fs_bytes_update": 720896,
+ "max_installed_bytes": 1572864,
+ "min_free_after": 524288
+}

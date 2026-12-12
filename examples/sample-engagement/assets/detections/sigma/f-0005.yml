@@ -1,0 +1,25 @@
+title: Detect Legacy name resolution (NetBIOS-over-TCP/IP / LLMNR) enabled on active adapter (F-0005)
+id: dfbaf17d-e996-5b85-8e4c-a9645f15cc21
+status: test
+description: >-
+  Monitor UDP 137 (NBT-NS) and UDP 5355 (LLMNR) traffic for single hosts sending excessive responses; deploy a canary hostname check or monitor Windows Event ID 4697/4624 for unexpected NTLM relay activity.
+references:
+  - Axoltek Finding F-0005
+  - https://attack.mitre.org/techniques/T1557/001/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.detection_gap
+  - attack.t1557.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4697
+    AuthenticationPackageName: NTLM
+  condition: selection
+falsepositives:
+  - Authorized penetration testing activity
+  - Approved administrative maintenance scripts
+level: medium

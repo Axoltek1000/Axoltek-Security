@@ -1,0 +1,467 @@
+{
+  "_comment": "Italian display text for ISO-27001-2022 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "A.5.1": {
+    "title": "Insieme di politiche di sicurezza approvato, pubblicato e tenuto sotto revisione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.2": {
+    "title": "Compiti di sicurezza assegnati a ruoli definiti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.3": {
+    "title": "Compiti in conflitto suddivisi tra persone diverse",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.4": {
+    "title": "La direzione richiede a personale e collaboratori di rispettare le regole di sicurezza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.5": {
+    "title": "Contatti operativi mantenuti con autorità di regolamentazione e forze dell'ordine",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.6": {
+    "title": "Collegamenti mantenuti con forum sulla sicurezza e gruppi specialistici",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.7": {
+    "title": "Dati sulle minacce raccolti, analizzati e trasformati in azioni",
+    "assess_note": "La prioritizzazione basata sulla threat intelligence in questo incarico ne mostra una parte; il processo continuo di intelligence richiede una revisione documentale"
+  },
+  "A.5.8": {
+    "title": "Sicurezza integrata nel modo in cui vengono gestiti i progetti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.9": {
+    "title": "Registro dei beni e delle informazioni che contengono, ciascuno con un responsabile",
+    "assess_note": "Il rilevamento mostra quali dispositivi e servizi esistono; l'attribuzione dei responsabili e l'aggiornamento del registro richiedono una revisione documentale"
+  },
+  "A.5.10": {
+    "title": "Regole per l'uso e la gestione corretti dei beni",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.11": {
+    "title": "Beni dell'organizzazione restituiti quando le persone se ne vanno o i contratti terminano",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.12": {
+    "title": "Informazioni classificate in base a sensibilità e valore",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.13": {
+    "title": "Contrassegni di sensibilità applicati alle informazioni secondo lo schema di classificazione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.14": {
+    "title": "Regole e accordi per trasferire le informazioni in sicurezza, all'interno e all'esterno",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.15": {
+    "title": "Accesso consentito solo quando giustificato da esigenze di business e di sicurezza",
+    "assess_note": "Le scansioni mostrano servizi esposti e permessi troppo ampi; le regole di accesso in sé richiedono una revisione documentale"
+  },
+  "A.5.16": {
+    "title": "Identità create, gestite e rimosse lungo tutto il loro ciclo di vita",
+    "assess_note": "I controlli sulla directory mostrano account obsoleti o orfani; il processo di ingresso, cambio ruolo e uscita richiede una revisione documentale"
+  },
+  "A.5.17": {
+    "title": "Password e altri segreti rilasciati, protetti e cambiati in sicurezza",
+    "assess_note": "È possibile verificare criteri delle password e credenziali predefinite o deboli; le indicazioni agli utenti richiedono una revisione documentale"
+  },
+  "A.5.18": {
+    "title": "Permessi di accesso concessi, rivisti e revocati secondo le regole",
+    "assess_note": "Gli elenchi di gruppi e privilegi mostrano gli accessi attuali; frequenza delle revisioni e approvazioni richiedono una revisione documentale"
+  },
+  "A.5.19": {
+    "title": "Rischi legati ai fornitori individuati e gestiti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.20": {
+    "title": "Clausole di sicurezza inserite nei contratti con i fornitori",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.21": {
+    "title": "Rischi nella catena di fornitura di tecnologia e software gestiti",
+    "assess_note": "I controlli su dipendenze, SBOM e catena di fornitura delle pipeline ne mostrano una parte; le garanzie dei fornitori richiedono una revisione documentale"
+  },
+  "A.5.22": {
+    "title": "Sicurezza dei fornitori monitorata nel tempo e loro cambiamenti valutati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.23": {
+    "title": "Acquisto, uso, supervisione e uscita sicuri dai servizi cloud",
+    "assess_note": "I controlli sulla postura cloud mostrano la configurazione; contratti e piani di uscita richiedono una revisione documentale"
+  },
+  "A.5.24": {
+    "title": "Piani, ruoli e passaggi per la gestione degli incidenti preparati in anticipo",
+    "assess_note": "I controlli sulla preparazione di registrazione e avvisi ne mostrano una parte; piano e ruoli richiedono una revisione documentale"
+  },
+  "A.5.25": {
+    "title": "Eventi di sicurezza valutati per decidere se costituiscono incidenti",
+    "assess_note": "È possibile verificare l'instradamento degli avvisi e la copertura dei log; le decisioni di triage richiedono una revisione documentale"
+  },
+  "A.5.26": {
+    "title": "Incidenti gestiti seguendo i passaggi preparati",
+    "assess_note": "I controlli di preparazione ne mostrano una parte; i registri degli incidenti reali richiedono una revisione documentale"
+  },
+  "A.5.27": {
+    "title": "Lezioni apprese dagli incidenti usate per rafforzare i controlli",
+    "assess_note": "La ricorrenza dei rilievi tra incarichi ne dà un indizio; le revisioni post-incidente richiedono una revisione documentale"
+  },
+  "A.5.28": {
+    "title": "Evidenze sugli incidenti raccolte e mantenute integre",
+    "assess_note": "È possibile verificare le impostazioni di conservazione e integrità dei log; le procedure di gestione delle evidenze richiedono una revisione documentale"
+  },
+  "A.5.29": {
+    "title": "Sicurezza mantenuta al livello adeguato durante le interruzioni",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.30": {
+    "title": "Tecnologia pronta a sostenere gli obiettivi di continuità operativa",
+    "assess_note": "I controlli su backup e ridondanza ne mostrano una parte; obiettivi e test di continuità richiedono una revisione documentale"
+  },
+  "A.5.31": {
+    "title": "Obblighi legali, normativi e contrattuali sulla sicurezza individuati e rispettati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.32": {
+    "title": "Diritti di proprietà intellettuale e licenze software rispettati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.33": {
+    "title": "Registrazioni protette da perdita, manomissione e divulgazione non autorizzata",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.34": {
+    "title": "Dati personali trattati nel rispetto degli obblighi di privacy",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.35": {
+    "title": "Approccio alla sicurezza rivisto da una persona indipendente a intervalli stabiliti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.36": {
+    "title": "Rispetto delle regole di sicurezza interne verificato regolarmente",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.5.37": {
+    "title": "Procedure operative messe per iscritto e disponibili a chi ne ha bisogno",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.6.1": {
+    "title": "Verifiche sui candidati prima dell'ingresso, proporzionate al ruolo",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.6.2": {
+    "title": "I contratti di lavoro definiscono i compiti di sicurezza di ciascuna parte",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.6.3": {
+    "title": "Personale formato e richiamato regolarmente sulla sicurezza",
+    "assess_note": "I controlli sulla preparazione al phishing ne mostrano una parte; il programma di formazione richiede una revisione documentale"
+  },
+  "A.6.4": {
+    "title": "Processo formale per il personale che viola le regole di sicurezza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.6.5": {
+    "title": "Compiti di sicurezza che restano validi dopo l'uscita o il cambio di ruolo",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.6.6": {
+    "title": "Accordi di riservatezza in vigore e mantenuti aggiornati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.6.7": {
+    "title": "Protezioni per chi lavora fuori dall'ufficio",
+    "assess_note": "I controlli su accesso remoto e VPN ne mostrano una parte; le regole per il lavoro da remoto richiedono una revisione documentale"
+  },
+  "A.6.8": {
+    "title": "Modo semplice per il personale di segnalare sospetti eventi di sicurezza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.1": {
+    "title": "Perimetri fisici definiti attorno alle aree con beni sensibili",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.2": {
+    "title": "Ingresso alle aree protette limitato alle persone autorizzate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.3": {
+    "title": "Edifici, locali e aree di lavoro chiusi e protetti dalle intrusioni",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.4": {
+    "title": "Locali sorvegliati contro gli accessi fisici non autorizzati",
+    "assess_note": "Le evidenze su wireless e dispositivi fisici, se raccolte, ne mostrano una parte; la sorveglianza del sito richiede osservazione"
+  },
+  "A.7.5": {
+    "title": "Protezione da incendi, allagamenti e altri rischi fisici o ambientali",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.6": {
+    "title": "Regole per lavorare all'interno delle aree protette",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.7": {
+    "title": "Scrivanie sgombre e schermi bloccati quando non presidiati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.8": {
+    "title": "Apparecchiature posizionate e schermate per ridurre il rischio fisico",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.9": {
+    "title": "Protezione di dispositivi e beni portati fuori sede",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.10": {
+    "title": "Supporti rimovibili e di archiviazione controllati dall'acquisto allo smaltimento",
+    "assess_note": "È possibile verificare le impostazioni dei criteri per USB e supporti rimovibili; le procedure di gestione richiedono una revisione documentale"
+  },
+  "A.7.11": {
+    "title": "Alimentazione elettrica e altre utenze protette dai guasti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.12": {
+    "title": "Cavi elettrici e di rete protetti da danni e intercettazioni",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.13": {
+    "title": "Manutenzione delle apparecchiature per mantenerle affidabili e sicure",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.7.14": {
+    "title": "Dati cancellati prima di smaltire o riutilizzare le apparecchiature",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.8.1": {
+    "title": "Portatili, telefoni e altri dispositivi degli utenti protetti e configurati",
+    "assess_note": "I controlli su hardening, cifratura e agenti degli endpoint lo mostrano direttamente per i dispositivi analizzati"
+  },
+  "A.8.2": {
+    "title": "Diritti amministrativi e altri privilegi elevati limitati e gestiti con rigore",
+    "assess_note": "I controlli su directory e host elencano gli account privilegiati e il loro utilizzo"
+  },
+  "A.8.3": {
+    "title": "Accesso alle informazioni limitato secondo le regole di accesso",
+    "assess_note": "I controlli su condivisioni e permessi mostrano l'esposizione; le regole di accesso sottostanti richiedono una revisione documentale"
+  },
+  "A.8.4": {
+    "title": "Controllo su chi può leggere o modificare il codice sorgente e gli strumenti di build",
+    "assess_note": "I controlli su repository e pipeline ne mostrano una parte; le approvazioni degli accessi richiedono una revisione documentale"
+  },
+  "A.8.5": {
+    "title": "Metodi di accesso robusti, come l'autenticazione a più fattori, in uso",
+    "assess_note": "I controlli su MFA, protocolli obsoleti e blocco dell'account lo mostrano direttamente"
+  },
+  "A.8.6": {
+    "title": "Capacità dei sistemi monitorata e pianificata in anticipo",
+    "assess_note": "I controlli su risorse e resilienza ne mostrano una parte; la pianificazione della capacità richiede una revisione documentale"
+  },
+  "A.8.7": {
+    "title": "Difese contro il software dannoso presenti e mantenute aggiornate",
+    "assess_note": "Stato dell'anti-malware, firme e protezione antimanomissione vengono verificati direttamente"
+  },
+  "A.8.8": {
+    "title": "Punti deboli noti del software individuati, prioritizzati e corretti tempestivamente",
+    "assess_note": "I controlli su vulnerabilità e livello di patch lo mostrano direttamente per gli host analizzati"
+  },
+  "A.8.9": {
+    "title": "Configurazioni di base sicure definite, applicate e mantenute senza scostamenti",
+    "assess_note": "I controlli di hardening confrontano gli host con una baseline sicura"
+  },
+  "A.8.10": {
+    "title": "Dati cancellati quando non servono più",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.8.11": {
+    "title": "Dati sensibili nascosti o mascherati quando i valori completi non servono",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.8.12": {
+    "title": "Misure per impedire la fuoriuscita di dati sensibili",
+    "assess_note": "I controlli su segreti esposti e traffico in uscita ne mostrano una parte; gli strumenti di prevenzione della perdita di dati richiedono una revisione documentale"
+  },
+  "A.8.13": {
+    "title": "Backup eseguiti, protetti e sottoposti a prove di ripristino",
+    "assess_note": "I controlli sulla configurazione dei backup ne mostrano una parte; le prove di ripristino richiedono una revisione documentale"
+  },
+  "A.8.14": {
+    "title": "Capacità ridondante sufficiente a mantenere attivi i servizi essenziali",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.8.15": {
+    "title": "Log degli eventi registrati, protetti e conservati",
+    "assess_note": "È possibile verificare criteri di audit e inoltro dei log; la revisione dei log richiede una revisione documentale"
+  },
+  "A.8.16": {
+    "title": "Sistemi e reti monitorati per individuare comportamenti anomali",
+    "assess_note": "I controlli sulla copertura del rilevamento ne mostrano una parte; il processo di monitoraggio richiede una revisione documentale"
+  },
+  "A.8.17": {
+    "title": "Orologi di sistema sincronizzati con una fonte oraria attendibile",
+    "assess_note": "La configurazione della fonte oraria viene verificata direttamente"
+  },
+  "A.8.18": {
+    "title": "Uso rigorosamente limitato degli strumenti di sistema in grado di aggirare i controlli",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.8.19": {
+    "title": "Software installato sui sistemi in produzione solo tramite un percorso controllato",
+    "assess_note": "I controlli su inventario software e allow-listing ne mostrano una parte; il processo di approvazione richiede una revisione documentale"
+  },
+  "A.8.20": {
+    "title": "Reti e dispositivi di rete protetti e gestiti",
+    "assess_note": "I controlli su porte, firewall e dispositivi lo mostrano direttamente"
+  },
+  "A.8.21": {
+    "title": "Servizi di rete configurati con funzioni di sicurezza e livelli di servizio adeguati",
+    "assess_note": "I controlli sulla configurazione di servizi e protocolli lo mostrano direttamente"
+  },
+  "A.8.22": {
+    "title": "Reti suddivise in zone separate per gruppi diversi",
+    "assess_note": "La raggiungibilità dal punto di scansione ne mostra una parte; il progetto completo delle zone richiede una revisione documentale"
+  },
+  "A.8.23": {
+    "title": "Accesso ai siti web dannosi filtrato",
+    "assess_note": "I controlli sul filtraggio DNS e proxy ne mostrano una parte; le regole di filtraggio richiedono una revisione documentale"
+  },
+  "A.8.24": {
+    "title": "Cifratura e gestione delle chiavi secondo uno standard definito e aggiornato",
+    "assess_note": "I controlli su TLS, cifrari e cifratura del disco lo mostrano direttamente"
+  },
+  "A.8.25": {
+    "title": "Sicurezza integrata in ogni fase dello sviluppo di software e sistemi",
+    "assess_note": "I controlli sulle pipeline ne mostrano una parte; il ciclo di vita dello sviluppo richiede una revisione documentale"
+  },
+  "A.8.26": {
+    "title": "Requisiti di sicurezza definiti quando si sviluppano o acquistano applicazioni",
+    "assess_note": "I test su web e API ne mostrano una parte; il processo di definizione dei requisiti richiede una revisione documentale"
+  },
+  "A.8.27": {
+    "title": "Principi di progettazione sicura definiti e applicati ai sistemi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.8.28": {
+    "title": "Codice scritto seguendo pratiche di programmazione sicura",
+    "assess_note": "La scansione di codice e segreti ne mostra una parte; gli standard di codifica richiedono una revisione documentale"
+  },
+  "A.8.29": {
+    "title": "Test di sicurezza eseguiti durante lo sviluppo e prima della messa in produzione",
+    "assess_note": "I controlli sui test di sicurezza nelle pipeline ne mostrano una parte; i test di accettazione richiedono una revisione documentale"
+  },
+  "A.8.30": {
+    "title": "Sviluppo esternalizzato diretto, monitorato e verificato",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.8.31": {
+    "title": "Ambienti di sviluppo, test e produzione tenuti separati",
+    "assess_note": "I controlli su ambienti e rete ne mostrano una parte; il progetto di separazione richiede una revisione documentale"
+  },
+  "A.8.32": {
+    "title": "Modifiche a sistemi e strutture approvate e controllate",
+    "assess_note": "Le derive di configurazione tra un'esecuzione e l'altra ne danno un indizio; il processo di gestione delle modifiche richiede una revisione documentale"
+  },
+  "A.8.33": {
+    "title": "Dati usati per i test scelti e protetti con cura",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "A.8.34": {
+    "title": "Sistemi in produzione protetti durante audit e test",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "4.1": {
+    "title": "Questioni interne ed esterne che influenzano il sistema di gestione, incluso il clima (Amd 1:2024)",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "4.2": {
+    "title": "Parti interessate e loro esigenze, incluse le questioni climatiche (Amd 1:2024)",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "4.3": {
+    "title": "Confini e copertura del sistema di gestione stabiliti",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "4.4": {
+    "title": "Sistema di gestione istituito, gestito e migliorato",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "5.1": {
+    "title": "L'alta direzione guida il sistema di gestione e si impegna a sostenerlo",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "5.2": {
+    "title": "Politica di sicurezza di alto livello stabilita dalla direzione",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "5.3": {
+    "title": "Ruoli, compiti e autorità per il sistema di gestione assegnati",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "6.1": {
+    "title": "Pianificazione di rischi e opportunità, incluse valutazione e trattamento dei rischi",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "6.2": {
+    "title": "Obiettivi di sicurezza stabiliti con piani per raggiungerli",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "6.3": {
+    "title": "Modifiche al sistema di gestione pianificate prima di essere attuate",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "7.1": {
+    "title": "Risorse per il sistema di gestione messe a disposizione",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "7.2": {
+    "title": "Le persone che svolgono il lavoro sono competenti",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "7.3": {
+    "title": "Le persone conoscono la politica e il proprio ruolo al suo interno",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "7.4": {
+    "title": "Comunicazione interna ed esterna sulla sicurezza pianificata",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "7.5": {
+    "title": "Informazioni documentate create, controllate e conservate",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "8.1": {
+    "title": "Operatività quotidiana pianificata e controllata",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "8.2": {
+    "title": "Valutazioni dei rischi eseguite a intervalli stabiliti e in caso di cambiamenti",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "8.3": {
+    "title": "Piano di trattamento dei rischi attuato",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "9.1": {
+    "title": "Prestazioni misurate, monitorate e valutate",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "9.2": {
+    "title": "Audit interni del sistema di gestione",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "9.3": {
+    "title": "La direzione riesamina il sistema di gestione a intervalli stabiliti",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "10.1": {
+    "title": "Miglioramento continuo del sistema di gestione",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  },
+  "10.2": {
+    "title": "Non conformità corrette e relative cause affrontate",
+    "assess_note": "Requisito del sistema di gestione; fuori dall'ambito della scansione tecnica, l'organizzazione deve fornirne evidenza"
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "agentic_webroot_new_script": {
+  "positive": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\inetpub\\wwwroot\\app\\cl1217.jsp",
+    "Image": "C:\\Program Files\\MySQL\\bin\\mysqld.exe"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 11,
+    "TargetFilename": "/var/www/html/uploads/z.php",
+    "Image": "/usr/sbin/mysqld"
+   }
+  ],
+  "negative": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\inetpub\\wwwroot\\app\\site.css",
+    "Image": "C:\\Windows\\System32\\inetsrv\\w3wp.exe"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\inetpub\\wwwroot\\app\\default.aspx",
+    "Image": "C:\\Program Files\\IIS\\Microsoft Web Deploy V3\\msdeploy.exe"
+   }
+  ]
+ }
+}

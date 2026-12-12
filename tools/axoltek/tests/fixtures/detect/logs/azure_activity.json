@@ -1,0 +1,4 @@
+[
+{"eventTimestamp":"2026-11-17T13:00:00Z","operationName":{"value":"Microsoft.Resources/deployments/validate/action","localizedValue":"Validate Deployment"},"caller":"stolen@example.test","httpRequest":{"clientIpAddress":"203.0.113.77"},"status":{"value":"Succeeded"},"resourceId":"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Resources/deployments/d1","category":{"value":"Administrative"},"subscriptionId":"00000000-0000-0000-0000-000000000000"},
+{"TimeGenerated":"2026-11-17T13:02:00Z","OperationNameValue":"Microsoft.Authorization/roleAssignments/write","Caller":"stolen@example.test","CallerIpAddress":"203.0.113.77","ActivityStatusValue":"Success","ResourceId":"/subscriptions/00000000-0000-0000-0000-000000000000"}
+]

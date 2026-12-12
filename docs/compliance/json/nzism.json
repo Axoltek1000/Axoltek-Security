@@ -1,0 +1,746 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "NZISM-NZPA",
+  "display": "NZ Information Security Manual (NZISM)",
+  "catalogue_file": "data/controls/nzism.json",
+  "catalogue_version": "NZISM-3.9",
+  "version_note": "This mapping relies on NZISM version 3.9 as recorded in data/controls/nzism.json, and on the subset of NZISM chapters and sections that catalogue lists (not the whole manual). GCSB updates the NZISM regularly: verify the current version and section numbers at nzism.gcsb.govt.nz before relying on this mapping.",
+  "status_note": "Agencies apply NZISM controls and approve their own systems through the NZISM system approval process (C&A). Axoltek output can support that process; it does not replace it.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "New Zealand Information Security Manual (GCSB / NCSC), Crown copyright, licensed under CC BY 4.0. Section numbers referenced; titles are Axoltek's own paraphrases. Attribution: New Zealand Government. No endorsement is implied.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 49,
+    "operate": 5,
+    "assess": 32,
+    "evidence": 9,
+    "out_of_scope": 3
+  },
+  "controls": [
+    {
+      "id": "NZISM-2.4",
+      "title": "Preparation for post-quantum cryptography migration",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": "Post-quantum inventory of where vulnerable algorithms are used.",
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-4.3",
+      "title": "Security audits of systems against their documented controls",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-5.5",
+      "title": "Standard operating procedures for running systems securely",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-6.1",
+      "title": "Regular information security reviews",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT",
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SELFCHECK"
+      ]
+    },
+    {
+      "id": "NZISM-6.2",
+      "title": "Vulnerability analysis and remediation of systems",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-VULN",
+        "F-REMEDIATE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-6.3",
+      "title": "Controlled change management for systems",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REMEDIATE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SIGNED-SCOPE"
+      ]
+    },
+    {
+      "id": "NZISM-6.4",
+      "title": "Business continuity and disaster recovery capability",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-7.1",
+      "title": "Detecting information security incidents",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-DECOY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-7.2",
+      "title": "Reporting information security incidents",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Timelines help an agency report to NCSC; Axoltek does not report on its behalf.",
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-7.3",
+      "title": "Managing information security incidents",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN",
+        "T-OWN-ASSETS"
+      ]
+    },
+    {
+      "id": "NZISM-9.1",
+      "title": "Security awareness and training for staff",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PHISH"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-10.8",
+      "title": "Network design, architecture and IP address management",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK",
+        "F-DISCOVERY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-11.8",
+      "title": "Security of multifunction devices and network printers",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DISCOVERY",
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-12.1",
+      "title": "Selecting and acquiring evaluated security products",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-12.2",
+      "title": "Secure installation and configuration of products",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-12.4",
+      "title": "Patching and updating of products and firmware",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-PATCH",
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": "Finds missing patches and plans rollout rings; installing stays a human-approved change.",
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-12.7",
+      "title": "Supply chain risk in products and services",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-SUPPLY",
+        "F-THIRDPARTY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-13.4",
+      "title": "Sanitising media and IT equipment before reuse or release",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-14.1",
+      "title": "Hardened standard operating environments for workstations and servers",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-14.2",
+      "title": "Application allow-listing on workstations and servers",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-14.3",
+      "title": "Protecting web applications and their configuration",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-14.4",
+      "title": "Secure software development practices",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC",
+        "F-SUPPLY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-FAIL-CLOSED"
+      ]
+    },
+    {
+      "id": "NZISM-14.5",
+      "title": "Secure development of web applications",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SSRF",
+        "T-GUI-GUARD"
+      ]
+    },
+    {
+      "id": "NZISM-15.2",
+      "title": "Email infrastructure protections including sender authentication",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-EMAIL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-16.1",
+      "title": "Identification, authentication and authorisation of users",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-DEVICE-BIND"
+      ]
+    },
+    {
+      "id": "NZISM-16.3",
+      "title": "Restricting and controlling privileged user access",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON"
+      ]
+    },
+    {
+      "id": "NZISM-16.4",
+      "title": "Privileged access management processes and tooling",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON"
+      ]
+    },
+    {
+      "id": "NZISM-16.5",
+      "title": "Securing remote access to systems",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK",
+        "F-EXPOSURE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-16.6",
+      "title": "Event monitoring, logging and auditing",
+      "coverage": [
+        "assess",
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-DETECT-COV",
+        "F-LIVE-DETECT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "NZISM-16.7",
+      "title": "Multi-factor authentication",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-DEVICE-BIND"
+      ]
+    },
+    {
+      "id": "NZISM-17.1",
+      "title": "Cryptographic fundamentals including encryption of data at rest",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-VAULT"
+      ]
+    },
+    {
+      "id": "NZISM-17.2",
+      "title": "Use of approved cryptographic algorithms",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-17.3",
+      "title": "Use of approved cryptographic protocols",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-17.4",
+      "title": "Transport Layer Security configuration",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-17.5",
+      "title": "Secure Shell configuration",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-17.9",
+      "title": "Cryptographic key management",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-VAULT"
+      ]
+    },
+    {
+      "id": "NZISM-18.1",
+      "title": "Network management, including management interfaces and segmentation",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-18.2",
+      "title": "Wireless local area network security",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WIRELESS"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-18.4",
+      "title": "Intrusion detection and prevention",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DETECT-COV"
+      ],
+      "reason": null,
+      "note": "Axoltek is not an intrusion detection system; it checks detection coverage.",
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-19.3",
+      "title": "Firewall filtering between security domains",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-20.1",
+      "title": "Controls on transferring data between systems and security domains",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-20.4",
+      "title": "Database security",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-21.1",
+      "title": "Security of agency-owned mobile devices",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": "Only where device management is visible through the cloud tenant review.",
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-22.1",
+      "title": "Risk management for cloud computing services",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-22.2",
+      "title": "Virtualisation security",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC",
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-22.3",
+      "title": "Virtual LAN separation",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-23.3",
+      "title": "Identity management and access control in public cloud",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CLOUD",
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-23.4",
+      "title": "Data protection in public cloud",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CLOUD",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "NZISM-23.5",
+      "title": "Logging and alerting in public cloud",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CLOUD",
+        "F-DETECT-COV"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    }
+  ]
+}

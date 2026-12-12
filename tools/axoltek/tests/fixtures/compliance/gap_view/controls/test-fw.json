@@ -1,0 +1,115 @@
+{
+  "schema": "axoltek.control-catalog/2",
+  "framework": "TEST-FW",
+  "title": "Synthetic framework",
+  "version": "test",
+  "alignment_note": "Alignment indicator, not certification. Synthetic test catalogue.",
+  "attribution": "Synthetic test catalogue for unit tests only.",
+  "licence_note": "Synthetic ids and titles.",
+  "title_policy": "own-words-paraphrase",
+  "allow_hub_inheritance": true,
+  "verify_items": [],
+  "last_reviewed": "2026-11-28",
+  "controls": [
+    {
+      "id": "T.1",
+      "title": "Scan-testable control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ]
+    },
+    {
+      "id": "T.2",
+      "title": "Partly testable control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "hub_refs": [
+        "ID.RA-01"
+      ]
+    },
+    {
+      "id": "T.3",
+      "title": "Organisation-only control",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "hub_refs": []
+    },
+    {
+      "id": "T.4",
+      "title": "Control with supporting evidence only",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ]
+    },
+    {
+      "id": "T.5",
+      "title": "Control reachable only through the hub",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "PR.PS-01"
+      ]
+    },
+    {
+      "id": "T.6",
+      "title": "Control mapped by a rule glob",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ]
+    },
+    {
+      "id": "T.7",
+      "title": "Control mapped by a rule override",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ]
+    },
+    {
+      "id": "T.8",
+      "title": "Retired control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ],
+      "deprecated": true
+    },
+    {
+      "id": "T.9",
+      "title": "Control whose reference is pending review",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ],
+      "ref_status": "verify"
+    },
+    {
+      "id": "T.10",
+      "title": "Second check for the scan control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ]
+    }
+  ]
+}

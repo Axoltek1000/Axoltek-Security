@@ -1,0 +1,106 @@
+<!-- translation: lang=zh-Hant source=plugins/security-architecture/skills/threat-intel-and-vuln-prioritisation/SKILL.md source-sha256=02a7d90eaa27 status=machine reviewed-by= -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -->
+
+# 威脅情資與弱點優先順序
+
+> 機器翻譯，待母語人士審閱。以英文 `SKILL.md` 為準。指令、參數、檔案名稱和技能名稱保留英文。介面上的確切文字請以文末「介面標籤」表為準。
+
+CVSS 基本分數只說明一個缺陷在理論上有多嚴重，卻完全不說明是否有人正在利用它。本技能用威脅情資——是否已知遭到利用、遭利用的機率——來充實環境中的發現事項，讓機關先修補真正重要的問題，而不是去追逐那些沒有攻擊者碰過的高 CVSS 分數。
+
+**前提條件：**已通過範圍確認，而且 `engagement/findings/` 中已有來自 `vulnerability-scanning` 和 `patch-and-eol-review` 的發現事項。這是在 `safety-ruleset` 約束下對已收集資料進行的唯讀分析（Tier 1）。
+
+## 充實發現事項
+
+1. **先看 CISA KEV。**凡是列入「已知遭利用弱點」目錄的，都正在被實際利用——無論 CVSS 多少，都應優先修補。
+2. **加上 EPSS。**FIRST 的弱點利用預測評分系統（EPSS）提供某個 CVE 在近期遭利用的機率；用它來為（暫時）還沒有列入 KEV 的大量弱點排序。
+3. **廠商修補資料優先於 NVD 推測。**對於以認證方式讀取過的主機，使用廠商自己的修補資料：Windows 使用 Microsoft 資訊安全回應中心（MSRC），Linux 套件使用 OSV.dev 的發行版公告（Linux 套件絕不使用 NVD：發行版會向後移植修補，NVD 的版本範圍會造成誤報），已不再獲得任何修補的產品使用 endoflife.date。
+4. **選用的情資分享。**如果機關參與了情資分享社群，MISP 可以接收並關聯 IOC 和社群情資。這裡的工具由團隊執行，僅為範例。
+
+## 衡量每個發現事項的確定程度
+
+除了遭利用情況，也要依證據強度排定優先順序。Axoltek 為每個 CVE 發現事項標示信賴度：
+
+- **confirmed (credentialed)（已確認，認證式檢查）**：已在主機上讀取到安裝的版本，且廠商資料顯示它有弱點。請優先處理這些。
+- **likely (credentialed version)（很可能，認證式讀取的版本）**：已在主機上讀取到版本，但比對沒那麼精確（例如依使用者安裝，或產品對應較寬鬆）。
+- **potential (version-based)（潛在，依版本判斷）**：僅根據網路服務橫幅推測。絕不要稱其為已確認。之後的認證式讀取要麼確認它（合併為一個發現事項），要麼排除它（列在報告的「已排除」附錄中，而不是刪除），要麼仍無定論。
+
+一個列入 KEV 但僅為「潛在」的 CVE，仍然需要儘快*核實*，但要採取的行動是「在主機上確認」，而不是「這台主機已遭入侵」。
+
+## 用 SSVC 式邏輯做決策
+
+把三個維度組合成一個決策，而不是單一數字：
+
+- **遭利用情況**——正在遭利用（KEV）／EPSS 高／未觀察到。
+- **暴露程度**——面向網際網路／已分段隔離／僅限內部。
+- **業務影響**——受影響系統和資料的重要程度。
+
+把組合結果對應到**立即處理／排程處理／暫緩**。暴露在外的關鍵系統上的已知遭利用缺陷，即使 CVSS 中等，也要立即處理；隔離的低價值主機上、EPSS 接近零的高 CVSS 問題，可以排程或暫緩。
+
+## 記錄發現事項
+
+依照 `risk-scoring` 的結構把充實後的資訊寫回 `engagement/findings/`：在每個受影響的發現事項中加上 KEV 狀態、EPSS 百分位數、SSVC 式決策及理由，並相應調整嚴重度。框架參考：CISA KEV、FIRST EPSS、SSVC、NIST CSF 的「識別」、CIS Control 7「Continuous Vulnerability Management」。本技能明確用於補充並支撐 `risk-scoring`——它改變的是嚴重度和處理順序，不會另建一套發現事項。透過 `engagement-orchestrator` 安排順序。
+
+## 防護規則
+
+- 這只是對現有發現事項的分析（Tier 1）；它不會為了確認可利用性而掃描、探測或利用任何目標。
+- 威脅情資很快就會過時——記錄 KEV／EPSS 快照的日期，避免把過時的充實結果誤當作最新。超過 7 天的情資不得稱為最新。
+- 存在公開的概念驗證程式碼，本身絕不會提高優先順序或縮短期限；請依 KEV、EPSS、暴露程度和影響做決策。
+- 哪些具體系統帶有遭利用的缺陷屬於敏感資訊；請依 `safety-ruleset` 處理，並在 `activity-log.md` 中記錄分析執行。
+
+## 使用 Axoltek 執行
+
+大部分工作會自動完成：每次產生報告時，都會依據離線情資快取（`data/intel-cache/`）為每個 CVE 發現事項加上 CISA KEV 狀態、EPSS 分數和 SSVC 式決策。您的工作是讓資料保持新鮮，並如實解讀結果。
+
+**圖形介面路徑。**開啟圖形介面（Windows 上執行 `easy-gui.bat`，Linux／macOS 上執行 `./easy-gui.sh`）。
+
+1. 查看 **「AI 攻擊者防禦」**卡片（`aad.title`，說明 ID `aad`）上的 **INTEL** 標記。FRESH = 24 小時以內，STALE = 不超過 7 天，NOT CURRENT = 更舊。如果不是 FRESH，請先重新整理，再依據排序結果。
+2. 在認證式檢查精靈中，步驟 5 顯示 **「這台電腦上的弱點資料」**（`wiz.cw_vuln_title`，說明 ID `vulndata`）。**「下載最新的弱點資料」**（`wiz.cw_vuln_download`）會取得公開的 MSRC、OSV 和 endoflife.date 資料。只下載公開資料；不會傳送任何關於網路的資訊。
+3. 下載之後，在 **「認證式檢查結果」**（說明 ID `cred.results`）下按 **「以最新弱點資料重新檢查」**（`wiz.cw_rematch_btn`）。它會離線重新比對，不會再次登入。
+4. 從 **「04 · 交付成果與主管中心」**（`gui.card_deliverables`，說明 ID `deliverables`）開啟報告。發現事項會顯示 KEV、EPSS、SSVC 決策和信賴度標記。
+
+圖形介面目前還沒有用於 KEV 快速通道或政府公告來源的按鈕；請使用下面的 CLI。
+
+**CLI。**在儲存庫根目錄執行。執行 `python -m axoltek...` 指令之前，請在 PowerShell 中設定 `$env:PYTHONPATH='tools'`，或在 bash 中設定 `PYTHONPATH=tools`。
+
+| 工作 | 指令 |
+|---|---|
+| 重新整理 KEV、Tor 出口清單和 abuse.ch Feodo | `./tools/Update-Utilities.ps1 -UpdateThreatIntel` |
+| 重新整理 EPSS 和 NVD 產品索引 | `./tools/Update-Utilities.ps1 -UpdateCveFeed` |
+| 重新整理 MSRC、OSV 和 endoflife.date | `./tools/Update-Utilities.ps1 -UpdateVulnContent` 或 `python -m axoltek.intel.vuln_content_sync` |
+| 顯示弱點資料的新鮮度（不連網） | `python -m axoltek.intel.vuln_content_sync --status` |
+| 離線重新比對委託 | `python -m axoltek.intel.host_vuln_match <eng> --rematch` |
+| 附期限的 KEV 緊急清單（離線） | `python -m axoltek.intel.kev_fastlane <eng>`；加上 `--delta-only` 只看上次 KEV 快照之後新增的 CVE |
+| 取得政府公告，再與資產清冊比對 | `python -m axoltek.intel.advisories --update`，然後 `python -m axoltek.intel.advisories --engagement <eng>` |
+| 用新的充實結果重新產生報告 | `python -m axoltek.report.cli render <eng>` |
+
+下載需要明確執行，並需要網際網路連線。比對和產生報告都在離線狀態下進行。
+
+**輸出位置。**情資來源快取：`data/intel-cache/`（只在執行時產生，絕不隨產品發布；新鮮度記錄在 `data/intel-cache/manifest.json` 中）。每個委託：`<eng>/assets/host-vuln-status.json`（依主機、依 CVE 的狀態）、`<eng>/findings/f-vuln-cred-*.md`（認證式檢查）、`<eng>/findings/f-vuln-*.md`（潛在，依橫幅判斷）、`<eng>/findings/f-eol-*.md`（生命週期結束）、`<eng>/intel/kev-emergency.json` 和 `<eng>/intel/kev-version-checks.json`（快速通道）、`<eng>/intel/advisory-matches.json`（公告）。充實後的檢視在 `<eng>/report/` 中。
+
+**層級。**Tier 1。下載公開情資來源不接觸任何目標；所有比對都在本機完成。
+
+**如何驗證。**`vuln_content_sync --status` 和 INTEL 標記會列出每個情資來源的時間長短。快速通道會印出 `KEV emergency items: N`；每一項都有以小時計的期限（預設：與勒索軟體相關的 KEV 為 24 小時，面向網際網路的為 48 小時，內部的為 7 天）。在報告中，檢查列入 KEV 的發現事項是否帶有 KEV 標記，以及「潛在」發現事項沒有被說成已確認。如果某個情資來源缺少，請說明相關檢查未評估。
+
+---
+
+**語言。**如果使用者以中文書寫，請以中文回答。本檔案是 `SKILL.md` 的繁體中文版：請使用這裡的用語以及下表中介面的確切標籤。指令、參數、檔案名稱和技能名稱保留英文。
+
+## 介面標籤
+
+下表列出 Axoltek 介面以繁體中文顯示的確切標籤（尚未翻譯的標籤以英文顯示）。
+
+<!-- labels:start -->
+<!-- Generated by: python -m axoltek.i18n_tools skill-labels zh-Hant (do not edit by hand) -->
+| Key | English | 繁體中文 |
+|---|---|---|
+| `aad.title` | AI-Adversary Defence | AI 攻擊者防禦 |
+| `help.aad.title` | AI-Adversary Defence | AI 攻擊者防禦 |
+| `wiz.cw_vuln_title` | Vulnerability data on this computer | 這台電腦上的弱點資料 |
+| `help.vulndata.title` | Vulnerability data | 弱點資料 |
+| `wiz.cw_vuln_download` | Download the latest vulnerability data | 下載最新的弱點資料 |
+| `wiz.cw_rematch_btn` | Re-check with latest vulnerability data | 以最新弱點資料重新檢查 |
+| `help.cred.results.title` | Credentialed results | 認證式檢查結果 |
+| `gui.card_deliverables` | 04 · Deliverables & Executive Hub | 04 · 交付成果與主管中心 |
+| `help.deliverables.title` | 04 · Deliverables (reports) | 04 · 交付成果（報告） |
+<!-- labels:end -->

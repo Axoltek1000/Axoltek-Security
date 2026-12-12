@@ -1,0 +1,15 @@
+date,api_key,workspace,model,usage_input_tokens,usage_output_tokens,cost
+2026-11-04,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-05,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-06,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-07,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-08,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-09,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-10,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-11,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-12,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-13,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-14,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-15,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-16,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10
+2026-11-17,sk-ant-api03-AAAA1111,default,claude-sonnet,40000,9000,3.10

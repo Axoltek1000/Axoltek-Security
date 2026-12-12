@@ -1,0 +1,13 @@
+{
+  "$comment": "SAMPLE / FAKE DATA - illustrative only. Internet-facing services and cloud regions of the fictional Example Organisation. Public addresses are from the RFC 5737 documentation ranges and names use example.com, so nothing here points at a real system. Read into the report model as external_exposure (exposure world map).",
+  "public_services": [
+    {"ip": "203.0.113.10", "port": 443, "service": "Remote-access VPN gateway (vpn.example.com)", "risk": "medium"},
+    {"ip": "203.0.113.25", "port": 3389, "service": "Remote Desktop on the end-of-life app server (see F-0003)", "risk": "high"},
+    {"ip": "198.51.100.40", "port": 25, "service": "Mail relay (mail.example.com)", "risk": "low"}
+  ],
+  "cloud_regions": [
+    {"provider": "aws", "region": "eu-central-1", "label": "AWS eu-central-1 (file storage)", "resources": 4, "risk": "medium"},
+    {"provider": "azure", "region": "westeurope", "label": "Azure westeurope (identity and mail)", "resources": 2, "risk": "low"},
+    {"provider": "gcp", "region": "us-central1", "label": "GCP us-central1 (example-project-000000)", "resources": 1, "risk": "info"}
+  ]
+}

@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: AI Agent Or MCP Configuration Written By Unexpected Process
+id: 4f698601-705d-50fd-9024-21484e8fcd11
+name: agentic_agent_config_tampering
+status: experimental
+description: >-
+  Detects writes to AI coding-agent and MCP configuration files (.claude/settings.json,
+  mcp.json and similar) by processes other than the editor or agent itself. Malicious hooks
+  in agent settings have been used to run code when the agent starts.
+references:
+  - https://attack.mitre.org/techniques/T1546/
+  - https://attack.mitre.org/techniques/T1195/001/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.persistence
+  - attack.t1546
+  - attack.t1195.001
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|endswith:
+      - \.claude\settings.json
+      - \.claude\settings.local.json
+      - \.mcp.json
+      - \mcp.json
+      - \.cursor\mcp.json
+      - \.vscode\mcp.json
+      - \claude_desktop_config.json
+  filter_editors:
+    Image|endswith:
+      - \Code.exe
+      - \claude.exe
+      - \Cursor.exe
+  condition: selection and not filter_editors
+falsepositives:
+  - Users editing configuration with another editor, or repository checkouts by git.exe
+level: medium
+axoltek:
+  tier: behaviour
+  category: ai_supply_chain
+  counter_ids: [C14]
+  mandiant_layer: 2
+  verification: S

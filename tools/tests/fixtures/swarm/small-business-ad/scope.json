@@ -1,0 +1,15 @@
+{
+  "engagementId": "ENG-FIXTURE-SMALL-BUSINESS-AD",
+  "engagement": "Synthetic fixture estate (small business with AD)",
+  "authorizedBy": "Fixture Owner (synthetic)",
+  "inScopeCidrs": [
+    "10.20.0.0/24"
+  ],
+  "inScopeHosts": [],
+  "inScopeDomains": [],
+  "window": {
+    "start": "2000-01-01T00:00:00Z",
+    "end": "2099-12-31T23:59:59Z"
+  },
+  "outOfScope": []
+}

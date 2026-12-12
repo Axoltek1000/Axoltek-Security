@@ -1,0 +1,2 @@
+sudo:x:27:user1,user2
+wheel:x:10:user2

@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: S3 Object Read
+id: 68612f4f-e753-51d6-b687-a6ba26725725
+name: agentic_s3_get_object
+status: experimental
+description: >-
+  Base rule: S3 GetObject data event (requires CloudTrail S3 data events).
+references:
+  - https://attack.mitre.org/techniques/T1530/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.collection
+  - attack.t1530
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName: GetObject
+  condition: selection
+falsepositives:
+  - Normal application reads
+level: informational
+axoltek:
+  tier: behaviour
+  category: data
+  counter_ids: [C11]
+  mandiant_layer: 4
+  verification: V
+---
+title: Bulk S3 Object Reads By One Principal
+id: ce463fc2-b259-528e-af8d-366b4b6292f5
+name: agentic_bulk_blob_reads
+status: experimental
+description: >-
+  Five hundred or more S3 GetObject calls by one principal within 10 minutes. TUNE per
+  workload; exclude backup and analytics roles.
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.collection
+  - attack.exfiltration
+  - attack.t1530
+correlation:
+  type: event_count
+  rules:
+    - agentic_s3_get_object
+  group-by:
+    - userIdentity.arn
+  timespan: 10m
+  condition:
+    gte: 500
+falsepositives:
+  - Backup, replication and analytics jobs
+level: medium
+axoltek:
+  tier: behaviour
+  category: data
+  counter_ids: [C11, C16]
+  mandiant_layer: 4
+  verification: V

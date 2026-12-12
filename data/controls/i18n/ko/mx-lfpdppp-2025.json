@@ -1,0 +1,39 @@
+{
+  "_comment": "Korean (ko) display text for mx-lfpdppp-2025.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "MX-PRINCIPLES": {
+    "title": "개인 데이터를 다룰 때 데이터 보호 원칙을 지킴",
+    "assess_note": "기술 스캔 범위 밖입니다. 조직이 증거를 제시해야 합니다"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "데이터 처리 전이나 처리 시점에 개인정보 처리 안내문 제공",
+    "assess_note": "기술 스캔 범위 밖입니다. 조직이 증거를 제시해야 합니다"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "개인 데이터에 대한 관리적, 기술적, 물리적 보안 조치 유지",
+    "assess_note": "기술적 조치만 해당합니다. 관리적, 물리적 조치는 조직의 증거가 필요합니다"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "중대한 영향을 주는 침해를 영향받는 사람들에게 신속히 알림",
+    "assess_note": "기술 스캔 범위 밖입니다. 조직이 증거를 제시해야 합니다"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "관계가 끝난 후에도 개인 데이터의 기밀 유지",
+    "assess_note": "접근 통제 및 노출 증거만 해당합니다. 직원의 비밀 유지 의무는 조직의 증거가 필요합니다"
+  },
+  "MX-PROCESSOR": {
+    "title": "처리자가 컨트롤러의 지시와 보안 의무를 따르도록 구속",
+    "assess_note": "기술 스캔 범위 밖입니다. 조직이 증거를 제시해야 합니다"
+  },
+  "MX-TRANSFERS": {
+    "title": "허용된 조건 안에서만 제3자에게 개인 데이터를 이전",
+    "assess_note": "기술 스캔 범위 밖입니다. 조직이 증거를 제시해야 합니다"
+  },
+  "MX-ARCO": {
+    "title": "열람, 정정, 삭제, 이의 제기 요청 처리",
+    "assess_note": "기술 스캔 범위 밖입니다. 조직이 증거를 제시해야 합니다"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "더 이상 필요하지 않은 개인 데이터를 차단한 후 삭제",
+    "assess_note": "기술 스캔 범위 밖입니다. 조직이 증거를 제시해야 합니다"
+  }
+}

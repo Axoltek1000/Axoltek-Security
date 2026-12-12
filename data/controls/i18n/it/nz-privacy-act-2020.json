@@ -1,0 +1,71 @@
+{
+  "_comment": "Italian display text for NZ-Privacy-Act-2020 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "NZPA-IPP-1": {
+    "title": "Raccogliere informazioni personali solo per uno scopo lecito e solo quando necessario",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-2": {
+    "title": "Raccogliere le informazioni personali direttamente dalla persona, quando possibile",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-3": {
+    "title": "Informare le persone della raccolta, del suo scopo e dei loro diritti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-3A": {
+    "title": "Informare le persone quando le loro informazioni sono state raccolte da altri",
+    "assess_note": "Introdotto dal Privacy Amendment Act 2025; in vigore, secondo quanto riportato, dal 1 maggio 2026 (verificare entrata in vigore e testo)"
+  },
+  "NZPA-IPP-4": {
+    "title": "Raccogliere le informazioni personali in modo lecito, corretto e senza intrusioni eccessive",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-5": {
+    "title": "Proteggere le informazioni personali detenute con ragionevoli misure di sicurezza",
+    "assess_note": "Solo misure tecniche (patch, cifratura, controllo degli accessi, esposizione); le misure relative a policy e persone richiedono evidenza organizzativa"
+  },
+  "NZPA-IPP-6": {
+    "title": "Dare alle persone, su richiesta, accesso alle informazioni personali che le riguardano",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-7": {
+    "title": "Consentire alle persone di chiedere la correzione delle proprie informazioni personali",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-8": {
+    "title": "Verificare che le informazioni personali siano esatte e aggiornate prima di usarle",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-9": {
+    "title": "Conservare le informazioni personali solo per il tempo necessario",
+    "assess_note": "Gli archivi di dati obsoleti o dimenticati rilevati nell'ambito sono solo indicativi; il piano di conservazione richiede evidenza organizzativa"
+  },
+  "NZPA-IPP-10": {
+    "title": "Usare le informazioni personali solo per lo scopo della raccolta, con eccezioni limitate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-11": {
+    "title": "Comunicare informazioni personali ad altri solo per motivi limitati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-IPP-12": {
+    "title": "Inviare informazioni personali all'estero solo dove si applica una protezione comparabile",
+    "assess_note": "I flussi in uscita verso servizi di IA o cloud e le regioni di hosting dei dati osservati sono solo indicativi; la base giuridica di ciascun trasferimento richiede evidenza organizzativa"
+  },
+  "NZPA-IPP-13": {
+    "title": "Assegnare e usare identificativi univoci solo entro i limiti consentiti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZPA-P6-ASSESS": {
+    "title": "Valutare tempestivamente se una violazione della privacy può causare un danno grave",
+    "assess_note": "Obbligo di risposta alle violazioni; l'organizzazione deve dimostrare il proprio processo e le eventuali notifiche"
+  },
+  "NZPA-P6-NOTIFY-COMMISSIONER": {
+    "title": "Notificare al Privacy Commissioner una violazione della privacy soggetta a notifica appena possibile",
+    "assess_note": "Obbligo di risposta alle violazioni; l'organizzazione deve dimostrare il proprio processo e le eventuali notifiche"
+  },
+  "NZPA-P6-NOTIFY-INDIVIDUALS": {
+    "title": "Notificare alle persone interessate, o con avviso pubblico, una violazione della privacy soggetta a notifica",
+    "assess_note": "Obbligo di risposta alle violazioni; l'organizzazione deve dimostrare il proprio processo e le eventuali notifiche"
+  }
+}

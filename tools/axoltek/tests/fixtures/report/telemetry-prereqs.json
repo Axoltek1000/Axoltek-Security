@@ -1,0 +1,8 @@
+{
+  "checks": [
+    {"id": "TEL-AUDITPOL-4662", "domain": "identity", "description": "Directory service access auditing (4662)", "status": "pass", "evidence": "auditpol"},
+    {"id": "TEL-SYSMON", "domain": "endpoint", "description": "Sysmon installed and logging", "status": "pass", "evidence": "service query"},
+    {"id": "TEL-NETFLOW", "domain": "network", "description": "Flow logs retained", "status": "pass", "evidence": "collector config"},
+    {"id": "TEL-CLOUDTRAIL", "domain": "cloud", "description": "CloudTrail data events", "status": "pass", "evidence": "trail config"}
+  ]
+}

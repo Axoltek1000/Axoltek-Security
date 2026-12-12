@@ -1,0 +1,69 @@
+{"schema": "axoltek.eol-index/1", "built": "2026-11-27T00:00:00Z", "source": "endoflife.date",
+ "_comment": "SYNTHETIC test fixture. Cycle names follow endoflife.date conventions; dates are mostly invented relative to the test day 2026-11-28 and are not authoritative lifecycle data; msexchange latest builds mirror the live v1 API (2026-11-28) so the Exchange 2019 / Subscription Edition overlap is exercised.",
+ "products": {
+  "windows": [
+   {"cycle": "11-26h2-e", "eol": "2029-10-09", "support": "2029-10-09", "extendedSupport": null, "lts": false, "latest": "10.0.26300"},
+   {"cycle": "11-26h2-w", "eol": "2028-10-10", "support": "2028-10-10", "extendedSupport": null, "lts": false, "latest": "10.0.26300"},
+   {"cycle": "11-26h1-w", "eol": "2028-03-14", "support": "2028-03-14", "extendedSupport": null, "lts": false, "latest": "10.0.28000"},
+   {"cycle": "11-24h2-e", "eol": "2027-10-12", "support": "2027-10-12", "extendedSupport": null, "lts": false, "latest": "10.0.26100"},
+   {"cycle": "11-24h2-w", "eol": "2026-12-20", "support": "2026-12-20", "extendedSupport": null, "lts": false, "latest": "10.0.26100"},
+   {"cycle": "11-23h2-e", "eol": "2026-11-10", "support": "2026-11-10", "extendedSupport": null, "lts": false, "latest": "10.0.22631"},
+   {"cycle": "11-23h2-w", "eol": "2025-11-11", "support": "2025-11-11", "extendedSupport": null, "lts": false, "latest": "10.0.22631"},
+   {"cycle": "10-22h2", "eol": "2025-10-14", "support": "2025-10-14", "extendedSupport": "2028-10-10", "lts": false, "latest": "10.0.19045"},
+   {"cycle": "10-21h2-e-lts", "eol": "2027-01-12", "support": "2027-01-12", "extendedSupport": null, "lts": true, "latest": "10.0.19044"},
+   {"cycle": "10-21h2-e", "eol": "2024-06-11", "support": "2024-06-11", "extendedSupport": null, "lts": false, "latest": "10.0.19044"}
+  ],
+  "windows-server": [
+   {"cycle": "2019", "eol": "2029-01-09", "support": "2024-01-09", "extendedSupport": null, "lts": true, "latest": "10.0.17763"},
+   {"cycle": "1809-sac", "eol": "2020-11-10", "support": "2020-11-10", "extendedSupport": null, "lts": false, "latest": "10.0.17763"},
+   {"cycle": "20h2-sac", "eol": "2022-08-09", "support": "2022-08-09", "extendedSupport": null, "lts": false, "latest": "10.0.19042"},
+   {"cycle": "2022", "eol": "2031-10-14", "support": "2026-10-13", "extendedSupport": null, "lts": true, "latest": "10.0.20348"},
+   {"cycle": "2012-r2", "eol": "2023-10-10", "support": "2018-10-09", "extendedSupport": "2026-10-13", "lts": true, "latest": "6.3.9600"}
+  ],
+  "ubuntu": [
+   {"cycle": "24.04", "eol": "2029-05-31", "support": "2029-05-31", "extendedSupport": "2034-04-25", "lts": true, "latest": "24.04.3"},
+   {"cycle": "20.04", "eol": "2025-05-31", "support": "2025-05-31", "extendedSupport": "2030-04-02", "lts": true, "latest": "20.04.6"}
+  ],
+  "debian": [
+   {"cycle": "12", "eol": "2028-06-10", "support": "2026-06-10", "extendedSupport": "2028-06-30", "lts": false, "latest": "12.9"},
+   {"cycle": "11", "eol": "2027-01-31", "support": "2024-08-14", "extendedSupport": null, "lts": false, "latest": "11.11"}
+  ],
+  "rhel": [
+   {"cycle": "9", "eol": "2032-05-31", "support": "2027-05-31", "extendedSupport": "2035-05-31", "lts": false, "latest": "9.5"},
+   {"cycle": "8", "eol": "2027-01-15", "support": "2024-05-31", "extendedSupport": null, "lts": false, "latest": "8.10"}
+  ],
+  "alpine-linux": [
+   {"cycle": "3.19", "eol": "2025-11-01", "support": "2024-11-01", "extendedSupport": null, "lts": false, "latest": "3.19.4"}
+  ],
+  "centos": [
+   {"cycle": "8", "eol": "2021-12-31", "support": "2021-12-31", "extendedSupport": null, "lts": false, "latest": "8.5"},
+   {"cycle": "7", "eol": "2024-06-30", "support": "2020-08-06", "extendedSupport": null, "lts": false, "latest": "7.9"}
+  ],
+  "python": [
+   {"cycle": "3.13", "eol": "2029-10-31", "support": "2026-10-01", "extendedSupport": null, "lts": false, "latest": "3.13.1"},
+   {"cycle": "3.8", "eol": "2024-10-07", "support": "2021-05-03", "extendedSupport": null, "lts": false, "latest": "3.8.20"}
+  ],
+  "dotnet": [
+   {"cycle": "8.0", "eol": "2027-01-20", "support": true, "extendedSupport": null, "lts": true, "latest": "8.0.11"},
+   {"cycle": "9.0", "eol": "2028-11-10", "support": true, "extendedSupport": null, "lts": false, "latest": "9.0.0"}
+  ],
+  "openssl": [
+   {"cycle": "3.0", "eol": "2026-09-07", "support": "2026-09-07", "extendedSupport": null, "lts": true, "latest": "3.0.15"}
+  ],
+  "mssqlserver": [
+   {"cycle": "16.0", "eol": "2033-01-11", "support": "2028-01-11", "extendedSupport": null, "lts": false, "latest": "16.0.4155.4"},
+   {"cycle": "13.0", "eol": "2018-01-09", "support": "2018-01-09", "extendedSupport": null, "lts": false, "latest": "13.0.2218.0"},
+   {"cycle": "13.0-sp2", "eol": "2026-07-14", "support": "2021-07-13", "extendedSupport": null, "lts": false, "latest": "13.0.5893.48"},
+   {"cycle": "13.0-sp3", "eol": "2026-07-14", "support": "2021-07-13", "extendedSupport": null, "lts": false, "latest": "13.0.6450.1"},
+   {"cycle": "13.0-sp3-acp", "eol": "2026-07-14", "support": "2021-07-13", "extendedSupport": null, "lts": false, "latest": "13.0.7037.1"}
+  ],
+  "msexchange": [
+   {"cycle": "subscription", "eol": false, "support": true, "extendedSupport": null, "lts": false, "latest": "15.2.2562.57"},
+   {"cycle": "2019", "eol": "2025-10-14", "support": "2024-01-09", "extendedSupport": null, "lts": false, "latest": "15.2.1544.36"},
+   {"cycle": "2016", "eol": "2025-10-14", "support": "2020-10-13", "extendedSupport": null, "lts": false, "latest": "15.1.2507.61"}
+  ],
+  "eclipse-temurin": [
+   {"cycle": "8", "eol": "2030-12-31", "support": true, "extendedSupport": null, "lts": true, "latest": "8u432"},
+   {"cycle": "17", "eol": "2027-10-31", "support": true, "extendedSupport": null, "lts": true, "latest": "17.0.13"}
+  ]
+ }}

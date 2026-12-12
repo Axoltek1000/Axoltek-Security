@@ -1,0 +1,20 @@
+﻿{
+    "collectedAt":  "2026-10-30T17:50:58+00:00",
+    "hostname":  "EXAMPLE-PC",
+    "ip":  "127.0.0.1",
+    "firewallAllEnabled":  true,
+    "defenderRealtimeEnabled":  true,
+    "smb1Disabled":  true,
+    "smbSigningRequired":  true,
+    "bitlockerProtected":  false,
+    "netbiosEnabled":  true,
+    "currentUserIsAdmin":  false,
+    "builtinAdminDisabled":  true,
+    "autologonDisabled":  true,
+    "rdpDisabled":  true,
+    "minPasswordLength":  0,
+    "lockoutThreshold":  10,
+    "wifiSsid":  "OfficeWiFi",
+    "wifiAuth":  "WPA2-Personal",
+    "wifiWpa3Capable":  false
+}

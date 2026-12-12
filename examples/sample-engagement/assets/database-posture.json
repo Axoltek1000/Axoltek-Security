@@ -1,0 +1,20 @@
+﻿{
+    "collectedAt":  "2026-10-30T17:51:04+00:00",
+    "exposedCount":  2,
+    "exposedListeners":  [
+                             {
+                                 "port":  1433,
+                                 "engine":  "Microsoft SQL Server (MSSQL)",
+                                 "localAddress":  "10.50.20.45",
+                                 "networkBound":  true,
+                                 "note":  "Reachable from general workstation VLAN; TLS encryption not enforced"
+                             },
+                             {
+                                 "port":  6379,
+                                 "engine":  "Redis In-Memory Store",
+                                 "localAddress":  "10.50.20.48",
+                                 "networkBound":  true,
+                                 "note":  "Unauthenticated Redis cache bound to 0.0.0.0"
+                             }
+                         ]
+}

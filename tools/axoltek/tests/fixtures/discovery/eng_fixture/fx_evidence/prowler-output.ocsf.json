@@ -1,0 +1,36 @@
+[
+ {
+  "status_code": "FAIL",
+  "severity": "High",
+  "metadata": {
+   "event_code": "iam_root_mfa_enabled"
+  },
+  "finding_info": {
+   "title": "Ensure MFA is enabled for the root account",
+   "uid": "x1"
+  },
+  "resources": [
+   {
+    "uid": "arn:aws:iam::123456789012:root"
+   }
+  ],
+  "remediation": {
+   "desc": "Enable hardware MFA for root."
+  }
+ },
+ {
+  "status_code": "PASS",
+  "severity": "Low",
+  "metadata": {
+   "event_code": "s3_bucket_versioning"
+  },
+  "finding_info": {
+   "title": "pass"
+  },
+  "resources": [
+   {
+    "uid": "b"
+   }
+  ]
+ }
+]

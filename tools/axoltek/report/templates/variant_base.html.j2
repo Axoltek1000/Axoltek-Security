@@ -1,0 +1,85 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+<!DOCTYPE html>
+<html lang="{{ lang|default('en') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ "[DEMO DATA] " if model.demo_mode else "" }}{{ model.company_name }} - {% block doc_title %}{% endblock %}</title>
+<meta http-equiv="Content-Security-Policy" content="{{ csp_header | safe }}">
+<style>
+:root { --bg:#f6f8fa; --surface:#ffffff; --surface-2:#f0f3f6; --border:#d0d7de; --text:#1f2328; --text-bright:#0a0c10; --muted:#57606a;
+  --accent:#c2410c; --crit:#cf222e; --high:#9a6700; --ok:#1a7f37; --med:#bc4c00; --low:#1a7f37; --warn:#9a6700;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --font-mono: ui-monospace, Consolas, Menlo, monospace; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0d1117; --surface:#161b22; --surface-2:#0f1620; --border:#30363d; --text:#c9d1d9; --text-bright:#f0f6fc; --muted:#8b949e;
+    --accent:#e4572e; --crit:#f85149; --high:#d29922; --ok:#3fb950; --med:#db6d28; --low:#3fb950; --warn:#d29922; }
+}
+* { box-sizing:border-box; }
+body { font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.55; margin:0; padding:24px 16px; }
+.container { max-width:980px; margin:0 auto; }
+/* A wide table scrolls inside its own keyboard-focusable region, never the whole page (WCAG 1.4.10). */
+.tbl-wrap { max-width:100%; overflow-x:auto; }
+.banner-demo { background:#b62324; color:#fff; font-weight:700; text-align:center; padding:10px; border-radius:6px; margin-bottom:18px; letter-spacing:1px; }
+.head { background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:10px; padding:18px 20px; margin-bottom:18px; }
+.head h1 { margin:0 0 6px; font-size:22px; color:var(--text-bright); }
+.meta { font-size:12.5px; color:var(--muted); }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px 20px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:17px; color:var(--text-bright); }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); font-size:13px; vertical-align:top; }
+th { color:var(--muted); font-size:11.5px; text-transform:uppercase; }
+.muted { color:var(--muted); font-size:12.5px; }
+.code { font-family:var(--font-mono); font-size:12px; }
+.pill-gap { color:var(--crit); font-weight:700; } .pill-partial { color:var(--high); font-weight:700; } .pill-met { color:var(--ok); font-weight:700; } .pill-na { color:var(--muted); }
+.pill-significant { color:var(--crit); font-weight:700; } .pill-some { color:var(--high); font-weight:700; } .pill-strong { color:var(--ok); font-weight:700; }
+/* Framework gap views (C5-report-frameworks; partial shared with the posture report) */
+.section-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px 20px; margin-bottom:16px; }
+.section-title { margin:0 0 10px; font-size:17px; color:var(--text-bright); }
+.eyebrow { font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+.tbl-compact th, .tbl-compact td { font-size:12.5px; padding:7px 9px; }
+.fw-muted { font-size:12.5px; color:var(--muted); }
+.fw-label { font-size:13px; margin:4px 0; }
+.fw-sub { font-size:15px; color:var(--text-bright); margin:16px 0 6px; }
+.fw-caveats, .fw-verify { border:1px solid var(--border); border-left:4px solid var(--high); border-radius:6px; padding:10px 14px; margin:10px 0; font-size:13px; }
+.fw-caveats ul, .fw-verify ul { margin:6px 0 0 18px; padding:0; }
+.fw-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:8px 0; }
+.fw-stat { border:1px solid var(--border); border-radius:6px; padding:8px; text-align:center; }
+.fw-stat-num { font-size:22px; font-weight:800; }
+.fw-stat-label { font-size:11.5px; color:var(--muted); }
+.fw-st-gap_observed, .fw-st-gap_observed .fw-stat-num { color:var(--crit); font-weight:700; }
+.fw-st-partial_evidence, .fw-st-partial_evidence .fw-stat-num { color:var(--high); font-weight:700; }
+.fw-st-no_gap_observed, .fw-st-no_gap_observed .fw-stat-num { color:var(--ok); font-weight:700; }
+.fw-st-coverage_unknown, .fw-st-not_assessed, .fw-st-not_assessable, .fw-st-out_of_cde_scope { color:var(--muted); }
+.fw-id, .fw-code { font-family:var(--font-mono); font-size:12px; }
+details.fw-outside { margin-top:12px; font-size:13px; }
+details.fw-outside summary { cursor:pointer; color:var(--accent); font-weight:600; }
+.notice-legal { border-left:4px solid var(--accent); padding:8px 12px; font-weight:600; }
+.big { font-size:26px; font-weight:800; color:var(--text-bright); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.stat { border:1px solid var(--border); border-radius:8px; padding:12px; text-align:center; }
+ol.checklist li, ul.checklist li { margin-bottom:8px; }
+.diagram-wrap { max-width:100%; overflow-x:auto; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:10px; }
+{% include "_viz_styles.css.j2" %}
+@media print { body { padding:0; } .card, .head { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+{% include "_viz_defs.html.j2" %}
+{% if model.demo_mode %}<div class="banner-demo">{{ t("demo.banner") }}</div>{% endif %}
+<main id="main">
+<div class="head">
+  <h1>{{ model.company_name }} &mdash; {% block heading %}{% endblock %}</h1>
+  <div class="meta">{{ t("hdr.engagement_id") }}: <span class="code">{{ model.engagement_id }}</span> &middot; {{ t("hdr.generated") }}: {{ (model.generated_at or "")[:10] }} &middot; {{ t("variant.same_model", "Generated from the same facts model as the full posture report.") }}</div>
+</div>
+{% if lang and lang != 'en' and (body_in_lang is defined and body_in_lang) %}<div class="translation-notice" role="note">{{ t("report.translation_notice", "Machine-translated from English. The English version is the reference version; if they differ, the English version prevails.") }}</div>{% endif %}
+{% if lang and lang != 'en' and not (body_in_lang is defined and body_in_lang) %}<div class="translation-notice body-english-note" role="note">{{ t("report.body_english_note", "Finding details (titles, descriptions and fix steps) are shown in English, except for some standard checks that have a prepared translation. Headings, labels and explanations are in your chosen language. The English version is the reference version; if they differ, the English version prevails.") }}</div>{% endif %}
+{% block content %}{% endblock %}
+{% include "_adaptive.html.j2" %}
+</main>
+<p class="muted">{{ t("variant.footer", "Axoltek AI-Adversary Defence Kit. Defensive assessment output: alignment and readiness indicators, not a certification or attestation.") }}</p>
+{% include "_legal_footer.html.j2" %}
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date.",
+ "outputs": {
+  "os.release": "NAME=\"Rocky Linux\"\nVERSION=\"9.3 (Blue Onyx)\"\nID=\"rocky\"\nID_LIKE=\"rhel centos fedora\"\nVERSION_ID=\"9.3\"\nPRETTY_NAME=\"Rocky Linux 9.3 (Blue Onyx)\"\n",
+  "os.kernel": "Linux 5.14.0-362.8.1.el9_3.x86_64 x86_64\n",
+  "pkg.detect": "/usr/bin/rpm\n",
+  "pkg.rpm": "openssl\t1\t3.0.7\t25.el9_3\tx86_64\topenssl-3.0.7-25.el9_3.src.rpm\nbash\t0\t5.1.8\t9.el9\tx86_64\tbash-5.1.8-9.el9.src.rpm\nkernel-core\t0\t5.14.0\t362.8.1.el9_3\tx86_64\tkernel-5.14.0-362.8.1.el9_3.src.rpm\n",
+  "upd.dnf_auto": [
+   "disabled\n",
+   1
+  ],
+  "cfg.sshd_dropins": "PasswordAuthentication no\n",
+  "cfg.sshd_main": "PermitRootLogin prohibit-password\n",
+  "cfg.listen": "tcp   LISTEN 0 128 0.0.0.0:22 0.0.0.0:*\n",
+  "cfg.passwd": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1::/usr/sbin:/usr/sbin/nologin\nsimadmin:x:1000:1000::/home/simadmin:/bin/bash\n",
+  "cfg.groups": "wheel:x:10:simadmin\n",
+  "cfg.selinux": "Enforcing\n",
+  "cfg.apparmor": [
+   "",
+   1
+  ],
+  "cfg.fw_units": [
+   "inactive\nactive\ninactive\n",
+   3
+  ],
+  "cfg.auditd": "active\n",
+  "cfg.perms": "644 root root /etc/passwd\n640 root shadow /etc/shadow\n640 root shadow /etc/gshadow\n600 root root /etc/ssh/sshd_config\n",
+  "cfg.sysctl": "0\n2\n",
+  "cfg.timesync": "yes\n"
+ }
+}

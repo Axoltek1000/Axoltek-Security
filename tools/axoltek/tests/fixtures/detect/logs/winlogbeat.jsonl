@@ -1,0 +1,2 @@
+{"@timestamp":"2026-11-17T10:06:00.000Z","winlog":{"event_id":4662,"channel":"Security","computer_name":"dc01.example.test","provider_name":"Microsoft-Windows-Security-Auditing","event_data":{"SubjectUserName":"svc-backup","AccessMask":"0x100","Properties":"%%7688 {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"}}}
+{"EventID":4724,"TimeCreated":"/Date(1795010000000)/","Computer":"dc01.example.test","Channel":"Security","SubjectUserName":"svc-web","TargetUserName":"carol"}

@@ -1,0 +1,77 @@
+{
+ "agentic_admin_group_member_added": {
+  "positive": [
+   {
+    "EventID": 4732,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "MemberName": "CN=probe",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ],
+  "negative": [
+   {
+    "EventID": 4733,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ]
+ },
+ "agentic_admin_group_change_burst": {
+  "positive": [
+   {
+    "EventID": 4728,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "timestamp": "2026-11-17T10:00:00Z",
+    "MemberName": "CN=p0"
+   },
+   {
+    "EventID": 4728,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "timestamp": "2026-11-17T10:01:00Z",
+    "MemberName": "CN=p1"
+   },
+   {
+    "EventID": 4728,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "timestamp": "2026-11-17T10:02:00Z",
+    "MemberName": "CN=p2"
+   }
+  ],
+  "negative": [
+   {
+    "EventID": 4728,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "timestamp": "2026-11-17T10:00:00Z",
+    "MemberName": "CN=p0"
+   },
+   {
+    "EventID": 4728,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "timestamp": "2026-11-17T10:06:40Z",
+    "MemberName": "CN=p1"
+   },
+   {
+    "EventID": 4728,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "timestamp": "2026-11-17T10:13:20Z",
+    "MemberName": "CN=p2"
+   }
+  ]
+ }
+}

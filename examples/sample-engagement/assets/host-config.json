@@ -1,0 +1,22 @@
+{
+  "$comment": "SAMPLE / FAKE DATA - illustrative only. Credentialed (signed-in, read-only) patch check of fictional hosts in the sample network (10.50.x.x).",
+  "schema": "axoltek.host-config/1",
+  "hosts": [
+    {
+      "ip": "10.50.20.15",
+      "collector": "ssh",
+      "sudo_used": true,
+      "facts": {
+        "kernel.rebootPending": true
+      }
+    },
+    {
+      "ip": "10.50.20.40",
+      "collector": "winrm",
+      "sudo_used": false,
+      "facts": {
+        "updates.rebootRequired": false
+      }
+    }
+  ]
+}

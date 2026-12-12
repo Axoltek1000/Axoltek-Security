@@ -1,0 +1,6 @@
+{
+  "_comment": "Ratchet for tools/axoltek/tests/test_user_docs_i18n.py (ramp mode: locales until P4, screenshots until P5). pending_locales: languages whose translated pages are not written yet; their missing pages are tolerated, but every page that does exist is fully checked. When a locale has all pages, the test fails until it is removed from this list. pending_shots: screenshot ids (docs/user/SHOTS.json) not captured yet; once a shot exists for every language it must be removed. english_ok: per language, phrases that may stay in English in a translated page (product names, quoted English-only legal titles). pending_locales must be empty at P4 sign-off (translations); pending_shots must be empty at P5 sign-off (screenshots are captured in P5). Licence: REUSE.toml (docs/**).",
+  "pending_locales": [],
+  "pending_shots": [],
+  "english_ok": {}
+}

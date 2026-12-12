@@ -1,0 +1,372 @@
+{
+  "schema": "axoltek.compliance-gaps/1",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "gaps": [
+    {
+      "id": "GAP-01",
+      "area": "Policies and the management system",
+      "missing": "Axoltek does not write, approve or maintain security policies, the information security management system (ISO/IEC 27001 clauses 4-10), a Statement of Applicability or management reviews.",
+      "who": "Management and the security owner.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.5.1",
+          "A.5.37"
+        ],
+        "SOC2-TSC": [
+          "CC5.3"
+        ],
+        "HIPAA-Security": [
+          "164.316(a)"
+        ],
+        "NZ-PSR": [
+          "GOV1"
+        ]
+      }
+    },
+    {
+      "id": "GAP-02",
+      "area": "Risk assessment and risk treatment",
+      "missing": "Axoltek ranks technical findings, but the organisation's risk assessment, risk appetite, risk register and treatment decisions are not produced by Axoltek.",
+      "who": "Management, risk owners.",
+      "refs": {
+        "SOC2-TSC": [
+          "CC3.1",
+          "CC3.3"
+        ],
+        "HIPAA-Security": [
+          "164.308(a)(1)(ii)(A)"
+        ],
+        "NIST-CSF-2.0": [
+          "GV.RM-01",
+          "ID.RA-05"
+        ]
+      }
+    },
+    {
+      "id": "GAP-03",
+      "area": "Security awareness training",
+      "missing": "Axoltek reviews readiness evidence but does not deliver training, track attendance or run phishing simulations.",
+      "who": "HR and the security owner.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.6.3"
+        ],
+        "SOC2-TSC": [
+          "CC1.4"
+        ],
+        "HIPAA-Security": [
+          "164.308(a)(5)(ii)(A)"
+        ],
+        "NZISM-NZPA": [
+          "NZISM-9.1"
+        ],
+        "NZ-PSR": [
+          "GOV4"
+        ],
+        "NIST-CSF-2.0": [
+          "PR.AT-01"
+        ]
+      }
+    },
+    {
+      "id": "GAP-04",
+      "area": "People security",
+      "missing": "Screening, employment terms, confidentiality agreements, disciplinary processes and leaver processes.",
+      "who": "HR.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.6.1",
+          "A.6.2",
+          "A.6.4",
+          "A.6.5",
+          "A.6.6"
+        ],
+        "HIPAA-Security": [
+          "164.308(a)(1)(ii)(C)",
+          "164.308(a)(3)(ii)(B)"
+        ]
+      }
+    },
+    {
+      "id": "GAP-05",
+      "area": "Physical and environmental security",
+      "missing": "Axoltek does not check buildings, locks, visitor control, power, cabling, equipment disposal or media handling.",
+      "who": "Facilities.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.7.1",
+          "A.7.14"
+        ],
+        "SOC2-TSC": [
+          "CC6.4"
+        ],
+        "HIPAA-Security": [
+          "164.310(a)(1)",
+          "164.310(d)(1)"
+        ],
+        "NIST-CSF-2.0": [
+          "PR.AA-06",
+          "DE.CM-02"
+        ]
+      }
+    },
+    {
+      "id": "GAP-06",
+      "area": "Business continuity and disaster recovery",
+      "missing": "Axoltek reviews backups and restore readiness but does not write, run or test business continuity and disaster recovery plans, and does not provide redundant infrastructure.",
+      "who": "Business continuity owner, IT operations.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.5.29",
+          "A.5.30",
+          "A.8.14"
+        ],
+        "SOC2-TSC": [
+          "A1.3",
+          "CC9.1"
+        ],
+        "HIPAA-Security": [
+          "164.308(a)(7)(ii)(B)",
+          "164.308(a)(7)(ii)(D)"
+        ],
+        "NZISM-NZPA": [
+          "NZISM-6.4"
+        ],
+        "NZ-PSR": [
+          "GOV3"
+        ]
+      }
+    },
+    {
+      "id": "GAP-07",
+      "area": "Supplier management and contracts",
+      "missing": "Supplier contracts, business associate agreements, data processing agreements and ongoing supplier monitoring.",
+      "who": "Procurement, legal.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.5.19",
+          "A.5.20",
+          "A.5.22"
+        ],
+        "SOC2-TSC": [
+          "CC9.2",
+          "P6.4"
+        ],
+        "HIPAA-Security": [
+          "164.308(b)(1)",
+          "164.314(a)(1)"
+        ],
+        "NZ-PSR": [
+          "GOV5"
+        ],
+        "NIST-CSF-2.0": [
+          "GV.SC-05"
+        ]
+      }
+    },
+    {
+      "id": "GAP-08",
+      "area": "Privacy programme",
+      "missing": "Lawful basis, privacy notices, consent, access and correction requests for the organisation's data, retention schedules, impact assessments and records of processing. Axoltek's privacy tools cover its own engagement data only.",
+      "who": "Privacy officer, legal.",
+      "refs": {
+        "NZ-Privacy-Act-2020": [
+          "NZPA-IPP-1",
+          "NZPA-IPP-3",
+          "NZPA-IPP-6",
+          "NZPA-IPP-9"
+        ],
+        "GDPR": [
+          "Art.25(1)"
+        ],
+        "SOC2-TSC": [
+          "P1.1",
+          "P5.1"
+        ]
+      }
+    },
+    {
+      "id": "GAP-09",
+      "area": "Breach notification decisions and filings",
+      "missing": "Axoltek gives a timeline and a worksheet. Deciding whether a breach is notifiable (NZ: likely to cause serious harm; GDPR: risk to rights and freedoms; HIPAA breach notification rule), and notifying the Privacy Commissioner, a supervisory authority, HHS or affected people, is the organisation's legal duty. The 72-hour reminder is for planning only.",
+      "who": "Privacy officer, legal, leadership.",
+      "refs": {
+        "NZ-Privacy-Act-2020": [
+          "NZPA-P6-ASSESS",
+          "NZPA-P6-NOTIFY-COMMISSIONER",
+          "NZPA-P6-NOTIFY-INDIVIDUALS"
+        ],
+        "GDPR": [
+          "Art.33(1)",
+          "Art.34(1)"
+        ],
+        "SOC2-TSC": [
+          "P6.6"
+        ]
+      }
+    },
+    {
+      "id": "GAP-10",
+      "area": "Independent audit and attestation",
+      "missing": "Axoltek is not a certification body, a CPA firm, a QSA or an IRAP assessor and issues no opinion. Internal audit and independent reviews of the management system must be done by people independent of the work.",
+      "who": "Internal audit, external auditors.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.5.35"
+        ],
+        "SOC2-TSC": [
+          "CC4.1"
+        ]
+      }
+    },
+    {
+      "id": "GAP-11",
+      "area": "Round-the-clock monitoring",
+      "missing": "The nine live detectors run over logs and alerts the organisation imports. Axoltek is not a SIEM, an EDR or a staffed security operations centre, and nothing runs without people available to approve.",
+      "who": "Security operations (in-house or a provider).",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.8.16"
+        ],
+        "SOC2-TSC": [
+          "CC7.2"
+        ],
+        "NIST-CSF-2.0": [
+          "DE.CM-01"
+        ]
+      }
+    },
+    {
+      "id": "GAP-12",
+      "area": "Protective products",
+      "missing": "Axoltek checks that anti-malware, data loss prevention, web filtering, email filtering and backup products are in place; it does not provide them.",
+      "who": "IT operations.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.8.7",
+          "A.8.12",
+          "A.8.23"
+        ],
+        "ASD-Essential-Eight": [
+          "E8-APP-CONTROL",
+          "E8-REGULAR-BACKUP"
+        ]
+      }
+    },
+    {
+      "id": "GAP-13",
+      "area": "Change management and secure development for the organisation's own systems",
+      "missing": "Axoltek records the changes it proposes or makes. The organisation's change advisory process, development life cycle, outsourced development oversight and test-data handling are not provided.",
+      "who": "IT and engineering leads.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.8.30",
+          "A.8.32",
+          "A.8.33"
+        ],
+        "SOC2-TSC": [
+          "CC8.1"
+        ]
+      }
+    },
+    {
+      "id": "GAP-14",
+      "area": "Asset life cycle, classification and disposal",
+      "missing": "Discovery lists assets; ownership, classification, labelling, acceptable use, return and secure disposal are organisational.",
+      "who": "Asset owners.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.5.9",
+          "A.5.12",
+          "A.5.13",
+          "A.8.10"
+        ],
+        "NIST-CSF-2.0": [
+          "ID.AM-05"
+        ]
+      }
+    },
+    {
+      "id": "GAP-15",
+      "area": "Capacity and availability engineering",
+      "missing": "Capacity planning, performance monitoring and redundancy are not checked.",
+      "who": "IT operations.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.8.6",
+          "A.8.14"
+        ],
+        "SOC2-TSC": [
+          "A1.1"
+        ],
+        "NIST-CSF-2.0": [
+          "PR.IR-04"
+        ]
+      }
+    },
+    {
+      "id": "GAP-16",
+      "area": "Processing integrity",
+      "missing": "Axoltek does not check that the organisation's business processing is complete, accurate and timely.",
+      "who": "System owners.",
+      "refs": {
+        "SOC2-TSC": [
+          "PI1.1",
+          "PI1.3"
+        ]
+      }
+    },
+    {
+      "id": "GAP-17",
+      "area": "Record retention",
+      "missing": "Axoltek does not keep audit packs for a set number of years (HIPAA documentation: six years). Archive packs and their SHA-256 fingerprints in the organisation's records system.",
+      "who": "Records manager.",
+      "refs": {
+        "HIPAA-Security": [
+          "164.316(b)(2)(i)"
+        ],
+        "ISO-27001-2022": [
+          "A.5.33"
+        ]
+      }
+    },
+    {
+      "id": "GAP-18",
+      "area": "Trusted time and electronic signatures",
+      "missing": "Evidence times come from the operator computer's clock; there is no trusted timestamping service (RFC 3161). Approvals are typed names plus device codes, not qualified electronic signatures with identity proofing. Some auditors will ask for more.",
+      "who": "Security owner.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.8.17"
+        ],
+        "NIST-CSF-2.0": [
+          "PR.AA-02"
+        ]
+      }
+    },
+    {
+      "id": "GAP-19",
+      "area": "Assurance of Axoltek itself",
+      "missing": "Axoltek has not had an independent penetration test or third-party code review; WebAuthn (phishing-resistant approval) is not implemented; legal counsel review of some licensing and export questions is pending; translations have not been reviewed by native speakers. Treat Axoltek like any other tool: test it in your environment.",
+      "who": "Axoltek maintainers; the organisation's tool approval process.",
+      "refs": {
+        "ISO-27001-2022": [
+          "A.5.21",
+          "A.8.30"
+        ],
+        "SOC2-TSC": [
+          "CC9.2"
+        ]
+      }
+    },
+    {
+      "id": "GAP-20",
+      "area": "Framework text and coverage",
+      "missing": "Control titles are short paraphrases, some identifiers are marked medium confidence (NZ PSR, parts of NZISM), CIS Controls 14-18 and the NZISM chapters outside the catalogue are not mapped, and personnel and physical PSR requirements are not mapped. Check every row against the licensed or official text.",
+      "who": "Whoever relies on the mapping.",
+      "refs": {}
+    }
+  ]
+}

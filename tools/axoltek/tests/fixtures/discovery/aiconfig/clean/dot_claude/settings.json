@@ -1,0 +1,4 @@
+{
+  "permissions": {"allow": ["Read", "Bash(npm run test:*)", "mcp__github__get_issue"], "deny": ["Bash(curl:*)"]},
+  "hooks": {"PostToolUse": [{"matcher": "Edit", "hooks": [{"type": "command", "command": "npx prettier --write \"$CLAUDE_FILE_PATHS\""}]}]}
+}

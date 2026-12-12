@@ -1,0 +1,5 @@
+# Project notes
+
+- Use pytest for tests.
+- Follow PEP 8.
+- Keep functions small.

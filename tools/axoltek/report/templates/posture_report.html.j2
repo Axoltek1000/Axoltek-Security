@@ -1,0 +1,789 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+<!DOCTYPE html>
+<html lang="{{ lang|default('en') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set company = t("report.default_target", "Assessment Target") if model.company_name == "Assessment Target" else model.company_name %}
+<title>{{ "[DEMO DATA] " if model.demo_mode else "" }}{{ company }} - {{ t("report.doc_title", "Axoltek Security Posture Report") }}</title>
+<meta http-equiv="Content-Security-Policy" content="{{ csp_header | safe }}">
+<style>
+:root {
+  --bg: #0d1117; --surface: #161b22; --surface-2: #0f1620; --border: #30363d;
+  --text: #c9d1d9; --text-bright: #f0f6fc; --muted: #9aa4af;
+  --accent: #e4572e; --accent-soft: rgba(228,87,46,0.14);
+  --crit: #f85149; --high: #d29922; --med: #db6d28; --low: #3fb950; --warn: #d29922;
+  --ok: #3fb950;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+/* Light palette: auto when the OS prefers light (and the viewer hasn't toggled), or when forced. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f8fa; --surface: #ffffff; --surface-2: #f0f3f6; --border: #d0d7de;
+    --text: #1f2328; --text-bright: #0a0c10; --muted: #57606a;
+    --accent: #c2410c; --accent-soft: rgba(194,65,12,0.10);
+    --crit: #cf222e; --high: #7d5300; --med: #bc4c00; --low: #1a7f37; --warn: #9a6700; --ok: #1a7f37;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f6f8fa; --surface: #ffffff; --surface-2: #f0f3f6; --border: #d0d7de;
+  --text: #1f2328; --text-bright: #0a0c10; --muted: #57606a;
+  --accent: #c2410c; --accent-soft: rgba(194,65,12,0.10);
+  --crit: #cf222e; --high: #7d5300; --med: #bc4c00; --low: #1a7f37; --warn: #9a6700; --ok: #1a7f37;
+}
+* { box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 24px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.banner-demo { background: #b62324; color: #fff; font-weight: 700; text-align: center; padding: 10px; border-radius: 6px; margin-bottom: 24px; letter-spacing: 1px; }
+/* Brand bar */
+.brand-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; background: var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:10px; padding:14px 20px; margin-bottom:20px; flex-wrap:wrap; }
+.brand-id { display:flex; align-items:center; gap:14px; min-width:0; }
+.brand-id img { width:46px; height:46px; object-fit:contain; flex-shrink:0; }
+.brand-name { font-size:18px; font-weight:800; color:var(--text-bright); letter-spacing:0.02em; line-height:1.1; }
+.brand-sub { font-size:12px; color:var(--muted); }
+.brand-sub a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+a { color: var(--accent); text-decoration: underline; }
+.skip-link { position:absolute; left:-10000px; top:8px; padding:8px 12px; background:var(--text-bright); color:var(--bg); border-radius:6px; font-weight:700; z-index:100; }
+.skip-link:focus { left:12px; }
+.tbl-wrap { max-width:100%; overflow-x:auto; }
+.brand-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.btn { font-family:var(--font-sans); font-size:12.5px; font-weight:600; padding:7px 12px; border-radius:7px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); cursor:pointer; }
+.btn:hover { border-color: var(--accent); color: var(--text-bright); }
+.header-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
+.header-box h1 { margin: 0 0 8px 0; color: var(--text-bright); font-size: 24px; }
+.header-meta { font-size: 13px; color: var(--muted); }
+.header-meta span { margin-right: 18px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+.stat-num { font-size: 32px; font-weight: 800; }
+.stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.crit-color { color: var(--crit); } .high-color { color: var(--high); } .med-color { color: var(--med); } .low-color { color: var(--low); }
+/* Tabs */
+.tabs { display:flex; gap:8px; margin-bottom:18px; border-bottom:1px solid var(--border); }
+.tab-btn { background:transparent; border:0; border-bottom:3px solid transparent; color:var(--muted); font-size:14px; font-weight:700; padding:10px 18px; cursor:pointer; }
+.tab-btn.active { color:var(--text-bright); border-bottom-color: var(--accent); }
+.tabview[hidden] { display:none; }
+.section-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
+.section-title { margin-top: 0; color: var(--text-bright); font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.eyebrow { font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+.finding-card { border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 16px; background: var(--surface-2); }
+.finding-card.critical { border-left-color: var(--crit); } .finding-card.high { border-left-color: var(--high); }
+.finding-card.medium { border-left-color: var(--med); } .finding-card.low { border-left-color: var(--low); } .finding-card.info { border-left-color: var(--muted); }
+.finding-title { font-size: 16px; font-weight: 700; color: var(--text-bright); margin-bottom: 6px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; margin-right: 8px; }
+.badge-critical, .badge-crit { background: var(--accent-soft); color: var(--crit); } .badge-high { background: rgba(210,153,34,0.2); color: var(--high); }
+.badge-medium, .badge-med { background: rgba(219,109,40,0.2); color: var(--med); } .badge-low { background: rgba(63,185,80,0.2); color: var(--low); }
+.code-mono { font-family: var(--font-mono); font-size: 12.5px; background: rgba(127,127,127,0.18); padding: 2px 6px; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+.ai-callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 4px; margin: 14px 0; }
+.hypothesis-tag { color: var(--high); font-weight: 700; }
+.pill-met { color: var(--ok); font-weight:700; } .pill-partial { color: var(--high); font-weight:700; } .pill-gap { color: var(--crit); font-weight:700; } .pill-na { color: var(--muted); }
+.pill-strong { color: var(--ok); font-weight:700; } .pill-some { color: var(--high); font-weight:700; } .pill-significant { color: var(--crit); font-weight:700; }
+/* Framework gap views (C5-report-frameworks) */
+.fw-muted { font-size:12.5px; color:var(--muted); }
+.fw-label { font-size:13px; margin:4px 0; }
+.fw-sub { font-size:15px; color:var(--text-bright); margin:16px 0 6px; }
+.fw-caveats, .fw-verify { border:1px solid var(--border); border-left:4px solid var(--high); border-radius:6px; padding:10px 14px; margin:10px 0; font-size:13px; }
+.fw-caveats ul, .fw-verify ul { margin:6px 0 0 18px; padding:0; }
+.fw-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:8px 0; }
+.fw-stat { border:1px solid var(--border); border-radius:6px; padding:8px; text-align:center; }
+.fw-stat-num { font-size:22px; font-weight:800; }
+.fw-stat-label { font-size:11.5px; color:var(--muted); }
+.fw-st-gap_observed, .fw-st-gap_observed .fw-stat-num { color:var(--crit); font-weight:700; }
+.fw-st-partial_evidence, .fw-st-partial_evidence .fw-stat-num { color:var(--high); font-weight:700; }
+.fw-st-no_gap_observed, .fw-st-no_gap_observed .fw-stat-num { color:var(--ok); font-weight:700; }
+.fw-st-coverage_unknown, .fw-st-not_assessed, .fw-st-not_assessable, .fw-st-out_of_cde_scope { color:var(--muted); }
+.fw-id, .fw-code { font-family:var(--font-mono); font-size:12px; }
+.tbl-wrap { max-width:100%; overflow-x:auto; }
+details.fw-outside { margin-top:12px; font-size:13px; }
+details.fw-outside summary { cursor:pointer; color:var(--accent); font-weight:600; }
+.diagram-wrap { max-width:100%; overflow-x:auto; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px; }
+#attack-graph-wrap .graph-node { cursor:pointer; }
+#attack-graph-wrap .graph-node.ag-open rect { stroke-width:4; }
+#attack-graph-wrap .graph-node.ag-open { filter: drop-shadow(0 0 6px var(--accent)); }
+textarea.drawio { width:100%; min-height:120px; font-family:var(--font-mono); font-size:11px; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; }
+pre.code-block { background: var(--surface-2); padding:10px; border-radius:6px; overflow-x:auto; font-size:12px; color:var(--text); border:1px solid var(--border); }
+/* AI-Adversary Defence sections (Rep-1/2/4) */
+.banner-warn { border:1px solid var(--warn); border-left:5px solid var(--warn); background:var(--accent-soft); color:var(--text); padding:10px 14px; border-radius:6px; margin:10px 0 14px; font-size:13.5px; }
+.muted-note { font-size:13.5px; color:var(--muted); }
+.muted-sm { font-size:12px; color:var(--muted); }
+.sub-h { font-size:15px; color:var(--text-bright); margin:18px 0 6px; }
+.tbl-compact th, .tbl-compact td { font-size:12.5px; padding:7px 9px; vertical-align:top; }
+.tag-kev { background:#b91c1c; color:#fff; padding:1px 6px; border-radius:4px; font-size:10.5px; font-weight:700; margin-left:4px; }
+.tag-unverified { border:1px dashed var(--warn); color:var(--high); padding:1px 6px; border-radius:4px; font-size:10.5px; font-weight:700; margin-left:4px; }
+.tag-measured { border:1px solid var(--ok); color:var(--ok); padding:1px 6px; border-radius:4px; font-size:10.5px; font-weight:700; margin-right:4px; }
+/* Credentialed confidence chips (design 4.4 / 10): solid green confirmed, outlined likely, outlined grey potential */
+.chip-cred { display:inline-block; padding:2px 6px; border-radius:4px; font-size:10.5px; font-weight:700; margin-left:6px; }
+.chip-cred-confirmed_cred { background:#15803d; color:#fff; border:1px solid #15803d; }
+.chip-cred-likely_cred { background:transparent; color:var(--ok); border:1px solid var(--ok); }
+.chip-cred-potential { background:transparent; color:var(--muted); border:1px solid var(--muted); }
+.cred-merged { font-size:12px; color:var(--muted); margin:4px 0 0; }
+.cred-note { font-size:12.5px; font-style:italic; color:var(--muted); margin:6px 0 0; }
+.trend-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-top:12px; }
+details.gtig-context { margin-top:14px; font-size:13px; }
+details.gtig-context summary { cursor:pointer; color:var(--accent); font-weight:600; }
+li.gtig-now { font-weight:700; color:var(--text-bright); }
+{% include "_viz_styles.css.j2" %}
+/* Navigation: sticky contents sidebar (wide screens), collapsible contents (narrow), printed contents list */
+.layout { display:block; }
+.toc ol { list-style:none; margin:4px 0 10px; padding:0; }
+.toc li a { display:block; padding:4px 8px; border-left:2px solid transparent; border-radius:4px; color:var(--text); text-decoration:none; font-size:13px; line-height:1.35; }
+.toc li a:hover, .toc li a:focus-visible { background:var(--accent-soft); color:var(--text-bright); border-left-color:var(--accent); }
+.toc-group { font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:10px 0 2px; }
+.toc-title { font-size:14px; font-weight:800; color:var(--text-bright); margin:0 0 4px; }
+.toc-side { display:none; }
+.toc-mobile { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 14px; margin-bottom:18px; }
+.toc-mobile > summary { cursor:pointer; font-weight:700; color:var(--text-bright); }
+.toc-print { display:none; }
+.back-top { text-align:right; font-size:12px; margin:-12px 0 14px; }
+.back-top a { color:var(--muted); }
+.section-card { scroll-margin-top:16px; }
+@media (min-width: 1180px) {
+  .container { max-width:1480px; }
+  .layout { display:grid; grid-template-columns:250px minmax(0, 1fr); gap:22px; align-items:start; }
+  .toc-side { display:block; position:sticky; top:16px; max-height:calc(100vh - 32px); overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 10px; }
+  .toc-mobile { display:none; }
+}
+/* Without script (or before it runs) a contents link into the hidden technical view still shows its section. */
+.tabview[hidden]:has(:target) { display:block; }
+/* Print / PDF: force light, show everything, drop interactive chrome */
+@media print {
+  :root { --bg:#ffffff; --surface:#ffffff; --surface-2:#f5f5f5; --border:#cccccc; --text:#111111; --text-bright:#000000; --muted:#555555; }
+  body { padding:0; }
+  .no-print { display:none !important; }
+  .tabview[hidden] { display:block !important; }
+  .section-card, .finding-card, .brand-bar, .header-box, .stat-card { break-inside: avoid; }
+  a { color:#000; }
+  .layout { display:block; }
+  .toc-side, .toc-mobile, .back-top { display:none !important; }
+  .toc-print { display:block; break-after:page; page-break-after:always; }
+  .toc-print li a { color:#000; padding:2px 0; }
+  .toc-print ol { list-style:decimal; padding-left:22px; }
+  /* Paper has no scroll bars: wide tables and code wrap instead of being cut at the page edge. */
+  .tbl-wrap, .diagram-wrap { overflow:visible !important; }
+  th, td { overflow-wrap:break-word; }
+  #tier2-validation td, #call-home td, #host-patch-status td { overflow-wrap:anywhere; }
+  #call-home table, #host-patch-status table { font-size:10.5px; }
+  #call-home .badge, #host-patch-status .code-mono { white-space:nowrap; overflow-wrap:normal; }
+  pre.code-block { white-space:pre-wrap; overflow-wrap:anywhere; overflow:visible; max-height:none !important; font-size:10px; }
+  .diagram-wrap svg { max-width:100%; height:auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link no-print" href="#main">{{ t("report.skip_to_main", "Skip to the report") }}</a>
+<div class="container">
+{% include "_viz_defs.html.j2" %}
+
+{% if model.demo_mode %}
+<div class="banner-demo">{{ t("demo.banner") }}</div>
+{% endif %}
+
+<header class="brand-bar" id="top">
+  <div class="brand-id">
+    {% if logo_data_uri %}<img src="{{ logo_data_uri }}" alt="Axoltek">{% endif %}
+    <div>
+      <div class="brand-name">AXOLTEK <span style="color:var(--accent)">&middot;</span> {{ t("brand.tagline", "Cybersecurity & AI") }}</div>
+      <div class="brand-sub"><a href="https://www.axoltek.net" target="_blank" rel="noopener">www.axoltek.net</a> &middot; {{ t("brand.deliverable", "Executive Security Posture Deliverable") }}</div>
+    </div>
+  </div>
+  <div class="brand-actions no-print">
+    <button class="btn" id="theme-toggle" type="button">&#9681; {{ t("btn.theme", "Dark / Light") }}</button>
+    <button class="btn" id="print-btn" type="button">&#128438; {{ t("btn.print", "Print / PDF") }}</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc toc-side no-print" aria-label="{{ t("toc.label", "Report contents") }}">
+  <div class="toc-title">{{ t("toc.title", "Contents") }}</div>
+  <!--AXOLTEK:TOC-->
+</nav>
+<main id="main" tabindex="-1">
+<div class="header-box">
+  <h1>{{ company }} &mdash; {{ t("hdr.exec_assessment") }}</h1>
+  <div class="header-meta">
+    <span><strong>{{ t("hdr.engagement_id") }}:</strong> <span class="code-mono">{{ model.engagement_id }}</span></span>
+    <span><strong>{{ t("hdr.authorized_by") }}:</strong> {{ model.authorized_by or t("hdr.operator_signoff") }}</span>
+    <span><strong>{{ t("hdr.generated") }}:</strong> {{ model.generated_at[:10] }}</span>
+    <span><strong>{{ t("hdr.evidence_head") }}:</strong> <span class="code-mono">{{ model.evidence_integrity.chain_head_hash[:16] if model.evidence_integrity.chain_head_hash else t("hdr.verified_chain", "Verified chain") }}</span></span>
+  </div>
+</div>
+{% if lang and lang != 'en' and (body_in_lang is defined and body_in_lang) %}<div class="translation-notice" role="note">{{ t("report.translation_notice", "Machine-translated from English. The English version is the reference version; if they differ, the English version prevails.") }}</div>{% endif %}
+{% if lang and lang != 'en' and not (body_in_lang is defined and body_in_lang) %}<div class="translation-notice body-english-note" role="note">{{ t("report.body_english_note", "Finding details (titles, descriptions and fix steps) are shown in English, except for some standard checks that have a prepared translation. Headings, labels and explanations are in your chosen language. The English version is the reference version; if they differ, the English version prevails.") }}</div>{% endif %}
+
+<details class="toc toc-mobile no-print">
+  <summary>{{ t("toc.title", "Contents") }}</summary>
+  <nav aria-label="{{ t("toc.label", "Report contents") }}"><!--AXOLTEK:TOC--></nav>
+</details>
+<nav class="toc toc-print" aria-label="{{ t("toc.print_label", "Printed contents") }}">
+  <div class="toc-title">{{ t("toc.title", "Contents") }}</div>
+  <!--AXOLTEK:TOC-->
+</nav>
+
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-num crit-color">{{ model.findings_summary.critical }}</div><div class="stat-label">{{ t("stat.critical") }}</div></div>
+  <div class="stat-card"><div class="stat-num high-color">{{ model.findings_summary.high }}</div><div class="stat-label">{{ t("stat.high") }}</div></div>
+  <div class="stat-card"><div class="stat-num med-color">{{ model.findings_summary.medium }}</div><div class="stat-label">{{ t("stat.medium") }}</div></div>
+  <div class="stat-card"><div class="stat-num low-color">{{ model.findings_summary.low }}</div><div class="stat-label">{{ t("stat.low") }}</div></div>
+</div>
+
+{% if model.synthetic_excluded and model.synthetic_excluded > 0 and not model.demo_mode %}
+<p class="note-excluded" style="font-size:12px;color:var(--muted);font-style:italic;">{{ model.synthetic_excluded }} {{ t("synthetic.excluded", "synthetic demo record(s) were excluded because this is not a demo engagement.") }}</p>
+{% endif %}
+{% if model.unreadable_findings %}
+<p class="note-unreadable" style="font-size:12px;font-weight:600;">{{ model.unreadable_findings|length }} {{ t("findings.unreadable", "finding file(s) could not be read and are NOT included in this report; check the findings folder.") }}</p>
+{% endif %}
+
+<div class="tabs no-print" role="tablist" aria-label="{{ t("report.views_label", "Report views") }}">
+  <button class="tab-btn active" id="tab-exec" data-tab="executive-view" type="button" role="tab" aria-selected="true" aria-controls="executive-view" tabindex="0">{{ t("nav.executive", "Executive") }}</button>
+  <button class="tab-btn" id="tab-tech" data-tab="technical-view" type="button" role="tab" aria-selected="false" aria-controls="technical-view" tabindex="-1">{{ t("nav.technical", "Technical") }}</button>
+</div>
+
+{# ======================= EXECUTIVE VIEW ======================= #}
+<section id="executive-view" class="tabview" role="tabpanel" aria-labelledby="tab-exec">
+
+  {% if lang and lang != 'en' and body_in_lang %}
+  <div class="ai-callout mt-label" style="margin-bottom:16px;">{{ t("legal.rpt_mt_label", "Parts of this report (finding text and the AI narrative) were machine-translated from English. The English version is authoritative.") }}</div>
+  {% endif %}
+
+  {# At a glance: KPI tiles + severity donut (charts_extra via report/visuals.py) #}
+  {% if kpi_tiles_html or severity_donut_svg %}
+  <div class="section-card" id="at-a-glance">
+    <div class="eyebrow">{{ t("exec.eyebrow", "Executive Summary") }}</div>
+    <h2 class="section-title">{{ t("viz.glance_title", "At a glance") }}</h2>
+    <p class="muted-note">{{ t("viz.glance_intro", "The headline numbers for this assessment. The risk score is an indicative summary of the open findings, not a rating or a certification.") }}</p>
+    {% if kpi_tiles_html %}{{ kpi_tiles_html | safe }}{% endif %}
+    {% if severity_donut_svg %}<div class="diagram-wrap" style="display:flex;justify-content:center;">{{ severity_donut_svg | safe }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  {# Executive summary: AI narrative when present, otherwise the plain-English section below #}
+  {% if ai_sections and ai_sections.sections %}
+  {% for sec in ai_sections.sections %}
+  <div class="section-card" id="ai-summary-{{ loop.index }}">
+    <div class="eyebrow">{{ t("exec.eyebrow", "Executive Summary") }}</div>
+    <h2 class="section-title">{{ sec.title }}</h2>
+    <p class="ai-label" style="font-size:11.5px;color:var(--muted);margin:-4px 0 10px;">{{ t("legal.rpt_ai_label", "Written by AI ({provider} / {model}). Its citations were checked against the findings; have a person review it before relying on it.")|replace("{provider}", ai_sections.provider or "?")|replace("{model}", ai_sections.model or "?") }}</p>
+    {% for b in sec.blocks %}
+      {% if b.type == "heading" %}<h3 style="color:var(--text-bright);margin-top:16px;">{{ b.text }}</h3>
+      {% elif b.type == "paragraph" %}<p>{{ b.text }}</p>
+      {% elif b.type == "claim" %}<p>{% if "[Hypothesis" in b.text %}<span class="hypothesis-tag">[Hypothesis]</span>{% endif %}{{ b.text }}</p>
+      {% elif b.type == "callout" %}<div class="ai-callout"><strong>{{ b.title or t("insight.key") }}:</strong> {{ b.text }}</div>
+      {% elif b.type == "list" %}<ul>{% for item in b.items %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {# Common Understanding: plain-language, no jargon #}
+  {% set plainsev = {"Critical": t("sev.critical"), "High": t("sev.high"), "Medium": t("sev.medium"), "Low": t("sev.low"), "Info": t("sev.info")} %}
+  <div class="section-card" id="common-understanding">
+    <div class="eyebrow">{{ t("exec.eyebrow", "Executive Summary") }}</div>
+    <h2 class="section-title">{{ t("report.common_title") }}</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">{{ t("report.common_intro") }}</p>
+    {% if not model.findings %}<p style="color:var(--muted)">{{ t("report.nothing_found") }}</p>{% endif %}
+    {% for f in model.findings %}{% if loop.index <= 10 %}
+    <div class="finding-card {{ f.severity_normalized.lower() }}" style="margin-bottom:12px;">
+      <div class="finding-title"><span class="badge badge-{{ f.severity_normalized.lower() }}">{{ plainsev.get(f.severity_normalized, f.severity_normalized) }}</span>{{ f.title }}</div>
+      <p style="margin:8px 0;font-size:14px;"><strong>{{ t("report.what_means") }}:</strong> {{ f.business_impact if f.business_impact else f.description }}</p>
+      {% if f.remediation %}<p style="margin:8px 0;font-size:14px;"><strong>{{ t("report.what_todo") }}:</strong> {{ f.remediation }}</p>{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+    {% if model.findings and model.findings|length > 10 %}<p style="font-size:13px;color:var(--muted);">{{ t("report.and_more") }}</p>{% endif %}
+  </div>
+
+  {# Credentialed depth: one plain-language sentence (design 10) #}
+  {% set cs = model.credentialed_summary if model.credentialed_summary is defined and model.credentialed_summary else {} %}
+  {% if cs.assessed %}
+  <div class="section-card" id="cred-exec-summary">
+    <h2 class="section-title">{{ t("report.cred_exec_title") }}</h2>
+    <p style="font-size:14px;">{{ t("report.cred_exec_sentence")|replace("{checked}", cs.hosts_checked|string)|replace("{total}", cs.hosts_total|string)|replace("{vulnerable}", cs.hosts_vulnerable|string)|replace("{disproved}", cs.disproved|string) }}</p>
+  </div>
+  {% endif %}
+
+  {# AI-Adversary Defence: advisories (Rep-2), readiness (Rep-1), trends (Rep-4) #}
+  {% include "_ai_exec.html.j2" %}
+
+  {# Network Architecture & Topology + draw.io export #}
+  {% if topology_svg or drawio_xml %}
+  <div class="section-card" id="topology">
+    <div class="eyebrow">{{ t("topo.eyebrow", "Network Architecture") }}</div>
+    <h2 class="section-title">{{ t("topo.title", "Network Architecture & System Topology") }}</h2>
+    <p style="font-size:13.5px;color:var(--muted);">{{ t("topo.intro", "A high-level map of the assessed network and key components. Exportable to draw.io for live editing.") }}</p>
+    {% if topology_svg %}<div class="diagram-wrap" style="margin:14px 0;">{{ topology_svg | safe }}</div>{% endif %}
+    {% if drawio_xml %}
+    <div class="no-print" style="margin-top:12px;">
+      <button class="btn" id="copy-drawio" type="button">&#128203; {{ t("topo.copy", "Copy draw.io XML") }}</button>
+      <a class="btn" href="https://app.diagrams.net/" target="_blank" rel="noopener" style="text-decoration:none;">&#8599; {{ t("topo.open", "Open draw.io") }}</a>
+      <span id="copy-drawio-msg" role="status" style="font-size:12px;color:var(--ok);margin-left:8px;"></span>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 6px;">{{ t("topo.instructions", "To edit: click Copy, open draw.io, choose Extras → Edit Diagram, paste, and click OK.") }}</p>
+      <textarea class="drawio" id="drawio-xml" readonly aria-label="{{ t("topo.drawio_xml", "draw.io diagram XML") }}">{{ drawio_xml }}</textarea>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# Attack paths: entry point -> weakness -> exposed service -> host / identity -> crown jewel (diagrams.py) #}
+  {% if attack_path_svg %}
+  <div class="section-card" id="attack-paths">
+    <div class="eyebrow">{{ t("viz.surface_eyebrow", "Attack surface") }}</div>
+    <h2 class="section-title">{{ t("viz.ap_heading", "Attack paths") }}</h2>
+    <p class="muted-note">{{ t("viz.ap_intro", "How the findings could chain together, read from left to right: where an attacker could start, which weakness they would use, what it exposes, and which important systems or accounts it leads to. Dashed lines are inferred steps, not observed ones.") }}</p>
+    <div class="diagram-wrap" style="margin-top:12px;">{{ attack_path_svg | safe }}</div>
+  </div>
+  {% endif %}
+
+  {# Internet-facing exposure world map + per-country table (exposure_map.py); hidden when nothing is located #}
+  {% if exposure_map_svg %}
+  <div class="section-card" id="exposure-map">
+    <div class="eyebrow">{{ t("viz.surface_eyebrow", "Attack surface") }}</div>
+    <h2 class="section-title">{{ t("viz.exmap_heading", "Internet-facing exposure") }}</h2>
+    <p class="muted-note">{{ t("viz.exmap_intro", "Where the internet-facing services, cloud regions and outbound connections seen in this assessment are located. Marker shape shows the kind and colour shows the risk; the table below gives the same information per country.") }}</p>
+    <div class="diagram-wrap" style="margin-top:12px;">{{ exposure_map_svg | safe }}</div>
+    {% if exposure_table_html %}{{ exposure_table_html | safe }}{% endif %}
+  </div>
+  {% endif %}
+
+  {# Maturity radar #}
+  {% if maturity_radar_svg %}
+  <div class="section-card" id="maturity-radar">
+    <div class="eyebrow">{{ t("radar.eyebrow", "Framework Benchmark") }}</div>
+    <h2 class="section-title">{{ t("radar.title", "Cybersecurity & Frontier-AI Maturity Radar") }}</h2>
+    <p style="font-size:13.5px;color:var(--muted);">{{ t("radar.intro", "Your organisation's maturity across eight domains (0–5) against a target benchmark aligned to NIST CSF, CIS, ISO 27001 and the ASD Essential Eight.") }}</p>
+    <div class="diagram-wrap" style="margin-top:14px;display:flex;justify-content:center;">{{ maturity_radar_svg | safe }}</div>
+  </div>
+  {% endif %}
+
+  {# Framework alignment (indicator): coarse domain crosswalk; statuses are maturity bands, never "met" #}
+  {% if compliance_rows %}
+  <div class="section-card" id="framework-alignment">
+    <div class="eyebrow">{{ t("comp.eyebrow", "Standards Alignment") }}</div>
+    <h2 class="section-title">{{ t("comp.title_indicator", "Framework alignment (indicator)") }}</h2>
+    <p style="font-size:12.5px;color:var(--muted);">{{ t("comp.note", "Alignment indicator to guide remediation — not a certification or attestation of compliance.") }} {{ t("comp.indicator_note", "Each domain is placed in a band from its maturity score. This shows where to focus, not whether any control is in place.") }}</p>
+    {% if maturity_heatmap_svg %}<div class="diagram-wrap" style="margin:12px 0;">{{ maturity_heatmap_svg | safe }}</div>{% endif %}
+    <table>
+      <thead><tr>
+        <th>{{ t("comp.col_domain", "Domain") }}</th>
+        {% for std in compliance_standards %}<th>{{ std }}</th>{% endfor %}
+      </tr></thead>
+      <tbody>
+        {% for row in compliance_rows %}
+        <tr>
+          <td><strong>{{ row.domain }}</strong>
+            <span class="pill-{{ row.status_css or 'na' }}" aria-hidden="true"> &#9679;</span>
+          </td>
+          {% for fw in row.frameworks %}
+          <td style="font-size:12px;">
+            <span class="pill-{{ fw.status_css or 'na' }}">{{ t(fw.status_key or "comp.status_na", "N/A") }}</span><br>
+            <span style="color:var(--muted);">{{ fw.ref }}</span>
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+</section>
+
+{# ======================= TECHNICAL VIEW ======================= #}
+<section id="technical-view" class="tabview" role="tabpanel" aria-labelledby="tab-tech" hidden>
+
+  <div class="section-card" id="technical-findings">
+    <h2 class="section-title">{{ t("report.technical_findings") }}</h2>
+    {% if not model.findings %}<p style="color:var(--muted)">{{ t("fnd.zero") }}</p>{% endif %}
+    {% if asset_bars_svg %}<div class="diagram-wrap" style="margin:10px 0 18px;">{{ asset_bars_svg | safe }}</div>{% endif %}
+    {% for f in model.findings %}
+    <div class="finding-card {{ f.severity_normalized.lower() }}">
+      <div class="finding-title">
+        <span class="badge badge-{{ f.severity_normalized.lower() }}">{{ f.severity_normalized.upper() }}</span>
+        <span class="code-mono">{{ f.id }}</span>: {{ f.title }}
+        {% if f.in_cisa_kev %}<span style="background:#ef4444;color:#fff;padding:2px 6px;border-radius:4px;font-size:10.5px;font-weight:bold;margin-left:6px;">CISA KEV EXPLOITED</span>{% endif %}
+        {% if f.epss_score is defined and f.epss_score is not none and f.epss_score > 0 %}<span style="background:#6366f1;color:#fff;padding:2px 6px;border-radius:4px;font-size:10.5px;font-weight:bold;margin-left:6px;">EPSS: {{ "%.1f"|format(f.epss_score * 100) }}% ({{ f.ssvc_decision }})</span>{% endif %}
+        {% if f.confidence_badge in ("confirmed_cred", "likely_cred", "potential") %}<span class="chip-cred chip-cred-{{ f.confidence_badge }}">{{ t("report.badge_" ~ f.confidence_badge) }}</span>{% endif %}
+      </div>
+      {% if f.merged_from %}<p class="cred-merged">{{ t("report.merged_from")|replace("{ids}", f.merged_from) }}</p>{% endif %}
+      <p style="margin:8px 0;font-size:14px;">{{ f.description }}</p>
+      {% if f.credentialed_note %}<p class="cred-note">{{ t(f.credentialed_note_key, f.credentialed_note) if f.credentialed_note_key else f.credentialed_note }}</p>{% endif %}
+      <div style="font-size:12.5px;color:var(--muted);margin-top:8px;">
+        <span><strong>{{ t("fnd.workstream") }}:</strong> {{ code_label(t, "fnd.ws_", f.workstream) }}</span> &bull;
+        <span><strong>{{ t("fnd.cvss_base") }}:</strong> <span class="code-mono">{{ f.cvss_score if f.cvss_score is not none else "n/a" }}</span></span> &bull;
+        <span><strong>{{ t("fnd.status") }}:</strong> {{ code_label(t, "fnd.st_", f.status) }}</span> &bull;
+        <span><strong>{{ t("fnd.assets") }}:</strong> {{ f.assets }}</span>
+      </div>
+      {% if f.remediation %}<div style="margin-top:8px;font-size:13px;padding:8px;background:var(--surface-2);border-radius:4px;"><strong>{{ t("fnd.remediation") }}:</strong> {{ f.remediation }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {# Credentialed depth: per-host patch status (design 9.4 / 10) #}
+  {% if model.host_patch_status %}
+  <div class="section-card" id="host-patch-status">
+    <h2 class="section-title">{{ t("report.hp_title") }}</h2>
+    <p class="muted-note">{{ t("report.hp_intro") }}</p>
+    <div class="diagram-wrap" style="padding:0;">
+    <table class="tbl-compact">
+      <thead><tr>
+        <th>{{ t("report.hp_col_host") }}</th><th>{{ t("report.hp_col_os") }}</th><th>{{ t("report.hp_col_build") }}</th>
+        <th>{{ t("report.hp_col_last_patch") }}</th><th>{{ t("report.hp_col_pending") }}</th><th>{{ t("report.hp_col_reboot") }}</th>
+        <th>{{ t("report.hp_col_eol") }}</th><th>{{ t("report.hp_col_confirmed") }}</th><th>{{ t("report.hp_col_kev") }}</th>
+        <th>{{ t("report.hp_col_ruled_out") }}</th><th>{{ t("report.hp_col_method") }}</th><th>{{ t("report.hp_col_result") }}</th>
+      </tr></thead>
+      <tbody>
+      {% for h in model.host_patch_status %}
+        <tr>
+          <td><span class="code-mono">{{ h.ip }}</span>{% if h.hostname %}<div class="muted-sm">{{ h.hostname }}</div>{% endif %}</td>
+          <td>{{ h.os or "-" }}</td>
+          <td>{{ h.build_or_kernel or "-" }}</td>
+          <td>{{ h.last_patch_date or "-" }}</td>
+          <td>{{ h.pending_updates if h.pending_updates is not none else "-" }}</td>
+          <td>{% if h.reboot_required is sameas true %}{{ t("report.hp_yes") }}{% elif h.reboot_required is sameas false %}{{ t("report.hp_no") }}{% else %}{{ t("report.hp_not_checked") }}{% endif %}</td>
+          <td>{% if h.eol_state in ("eol", "eol_soon") %}{{ t("report.hp_eol_" ~ h.eol_state) }}{% else %}-{% endif %}</td>
+          <td class="code-mono">{{ h.confirmed.critical }}/{{ h.confirmed.high }}/{{ h.confirmed.medium }}/{{ h.confirmed.low }}</td>
+          <td>{% if h.kev_count %}<span class="tag-kev">{{ h.kev_count }}</span>{% else %}0{% endif %}</td>
+          <td>{{ h.ruled_out_count }}</td>
+          <td>{{ h.collector or "-" }}</td>
+          <td>{% if h.reach_status in ("ok", "auth_failed", "hostkey_mismatch", "timeout", "unreachable", "error", "not_attempted") %}{{ t("report.hp_reach_" ~ h.reach_status) }}{% else %}{{ t("report.hp_reach_not_attempted") }}{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <h3 class="sub-h">{{ t("report.hp_legend_title") }}</h3>
+    <ul class="muted-sm">
+      {% for rs in ("ok", "auth_failed", "hostkey_mismatch", "timeout", "unreachable", "error", "not_attempted") %}<li>{{ t("report.hp_legend_" ~ rs) }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if model.call_home_summary and model.call_home_summary.total_flows > 0 %}
+  <div class="section-card" id="call-home">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 class="section-title" style="margin-bottom:0;">{{ t("ch.title") }}</h2>
+      {% if model.call_home_summary.has_critical_indicators %}
+      <span style="background:#ef4444;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:bold;">{{ t("ch.threat_detected") }}</span>
+      {% else %}
+      <span style="background:#22c55e;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:bold;">{{ t("ch.no_beacons") }}</span>
+      {% endif %}
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">{{ t("ch.intro") }}</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0;">
+      <div style="background:var(--surface-2);padding:12px;border-radius:6px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;">{{ t("ch.flows") }}</div><div style="font-size:20px;font-weight:bold;margin-top:4px;">{{ model.call_home_summary.total_flows }}</div></div>
+      <div style="background:var(--surface-2);padding:12px;border-radius:6px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;">{{ t("ch.endpoints") }}</div><div style="font-size:20px;font-weight:bold;margin-top:4px;">{{ model.call_home_summary.distinct_external_endpoints }}</div></div>
+      <div style="background:var(--surface-2);padding:12px;border-radius:6px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;">{{ t("ch.asns") }}</div><div style="font-size:20px;font-weight:bold;margin-top:4px;">{{ model.call_home_summary.distinct_asns }}</div></div>
+      <div style="background:var(--surface-2);padding:12px;border-radius:6px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;">{{ t("ch.beacons") }}</div><div style="font-size:20px;font-weight:bold;margin-top:4px;color:{{ '#ef4444' if model.call_home_summary.beacons_detected > 0 else 'var(--text)' }};">{{ model.call_home_summary.beacons_detected }}</div></div>
+      <div style="background:var(--surface-2);padding:12px;border-radius:6px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;">{{ t("ch.intel_hits") }}</div><div style="font-size:20px;font-weight:bold;margin-top:4px;color:{{ '#ef4444' if model.call_home_summary.verdict_counts.malicious > 0 else 'var(--text)' }};">{{ model.call_home_summary.verdict_counts.malicious }}</div></div>
+    </div>
+    {% if call_home_map_svg %}
+    <div style="margin:20px 0;">
+      <h3 style="font-size:14px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;">{{ t("ch.map") }}</h3>
+      <div class="diagram-wrap">{{ call_home_map_svg | safe }}</div>
+    </div>
+    {% endif %}
+    <div style="margin-top:20px;">
+      <h3 style="font-size:14px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;">{{ t("ch.inventory") }}</h3>
+      <table>
+        <thead><tr><th>{{ t("ch.col_process") }}</th><th>{{ t("ch.col_dest") }}</th><th>{{ t("ch.col_asn") }}</th><th>{{ t("ch.col_country") }}</th><th>{{ t("ch.col_verdict") }}</th><th>{{ t("ch.col_details") }}</th></tr></thead>
+        <tbody>
+          {% for fl in model.call_home_flows %}
+          <tr>
+            <td><strong class="code-mono">{{ fl.process_name }}</strong> <span style="color:var(--muted);font-size:11px;">({{ fl.pid }})</span></td>
+            <td class="code-mono">{{ fl.dst_ip }}:{{ fl.dst_port }}</td>
+            <td>{{ fl.org }} <span style="color:var(--muted);font-size:11px;">(AS{{ fl.asn }})</span></td>
+            <td>{{ fl.country_name }}</td>
+            <td>
+              {% if fl.verdict == "MALICIOUS" %}<span class="badge badge-critical">{{ t("verdict.malicious") }}</span>
+              {% elif fl.verdict == "SUSPICIOUS" %}<span class="badge badge-high">{{ t("verdict.suspicious") }}</span>
+              {% elif fl.verdict == "LEGITIMATE" %}<span class="badge badge-low">{{ t("verdict.legitimate") }}</span>
+              {% else %}<span class="badge badge-medium">{{ t("verdict.unknown") }}</span>{% endif %}
+            </td>
+            <td style="font-size:12.5px;">{{ fl.rationale }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if model.tier2_validations %}
+  <div class="section-card" id="tier2-validation">
+    <h2 class="section-title">{{ t("tier2.title", "Tier-2 Validation & Tier-3 Purple-Team Canary Telemetry") }} ({{ model.tier2_validations|length }} {{ t("tier2.tasks", "task(s) recorded") }})</h2>
+    <table>
+      <thead><tr><th>{{ t("tier2.col_task", "Task") }}</th><th>{{ t("tier2.col_domain", "Domain") }}</th><th>{{ t("tier2.col_outcome", "Outcome") }}</th><th>{{ t("tier2.col_summary", "Summary") }}</th></tr></thead>
+      <tbody>{% for r in model.tier2_validations %}<tr><td>{{ r.title }}</td><td>{{ r.domain }}</td><td>{{ r.outcome }}</td><td>{{ r.summary }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <div class="section-card" id="maturity-table">
+    <h2 class="section-title">{{ t("mat.title") }}</h2>
+    <table>
+      <thead><tr><th>{{ t("mat.col_domain") }}</th><th>{{ t("mat.col_status") }}</th><th>{{ t("mat.col_score") }}</th><th>{{ t("mat.col_e8") }}</th><th>{{ t("mat.col_findings") }}</th></tr></thead>
+      <tbody>
+        {% for domain_name, data in model.maturity_scorecard.items() %}
+        <tr>
+          <td><strong>{{ domain_name }}</strong></td>
+          <td>{% if data.status == "assessed" %}<span style="color:var(--low)">{{ t("mat.assessed") }}</span>{% else %}<span style="color:var(--muted)">{{ t("mat.not_assessed") }}</span>{% endif %}</td>
+          <td>{% if data.score is not none %}<strong class="code-mono">{{ data.score }} / 5.0</strong>{% else %}<span style="color:var(--muted)">&mdash;</span>{% endif %}</td>
+          <td>{% if data.essential_eight_level is not none %}{{ t("mat.level") }} {{ data.essential_eight_level }}{% else %}<span style="color:var(--muted)">&mdash;</span>{% endif %}</td>
+          <td>{{ data.findings_count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {# Framework gap views for the selected frameworks (C5-report-frameworks; contract 3.13 / 7.1) #}
+  {% for gv in (gap_views if gap_views is defined and gap_views else []) %}
+  {% include "_framework_gap.html.j2" %}
+  {% endfor %}
+
+  {# AI-Adversary counter matrix + telemetry-gated detection readiness (Rep-1) #}
+  {% include "_ai_tech.html.j2" %}
+
+  {# Defence flow: each AI-attacker capability -> the defence layer that counters it (diagrams.py) #}
+  {% if defence_flow_svg %}
+  <div class="section-card" id="defence-flow">
+    <h2 class="section-title">{{ t("viz.kc_heading", "Defence flow") }}</h2>
+    <p class="muted-note">{{ t("viz.kc_intro", "Each automated-attacker capability on the left is linked to the defence layer that counters it. The colour of each link shows whether this assessment found a gap.") }}</p>
+    <div class="diagram-wrap" style="margin-top:12px;">{{ defence_flow_svg | safe }}</div>
+  </div>
+  {% endif %}
+
+  {% if attack_graph_svg %}
+  <div class="section-card" id="attack-graph">
+    <h2 class="section-title">{{ t("ag.title") }}</h2>
+    <p style="font-size:13.5px;color:var(--text);margin-bottom:14px;">{{ t("ag.intro") }}</p>
+    <p class="no-print" style="font-size:12px;color:var(--muted);margin-bottom:8px;">{{ t("ag.interactive_hint", "Tip: click a stacked group to expand it; click a node for details.") }}</p>
+    <div class="diagram-wrap" id="attack-graph-wrap">{{ attack_graph_svg | safe }}</div>
+  </div>
+  {% endif %}
+
+  {% if model.detections %}
+  <div class="section-card" id="detections">
+    <h2 class="section-title">{{ t("det.title") }}</h2>
+    <p style="font-size:13.5px;color:var(--text);margin-bottom:14px;">{{ t("det.intro") }}</p>
+    {% for det in model.detections %}
+    <details style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:12px;">
+      <summary style="cursor:pointer;font-weight:600;color:var(--accent);">{{ det.finding_id }}: {{ det.title }}</summary>
+      <div style="margin-top:10px;">
+        <h4 style="font-size:12px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Sigma Rule (YAML)</h4>
+        <pre class="code-block">{{ det.sigma_yaml }}</pre>
+        <h4 style="font-size:12px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Microsoft Sentinel (KQL)</h4>
+        <pre class="code-block">{{ det.kql }}</pre>
+        <h4 style="font-size:12px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Splunk (SPL)</h4>
+        <pre class="code-block">{{ det.spl }}</pre>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# Remediation roadmap: open fixes placed in Now / 30 / 90 / later lanes by target date or SLA (diagrams.py) #}
+  {% if roadmap_svg %}
+  <div class="section-card" id="remediation-roadmap">
+    <h2 class="section-title">{{ t("viz.rm_heading", "Remediation roadmap") }}</h2>
+    <p class="muted-note">{{ t("viz.rm_intro", "When each open finding should be fixed, based on its target date or, where there is none, its severity. Overdue items sit in the first lane with a dashed outline.") }}</p>
+    <div class="diagram-wrap" style="margin-top:12px;">{{ roadmap_svg | safe }}</div>
+  </div>
+  {% endif %}
+
+  {% if model.remediations %}
+  <div class="section-card" id="remediation-scripts" style="border-left:4px solid var(--warn);">
+    <h2 class="section-title" style="color:var(--warn);">{{ t("rg.title") }}</h2>
+    <div style="background:var(--accent-soft);border:1px solid var(--warn);padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;color:var(--high);">{{ t("rg.safety") }}</div>
+    {% for rem in model.remediations %}
+    <div style="margin-bottom:12px;padding:10px;background:var(--surface-2);border-radius:6px;border:1px solid var(--border);">
+      <div style="font-weight:600;font-size:13px;color:var(--text);margin-bottom:6px;">{{ rem.finding_id }} {{ t("rg.hardening_script") }} (<span class="code-mono" style="color:var(--accent);">assets/remediation/{{ rem.filename }}</span>)</div>
+      <pre class="code-block" style="max-height:180px;">{{ rem.script }}</pre>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# Credentialed depth: appendix of potential findings ruled out by an authoritative logged-in check (OD-6) #}
+  {% if model.disproved_findings %}
+  <div class="section-card" id="ruled-out-credentialed">
+    <h2 class="section-title">{{ t("report.ruled_out_title") }}</h2>
+    <p class="muted-note">{{ t("report.ruled_out_intro") }}</p>
+    <div class="diagram-wrap" style="padding:0;">
+    <table class="tbl-compact">
+      <thead><tr>
+        <th>{{ t("report.ruled_out_col_host") }}</th><th>{{ t("report.ruled_out_col_cve") }}</th>
+        <th>{{ t("report.ruled_out_col_banner") }}</th><th>{{ t("report.ruled_out_col_installed") }}</th>
+        <th>{{ t("report.ruled_out_col_fixed") }}</th><th>{{ t("report.ruled_out_col_source") }}</th>
+      </tr></thead>
+      <tbody>
+      {% for d in model.disproved_findings %}
+        <tr>
+          <td class="code-mono">{{ d.host }}</td>
+          <td class="code-mono">{{ d.cve }}</td>
+          <td>{{ d.title }}{% if d.id %} <span class="muted-sm">({{ d.id }})</span>{% endif %}</td>
+          <td class="code-mono">{{ d.installed }}</td>
+          <td class="code-mono">{{ d.fixed }}</td>
+          <td>{{ d.source }}{% if d.advisory %} &middot; {{ d.advisory }}{% endif %}{% if d.content_as_of %}<div class="muted-sm">{{ d.content_as_of[:10] }}</div>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  {% endif %}
+
+  {% include "_adaptive.html.j2" %}
+
+  <div class="section-card" id="evidence-chain">
+    <h2 class="section-title">{{ t("eve.title", "Cryptographic Evidence Chain & Audit Trail") }}</h2>
+    <p style="font-size:13.5px;">{{ t("eve.intro", "All technical observations are anchored in an append-only, SHA-256 hash-chained evidence manifest.") }}</p>
+    <div style="font-size:12.5px;color:var(--muted);">
+      <div>{{ t("eve.total", "Total Evidence Artifacts") }}: <strong>{{ model.evidence_integrity.total_evidence_entries }}</strong></div>
+      <div>{{ t("eve.head", "Chain Head Hash") }}: <span class="code-mono">{{ model.evidence_integrity.chain_head_hash or t("eve.manifest_initialized", "Manifest initialized") }}</span></div>
+    </div>
+  </div>
+
+</section>
+</main>
+</div>
+
+{% include "_legal_footer.html.j2" %}
+</div>
+<script>
+// Single CSP-hashed control block: theme, tabs, draw.io copy, attack-graph interactivity.
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  // Theme: apply saved preference (CSS @media handles first-load auto by OS preference).
+  try {
+    var saved = localStorage.getItem("axoltek_report_theme");
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  } catch (e) {}
+  function currentTheme() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t;
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark"; } catch (e) { return "dark"; }
+  }
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("axoltek_report_theme", next); } catch (e) {}
+  });
+  var printBtn = document.getElementById("print-btn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+  // Tabs (ARIA tabs pattern: aria-selected, roving tabindex, Left/Right/Home/End)
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  function showTab(id, focus) {
+    document.querySelectorAll(".tabview").forEach(function (v) { v.hidden = (v.id !== id); });
+    tabs.forEach(function (b) {
+      var on = b.getAttribute("data-tab") === id;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("tabindex", on ? "0" : "-1");
+      if (on && focus) b.focus();
+    });
+  }
+  // Contents links (sidebar, collapsible list, back-to-top): a target inside the hidden view first switches to
+  // that view, then the browser follows the link as usual. A link opened with #section does the same on load.
+  function revealTarget(id) {
+    if (!id) return null;
+    var el = document.getElementById(id);
+    if (!el) return null;
+    var view = el.closest ? el.closest(".tabview") : null;
+    if (view && view.hidden) showTab(view.id);
+    return el;
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    revealTarget(a.getAttribute("href").slice(1));
+    var box = a.closest ? a.closest("details.toc-mobile") : null;
+    if (box) box.open = false;
+  });
+  function revealHash() {
+    var h = "";
+    try { h = decodeURIComponent((location.hash || "").slice(1)); } catch (e) { return; }
+    var el = revealTarget(h);
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", revealHash);
+  if (location.hash) revealHash();
+
+  var tabKeys = { ArrowRight: 1, ArrowLeft: -1 };
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); });
+    b.addEventListener("keydown", function (ev) {
+      var k = ev["key"], j = null;
+      if (tabKeys[k]) j = (i + tabKeys[k] + tabs.length) % tabs.length;
+      else if (k === "Home") j = 0;
+      else if (k === "End") j = tabs.length - 1;
+      if (j === null) return;
+      ev.preventDefault();
+      showTab(tabs[j].getAttribute("data-tab"), true);
+    });
+  });
+
+  // Tables: header cells get scope="col", and each table scrolls inside its own keyboard-focusable
+  // region, so a wide table never makes the whole page scroll sideways (WCAG 1.4.10 / 2.1.1).
+  var tableLabels = {};
+  document.querySelectorAll("table").forEach(function (tbl) {
+    tbl.querySelectorAll("thead th").forEach(function (th) { if (!th.hasAttribute("scope")) th.setAttribute("scope", "col"); });
+    if (tbl.parentElement && tbl.parentElement.classList.contains("tbl-wrap")) return;
+    var box = document.createElement("div");
+    box.className = "tbl-wrap";
+    box.setAttribute("role", "region");
+    box.setAttribute("tabindex", "0");
+    // Name each region after the heading just before its table (unique per page; numbered if repeated).
+    var h = null, el = tbl;
+    while (el && !h) {
+      var prev = el.previousElementSibling;
+      while (prev && !h) { h = /^H[2-4]$/.test(prev.tagName) ? prev : prev.querySelector && prev.querySelector("h2, h3, h4"); prev = prev.previousElementSibling; }
+      el = el.parentElement;
+      if (el && el.classList && el.classList.contains("section-card") && !h) h = el.querySelector("h2, h3");
+    }
+    var label = h ? h.textContent.trim() : {{ t("report.table_label", "Table") | tojson }};
+    tableLabels[label] = (tableLabels[label] || 0) + 1;
+    box.setAttribute("aria-label", tableLabels[label] > 1 ? label + " (" + tableLabels[label] + ")" : label);
+    tbl.parentNode.insertBefore(box, tbl);
+    box.appendChild(tbl);
+  });
+
+  // draw.io copy
+  var copyBtn = document.getElementById("copy-drawio");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var ta = document.getElementById("drawio-xml");
+    var msg = document.getElementById("copy-drawio-msg");
+    if (!ta) return;
+    var done = function () { if (msg) { msg.textContent = {{ t("topo.copied", "Copied") | tojson }}; setTimeout(function () { msg.textContent = ""; }, 2500); } };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand("copy"); done(); }); }
+      else { ta.select(); document.execCommand("copy"); done(); }
+    } catch (e) { ta.select(); }
+  });
+
+  // Attack-graph interactivity: expand stacked piles, toggle node detail (hooks are optional/no-op if absent).
+  var wrap = document.getElementById("attack-graph-wrap");
+  if (wrap) {
+    wrap.addEventListener("click", function (ev) {
+      var pile = ev.target.closest ? ev.target.closest("[data-ag-pile]") : null;
+      if (pile) {
+        var expanded = pile.getAttribute("data-ag-expanded") === "1";
+        pile.setAttribute("data-ag-expanded", expanded ? "0" : "1");
+        wrap.querySelectorAll('[data-ag-pile-of="' + pile.getAttribute("data-ag-pile") + '"]').forEach(function (n) { n.style.display = expanded ? "none" : ""; });
+        return;
+      }
+      var node = ev.target.closest ? ev.target.closest("[data-ag-detail]") : null;
+      if (node) node.classList.toggle("ag-open");
+    });
+  }
+})();
+</script>
+</body>
+</html>

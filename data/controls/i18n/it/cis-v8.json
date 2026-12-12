@@ -1,0 +1,16 @@
+{
+  "_comment": "Italian (it) display text for cis-v8.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CIS-1": { "title": "Inventariare e governare i dispositivi hardware dell'organizzazione" },
+  "CIS-2": { "title": "Inventariare e governare il software e le applicazioni installate" },
+  "CIS-3": { "title": "Classificare, proteggere e controllare i dati sensibili", "axoltek_scope": "Classificazione e cifratura dei dati a riposo e in transito" },
+  "CIS-4": { "title": "Applicare e mantenere configurazioni sicure su dispositivi e software" },
+  "CIS-5": { "title": "Gestire gli account utente e di servizio lungo l'intero ciclo di vita", "axoltek_scope": "Credenziali univoche e disattivazione degli account non più usati" },
+  "CIS-6": { "title": "Applicare il privilegio minimo e l'autenticazione forte", "axoltek_scope": "Privilegio minimo e autenticazione a più fattori (MFA)" },
+  "CIS-7": { "title": "Identificare e correggere continuamente le vulnerabilità di sicurezza" },
+  "CIS-8": { "title": "Raccogliere, conservare e riesaminare i log di audit di sicurezza", "axoltek_scope": "Centralizzazione e revisione periodica" },
+  "CIS-9": { "title": "Rafforzare la protezione di posta elettronica e browser web", "axoltek_scope": "DMARC, SPF e filtraggio" },
+  "CIS-10": { "title": "Distribuire e mantenere difese antimalware e di protezione degli endpoint", "axoltek_scope": "Rilevamento e risposta sui dispositivi finali (EDR)" },
+  "CIS-11": { "title": "Mantenere backup verificati e procedure di ripristino dei dati" },
+  "CIS-12": { "title": "Rafforzare, segmentare e gestire l'infrastruttura di rete", "axoltek_scope": "Segmentazione e firewall di rete" },
+  "CIS-13": { "title": "Monitorare il traffico di rete e gestire gli avvisi difensivi" }
+}

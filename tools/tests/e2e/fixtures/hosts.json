@@ -1,0 +1,157 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date. Every address is in 10.99.0.0/24; every password and key is a dummy string.",
+ "scope_cidr": "10.99.0.0/24",
+ "excluded": [
+  "10.99.0.250"
+ ],
+ "dummy_password": "sim-dummy-password-not-real",
+ "windows": [
+  {
+   "ip": "10.99.0.10",
+   "hostname": "SIM-WS01",
+   "class": "pc",
+   "ports": [
+    135,
+    445,
+    5986
+   ],
+   "note": "Windows 11 23H2, behind on patches (vulnerable build, old apps)",
+   "probes": {
+    "patch": "winrm/sim-ws01-patch.json",
+    "inventory": "winrm/sim-ws01-inventory.json",
+    "config": "winrm/sim-ws01-config.json"
+   }
+  },
+  {
+   "ip": "10.99.0.11",
+   "hostname": "SIM-SRV01",
+   "class": "host",
+   "ports": [
+    135,
+    445,
+    5986
+   ],
+   "note": "Windows Server 2022, patched",
+   "probes": {
+    "patch": "winrm/sim-srv01-patch.json",
+    "inventory": "winrm/sim-srv01-inventory.json",
+    "config": "winrm/sim-srv01-config.json"
+   }
+  },
+  {
+   "ip": "10.99.0.12",
+   "hostname": "SIM-WS02",
+   "class": "pc",
+   "ports": [
+    135,
+    445,
+    5986
+   ],
+   "behaviour": "unreachable",
+   "note": "WinRM not reachable (error-recovery path)"
+  },
+  {
+   "ip": "10.99.0.13",
+   "hostname": "SIM-WS03",
+   "class": "pc",
+   "ports": [
+    135,
+    445,
+    5986
+   ],
+   "behaviour": "auth_failed",
+   "note": "rejects every sign-in (wrong-password path)"
+  }
+ ],
+ "workgroup": [
+  {
+   "ip": "10.99.0.14",
+   "hostname": "SIM-WG01",
+   "class": "pc",
+   "ports": [
+    5986
+   ],
+   "local_accounts": {
+    "simscan": "ok",
+    "simadmin": "access_denied"
+   },
+   "probes": {
+    "patch": "winrm/sim-wg01-patch.json"
+   },
+   "note": "W5: not on a domain (workgroup). HTTPS listener whose certificate the scanner trusts; local standard account 'simscan' in Remote Management Users signs in; local administrator 'simadmin' is refused (remote UAC token filtering, access_denied)"
+  },
+  {
+   "ip": "10.99.0.15",
+   "hostname": "SIM-WG02",
+   "class": "pc",
+   "ports": [
+    5986
+   ],
+   "behaviour": "cert_untrusted",
+   "note": "W5: not on a domain; its self-signed listener certificate is not trusted by the scanner (cert_untrusted path)"
+  }
+ ],
+ "linux": [
+  {
+   "ip": "10.99.0.20",
+   "hostname": "sim-deb01",
+   "class": "host",
+   "ports": [
+    22,
+    443
+   ],
+   "hostkey_seed": "sim-deb01-hostkey",
+   "outputs": "ssh/sim-deb01.json",
+   "note": "Debian 12, vulnerable openssl/bash/kernel; not pinned yet (fingerprint approval path)"
+  },
+  {
+   "ip": "10.99.0.21",
+   "hostname": "sim-rocky01",
+   "class": "host",
+   "ports": [
+    22
+   ],
+   "hostkey_seed": "sim-rocky01-hostkey",
+   "outputs": "ssh/sim-rocky01.json",
+   "note": "Rocky Linux 9 (rpm), one vulnerable package"
+  },
+  {
+   "ip": "10.99.0.22",
+   "hostname": "sim-deb02",
+   "class": "host",
+   "ports": [
+    22
+   ],
+   "hostkey_seed": "sim-deb02-hostkey-NEW",
+   "pre_pinned_seed": "sim-deb02-hostkey-OLD",
+   "outputs": "ssh/sim-deb04.json",
+   "note": "host key CHANGED since it was pinned (changed-key block path)"
+  },
+  {
+   "ip": "10.99.0.23",
+   "hostname": "sim-deb03",
+   "class": "host",
+   "ports": [
+    22
+   ],
+   "hostkey_seed": "sim-deb03-hostkey",
+   "behaviour": "auth_failed",
+   "note": "rejects the scan key (key-rejected path)"
+  },
+  {
+   "ip": "10.99.0.24",
+   "hostname": "sim-deb04",
+   "class": "host",
+   "ports": [
+    22
+   ],
+   "hostkey_seed": "sim-deb04-hostkey",
+   "outputs": "ssh/sim-deb04.json",
+   "note": "Debian 12, fully patched (confirmed-clean comparison)"
+  }
+ ],
+ "client_key": {
+  "name": "sim_e2e_scan_key",
+  "seed": "sim-e2e-client-key"
+ }
+}

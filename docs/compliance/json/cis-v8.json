@@ -1,0 +1,230 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "CIS-Controls-v8",
+  "display": "CIS Controls v8",
+  "catalogue_file": "data/controls/cis-v8.json",
+  "catalogue_version": "8.0",
+  "version_note": "The 13 CIS Controls v8 listed in data/controls/cis-v8.json (own-words titles). Controls 14 to 18 (awareness training, service provider management, application software security, incident response management and penetration testing) are not in that catalogue; see the gap list.",
+  "status_note": "CIS does not certify organisations against the Controls. Safeguard-level implementation groups are not mapped.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "CIS Controls(R) v8 (c) Center for Internet Security, Inc. Control numbers are referenced for interoperability only; titles are Axoltek's own short paraphrases and no CIS text or safeguard wording is reproduced. CIS Controls is a registered trademark of CIS; no endorsement is implied.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 13,
+    "operate": 4,
+    "assess": 9,
+    "evidence": 0,
+    "out_of_scope": 0
+  },
+  "controls": [
+    {
+      "id": "CIS-1",
+      "title": "Track and govern hardware devices across the estate",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-DISCOVERY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CIS-2",
+      "title": "Track and govern installed software and applications",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED",
+        "F-SUPPLY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CIS-3",
+      "title": "Classify, protect, and control sensitive data",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DATA",
+        "F-CRYPTO",
+        "F-SECRETS"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-VAULT"
+      ]
+    },
+    {
+      "id": "CIS-4",
+      "title": "Apply and maintain hardened configurations on devices and software",
+      "coverage": [
+        "assess",
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-CRED",
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CIS-5",
+      "title": "Manage user and service accounts across their lifecycle",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CIS-6",
+      "title": "Enforce least-privilege access and strong authentication",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY",
+        "F-PASSWORD"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-DEVICE-BIND"
+      ]
+    },
+    {
+      "id": "CIS-7",
+      "title": "Continuously identify and remediate security vulnerabilities",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-VULN",
+        "F-PATCH",
+        "F-REMEDIATE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CIS-8",
+      "title": "Collect, retain, and review security audit logs",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DETECT-COV"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "CIS-9",
+      "title": "Harden email handling and web browser protections",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-EMAIL",
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CIS-10",
+      "title": "Deploy and maintain anti-malware and endpoint defences",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CIS-11",
+      "title": "Maintain tested backups and data recovery procedures",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "CIS-12",
+      "title": "Harden, segment, and manage network infrastructure",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SSRF"
+      ]
+    },
+    {
+      "id": "CIS-13",
+      "title": "Monitor network traffic and operate defensive alerting",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-DETECT-COV",
+        "F-DECOY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    }
+  ]
+}

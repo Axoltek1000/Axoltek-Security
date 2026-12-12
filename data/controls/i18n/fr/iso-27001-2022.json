@@ -1,0 +1,467 @@
+{
+  "_comment": "French display text for ISO-27001-2022 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "A.5.1": {
+    "title": "Ensemble de politiques de sécurité approuvé, publié et revu régulièrement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.2": {
+    "title": "Responsabilités de sécurité attribuées à des rôles nommés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.3": {
+    "title": "Tâches incompatibles réparties entre des personnes différentes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.4": {
+    "title": "La direction exige du personnel et des prestataires qu'ils respectent les règles de sécurité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.5": {
+    "title": "Contacts opérationnels entretenus avec les autorités de contrôle et les forces de l'ordre",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.6": {
+    "title": "Liens entretenus avec des forums de sécurité et des groupes spécialisés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.7": {
+    "title": "Données sur les menaces collectées, analysées et traduites en actions",
+    "assess_note": "La priorisation fondée sur le renseignement sur les menaces dans cette mission en montre une partie ; le processus continu de renseignement nécessite un examen des documents"
+  },
+  "A.5.8": {
+    "title": "Sécurité intégrée à la conduite des projets",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.9": {
+    "title": "Inventaire des actifs et des informations qu'ils contiennent, chacun avec un propriétaire",
+    "assess_note": "La découverte montre quels appareils et services existent ; la propriété et la tenue de l'inventaire nécessitent un examen des documents"
+  },
+  "A.5.10": {
+    "title": "Règles d'utilisation et de manipulation correctes des actifs",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.11": {
+    "title": "Biens de l'organisation restitués au départ des personnes ou à la fin des contrats",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.12": {
+    "title": "Informations classées selon leur sensibilité et leur valeur",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.13": {
+    "title": "Marquages de sensibilité appliqués aux informations selon le schéma de classification",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.14": {
+    "title": "Règles et accords pour transférer les informations en toute sécurité, en interne comme en externe",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.15": {
+    "title": "Accès autorisé uniquement lorsque les besoins métier et de sécurité le justifient",
+    "assess_note": "Les analyses montrent les services exposés et les autorisations trop larges ; les règles d'accès elles-mêmes nécessitent un examen des documents"
+  },
+  "A.5.16": {
+    "title": "Identités créées, gérées et supprimées tout au long de leur cycle de vie",
+    "assess_note": "Les vérifications de l'annuaire montrent les comptes obsolètes ou orphelins ; le processus d'arrivée, de mobilité et de départ nécessite un examen des documents"
+  },
+  "A.5.17": {
+    "title": "Mots de passe et autres secrets attribués, protégés et changés de façon sûre",
+    "assess_note": "La politique de mots de passe et les identifiants par défaut ou faibles peuvent être vérifiés ; les consignes aux utilisateurs nécessitent un examen des documents"
+  },
+  "A.5.18": {
+    "title": "Droits d'accès accordés, revus et retirés conformément aux règles",
+    "assess_note": "Les listes de groupes et de privilèges montrent les accès actuels ; la fréquence des revues et les approbations nécessitent un examen des documents"
+  },
+  "A.5.19": {
+    "title": "Risques liés aux fournisseurs identifiés et traités",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.20": {
+    "title": "Clauses de sécurité inscrites dans les contrats fournisseurs",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.21": {
+    "title": "Risques de la chaîne d'approvisionnement technologique et logicielle traités",
+    "assess_note": "Les vérifications des dépendances, de la SBOM et de la chaîne de build en montrent une partie ; l'assurance fournisseur nécessite un examen des documents"
+  },
+  "A.5.22": {
+    "title": "Sécurité des fournisseurs suivie dans le temps et leurs changements évalués",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.23": {
+    "title": "Achat, utilisation, supervision et sortie sûrs des services cloud",
+    "assess_note": "Les vérifications de la posture cloud montrent la configuration ; les contrats et la planification de sortie nécessitent un examen des documents"
+  },
+  "A.5.24": {
+    "title": "Plans, rôles et étapes de gestion des incidents préparés à l'avance",
+    "assess_note": "Les vérifications de préparation de la journalisation et des alertes en montrent une partie ; le plan et les rôles nécessitent un examen des documents"
+  },
+  "A.5.25": {
+    "title": "Événements de sécurité triés pour décider s'ils constituent des incidents",
+    "assess_note": "L'acheminement des alertes et la couverture des journaux peuvent être vérifiés ; les décisions de tri nécessitent un examen des documents"
+  },
+  "A.5.26": {
+    "title": "Incidents traités en suivant les étapes préparées",
+    "assess_note": "Les vérifications de préparation en montrent une partie ; les comptes rendus d'incidents réels nécessitent un examen des documents"
+  },
+  "A.5.27": {
+    "title": "Enseignements tirés des incidents utilisés pour renforcer les mesures de sécurité",
+    "assess_note": "La récurrence des constats d'une mission à l'autre en donne une indication ; les retours d'expérience après incident nécessitent un examen des documents"
+  },
+  "A.5.28": {
+    "title": "Preuves liées aux incidents collectées et préservées intactes",
+    "assess_note": "La conservation et l'intégrité des journaux peuvent être vérifiées ; les procédures de traitement des preuves nécessitent un examen des documents"
+  },
+  "A.5.29": {
+    "title": "Niveau de sécurité adéquat maintenu en cas de perturbation",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.30": {
+    "title": "Technologies prêtes à soutenir les objectifs de continuité d'activité",
+    "assess_note": "Les vérifications des sauvegardes et de la redondance en montrent une partie ; les objectifs de continuité et les tests nécessitent un examen des documents"
+  },
+  "A.5.31": {
+    "title": "Obligations légales, réglementaires et contractuelles en matière de sécurité identifiées et respectées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.32": {
+    "title": "Droits de propriété intellectuelle et licences logicielles respectés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.33": {
+    "title": "Enregistrements protégés contre la perte, la falsification et la divulgation non autorisée",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.34": {
+    "title": "Données personnelles traitées dans le respect des obligations de protection de la vie privée",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.35": {
+    "title": "Approche de sécurité revue par une personne indépendante à intervalles fixes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.36": {
+    "title": "Respect des règles de sécurité propres à l'organisation vérifié régulièrement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.5.37": {
+    "title": "Procédures d'exploitation écrites et accessibles à ceux qui en ont besoin",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.6.1": {
+    "title": "Vérification des antécédents avant l'arrivée, proportionnée au rôle",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.6.2": {
+    "title": "Les contrats de travail précisent les obligations de sécurité de chaque partie",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.6.3": {
+    "title": "Personnel formé et régulièrement sensibilisé à la sécurité",
+    "assess_note": "Les vérifications de préparation à l'hameçonnage en montrent une partie ; le programme de formation nécessite un examen des documents"
+  },
+  "A.6.4": {
+    "title": "Processus formel pour le personnel qui enfreint les règles de sécurité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.6.5": {
+    "title": "Obligations de sécurité qui perdurent après un départ ou un changement de rôle",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.6.6": {
+    "title": "Accords de confidentialité en place et tenus à jour",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.6.7": {
+    "title": "Protections pour les personnes travaillant hors des locaux",
+    "assess_note": "Les vérifications de l'accès à distance et du VPN en montrent une partie ; les règles de travail à distance nécessitent un examen des documents"
+  },
+  "A.6.8": {
+    "title": "Moyen simple pour le personnel de signaler des événements de sécurité suspects",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.1": {
+    "title": "Périmètres physiques définis autour des zones contenant des actifs sensibles",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.2": {
+    "title": "Entrée dans les zones sécurisées limitée aux personnes autorisées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.3": {
+    "title": "Bâtiments, salles et espaces de travail fermés à clé et protégés contre les intrusions",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.4": {
+    "title": "Locaux surveillés contre les accès physiques non autorisés",
+    "assess_note": "Les preuves sans fil et sur les appareils physiques, lorsqu'elles sont collectées, en montrent une partie ; la surveillance du site nécessite une observation"
+  },
+  "A.7.5": {
+    "title": "Protection contre l'incendie, l'inondation et les autres risques physiques ou environnementaux",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.6": {
+    "title": "Règles de travail dans les zones sécurisées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.7": {
+    "title": "Bureaux rangés et écrans verrouillés en cas d'absence",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.8": {
+    "title": "Équipements placés et protégés de façon à réduire les risques physiques",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.9": {
+    "title": "Protection des appareils et des actifs emportés hors du site",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.10": {
+    "title": "Supports amovibles et de stockage contrôlés de l'achat à l'élimination",
+    "assess_note": "Les paramètres de politique USB et des supports amovibles peuvent être vérifiés ; les procédures de manipulation nécessitent un examen des documents"
+  },
+  "A.7.11": {
+    "title": "Alimentation électrique et autres services protégés contre les pannes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.12": {
+    "title": "Câbles électriques et de données protégés contre les dommages et les écoutes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.13": {
+    "title": "Équipements entretenus pour rester fiables et sûrs",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.7.14": {
+    "title": "Données effacées avant la mise au rebut ou la réutilisation d'un équipement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.8.1": {
+    "title": "Ordinateurs portables, téléphones et autres appareils des utilisateurs protégés et configurés",
+    "assess_note": "Les vérifications du durcissement, du chiffrement et des agents sur les postes le montrent directement pour les appareils analysés"
+  },
+  "A.8.2": {
+    "title": "Droits d'administration et autres droits élevés limités et gérés strictement",
+    "assess_note": "Les vérifications de l'annuaire et des hôtes listent les comptes à privilèges et leur utilisation"
+  },
+  "A.8.3": {
+    "title": "Accès aux informations restreint conformément aux règles d'accès",
+    "assess_note": "Les vérifications des partages et des autorisations montrent l'exposition ; les règles d'accès sous-jacentes nécessitent un examen des documents"
+  },
+  "A.8.4": {
+    "title": "Contrôle de qui peut lire ou modifier le code source et les outils de build",
+    "assess_note": "Les vérifications des dépôts et de la chaîne de build en montrent une partie ; les approbations d'accès nécessitent un examen des documents"
+  },
+  "A.8.5": {
+    "title": "Méthodes de connexion robustes, comme l'authentification multifacteur, en usage",
+    "assess_note": "Les vérifications de la MFA, des protocoles hérités et du verrouillage des comptes le montrent directement"
+  },
+  "A.8.6": {
+    "title": "Capacité des systèmes surveillée et planifiée à l'avance",
+    "assess_note": "Les vérifications des ressources et de la résilience en montrent une partie ; la planification des capacités nécessite un examen des documents"
+  },
+  "A.8.7": {
+    "title": "Défenses contre les logiciels malveillants en place et à jour",
+    "assess_note": "L'état de l'anti-malware, des signatures et de la protection contre les falsifications est vérifié directement"
+  },
+  "A.8.8": {
+    "title": "Faiblesses logicielles connues repérées, priorisées et corrigées rapidement",
+    "assess_note": "Les vérifications des vulnérabilités et du niveau de correctifs le montrent directement pour les hôtes analysés"
+  },
+  "A.8.9": {
+    "title": "Configuration de base sécurisée définie, appliquée et protégée contre les dérives",
+    "assess_note": "Les vérifications de durcissement comparent les hôtes à une configuration de base sécurisée"
+  },
+  "A.8.10": {
+    "title": "Données supprimées dès qu'elles ne sont plus nécessaires",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.8.11": {
+    "title": "Données sensibles masquées lorsque les valeurs complètes ne sont pas nécessaires",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.8.12": {
+    "title": "Mesures pour empêcher les fuites de données sensibles",
+    "assess_note": "Les vérifications de l'exposition des secrets et des flux sortants en montrent une partie ; les outils de prévention des fuites de données nécessitent un examen des documents"
+  },
+  "A.8.13": {
+    "title": "Sauvegardes réalisées, protégées et testées par restauration",
+    "assess_note": "Les vérifications de la configuration des sauvegardes en montrent une partie ; les tests de restauration nécessitent un examen des documents"
+  },
+  "A.8.14": {
+    "title": "Capacité redondante suffisante pour maintenir les services essentiels",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.8.15": {
+    "title": "Journaux d'événements enregistrés, protégés et conservés",
+    "assess_note": "Les paramètres de politique d'audit et de transfert des journaux peuvent être vérifiés ; la relecture des journaux nécessite un examen des documents"
+  },
+  "A.8.16": {
+    "title": "Systèmes et réseaux surveillés pour détecter les comportements inhabituels",
+    "assess_note": "Les vérifications de la couverture de détection en montrent une partie ; le processus de surveillance nécessite un examen des documents"
+  },
+  "A.8.17": {
+    "title": "Horloges des systèmes synchronisées sur une source de temps fiable",
+    "assess_note": "La configuration de la source de temps est vérifiée directement"
+  },
+  "A.8.18": {
+    "title": "Utilisation strictement restreinte des outils système puissants capables de contourner les mesures de sécurité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.8.19": {
+    "title": "Logiciels installés sur les systèmes en production uniquement par une voie contrôlée",
+    "assess_note": "Les vérifications de l'inventaire logiciel et de la liste d'autorisation en montrent une partie ; le processus d'approbation nécessite un examen des documents"
+  },
+  "A.8.20": {
+    "title": "Réseaux et équipements réseau protégés et gérés",
+    "assess_note": "Les vérifications des ports, du pare-feu et des équipements le montrent directement"
+  },
+  "A.8.21": {
+    "title": "Services réseau configurés avec des fonctions de sécurité solides et des niveaux de service définis",
+    "assess_note": "Les vérifications de la configuration des services et des protocoles le montrent directement"
+  },
+  "A.8.22": {
+    "title": "Réseaux découpés en zones distinctes pour différents groupes",
+    "assess_note": "L'accessibilité depuis la position d'analyse en montre une partie ; la conception complète du zonage nécessite un examen des documents"
+  },
+  "A.8.23": {
+    "title": "Accès aux sites web malveillants filtré",
+    "assess_note": "Les vérifications du filtrage DNS et proxy en montrent une partie ; les règles de filtrage nécessitent un examen des documents"
+  },
+  "A.8.24": {
+    "title": "Chiffrement et gestion des clés selon une norme définie et à jour",
+    "assess_note": "Les vérifications de TLS, des suites de chiffrement et du chiffrement des disques le montrent directement"
+  },
+  "A.8.25": {
+    "title": "Sécurité intégrée à chaque étape du développement des logiciels et des systèmes",
+    "assess_note": "Les vérifications de la chaîne de build en montrent une partie ; le cycle de développement nécessite un examen des documents"
+  },
+  "A.8.26": {
+    "title": "Exigences de sécurité définies lors du développement ou de l'achat d'applications",
+    "assess_note": "Les tests web et API en montrent une partie ; le processus de définition des exigences nécessite un examen des documents"
+  },
+  "A.8.27": {
+    "title": "Principes de conception sécurisée définis et appliqués aux systèmes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.8.28": {
+    "title": "Code écrit selon des pratiques de programmation sûres",
+    "assess_note": "L'analyse du code et des secrets en montre une partie ; les normes de codage nécessitent un examen des documents"
+  },
+  "A.8.29": {
+    "title": "Tests de sécurité réalisés pendant le développement et avant la mise en production",
+    "assess_note": "Les vérifications des tests de sécurité dans la chaîne de build en montrent une partie ; les tests de recette nécessitent un examen des documents"
+  },
+  "A.8.30": {
+    "title": "Développement externalisé encadré, surveillé et revu",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.8.31": {
+    "title": "Environnements de développement, de test et de production séparés",
+    "assess_note": "Les vérifications des environnements et du réseau en montrent une partie ; la conception de la séparation nécessite un examen des documents"
+  },
+  "A.8.32": {
+    "title": "Changements apportés aux systèmes et aux installations approuvés et maîtrisés",
+    "assess_note": "Les dérives de configuration entre deux exécutions en donnent une indication ; le processus de gestion des changements nécessite un examen des documents"
+  },
+  "A.8.33": {
+    "title": "Données de test choisies et protégées avec soin",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A.8.34": {
+    "title": "Systèmes en production protégés pendant les audits et les tests",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "4.1": {
+    "title": "Enjeux internes et externes qui influencent le système de management, y compris le climat (Amd 1:2024)",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "4.2": {
+    "title": "Parties intéressées et leurs besoins, y compris les questions climatiques (Amd 1:2024)",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "4.3": {
+    "title": "Limites et périmètre du système de management définis",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "4.4": {
+    "title": "Système de management établi, exploité et amélioré",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "5.1": {
+    "title": "La direction pilote le système de management et s'y engage",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "5.2": {
+    "title": "Politique de sécurité générale fixée par la direction",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "5.3": {
+    "title": "Rôles, responsabilités et autorités du système de management attribués",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "6.1": {
+    "title": "Risques et opportunités anticipés, y compris l'appréciation et le traitement des risques",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "6.2": {
+    "title": "Objectifs de sécurité fixés avec des plans pour les atteindre",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "6.3": {
+    "title": "Modifications du système de management planifiées avant leur mise en œuvre",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "7.1": {
+    "title": "Ressources du système de management fournies",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "7.2": {
+    "title": "Les personnes qui réalisent le travail sont compétentes",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "7.3": {
+    "title": "Les personnes connaissent la politique et leur rôle dans celle-ci",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "7.4": {
+    "title": "Communication interne et externe sur la sécurité planifiée",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "7.5": {
+    "title": "Informations documentées créées, maîtrisées et conservées",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "8.1": {
+    "title": "Fonctionnement quotidien planifié et maîtrisé",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "8.2": {
+    "title": "Appréciations des risques réalisées à intervalles fixes et lors des changements",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "8.3": {
+    "title": "Plan de traitement des risques mis en œuvre",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "9.1": {
+    "title": "Performance mesurée, surveillée et évaluée",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "9.2": {
+    "title": "Audits internes du système de management",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "9.3": {
+    "title": "La direction revoit le système de management à intervalles fixes",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "10.1": {
+    "title": "Amélioration continue du système de management",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  },
+  "10.2": {
+    "title": "Non-conformités corrigées et leurs causes traitées",
+    "assess_note": "Exigence du système de management ; hors du périmètre de l'analyse technique, l'organisation doit en apporter la preuve"
+  }
+}

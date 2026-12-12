@@ -1,0 +1,48 @@
+{
+  "$comment": "SAMPLE / FAKE DATA - illustrative only. Credentialed (signed-in, read-only) patch check of fictional hosts in the sample network (10.50.x.x).",
+  "schema": "axoltek.software-inventory/1",
+  "hosts": [
+    {
+      "ip": "10.50.20.15",
+      "hostname": "WEB-01",
+      "collector": "ssh",
+      "collected_at": "2026-11-02T03:01:12Z",
+      "reach_status": "ok",
+      "os": {
+        "family": "linux",
+        "id": "debian",
+        "version_id": "12",
+        "codename": "bookworm",
+        "kernel_running": "6.1.0-18-amd64",
+        "win": null
+      },
+      "packages": []
+    },
+    {
+      "ip": "10.50.20.40",
+      "hostname": "APP-SRV-01",
+      "collector": "winrm",
+      "collected_at": "2026-11-02T02:51:40Z",
+      "reach_status": "ok",
+      "os": {
+        "family": "windows",
+        "win": {
+          "product_name": "Windows Server 2012 R2 Standard",
+          "display_version": "",
+          "current_build": 9600,
+          "ubr": 21620
+        }
+      },
+      "packages": []
+    },
+    {
+      "ip": "10.50.20.61",
+      "collector": "ssh",
+      "collected_at": "2026-11-02T03:02:00Z",
+      "reach_status": "auth_failed",
+      "os": null,
+      "packages": [],
+      "error": "auth_failed"
+    }
+  ]
+}

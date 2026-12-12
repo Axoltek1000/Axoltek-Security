@@ -1,0 +1,10 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date.",
+ "osCaption": "Microsoft Windows 11 Enterprise",
+ "osVersion": "10.0.22631",
+ "osBuild": "22631",
+ "hotfixCount": 23,
+ "lastHotfix": "KB5990001",
+ "lastInstalledOn": "2026-06-10",
+ "pendingUpdates": 6
+}

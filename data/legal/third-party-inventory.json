@@ -1,0 +1,1793 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0. SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors. Third-party inventory for the legal review (docs/legal/LEGAL-REVIEW.md section 2). Good-faith reading of each licence on the review date; not legal advice. tools/axoltek/tests/test_third_party_inventory.py fails when a dependency, tool, model, PowerShell module, CI action or vendored licence appears without an entry here.",
+  "schema": "axoltek.third-party-inventory/1",
+  "project_licence": {
+    "spdx": "Apache-2.0",
+    "since": "2026-12-11",
+    "note": "Axoltek's own code, docs and data are Apache-2.0 (relicensed from PolyForm-Noncommercial-1.0.0 by the sole copyright holder on 2026-12-11). Brand media: LicenseRef-Axoltek-Brand-Assets. CODE_OF_CONDUCT.md: CC-BY-4.0. Device firmware: proprietary, unpublished, not in this repository. Third-party items keep their own licences. Apache-2.0 is compatible with bundled MIT, BSD, ISC, PSF, CC0, public-domain and Apache-2.0 items, with GPL or AGPL software only when it is run as a separate program and never bundled or linked, and with LGPL libraries only when they are dynamically linked and replaceable (none is bundled today); non-commercial (NC) data and model terms stay attached to that data or model."
+  },
+  "reviewed": "2026-12-11",
+  "conflict_values": {
+    "none": "No conflict with distributing Axoltek's own code under Apache-2.0 as used (Apache-2.0 is compatible with this licence when used as described).",
+    "review": "Open question or duty that depends on how it is deployed; see the note and LEGAL-REVIEW.md.",
+    "restricted": "Terms restrict commercial, third-party or operational use; must not be enabled or recommended for commercial or business use without the user's own licence from the rightsholder."
+  },
+  "sources": {
+    "python_manifests": [
+      "tools/axoltek/requirements.txt",
+      "tools/packaging/runtime-requirements.txt",
+      "tools/ci/ci-audit-requirements.txt"
+    ],
+    "lock_files_note": "uv.lock at the repository root is git-ignored, local only and never distributed.",
+    "npm_note": "No package.json or node_modules in the product. The Node test harness (tools/tests/*.mjs) imports node: built-in modules only.",
+    "external_tools": "tools/tools.json",
+    "models": "data/model-catalog.json"
+  },
+  "python": [
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "licence": "MIT",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "attr",
+        "attrs"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "licence": "MIT-0",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "cffi"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none",
+      "note": "Package metadata declares MIT-0 (no attribution duty)."
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "licence": "Apache-2.0 OR BSD-3-Clause",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "cryptography"
+      ],
+      "obligations": "Ship the wheel's licence files, including the statically linked OpenSSL (Apache-2.0) and Rust crate notices.",
+      "conflict": "none",
+      "note": "Standard cryptography only; relevant to export-control encryption analysis (LEGAL-REVIEW.md section 3)."
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "licence": "BSD-3-Clause",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "jinja2"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "licence": "MIT",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "jsonschema"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "licence": "MIT",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "jsonschema_specifications"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none"
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "licence": "BSD-3-Clause",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "markupsafe"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.11 / 3.12",
+      "licence": "BSD-3-Clause",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "pycparser"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "licence": "MIT",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "referencing"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none"
+    },
+    {
+      "name": "rpds-py",
+      "version": "0.30.0 / 2026.9.1",
+      "licence": "MIT",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "rpds"
+      ],
+      "obligations": "Ship the wheel's licence files (statically linked Rust crates, mostly MIT / Apache-2.0).",
+      "conflict": "none"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "licence": "PSF-2.0",
+      "scope": "runtime",
+      "redistributed": true,
+      "import_names": [
+        "typing_extensions"
+      ],
+      "obligations": "Keep the package's licence file with any installer that bundles it (tools/packaging/collect_licenses.py does this).",
+      "conflict": "none"
+    },
+    {
+      "name": "dnspython",
+      "version": "not pinned (optional)",
+      "licence": "ISC",
+      "scope": "optional",
+      "redistributed": false,
+      "import_names": [
+        "dns"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none",
+      "note": "Imported only when present (tools/axoltek/ownership/verify.py); not bundled by default."
+    },
+    {
+      "name": "pyserial",
+      "version": "not pinned (optional)",
+      "licence": "BSD-3-Clause",
+      "scope": "optional",
+      "redistributed": false,
+      "import_names": [
+        "serial"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none",
+      "note": "Device bridge only (tools/axoltek/rf/device_bridge.py); installed by the operator when needed."
+    },
+    {
+      "name": "pymupdf",
+      "version": "2.2 (maintainer build only, fetched by uv on demand)",
+      "licence": "AGPL-3.0-only",
+      "scope": "optional",
+      "redistributed": false,
+      "import_names": [
+        "pymupdf"
+      ],
+      "obligations": "None while it is only run on a maintainer machine and never bundled, shipped or offered as a network service. Do not add it to any requirements file, installer or runtime code path.",
+      "conflict": "review",
+      "note": "Used only to rebuild the public sample report (tools/Build-SampleReport.ps1 runs tools/axoltek/report/sample_build.py --scrub-pdf / --scan through uv run --with pymupdf) and, if it happens to be installed, by the release gate to read a sample PDF text layer. The product never imports it; the import is lazy and optional. Licence is AGPL-3.0 or a commercial Artifex licence: owner/counsel to confirm this maintainer-only use, or swap in a permissive PDF tool."
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "licence": "MIT",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "pytest",
+        "_pytest"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "licence": "MIT",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "pluggy"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "licence": "MIT",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "iniconfig"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "licence": "Apache-2.0 OR BSD-2-Clause",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "packaging"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "licence": "BSD-2-Clause",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "pygments"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "licence": "BSD-3-Clause",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "colorama"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "exceptiongroup",
+      "version": "1.3.1",
+      "licence": "MIT",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "exceptiongroup"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none",
+      "note": "Python < 3.11 only."
+    },
+    {
+      "name": "tomli",
+      "version": "2.5.0",
+      "licence": "MIT",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "tomli"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none",
+      "note": "Python < 3.11 only."
+    },
+    {
+      "name": "pip",
+      "version": "26.3",
+      "licence": "MIT",
+      "scope": "test",
+      "redistributed": false,
+      "import_names": [
+        "pip"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none",
+      "note": "One test imports pip; also pinned for the CI audit job."
+    },
+    {
+      "name": "pip-audit",
+      "version": "2.10.1",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "pip_audit"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "boolean.py",
+      "version": "5.0",
+      "licence": "BSD-2-Clause",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "boolean"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "cachecontrol",
+      "version": "0.15.0",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "cachecontrol"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "licence": "MPL-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "certifi"
+      ],
+      "obligations": "MPL-2.0 is file-level copyleft: only matters if the package is redistributed (it is not; CI only).",
+      "conflict": "none",
+      "note": "Only weak-copyleft item in any manifest; CI-only, never bundled."
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "charset_normalizer"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "cyclonedx-python-lib",
+      "version": "11.12.0",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "cyclonedx"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "licence": "PSF-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "defusedxml"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "filelock",
+      "version": "4.2.12",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "filelock"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "licence": "BSD-3-Clause",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "idna"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "license-expression",
+      "version": "30.4.4",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "license_expression"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "markdown_it"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "mdurl"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "msgpack",
+      "version": "1.2.4",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "msgpack"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "packageurl-python",
+      "version": "0.17.6",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "packageurl"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "pip-api",
+      "version": "0.0.35",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "pip_api"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "pip-requirements-parser",
+      "version": "32.0.1",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "pip_requirements_parser"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.14.8",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "platformdirs"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "py-serializable",
+      "version": "2.2.0",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "py_serializable",
+        "serializable"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "pyparsing"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "requests"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "rich"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "licence": "Apache-2.0",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "sortedcontainers"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "tomli-w",
+      "version": "1.2.0",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "tomli_w"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "licence": "MIT",
+      "scope": "ci",
+      "redistributed": false,
+      "import_names": [
+        "urllib3"
+      ],
+      "obligations": "None while it is only installed on the operator's or CI machine.",
+      "conflict": "none"
+    }
+  ],
+  "platform": [
+    {
+      "name": "CPython (embeddable runtime, Windows installer)",
+      "licence": "PSF-2.0 (plus bundled OpenSSL Apache-2.0, libffi MIT, zlib Zlib, bzip2, xz, SQLite public domain, expat MIT)",
+      "redistributed": true,
+      "obligations": "Ship CPython's LICENSE.txt in LICENSES/third-party/ (done by the Windows build).",
+      "conflict": "none"
+    },
+    {
+      "name": "Inno Setup (Windows installer stub)",
+      "licence": "Inno Setup License",
+      "redistributed": true,
+      "obligations": "Keep the Inno Setup copyright notice requirements of its licence; build-time tool.",
+      "conflict": "none"
+    },
+    {
+      "name": "PowerShell 7",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "name": "Node.js (test harness only)",
+      "licence": "MIT (plus bundled third-party notices)",
+      "redistributed": false,
+      "obligations": "Test-only; the .mjs harness uses node: built-in modules only.",
+      "conflict": "none"
+    },
+    {
+      "name": "Chromium-based browser (Edge / Chrome, test harness only)",
+      "licence": "Vendor terms (Chromium BSD-3-Clause; branded browsers proprietary)",
+      "redistributed": false,
+      "obligations": "Driven over the DevTools protocol in tests; never bundled.",
+      "conflict": "none"
+    },
+    {
+      "name": "Git",
+      "licence": "GPL-2.0-only",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Used by installers for pinned git clones and by tests.",
+      "conflict": "none"
+    }
+  ],
+  "npm": [],
+  "github_actions": [
+    {
+      "name": "actions/checkout",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "CI only.",
+      "conflict": "none"
+    },
+    {
+      "name": "actions/setup-python",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "CI only.",
+      "conflict": "none"
+    }
+  ],
+  "powershell_modules": [
+    {
+      "name": "ActiveDirectory",
+      "licence": "Microsoft (RSAT / Windows Server component, OS licence terms)",
+      "redistributed": false,
+      "obligations": "Loaded from the operator's Windows install by the AD containment connector; never shipped.",
+      "conflict": "none"
+    },
+    {
+      "name": "Maester",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "Installed from the PowerShell Gallery on the operator's machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "ScubaGear",
+      "licence": "CC0-1.0 (CISA)",
+      "redistributed": false,
+      "obligations": "Installed from the PowerShell Gallery on the operator's machine.",
+      "conflict": "none"
+    },
+    {
+      "name": "Invoke-AtomicRedTeam",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "Installed from the PowerShell Gallery; lab or approved systems only.",
+      "conflict": "none"
+    },
+    {
+      "name": "AxoltekSchema (tools/lib/AxoltekSchema.psm1)",
+      "licence": "Apache-2.0 (Axoltek's own)",
+      "redistributed": true,
+      "obligations": "Own code.",
+      "conflict": "none"
+    }
+  ],
+  "bundled_assets": [
+    {
+      "name": "Feather icons (inline SVG paths)",
+      "path": "tools/gui_server.py",
+      "licence": "MIT",
+      "redistributed": true,
+      "obligations": "Keep the copyright and MIT permission notice (THIRD-PARTY-NOTICES.md section 9.1).",
+      "conflict": "none"
+    },
+    {
+      "name": "Natural Earth coastline geometry (simplified)",
+      "path": "tools/axoltek/report/_worldgeo.py",
+      "licence": "Public domain",
+      "redistributed": true,
+      "obligations": "None; courtesy credit given.",
+      "conflict": "none"
+    },
+    {
+      "name": "Universal-remote IR code library (all.bin)",
+      "path": "tools/axoltek/home/data/universal/all.bin",
+      "licence": "MIT (community climate tables, Home Assistant infrared-protocols); CC0-1.0 (Flipper-IRDB, post-relicence files); Apache-2.0 (Axoltek sets)",
+      "redistributed": true,
+      "obligations": "NOTICE.txt, PROVENANCE.csv and LICENSES/ travel with every pack; GPL-3.0-only sources excluded by default.",
+      "conflict": "none"
+    },
+    {
+      "name": "IR library licence texts and provenance",
+      "path": "tools/axoltek/home/data/universal/LICENSES",
+      "licence": "MIT; CC0-1.0",
+      "redistributed": true,
+      "obligations": "Keep with the data.",
+      "conflict": "none"
+    },
+    {
+      "name": "Climate protocol catalogue (protocol numbers equal to IRremoteESP8266 decode_type_t values)",
+      "path": "tools/axoltek/home/climate_catalog.py",
+      "licence": "Apache-2.0 (Axoltek's own text); numeric interoperability values match an LGPL-2.1 library's enum",
+      "redistributed": true,
+      "obligations": "No LGPL text, comments or vectors are shipped (removed in Milestone 1). Provenance statement kept in the module docstring.",
+      "conflict": "review",
+      "note": "Owner decision and counsel question (LEGAL-REVIEW.md sections 2.5 and 6)."
+    },
+    {
+      "name": "CISA KEV seed rows",
+      "path": "data/intel-cache/cisa_kev.json",
+      "licence": "Public domain (U.S. Government work), REUSE label CC0-1.0",
+      "redistributed": true,
+      "obligations": "Credit CISA; no endorsement.",
+      "conflict": "none"
+    },
+    {
+      "name": "FIRST EPSS seed scores",
+      "path": "data/intel-cache/epss.csv",
+      "licence": "LicenseRef-FIRST-EPSS (free use with citation)",
+      "redistributed": true,
+      "obligations": "Citation string (THIRD-PARTY-NOTICES.md section 8).",
+      "conflict": "none"
+    },
+    {
+      "name": "Cloud provider IP-range seed",
+      "path": "data/intel-cache/cloud_ranges.json",
+      "licence": "LicenseRef-Vendor-Published-Data",
+      "redistributed": true,
+      "obligations": "Names used for identification only.",
+      "conflict": "review",
+      "note": "Vendor terms for republishing their range files were not individually checked."
+    },
+    {
+      "name": "Synthetic intel seeds (GeoIP, Tor exit, Feodo Tracker, ThreatFox)",
+      "path": "data/intel-cache/geoip_db.json",
+      "licence": "Apache-2.0 (synthetic, documentation-range data)",
+      "redistributed": true,
+      "obligations": "None; live feeds keep their own terms.",
+      "conflict": "none"
+    },
+    {
+      "name": "Axoltek logo",
+      "path": "docs/assets/axoltek-logo.webp",
+      "licence": "Axoltek (trade mark; no trademark licence granted)",
+      "redistributed": true,
+      "obligations": "TRADEMARKS.md applies.",
+      "conflict": "none"
+    }
+  ],
+  "licence_texts": {
+    "Apache-2.0.txt": "Apache-2.0",
+    "CC-BY-4.0.txt": "CC-BY-4.0",
+    "CC0-1.0.txt": "CC0-1.0",
+    "LicenseRef-Axoltek-Brand-Assets.txt": "LicenseRef-Axoltek-Brand-Assets",
+    "LicenseRef-FIRST-EPSS.txt": "LicenseRef-FIRST-EPSS",
+    "LicenseRef-Vendor-Published-Data.txt": "LicenseRef-Vendor-Published-Data",
+    "MIT.txt": "MIT"
+  },
+  "external_tools": [
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "source": "tools/tools.json",
+      "licence": "NPSL (OSS)",
+      "category": "core",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "review",
+      "note": "NPSL treats software designed specifically to execute Nmap and parse its results as a derivative work; how that applies to the Axoltek scan runners is open (counsel question). Npcap (offered by the Nmap Windows installer) has its own install-count limit and no-redistribution terms."
+    },
+    {
+      "id": "masscan",
+      "name": "Masscan",
+      "source": "tools/tools.json",
+      "licence": "AGPL-3.0",
+      "category": "recon",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "vuln",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "amass",
+      "name": "OWASP Amass",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "recon",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "subfinder",
+      "name": "Subfinder",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "recon",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "httpx",
+      "name": "httpx",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "recon",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "testssl",
+      "name": "testssl.sh",
+      "source": "tools/tools.json",
+      "licence": "GPL-2.0",
+      "category": "recon",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "zap",
+      "name": "OWASP ZAP",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "web",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "nikto",
+      "name": "Nikto",
+      "source": "tools/tools.json",
+      "licence": "GPL-3.0 (code); scan databases under separate non-GPL terms",
+      "category": "web",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "restricted",
+      "note": "Scan databases have separate non-GPL terms restricting redistribution and some commercial use."
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "container",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "naabu",
+      "name": "naabu",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "recon",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "john",
+      "name": "John the Ripper (Jumbo)",
+      "source": "tools/tools.json",
+      "licence": "GPL-2.0",
+      "category": "cred",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "falco",
+      "name": "Falco",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0 (CNCF)",
+      "category": "detection",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "sigma-cli",
+      "name": "Sigma CLI (sigma-cli / pySigma)",
+      "source": "tools/tools.json",
+      "licence": "LGPL-2.1-or-later (SigmaHQ)",
+      "category": "detection",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "attack-navigator",
+      "name": "MITRE ATT&CK Navigator",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0 (MITRE)",
+      "category": "detection",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "dettect",
+      "name": "DeTT&CT",
+      "source": "tools/tools.json",
+      "licence": "GPL-3.0 (Rabobank)",
+      "category": "detection",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "cloudsploit",
+      "name": "CloudSploit",
+      "source": "tools/tools.json",
+      "licence": "GPL-3.0 (Aqua)",
+      "category": "cloud",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "dependency-track",
+      "name": "OWASP Dependency-Track",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "supplychain",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "cis-cat-lite",
+      "name": "CIS-CAT Lite",
+      "source": "tools/tools.json",
+      "licence": "Free (Lite subset); Pro requires CIS SecureSuite",
+      "category": "hardening",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "restricted",
+      "note": "Free edition covers auditing your own organisation only; consulting / MSSP / third-party use needs the vendor's paid licence."
+    },
+    {
+      "id": "microsoft-sct",
+      "name": "Microsoft Security Compliance Toolkit",
+      "source": "tools/tools.json",
+      "licence": "Free (Microsoft)",
+      "category": "hardening",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "review",
+      "note": "Microsoft download terms; verify before use in paid engagements."
+    },
+    {
+      "id": "misp",
+      "name": "MISP",
+      "source": "tools/tools.json",
+      "licence": "AGPL-3.0",
+      "category": "detection",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "grype",
+      "name": "Grype",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "supplychain",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "syft",
+      "name": "Syft",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "supplychain",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "kube-bench",
+      "name": "kube-bench",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "container",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "scoutsuite",
+      "name": "Scout Suite",
+      "source": "tools/tools.json",
+      "licence": "GPL-2.0",
+      "category": "cloud",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "prowler",
+      "name": "Prowler",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "cloud",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "scubagear",
+      "name": "ScubaGear",
+      "source": "tools/tools.json",
+      "licence": "CC0 / public domain (CISA)",
+      "category": "identity",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "maester",
+      "name": "Maester",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "identity",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "bloodhound",
+      "name": "BloodHound Community Edition",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "identity",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "pingcastle",
+      "name": "PingCastle",
+      "source": "tools/tools.json",
+      "licence": "Proprietary freeware: free Basic licence for auditing your own organisation only; MSSP, consulting or other third-party/commercial auditing needs a paid vendor licence (verify)",
+      "category": "identity",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "restricted",
+      "note": "Free edition covers auditing your own organisation only; consulting / MSSP / third-party use needs the vendor's paid licence."
+    },
+    {
+      "id": "hashcat",
+      "name": "Hashcat",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "cred",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "gophish",
+      "name": "Gophish",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "phishing",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "caldera",
+      "name": "MITRE CALDERA",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "emulation",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "atomic-red-team",
+      "name": "Atomic Red Team",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "emulation",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "wazuh",
+      "name": "Wazuh",
+      "source": "tools/tools.json",
+      "licence": "GPL-2.0",
+      "category": "detection",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "lynis",
+      "name": "Lynis",
+      "source": "tools/tools.json",
+      "licence": "GPL-3.0",
+      "category": "hardening",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "openscap",
+      "name": "OpenSCAP",
+      "source": "tools/tools.json",
+      "licence": "LGPL-2.1",
+      "category": "hardening",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "trufflehog",
+      "name": "TruffleHog",
+      "source": "tools/tools.json",
+      "licence": "AGPL-3.0",
+      "category": "secrets",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "secrets",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "dependency-check",
+      "name": "OWASP Dependency-Check",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "supplychain",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "velociraptor",
+      "name": "Velociraptor",
+      "source": "tools/tools.json",
+      "licence": "AGPL-3.0",
+      "category": "dfir",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "aircrack-ng",
+      "name": "Aircrack-ng",
+      "source": "tools/tools.json",
+      "licence": "GPL-2.0",
+      "category": "wireless",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "kismet",
+      "name": "Kismet",
+      "source": "tools/tools.json",
+      "licence": "GPL-2.0",
+      "category": "wireless",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "none"
+    },
+    {
+      "id": "garak",
+      "name": "NVIDIA Garak",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "ai_security",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "promptfoo",
+      "name": "Promptfoo",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "ai_security",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "pyrit",
+      "name": "Microsoft PyRIT",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "ai_security",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep OSS",
+      "source": "tools/tools.json",
+      "licence": "LGPL-2.1-or-later (CLI); registry rules: Semgrep Rules License",
+      "category": "iac_cicd",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "restricted",
+      "note": "CLI is LGPL-2.1; the Semgrep Registry rules licence restricts some commercial and SaaS use."
+    },
+    {
+      "id": "checkov",
+      "name": "Checkov",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "iac_cicd",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "kubescape",
+      "name": "Kubescape",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0 (CNCF)",
+      "category": "container",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "steampipe",
+      "name": "Steampipe",
+      "source": "tools/tools.json",
+      "licence": "AGPL-3.0 (CLI, since 2023; plugins mostly Apache-2.0; verify for your version)",
+      "category": "cloud",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Copyleft applies to the tool itself, not to Axoltek, as long as Axoltek only runs it as a separate program and parses its output; never vendor, link or ship it.",
+      "conflict": "review",
+      "note": "AGPL-3.0 CLI since 2023; verify per installed version."
+    },
+    {
+      "id": "osv-scanner",
+      "name": "Google OSV-Scanner",
+      "source": "tools/tools.json",
+      "licence": "Apache-2.0",
+      "category": "supplychain",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "certipy",
+      "name": "Certipy-AD",
+      "source": "tools/tools.json",
+      "licence": "MIT",
+      "category": "identity",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "source": "code",
+      "licence": "MIT",
+      "category": "ai_runtime",
+      "redistributed": false,
+      "obligations": "Installed from the publisher's official download on the operator's machine (tools/axoltek/bootstrap/ollama_installer.py).",
+      "conflict": "none"
+    },
+    {
+      "id": "claude-cli",
+      "name": "Claude Code CLI (optional cloud AI provider)",
+      "source": "code",
+      "licence": "Proprietary (Anthropic commercial / consumer terms and Usage Policy)",
+      "category": "ai_provider",
+      "redistributed": false,
+      "obligations": "Operator signs in with their own account; scope consent and third-party transfer acknowledgement required.",
+      "conflict": "review",
+      "note": "Cloud provider usage policies restrict some security uses; operator must accept them."
+    },
+    {
+      "id": "gcloud",
+      "name": "Google Cloud CLI (detected for Gemini sign-in)",
+      "source": "code",
+      "licence": "Apache-2.0 (CLI); Google Cloud terms for the service",
+      "category": "ai_provider",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    },
+    {
+      "id": "gpu-tools",
+      "name": "nvidia-smi / rocm-smi (hardware profiler)",
+      "source": "code",
+      "licence": "Vendor driver terms",
+      "category": "hardware_probe",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek. Read-only hardware query.",
+      "conflict": "none"
+    },
+    {
+      "id": "dns-tools",
+      "name": "dig / nslookup (ownership verification fallback)",
+      "source": "code",
+      "licence": "MPL-2.0 (BIND dig) / Microsoft (nslookup)",
+      "category": "network_probe",
+      "redistributed": false,
+      "obligations": "Invoked as a separate program; never bundled or redistributed by Axoltek.",
+      "conflict": "none"
+    }
+  ],
+  "commercial_reference_only": [
+    {
+      "name": "Tenable Nessus",
+      "note": "Nessus Essentials is free for up to 16 IPs; full is commercial.",
+      "redistributed": false,
+      "obligations": "Referenced for interoperability only; never installed automatically; user needs their own licence.",
+      "conflict": "none"
+    },
+    {
+      "name": "Qualys",
+      "note": "Commercial.",
+      "redistributed": false,
+      "obligations": "Referenced for interoperability only; never installed automatically; user needs their own licence.",
+      "conflict": "none"
+    },
+    {
+      "name": "Rapid7 InsightVM/Nexpose",
+      "note": "Commercial.",
+      "redistributed": false,
+      "obligations": "Referenced for interoperability only; never installed automatically; user needs their own licence.",
+      "conflict": "none"
+    },
+    {
+      "name": "Burp Suite Professional",
+      "note": "Commercial (Community edition is free, limited).",
+      "redistributed": false,
+      "obligations": "Referenced for interoperability only; never installed automatically; user needs their own licence.",
+      "conflict": "none"
+    },
+    {
+      "name": "Purple Knight",
+      "note": "Free download from Semperis; verify licence terms.",
+      "redistributed": false,
+      "obligations": "Referenced for interoperability only; never installed automatically; user needs their own licence.",
+      "conflict": "none"
+    },
+    {
+      "name": "Microsoft Defender for Cloud / Security Copilot",
+      "note": "Commercial / licensed with M365/Azure.",
+      "redistributed": false,
+      "obligations": "Referenced for interoperability only; never installed automatically; user needs their own licence.",
+      "conflict": "none"
+    }
+  ],
+  "models": [
+    {
+      "id": "llama3.2:3b",
+      "name": "Llama 3.2 3B Instruct",
+      "catalogue_licence": "Llama-3.2-Community",
+      "reviewed_licence": "Llama 3.2 Community License + Acceptable Use Policy",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "700M monthly-active-user threshold; 'Built with Llama' display and licence copy when distributing or making a product available; AUP. The Llama 3.2 AUP withholds rights to the multimodal (vision) models from EU-domiciled licensees; this 3B model is text-only, so that limit does not apply."
+    },
+    {
+      "id": "hermes3:8b",
+      "name": "Hermes 3 Llama-3.1 8B",
+      "catalogue_licence": "Llama-3.1-Community",
+      "reviewed_licence": "Llama 3.1 Community License + AUP (Nous Research fine-tune; its model card tags 'llama3')",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Llama 3.1 terms flow down: 700M MAU threshold, 'Built with Llama', AUP. Kept for licence lookup only: the recommender never offers it by default (general fine-tune marketed for user steerability)."
+    },
+    {
+      "id": "qwen2.5-coder:7b",
+      "name": "Qwen 2.5 Coder 7B",
+      "catalogue_licence": "Apache-2.0",
+      "reviewed_licence": "Apache-2.0",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Keep licence and NOTICE if redistributed."
+    },
+    {
+      "id": "deepseek-r1:8b",
+      "name": "DeepSeek R1 0528 Qwen3 8B",
+      "catalogue_licence": "MIT AND Apache-2.0",
+      "reviewed_licence": "MIT (DeepSeek-R1-0528-Qwen3-8B) on a Qwen3-8B base (Apache-2.0). Copies pulled before the Ollama tag moved to the 0528 build are DeepSeek-R1-Distill-Llama-8B (Llama 3.1 Community License).",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "The current Ollama 8b tag is the 0528 Qwen3-8B distill; an older local copy carries Llama 3.1 terms. The Llama-8B alias was removed from the catalogue so it cannot inherit this entry's licence."
+    },
+    {
+      "id": "nomic-embed-text:latest",
+      "name": "Nomic Embed Text v1.5",
+      "catalogue_licence": "Apache-2.0",
+      "reviewed_licence": "Apache-2.0",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Keep licence and NOTICE if redistributed."
+    },
+    {
+      "id": "phi4:14b",
+      "name": "Phi-4 14B Instruct",
+      "catalogue_licence": "MIT",
+      "reviewed_licence": "MIT",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Keep copyright notice if redistributed."
+    },
+    {
+      "id": "qwen2.5-coder:14b",
+      "name": "Qwen 2.5 Coder 14B",
+      "catalogue_licence": "Apache-2.0",
+      "reviewed_licence": "Apache-2.0",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Keep licence and NOTICE if redistributed."
+    },
+    {
+      "id": "mistral-small3.1:24b",
+      "name": "Mistral Small 3.1 24B Instruct",
+      "catalogue_licence": "Apache-2.0",
+      "reviewed_licence": "Apache-2.0",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Keep licence and NOTICE if redistributed."
+    },
+    {
+      "id": "gemma3:27b",
+      "name": "Gemma 3 27B Instruct",
+      "catalogue_licence": "Gemma-Terms",
+      "reviewed_licence": "Gemma Terms of Use + Gemma Prohibited Use Policy",
+      "licence_class": "use_restricted",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Use restrictions must be passed on to anyone you distribute to; Google may update the policy. Commercial use allowed."
+    },
+    {
+      "id": "qwen2.5-coder:32b",
+      "name": "Qwen 2.5 Coder 32B",
+      "catalogue_licence": "Apache-2.0",
+      "reviewed_licence": "Apache-2.0",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Keep licence and NOTICE if redistributed."
+    },
+    {
+      "id": "deepseek-r1:32b",
+      "name": "DeepSeek R1 Distill 32B",
+      "catalogue_licence": "MIT AND Apache-2.0",
+      "reviewed_licence": "MIT for DeepSeek-R1; distilled from Qwen2.5-32B (Apache-2.0)",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Record both licences."
+    },
+    {
+      "id": "hermes3:70b",
+      "name": "Hermes 3 Llama-3.1 70B",
+      "catalogue_licence": "Llama-3.1-Community",
+      "reviewed_licence": "Llama 3.1 Community License + AUP (Nous Research fine-tune; its model card tags 'llama3')",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Same as hermes3:8b."
+    },
+    {
+      "id": "llama3.3:70b",
+      "name": "Llama 3.3 70B Instruct",
+      "catalogue_licence": "Llama-3.3-Community",
+      "reviewed_licence": "Llama 3.3 Community License + AUP",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "700M MAU threshold; 'Built with Llama'; AUP."
+    },
+    {
+      "id": "nemotron:70b",
+      "name": "Llama-3.1 Nemotron 70B Instruct",
+      "catalogue_licence": "NVIDIA-Open-Model-License AND Llama-3.1-Community",
+      "reviewed_licence": "NVIDIA Open Model License + Llama 3.1 Community License (model card: 'governed by the NVIDIA Open Model License', 'Additional Information: Llama 3.1 Community License Agreement')",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Both licences apply; Llama 3.1 terms (700M MAU, 'Built with Llama', AUP) flow down from the base."
+    },
+    {
+      "id": "qwen2.5:72b",
+      "name": "Qwen 2.5 72B Instruct",
+      "catalogue_licence": "Qwen-License",
+      "reviewed_licence": "Qwen LICENSE AGREEMENT (2024-09-19)",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Commercial use allowed below 100M monthly active users; section 3(c) requires the notice 'Qwen is licensed under the Qwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.' when distributing."
+    },
+    {
+      "id": "deepseek-r1:70b",
+      "name": "DeepSeek R1 Distill 70B",
+      "catalogue_licence": "MIT AND Llama-3.3-Community",
+      "reviewed_licence": "MIT for DeepSeek-R1; distilled from Llama 3.3 70B Instruct (Llama 3.3 Community License)",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Llama 3.3 terms flow down (700M MAU, 'Built with Llama', AUP)."
+    },
+    {
+      "id": "llama4:scout",
+      "name": "Llama 4 Scout 109B MoE (17B Active)",
+      "catalogue_licence": "Llama-4-Community",
+      "reviewed_licence": "Llama 4 Community License + Llama 4 AUP",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "700M MAU threshold; 'Built with Llama'; AUP. The Llama 4 AUP withholds the section 1(a) licence for multimodal Llama 4 models from individuals domiciled in, and companies with their principal place of business in, the EU (end users of a product are exempt). The 'eu-aligned' tag was removed and the EU profile excludes it."
+    },
+    {
+      "id": "command-a:111b",
+      "name": "Cohere Command A 111B",
+      "catalogue_licence": "CC-BY-NC-4.0",
+      "reviewed_licence": "CC-BY-NC-4.0 + Cohere Labs Acceptable Use Policy",
+      "licence_class": "noncommercial",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "restricted",
+      "note": "Non-commercial only. Every built-in policy profile excludes it, so the recommender never offers it and selecting or downloading it is refused."
+    },
+    {
+      "id": "mistral-large:123b",
+      "name": "Mistral Large 2 123B Instruct",
+      "catalogue_licence": "Mistral-Research-License",
+      "reviewed_licence": "Mistral AI Research License (MRL-0.1)",
+      "licence_class": "research_only",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "restricted",
+      "note": "'Research Purposes' only: personal, scientific or academic, non-profit and non-commercial, and not connected to commercial activities or business operations. Every built-in policy profile excludes it."
+    },
+    {
+      "id": "qwen3:235b",
+      "name": "Qwen 3 235B MoE (22B Active)",
+      "catalogue_licence": "Apache-2.0",
+      "reviewed_licence": "Apache-2.0",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Keep licence and NOTICE if redistributed."
+    },
+    {
+      "id": "llama4:maverick",
+      "name": "Llama 4 Maverick 400B MoE (17B Active)",
+      "catalogue_licence": "Llama-4-Community",
+      "reviewed_licence": "Llama 4 Community License + Llama 4 AUP",
+      "licence_class": "user_threshold",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Same as llama4:scout."
+    },
+    {
+      "id": "deepseek-v3:671b",
+      "name": "DeepSeek V3 671B MoE (37B Active)",
+      "catalogue_licence": "DeepSeek-Model-License",
+      "reviewed_licence": "DeepSeek Model License (weights; use-based restrictions, commercial use allowed); MIT for the code",
+      "licence_class": "use_restricted",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "The original V3 weights are under LICENSE-MODEL. Later revisions (V3-0324 and after) are MIT; the catalogue records the stricter licence because the Ollama tag does not name its revision."
+    },
+    {
+      "id": "deepseek-r1:671b",
+      "name": "DeepSeek R1 671B MoE (37B Active)",
+      "catalogue_licence": "MIT",
+      "reviewed_licence": "MIT",
+      "licence_class": "permissive",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "none",
+      "note": "Keep copyright notice if redistributed."
+    },
+    {
+      "id": "claude-3-7-sonnet",
+      "name": "Claude 3.7 Sonnet (Hybrid Reasoning)",
+      "catalogue_licence": "Anthropic-Commercial-Terms",
+      "reviewed_licence": "Anthropic Commercial Terms of Service + Usage Policy (cloud service)",
+      "licence_class": "service_terms",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Operator's own account; usage policy limits some security uses; cross-border transfer of data."
+    },
+    {
+      "id": "gemini-2.0-flash",
+      "name": "Gemini 2.0 Flash",
+      "catalogue_licence": "Gemini-API-Terms",
+      "reviewed_licence": "Gemini API Additional Terms of Service + Generative AI Prohibited Use Policy (cloud service)",
+      "licence_class": "service_terms",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Operator's own account; unpaid-tier content is used to improve Google products and may be read by human reviewers; only paid services may be used for API clients offered to users in the EEA, Switzerland or the UK; cross-border transfer."
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o Omnimodal",
+      "catalogue_licence": "OpenAI-Services-Agreement",
+      "reviewed_licence": "OpenAI Services Agreement + Usage Policies (cloud service)",
+      "licence_class": "service_terms",
+      "redistributed": false,
+      "obligations": "Weights are pulled by the operator (Ollama) or the service is called with the operator's own account; Axoltek never ships weights. Duties attach to whoever deploys the model, including commercial or hosted deployments.",
+      "conflict": "review",
+      "note": "Operator's own account; usage policies; cross-border transfer."
+    }
+  ],
+  "runtime_feeds": [
+    {
+      "name": "NVD CVE API",
+      "licence": "Public domain + NVD API terms",
+      "redistributed": false,
+      "obligations": "NVD notice in reports.",
+      "conflict": "none"
+    },
+    {
+      "name": "CISA KEV (live)",
+      "licence": "Public domain",
+      "redistributed": false,
+      "obligations": "Credit CISA.",
+      "conflict": "none"
+    },
+    {
+      "name": "FIRST EPSS (live)",
+      "licence": "Free use with citation",
+      "redistributed": false,
+      "obligations": "Citation.",
+      "conflict": "none"
+    },
+    {
+      "name": "abuse.ch feeds",
+      "licence": "CC0-1.0",
+      "redistributed": false,
+      "obligations": "Credit abuse.ch.",
+      "conflict": "none"
+    },
+    {
+      "name": "DB-IP Lite",
+      "licence": "CC-BY-4.0",
+      "redistributed": false,
+      "obligations": "Attribution on every map and report.",
+      "conflict": "none"
+    },
+    {
+      "name": "Tor exit list",
+      "licence": "Tor Metrics terms (to verify)",
+      "redistributed": false,
+      "obligations": "Credit The Tor Project.",
+      "conflict": "review"
+    },
+    {
+      "name": "Government advisories (NCSC NZ, ASD/ACSC, CCCS, NCSC UK)",
+      "licence": "Mostly CC-BY-4.0 / Open Government Licence",
+      "redistributed": false,
+      "obligations": "Credit publisher, title, URL, date when quoted.",
+      "conflict": "none"
+    },
+    {
+      "name": "Microsoft MSRC CVRF API",
+      "licence": "Microsoft terms of use (to verify)",
+      "redistributed": false,
+      "obligations": "Derived facts only; attribution string.",
+      "conflict": "review"
+    },
+    {
+      "name": "OSV.dev and contributing databases",
+      "licence": "Per source: CC-BY-4.0, CC0-1.0, MIT, BSD, CC-BY-SA-4.0 (Ubuntu, Alpine), unstated (Debian, SUSE)",
+      "redistributed": false,
+      "obligations": "Runtime only; never in signed bundles until ShareAlike / unstated terms are confirmed.",
+      "conflict": "review"
+    },
+    {
+      "name": "Red Hat security data",
+      "licence": "CC-BY-4.0",
+      "redistributed": false,
+      "obligations": "Attribution string.",
+      "conflict": "none"
+    },
+    {
+      "name": "endoflife.date",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "Attribution string.",
+      "conflict": "none"
+    },
+    {
+      "name": "ProjectDiscovery nuclei templates",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "Downloaded by nuclei itself.",
+      "conflict": "none"
+    }
+  ]
+}

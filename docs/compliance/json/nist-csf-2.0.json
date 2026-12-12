@@ -1,0 +1,1372 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "NIST-CSF-2.0",
+  "display": "NIST Cybersecurity Framework 2.0",
+  "catalogue_file": "data/controls/nist-csf-2.0.json",
+  "catalogue_version": "2.0",
+  "version_note": "NIST CSWP 29 (26 February 2024), 106 subcategories. Subcategories not listed with a feature below are not supported by Axoltek in this mapping.",
+  "status_note": "The CSF is voluntary and has no certification. Use these rows as input to a current and target profile.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "NIST Cybersecurity Framework 2.0 (NIST CSWP 29), U.S. Government work, public domain. Subcategory IDs referenced; titles are Axoltek's own short paraphrases. No NIST endorsement is implied.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 106,
+    "operate": 18,
+    "assess": 16,
+    "evidence": 23,
+    "out_of_scope": 49
+  },
+  "controls": [
+    {
+      "id": "GV.OC-01",
+      "title": "Mission and stakeholder cybersecurity dependencies understood",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.OC-02",
+      "title": "Needs and expectations of internal and external stakeholders understood",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.OC-03",
+      "title": "Legal, regulatory and contractual cybersecurity obligations understood and managed",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.OC-04",
+      "title": "Critical objectives and services that others rely on are understood",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.OC-05",
+      "title": "Outcomes, capabilities and services the organisation depends on are understood",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RM-01",
+      "title": "Risk management objectives established and agreed",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RM-02",
+      "title": "Risk appetite and tolerance statements set, communicated and kept current",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RM-03",
+      "title": "Cybersecurity risk activities built into enterprise risk management",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RM-04",
+      "title": "Strategic direction on risk response options set and communicated",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RM-05",
+      "title": "Communication paths for cybersecurity risk set up, including with suppliers",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RM-06",
+      "title": "A standard way to calculate, record, categorise and rank risks is in use",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RM-07",
+      "title": "Strategic opportunities (positive risks) described and included in risk talks",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RR-01",
+      "title": "Leadership is accountable for cyber risk and promotes a risk-aware culture",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RR-02",
+      "title": "Cybersecurity roles, responsibilities and authorities set, shared and enforced",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RR-03",
+      "title": "Enough resources allocated in line with risk strategy and policy",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.RR-04",
+      "title": "Cybersecurity included in human resources practices",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.PO-01",
+      "title": "Organizational cybersecurity policies established and communicated",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.PO-02",
+      "title": "Cybersecurity policy reviewed and updated as needs, threats and technology change",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.OV-01",
+      "title": "Results of the risk strategy reviewed to inform and adjust direction",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.OV-02",
+      "title": "Risk strategy reviewed and adjusted so it covers organisational needs and risks",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.OV-03",
+      "title": "Performance of cyber risk management evaluated and reviewed for changes",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-01",
+      "title": "Supply chain risk programme, strategy and objectives set and agreed",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-02",
+      "title": "Supply chain security roles for suppliers, customers and partners set and coordinated",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-03",
+      "title": "Supply chain risk management built into wider cyber and enterprise risk processes",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-04",
+      "title": "Suppliers known and ranked by how critical they are",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-05",
+      "title": "Supply chain security requirements set and written into supplier agreements",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-06",
+      "title": "Due diligence and planning done before entering supplier relationships",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-07",
+      "title": "Supplier and third-party risks identified, assessed, responded to and monitored",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-THIRDPARTY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-08",
+      "title": "Relevant suppliers included in incident planning, response and recovery",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-09",
+      "title": "Supply chain security built into and monitored across the product lifecycle",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GV.SC-10",
+      "title": "Supply chain plans cover what happens after an agreement or partnership ends",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.AM-01",
+      "title": "Hardware inventories maintained and tracked",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-DISCOVERY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.AM-02",
+      "title": "Software, operating systems, and platforms inventoried",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED",
+        "F-SUPPLY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.AM-03",
+      "title": "Authorised network communications and data flows documented",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.AM-04",
+      "title": "Inventories of services provided by suppliers maintained",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.AM-05",
+      "title": "Assets prioritised by classification, criticality and business impact",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.AM-07",
+      "title": "Inventories of designated data types and their metadata maintained",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.AM-08",
+      "title": "Systems, software, services and data managed across their whole life cycle",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PATCH"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-01",
+      "title": "Asset vulnerabilities identified and documented",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-VULN",
+        "F-CRED",
+        "F-APPSEC"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-02",
+      "title": "Cyber threat intelligence received from sharing forums and sources",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-THREATINTEL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-03",
+      "title": "Internal and external threats to the organisation identified and recorded",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-THREATINTEL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-04",
+      "title": "Likely impact and likelihood of threats exploiting weaknesses recorded",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-05",
+      "title": "Threats, weaknesses, likelihood and impact used to rank risk responses",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT",
+        "F-THREATINTEL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-06",
+      "title": "Risk responses chosen, ranked, planned, tracked and communicated",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REMEDIATE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-07",
+      "title": "Changes and exceptions managed, risk-assessed, recorded and tracked",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": [
+        "T-SIGNED-SCOPE"
+      ]
+    },
+    {
+      "id": "ID.RA-08",
+      "title": "Processes for receiving, analysing and responding to vulnerability disclosures established",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-09",
+      "title": "Authenticity and integrity of hardware and software checked before use",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-SUPPLY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.RA-10",
+      "title": "Critical suppliers assessed before they are taken on",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.IM-01",
+      "title": "Improvements identified from evaluations",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.IM-02",
+      "title": "Improvements identified from security tests and exercises",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-REPORT",
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SELFCHECK"
+      ]
+    },
+    {
+      "id": "ID.IM-03",
+      "title": "Improvements identified from running operational processes",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "ID.IM-04",
+      "title": "Incident response and other cyber plans set, shared, maintained and improved",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IR-READY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.AA-01",
+      "title": "Identities and credentials managed for authorized entities",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.AA-02",
+      "title": "Identities verified and bound to credentials before issuance",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.AA-03",
+      "title": "Users, services and hardware authenticated",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-DEVICE-BIND",
+        "T-GUI-GUARD"
+      ]
+    },
+    {
+      "id": "PR.AA-04",
+      "title": "Identity claims passed between systems are protected and checked",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.AA-05",
+      "title": "Least privilege access permissions enforced",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-SIGNED-SCOPE",
+        "T-AI-READONLY"
+      ]
+    },
+    {
+      "id": "PR.AA-06",
+      "title": "Physical access to assets managed, monitored and enforced by risk",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.AT-01",
+      "title": "Staff given awareness and training to do general tasks with security risks in mind",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PHISH"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.AT-02",
+      "title": "People in specialised roles given training suited to those roles",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.DS-01",
+      "title": "Stored data kept confidential, intact and available",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DATA",
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-VAULT",
+        "T-MASK"
+      ]
+    },
+    {
+      "id": "PR.DS-02",
+      "title": "Data moving between systems kept confidential, intact and available",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO",
+        "F-EMAIL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-NO-TELEMETRY"
+      ]
+    },
+    {
+      "id": "PR.DS-10",
+      "title": "Data being processed kept confidential, intact and available",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.DS-11",
+      "title": "Backups of data created, protected, maintained and tested",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.PS-01",
+      "title": "Configuration baselines applied and maintained",
+      "coverage": [
+        "assess",
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-CRED",
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-FAIL-CLOSED",
+        "T-SELFCHECK"
+      ]
+    },
+    {
+      "id": "PR.PS-02",
+      "title": "Software maintained, replaced and removed commensurate with risk",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PATCH",
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.PS-03",
+      "title": "Hardware maintained, replaced and removed in line with risk",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PATCH"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.PS-04",
+      "title": "Log records generated and made available for continuous monitoring",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DETECT-COV"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "PR.PS-05",
+      "title": "Installation and running of unauthorised software prevented",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.PS-06",
+      "title": "Secure software development practices built in and monitored",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC",
+        "F-SUPPLY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-FAIL-CLOSED",
+        "T-SSRF"
+      ]
+    },
+    {
+      "id": "PR.IR-01",
+      "title": "Networks and environments protected from unauthorised logical access",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK",
+        "F-EXPOSURE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SSRF",
+        "T-GUI-GUARD"
+      ]
+    },
+    {
+      "id": "PR.IR-02",
+      "title": "Technology assets protected from environmental threats",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.IR-03",
+      "title": "Resilience mechanisms meet needs in normal and adverse conditions",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "PR.IR-04",
+      "title": "Enough resource capacity kept to ensure availability",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.CM-01",
+      "title": "Networks and network services watched for possible adverse events",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-DECOY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.CM-02",
+      "title": "Physical environment monitored for possible adverse events",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.CM-03",
+      "title": "Personnel activity and technology use monitored for adverse events",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.CM-06",
+      "title": "External service provider activity monitored for adverse events",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-LIVE-DETECT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.CM-09",
+      "title": "Hardware, software, runtime environments and their data monitored for adverse events",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.AE-02",
+      "title": "Potentially adverse cybersecurity events analyzed",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.AE-03",
+      "title": "Information from multiple sources correlated",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT"
+      ],
+      "reason": null,
+      "note": "A containment plan needs two independent detector signals.",
+      "tool_controls": []
+    },
+    {
+      "id": "DE.AE-04",
+      "title": "Estimated impact and scope of adverse events understood",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.AE-06",
+      "title": "Information on adverse events given to authorised staff and tools",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.AE-07",
+      "title": "Threat intelligence and other context used in event analysis",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-THREATINTEL",
+        "F-LIVE-DETECT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "DE.AE-08",
+      "title": "Incidents declared when adverse events meet set criteria",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RS.MA-01",
+      "title": "Incident response plans executed when events detected",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON"
+      ]
+    },
+    {
+      "id": "RS.MA-02",
+      "title": "Reported incidents sorted and confirmed as genuine",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RS.MA-03",
+      "title": "Incidents classified and ranked by urgency",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RS.MA-04",
+      "title": "Incidents handed up the chain when warranted",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Backup approver paging and an escalation timer.",
+      "tool_controls": []
+    },
+    {
+      "id": "RS.MA-05",
+      "title": "Criteria for starting incident recovery applied",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RS.AN-03",
+      "title": "Analysis done to find what happened and the root cause",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RS.AN-06",
+      "title": "Investigation actions recorded with integrity and provenance kept",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Every war-room action is recorded in a hash-chained thread.",
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "RS.AN-07",
+      "title": "Incident data and metadata collected with integrity and provenance kept",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "RS.AN-08",
+      "title": "Size of an incident estimated and validated",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RS.CO-02",
+      "title": "Internal and external stakeholders notified of incidents",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Axoltek alerts the approvers only; notifying others is the organisation's.",
+      "tool_controls": []
+    },
+    {
+      "id": "RS.CO-03",
+      "title": "Information shared with designated internal and external stakeholders",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RS.MI-01",
+      "title": "Spread of an incident stopped",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-STOP",
+        "T-OWN-ASSETS"
+      ]
+    },
+    {
+      "id": "RS.MI-02",
+      "title": "Cause of an incident removed from the environment",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REMEDIATE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RC.RP-01",
+      "title": "Recovery plans executed to restore affected systems",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RC.RP-02",
+      "title": "Recovery actions chosen, scoped, prioritised and carried out",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RC.RP-03",
+      "title": "Integrity of backups and restore assets checked before use",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RC.RP-04",
+      "title": "Critical functions and risk considered when setting post-incident norms",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RC.RP-05",
+      "title": "Restored assets verified and normal operation confirmed",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": "Read-back checks after Axoltek's own steps and their undo.",
+      "tool_controls": [
+        "T-OWN-ASSETS"
+      ]
+    },
+    {
+      "id": "RC.RP-06",
+      "title": "End of recovery declared on set criteria and records completed",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RC.CO-03",
+      "title": "Recovery progress shared with designated stakeholders",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "RC.CO-04",
+      "title": "Public updates on recovery shared through approved channels and messages",
+      "coverage": [],
+      "statement": "out of scope (not-mapped)",
+      "features": [],
+      "reason": "not-mapped",
+      "note": null,
+      "tool_controls": []
+    }
+  ]
+}

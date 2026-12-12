@@ -1,0 +1,39 @@
+{
+  "_comment": "Simplified Chinese (zh-Hans) display text for mx-lfpdppp-2025.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "MX-PRINCIPLES": {
+    "title": "处理个人数据时遵守数据保护原则",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "在处理个人数据之前或之时向当事人提供隐私声明",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "为个人数据保持管理、技术和物理方面的安全措施",
+    "assess_note": "仅涉及技术措施；管理和物理措施需要组织证据"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "发生对当事人有重大影响的泄露时，及时告知受影响的人",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "对个人数据保密，包括在关系结束之后",
+    "assess_note": "仅为访问控制和暴露证据；员工保密义务需要组织证据"
+  },
+  "MX-PROCESSOR": {
+    "title": "要求处理者遵守控制者的指示和安全义务",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "MX-TRANSFERS": {
+    "title": "仅在允许的条件下向第三方传输个人数据",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "MX-ARCO": {
+    "title": "处理查阅、更正、注销和反对请求",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "在个人数据不再需要时先予以封存，然后删除",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  }
+}

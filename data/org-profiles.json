@@ -1,0 +1,153 @@
+{
+  "schema": "axoltek.org-profiles/1",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-18T00:00:00Z",
+  "$comment": "Org profiles (AI-adversary roadmap PROF). A profile only sets DEFAULTS and CEILINGS. It never grants authorisation: scope.json, approvals.json and tier3Governance stay human-only, and the guard still derives the minimum tier from each action. Compliance mappings are alignment indicators, not certification.",
+  "defaultProfile": "home",
+  "neverAutoTouchAssetClasses": ["domain-controller", "backup-server", "hypervisor", "ot-ics"],
+  "checkDomainCatalogue": [
+    "network", "endpoint", "wifi", "patch-eol", "identity-ad", "identity-cloud", "non-human-identity",
+    "cloud", "email-domain", "external-exposure", "web-app", "secrets", "supply-chain", "ai-agentic",
+    "detection-telemetry", "backup-resilience", "ot-iot", "intel-advisories", "third-party-access"
+  ],
+  "profiles": {
+    "home": {
+      "label": "Home / personal",
+      "description": "One household network and a few personal devices. Zero configuration, plain-language results, nothing leaves the machine.",
+      "audience": "home",
+      "scanProfile": "Quick",
+      "checkDomains": ["network", "endpoint", "wifi", "patch-eol", "email-domain", "secrets", "ai-agentic", "intel-advisories"],
+      "connectors": { "siem": false, "edr": false, "itsm": false, "notifications": false },
+      "reportVariants": ["home-plain-language", "it-admin-monday"],
+      "deploymentMode": "single-host",
+      "complianceFrameworks": ["NIST-CSF-2.0"],
+      "adminPack": ["policies/ai-acceptable-use.md", "policies/secrets-and-api-key-management.md", "comms/deepfake-callback-protocol.md"],
+      "llm": { "mode": "local-only", "cloudOptIn": false },
+      "automation": {
+        "maxTierDefault": 1,
+        "autoPatchAllowed": true,
+        "autoPatchScope": "kev-or-critical-on-allowlisted-asset-classes-in-window",
+        "autoPatchAssetClasses": ["workstation", "laptop"],
+        "deceptionAvailable": false,
+        "containmentAvailable": false,
+        "containmentRequiresTwoApprovers": true,
+        "liveSecretVerification": false
+      }
+    },
+    "small-office": {
+      "label": "Small office (1-20 seats)",
+      "description": "A small business with no dedicated IT staff, usually a router, a few PCs, Microsoft 365 or Google Workspace and maybe a NAS.",
+      "audience": "smb",
+      "scanProfile": "Quick",
+      "checkDomains": ["network", "endpoint", "wifi", "patch-eol", "identity-cloud", "email-domain", "external-exposure", "secrets", "ai-agentic", "backup-resilience", "intel-advisories", "third-party-access"],
+      "connectors": { "siem": false, "edr": false, "itsm": false, "notifications": false },
+      "reportVariants": ["executive", "it-admin-monday"],
+      "deploymentMode": "single-host",
+      "complianceFrameworks": ["NIST-CSF-2.0", "ASD-Essential-Eight", "CIS-Controls-v8"],
+      "adminPack": ["policies/ai-acceptable-use.md", "policies/secrets-and-api-key-management.md", "policies/msp-rmm-third-party-access.md", "comms/deepfake-callback-protocol.md", "comms/clickfix-endpoint-controls-checklist.md"],
+      "llm": { "mode": "local-only", "cloudOptIn": false },
+      "automation": {
+        "maxTierDefault": 1,
+        "autoPatchAllowed": true,
+        "autoPatchScope": "kev-or-critical-on-allowlisted-asset-classes-in-window",
+        "autoPatchAssetClasses": ["workstation", "laptop"],
+        "deceptionAvailable": false,
+        "containmentAvailable": false,
+        "containmentRequiresTwoApprovers": true,
+        "liveSecretVerification": false
+      }
+    },
+    "smb": {
+      "label": "SMB / solo IT (20-250 seats)",
+      "description": "An organisation with one or a few IT staff, often a domain or Entra tenant, some servers and cloud services.",
+      "audience": "smb",
+      "scanProfile": "Standard",
+      "checkDomains": ["network", "endpoint", "wifi", "patch-eol", "identity-ad", "identity-cloud", "non-human-identity", "cloud", "email-domain", "external-exposure", "web-app", "secrets", "supply-chain", "ai-agentic", "detection-telemetry", "backup-resilience", "intel-advisories", "third-party-access"],
+      "connectors": { "siem": false, "edr": false, "itsm": false, "notifications": false },
+      "reportVariants": ["executive", "technical", "it-admin-monday", "board-one-pager"],
+      "deploymentMode": "continuous-service",
+      "complianceFrameworks": ["NIST-CSF-2.0", "ASD-Essential-Eight", "CIS-Controls-v8", "OWASP-LLM-Top10-2025"],
+      "adminPack": ["policies/", "tabletops/", "comms/"],
+      "llm": { "mode": "local-first", "cloudOptIn": false },
+      "automation": {
+        "maxTierDefault": 2,
+        "autoPatchAllowed": true,
+        "autoPatchScope": "kev-or-critical-on-allowlisted-asset-classes-in-window",
+        "autoPatchAssetClasses": ["workstation", "laptop"],
+        "deceptionAvailable": false,
+        "containmentAvailable": false,
+        "containmentRequiresTwoApprovers": true,
+        "liveSecretVerification": false
+      }
+    },
+    "msp": {
+      "label": "MSP / MSSP",
+      "description": "A provider running assessments for several client estates. Per-client engagements, distributed sensors, ticketing and notification connectors available.",
+      "audience": "msp",
+      "scanProfile": "Standard",
+      "checkDomains": ["network", "endpoint", "wifi", "patch-eol", "identity-ad", "identity-cloud", "non-human-identity", "cloud", "email-domain", "external-exposure", "web-app", "secrets", "supply-chain", "ai-agentic", "detection-telemetry", "backup-resilience", "ot-iot", "intel-advisories", "third-party-access"],
+      "connectors": { "siem": true, "edr": true, "itsm": true, "notifications": true },
+      "reportVariants": ["executive", "technical", "it-admin-monday", "board-one-pager", "insurer"],
+      "deploymentMode": "distributed-sensors",
+      "complianceFrameworks": ["NIST-CSF-2.0", "ASD-Essential-Eight", "CIS-Controls-v8", "ISO-27001-2022", "SOC2-TSC", "OWASP-LLM-Top10-2025"],
+      "adminPack": ["policies/", "tabletops/", "comms/"],
+      "llm": { "mode": "local-first", "cloudOptIn": false },
+      "automation": {
+        "maxTierDefault": 3,
+        "autoPatchAllowed": false,
+        "autoPatchScope": "none",
+        "autoPatchAssetClasses": [],
+        "deceptionAvailable": true,
+        "containmentAvailable": true,
+        "containmentRequiresTwoApprovers": true,
+        "liveSecretVerification": false
+      }
+    },
+    "enterprise": {
+      "label": "Enterprise / SOC",
+      "description": "A larger organisation with a security team, SIEM/EDR, change management and a CISO.",
+      "audience": "enterprise",
+      "scanProfile": "Deep",
+      "checkDomains": ["network", "endpoint", "wifi", "patch-eol", "identity-ad", "identity-cloud", "non-human-identity", "cloud", "email-domain", "external-exposure", "web-app", "secrets", "supply-chain", "ai-agentic", "detection-telemetry", "backup-resilience", "ot-iot", "intel-advisories", "third-party-access"],
+      "connectors": { "siem": true, "edr": true, "itsm": true, "notifications": true },
+      "reportVariants": ["executive", "technical", "it-admin-monday", "board-one-pager", "regulator-auditor", "insurer"],
+      "deploymentMode": "team-server",
+      "complianceFrameworks": ["NIST-CSF-2.0", "CIS-Controls-v8", "ISO-27001-2022", "SOC2-TSC", "NIST-AI-RMF-1.0", "ISO-IEC-42001-2023", "OWASP-LLM-Top10-2025", "OWASP-Agentic-Threats", "MITRE-ATLAS", "Google-SAIF"],
+      "adminPack": ["policies/", "tabletops/", "comms/"],
+      "llm": { "mode": "local-first", "cloudOptIn": false },
+      "automation": {
+        "maxTierDefault": 3,
+        "autoPatchAllowed": false,
+        "autoPatchScope": "none",
+        "autoPatchAssetClasses": [],
+        "deceptionAvailable": true,
+        "containmentAvailable": true,
+        "containmentRequiresTwoApprovers": true,
+        "liveSecretVerification": false
+      }
+    },
+    "regulated": {
+      "label": "Public sector / regulated",
+      "description": "Government agencies and regulated sectors (health, finance, critical infrastructure) with formal assurance, audit and notification duties.",
+      "audience": "regulated",
+      "scanProfile": "Standard",
+      "checkDomains": ["network", "endpoint", "wifi", "patch-eol", "identity-ad", "identity-cloud", "non-human-identity", "cloud", "email-domain", "external-exposure", "web-app", "secrets", "supply-chain", "ai-agentic", "detection-telemetry", "backup-resilience", "ot-iot", "intel-advisories", "third-party-access"],
+      "connectors": { "siem": true, "edr": true, "itsm": true, "notifications": true },
+      "reportVariants": ["executive", "technical", "board-one-pager", "regulator-auditor"],
+      "deploymentMode": "team-server",
+      "complianceFrameworks": ["NZISM-NZPA", "NZ-PSR", "ASD-Essential-Eight", "NIST-CSF-2.0", "ISO-27001-2022", "NIST-AI-RMF-1.0", "ISO-IEC-42001-2023", "OWASP-LLM-Top10-2025", "MITRE-ATLAS", "GDPR", "HIPAA-Security"],
+      "adminPack": ["policies/", "tabletops/", "comms/"],
+      "llm": { "mode": "local-only", "cloudOptIn": false },
+      "automation": {
+        "maxTierDefault": 3,
+        "autoPatchAllowed": false,
+        "autoPatchScope": "none",
+        "autoPatchAssetClasses": [],
+        "deceptionAvailable": true,
+        "containmentAvailable": true,
+        "containmentRequiresTwoApprovers": true,
+        "liveSecretVerification": false
+      }
+    }
+  }
+}

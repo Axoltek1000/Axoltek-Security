@@ -1,0 +1,24 @@
+{
+  "_comment": "Milestone 3 Wave D detector D6 (docs/dev/MILESTONE3-WAVE-DE-CONTRACT.md 5.1). Remote-control products by program file name and service name (lower case, exact file-name match; service names match as a substring). A product the person approves in the Detectors panel is not reported. This list is not complete: a renamed program is not recognised.",
+  "_license": "Apache-2.0",
+  "version": "2026-12-11",
+  "tools": [
+    {"id": "anydesk", "label": "AnyDesk", "names": ["anydesk.exe"], "services": ["anydesk"]},
+    {"id": "teamviewer", "label": "TeamViewer", "names": ["teamviewer.exe", "teamviewer_service.exe", "tv_w32.exe", "tv_x64.exe"], "services": ["teamviewer"]},
+    {"id": "screenconnect", "label": "ScreenConnect", "names": ["screenconnect.clientservice.exe", "screenconnect.windowsclient.exe", "connectwisecontrol.client.exe"], "services": ["screenconnect client", "connectwise control"]},
+    {"id": "atera", "label": "Atera", "names": ["ateraagent.exe"], "services": ["ateraagent"]},
+    {"id": "splashtop", "label": "Splashtop", "names": ["srservice.exe", "srmanager.exe", "strwinclt.exe"], "services": ["splashtop"]},
+    {"id": "netsupport", "label": "NetSupport Manager", "names": ["client32.exe", "pcicfgui.exe"], "services": ["client32"]},
+    {"id": "rustdesk", "label": "RustDesk", "names": ["rustdesk.exe"], "services": ["rustdesk"]},
+    {"id": "meshcentral", "label": "MeshCentral agent", "names": ["meshagent.exe"], "services": ["mesh agent"]},
+    {"id": "action1", "label": "Action1", "names": ["action1_agent.exe"], "services": ["action1"]},
+    {"id": "simplehelp", "label": "SimpleHelp", "names": ["remote access.exe", "simplehelpcustomer.exe", "simpleservice.exe"], "services": ["simplehelp", "simpleservice"]},
+    {"id": "remoteutilities", "label": "Remote Utilities", "names": ["rutserv.exe", "rfusclient.exe"], "services": ["rutserv", "remote utilities"]},
+    {"id": "logmein", "label": "LogMeIn", "names": ["logmein.exe", "lmiguardiansvc.exe"], "services": ["logmein"]},
+    {"id": "zohoassist", "label": "Zoho Assist", "names": ["zaservice.exe", "za_connect.exe"], "services": ["zoho assist"]},
+    {"id": "tacticalrmm", "label": "Tactical RMM", "names": ["tacticalrmm.exe"], "services": ["tacticalrmm"]},
+    {"id": "dwservice", "label": "DWService", "names": ["dwagent.exe", "dwagsvc.exe"], "services": ["dwagent"]},
+    {"id": "supremo", "label": "Supremo", "names": ["supremo.exe", "supremoservice.exe"], "services": ["supremo"]},
+    {"id": "ultraviewer", "label": "UltraViewer", "names": ["ultraviewer_desktop.exe", "ultraviewer_service.exe"], "services": ["ultraviewer"]}
+  ]
+}

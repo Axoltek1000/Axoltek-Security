@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Hunting Lead - ArtexProbe Style Account Name Created
+id: 85055268-550e-51a3-81e2-cbebbcda3c23
+name: agentic_hunt_artexprobe_accounts
+status: experimental
+description: >-
+  HUNTING LEAD, low confidence. Account creation (EventID 4720) with names reported in
+  agentic intrusion write-ups (ArtexProbe / artex-probe-*). Forks rename these
+  artefacts; the rule expires automatically and must be re-validated.
+references:
+  - https://attack.mitre.org/techniques/T1136/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.persistence
+  - attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+    TargetUserName|contains:
+      - artexprobe
+      - artex-probe
+  condition: selection
+falsepositives:
+  - Unlikely
+level: low
+axoltek:
+  tier: hunting
+  category: identity
+  expires: '2027-02-16'
+  counter_ids: [C09]
+  mandiant_layer: 3
+  verification: S

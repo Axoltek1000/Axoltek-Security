@@ -1,0 +1,39 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date. Zipped in memory by the replayer as Rocky Linux/all.zip.",
+ "records": [
+  {
+   "id": "RLSA-2099:9901",
+   "modified": "2026-11-20T00:00:00Z",
+   "aliases": [
+    "CVE-2099-99011"
+   ],
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "ecosystem": "Rocky Linux:9",
+      "name": "openssl"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1:3.0.7-27.el9"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

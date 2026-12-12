@@ -1,0 +1,4 @@
+{
+  "_comment": "Ramp list for test_skills_marketplace.py: (check, item) pairs that fail today. Remove an entry once it is fixed (the test fails while a fixed entry is still listed). Never add entries to hide a new problem. Licence: covered by REUSE.toml (tools/**/*.json).",
+  "known_issues": []
+}

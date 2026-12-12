@@ -1,0 +1,115 @@
+{
+  "_comment": "Traditional Chinese (zh-Hant, Taiwan usage) display text for hardening rules in linux.json. Commands, setting names and paths unchanged.",
+  "AXH-LNX-001": {
+    "title": "SSH 允許以 root 身分直接登入",
+    "what": "SSH 伺服器允許使用者使用任何已啟用的方式（包括密碼）以擁有全部權限的 root 帳戶直接登入。",
+    "why": "root 是每個攻擊者都知道必然存在的帳戶名。可存取的伺服器上始終有人在猜測它的密碼，一旦成功便會立即獲得完全控制。",
+    "fix": "在 SSH 伺服器設定中將 PermitRootLogin 設定為 no（如果確實需要僅透過金鑰以 root 存取，則設定為 prohibit-password），讓系統管理員使用各自的帳戶登入並使用 sudo，然後重新載入 sshd。",
+    "verify": "以系統管理員身分執行 sshd -T，確認 permitrootlogin 顯示為 no 或 prohibit-password，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-002": {
+    "title": "SSH 接受密碼登入",
+    "what": "SSH 伺服器接受使用密碼登入，而不是要求使用 SSH 金鑰。",
+    "why": "密碼可能被猜中、從其他外洩事件中被重複使用或被釣魚竊取。基於金鑰的登入可杜絕透過自動化密碼猜測入侵的途徑。",
+    "fix": "為每個需要 SSH 的使用者設定金鑰，然後在 SSH 伺服器設定中將 PasswordAuthentication 設定為 no 並重新載入 sshd。變更之前，請保留一種經過測試的控制台或帶外存取方式。",
+    "verify": "以系統管理員身分執行 sshd -T，確認 passwordauthentication 顯示為 no，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-003": {
+    "title": "SSH 允許登入密碼為空的帳戶",
+    "what": "SSH 伺服器被設定為允許登入根本沒有密碼的帳戶。",
+    "why": "任何沒有設定密碼的帳戶都會成為一扇敞開的門，任何能存取伺服器的人都可以長驅直入。",
+    "fix": "在 SSH 伺服器設定中將 PermitEmptyPasswords 設定為 no 並重新載入 sshd。同時尋找並鎖定密碼為空的帳戶。",
+    "verify": "以系統管理員身分執行 sshd -T，確認 permitemptypasswords 顯示為 no，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-004": {
+    "title": "沒有處於啟用狀態的主機防火牆",
+    "what": "在此電腦上未發現正在執行的常用 Linux 防火牆（ufw、firewalld 或 nftables）。",
+    "why": "沒有主機防火牆，電腦上監聽的每個服務都可以從網路存取，包括誤啟動或為測試而啟動的服務。",
+    "fix": "啟用主機防火牆（例如 ufw 或 firewalld），只允許此伺服器應提供的服務（例如來自管理網路的 SSH），並阻止其他所有傳入流量。",
+    "verify": "執行 ufw status、firewall-cmd --state 或 nft list ruleset，確認有防火牆處於啟用狀態且已設定規則，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-005": {
+    "title": "未設定自動安全更新",
+    "what": "unattended-upgrades 和 dnf-automatic 均未設定為自動安裝安全更新。",
+    "why": "手動安裝修補程式經常被推遲或遺忘，使已知且正被積極利用的弱點數週都處於暴露狀態。",
+    "fix": "啟用自動安全更新（Debian 和 Ubuntu 上使用 unattended-upgrades，Red Hat 系列系統上使用 dnf-automatic），或確保修補程式管理工具按固定計畫安裝這些更新。",
+    "verify": "確認 APT::Periodic::Unattended-Upgrade 為 1 或 dnf-automatic.timer 已啟用，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-006": {
+    "title": "Linux 系統在更新後正在等待重新啟動",
+    "what": "已安裝的更新只有在重新啟動後才會生效，而系統尚未重新啟動。",
+    "why": "在重新啟動之前，已修復的函式庫或服務可能仍以舊的、存在弱點的形式執行。",
+    "fix": "在下一個維護時段重新啟動伺服器，或重新啟動受影響的服務，並規劃定期的重新啟動時段。",
+    "verify": "重新啟動後確認 /var/run/reboot-required 已不存在，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-007": {
+    "title": "已安裝較新的核心，但仍在執行舊核心",
+    "what": "已安裝較新的 Linux 核心套件，但由於尚未重新啟動，電腦仍在執行較舊的核心。",
+    "why": "核心更新通常會修復可讓普通使用者獲得 root 權限的嚴重弱點。在新核心真正執行之前，這些更新不起任何作用。",
+    "fix": "在維護時段將系統重新啟動到新核心；如果難以安排重新啟動，可使用即時修補程式服務。",
+    "verify": "比較 uname -r 的輸出與已安裝的最新核心套件，確認兩者一致，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-008": {
+    "title": "不止一個帳戶擁有 root 使用者 ID 0",
+    "what": "除 root 外，至少還有一個帳戶的使用者 ID 為 0，這使其擁有與 root 相同的全部權限。",
+    "why": "額外的使用者 ID 為 0 的帳戶是典型的隱藏後門，會繞過圍繞 root 存取的常規控制和日誌記錄。",
+    "fix": "找出使用者 ID 為 0 的額外帳戶，確認是否有人有意建立了它們，然後將其刪除或改為普通使用者 ID。對於無法解釋的此類帳戶，應視為可能已遭入侵。",
+    "verify": "執行 getent passwd，確認只有 root 的使用者 ID 為 0，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-009": {
+    "title": "密碼雜湊檔案 /etc/shadow 可被所有使用者讀取",
+    "what": "儲存所有本機帳戶密碼雜湊的檔案可被系統上的任何使用者讀取。",
+    "why": "任何使用者或被攻陷的服務都可以複製這些雜湊並離線破解，這往往會洩漏系統管理員的密碼。",
+    "fix": "復原 /etc/shadow 的安全權限（所有者為 root，群組為 shadow 或 root，權限模式為 640 或更嚴格），並審查在其暴露期間可能有誰讀取過它。",
+    "verify": "執行 stat -c %a /etc/shadow，確認最後一位數字為 0，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-010": {
+    "title": "沒有正在強制執行的強制存取控制（SELinux 或 AppArmor）",
+    "what": "此系統上既沒有處於強制模式的 SELinux，也沒有處於啟用狀態的 AppArmor。",
+    "why": "這些附加保護可以限制被入侵的服務能做的事情。沒有它們，一個被攻陷的程式就能觸及系統的更多部分。",
+    "fix": "開啟您的發行版所支援的保護（Red Hat 系列系統上的 SELinux 強制模式，Debian 和 Ubuntu 上的 AppArmor），並先在寬容模式或投訴模式下修復所有拒絕項。",
+    "verify": "執行 getenforce 或 aa-status，確認 SELinux 為 Enforcing 或已載入 AppArmor 設定檔，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-011": {
+    "title": "Linux 稽核服務未執行",
+    "what": "auditd 未處於啟用狀態。它是記錄登入和權限變更等安全相關操作的 Linux 服務。",
+    "why": "沒有稽核記錄，就很難查明入侵者或誤操作的系統管理員做了什麼，而且一些合規計畫也要求保留這些記錄。",
+    "fix": "安裝並啟用 auditd，為您關注的操作（登入、sudo 使用、關鍵檔案變更）新增規則，並將日誌轉發到集中式儲存。",
+    "verify": "執行 systemctl is-active auditd，確認其顯示為 active，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-012": {
+    "title": "IP 轉發已開啟，此主機可以路由流量",
+    "what": "核心被設定為像路由器一樣在網路介面之間轉發網路流量。",
+    "why": "在不應進行路由的電腦上，轉發功能可能讓攻擊者利用它存取原本相互隔離的網路。",
+    "fix": "如果此電腦不是路由器、VPN 閘道或容器主機，請在 sysctl 設定檔中將 net.ipv4.ip_forward 設定為 0 並應用。如果它本來就需要路由，請記錄這一點並接受此結果。",
+    "verify": "執行 sysctl net.ipv4.ip_forward，確認其顯示為 0（或已記錄路由屬於預期用途），然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-013": {
+    "title": "記憶體位址隨機化（ASLR）已被削弱或關閉",
+    "what": "位址空間配置隨機化未處於完整設定，因此程式載入到的記憶體位址更容易預測。",
+    "why": "可預測的記憶體配置會讓人更容易將軟體缺陷轉化為可用的攻擊程式碼。",
+    "fix": "在 sysctl 設定檔中將 kernel.randomize_va_space 設定為 2，並使用 sysctl --system 應用。",
+    "verify": "執行 sysctl kernel.randomize_va_space，確認其顯示為 2，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-014": {
+    "title": "舊式未加密遠端存取服務正在監聽",
+    "what": "至少有一個以未加密方式傳送資料的過時服務（例如 telnet、FTP、rsh、rlogin、rexec 或 TFTP）正在監聽連線。",
+    "why": "這些服務以明文傳送密碼和資料，登入檢查薄弱甚至沒有，因此網路路徑上的任何人都可以截獲或濫用它們。",
+    "fix": "停止並刪除這些舊服務，改用 SSH（檔案傳輸使用 SFTP 或 SCP）。如果某台裝置確實需要其中之一，請將其限制在單獨的、有防火牆保護的網路中。",
+    "verify": "執行 ss -tulnp，確認連接埠 21、23、69、512、513 和 514 上沒有任何監聽，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-015": {
+    "title": "系統時鐘未同步",
+    "what": "系統時鐘未與可靠的時間源保持同步。",
+    "why": "錯誤的時鐘會導致登入系統和憑證出現故障，並在還原事件經過時使日誌時間不可靠。",
+    "fix": "啟用 systemd-timesyncd 或 chrony 等時間服務，並將其指向您核准的時間伺服器。",
+    "verify": "執行 timedatectl，確認 System clock synchronized 顯示為 yes，然後重新執行認證式檢查。"
+  },
+  "AXH-LNX-016": {
+    "title": "關鍵帳戶或 SSH 設定檔可被任何使用者變更",
+    "what": "帳戶清單 /etc/passwd 或 SSH 伺服器設定可被系統上的所有使用者修改。",
+    "why": "任何本機使用者或被攻陷的服務都可以新增 root 帳戶或變更 SSH 登入方式，這相當於完全控制了這台電腦。",
+    "fix": "復原安全權限（所有者為 root，/etc/passwd 的權限模式為 644，/etc/ssh/sshd_config 為 600 或 644），並檢查這兩個檔案中是否有並非您所做的變更。",
+    "verify": "對這兩個檔案執行 stat -c %a，確認最後一位數字為 4 或 0，然後重新執行認證式檢查。"
+  }
+}

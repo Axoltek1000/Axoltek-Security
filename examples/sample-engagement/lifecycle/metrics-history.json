@@ -1,0 +1,9 @@
+{
+  "$comment": "SAMPLE / FAKE DATA - illustrative only. Earlier remediation snapshots of the fictional Example Organisation, so the sample report can show its trend charts. The report adds the current snapshot when it is built.",
+  "schema": "axoltek.lifecycle-history/1",
+  "snapshots": [
+    {"at": "2026-11-01T00:00:00+00:00", "label": "sample round 1", "open": 24, "overdue": 4, "sla_compliance_pct": 70.8, "mttr_days": 19.0, "kev_open": 1, "kev_exposure_window_hours_max": 120.0},
+    {"at": "2026-11-15T00:00:00+00:00", "label": "sample round 2", "open": 23, "overdue": 9, "sla_compliance_pct": 56.5, "mttr_days": 17.5, "kev_open": 1, "kev_exposure_window_hours_max": 72.0},
+    {"at": "2026-12-01T00:00:00+00:00", "label": "sample round 3", "open": 22, "overdue": 12, "sla_compliance_pct": 45.5, "mttr_days": 16.0, "kev_open": 0, "kev_exposure_window_hours_max": 36.0}
+  ]
+}

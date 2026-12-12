@@ -1,0 +1,19 @@
+{
+  "_comment": "Milestone 3 Wave D (docs/dev/MILESTONE3-WAVE-DE-CONTRACT.md 5.1). Default sensitivity of the live detectors and the range the Detectors panel accepts for each. mfa_failure_codes are Entra sign-in result codes that mean a failed or interrupted multi-factor check.",
+  "_license": "Apache-2.0",
+  "version": "2026-12-11",
+  "thresholds": {
+    "d1_window_min": {"default": 60, "min": 5, "max": 1440},
+    "d2_window_min": {"default": 60, "min": 5, "max": 1440},
+    "d3_baseline_days": {"default": 30, "min": 1, "max": 90},
+    "d4_window_h": {"default": 24, "min": 1, "max": 168},
+    "d4_burst_count": {"default": 5, "min": 2, "max": 50},
+    "d8_delete_count": {"default": 10, "min": 2, "max": 500},
+    "d8_ssec_count": {"default": 20, "min": 2, "max": 5000},
+    "d9_silent_min": {"default": 30, "min": 5, "max": 1440}
+  },
+  "fixed": {"d4_baseline_days": 30},
+  "cred_age_days": {"default": 90, "min": 30, "max": 365},
+  "mfa_failure_codes": [500121, 50074, 50076],
+  "d5_allowed_actors": []
+}

@@ -1,0 +1,53 @@
+{
+  "_comment": "Translation glossary for the 9 non-English locales. 'dnt' = do-not-translate terms: when one occurs in the English text it must appear unchanged in the translation (whole-term, case-sensitive; enforced by tests/test_i18n_parity_strict.py). 'terms' = preferred renderings of recurring security vocabulary (guidance for translators and reviewers, not machine-enforced). 'tone' = register rules per locale. Licence: REUSE.toml (tools/**/*.json, Apache-2.0).",
+  "dnt": [
+    "Axoltek", "WinRM", "OpenSSH", "SSH", "sudo", "CVE", "CVSS", "KEV", "EPSS", "SSVC", "MSRC", "OSV", "OVAL", "NVD",
+    "SOC 2", "PCI DSS", "ISO/IEC 27001", "NZISM", "NIST", "CIS", "CISA", "ACSC", "Essential Eight", "MITRE ATT&CK",
+    "STOP", "scope.json", "PowerShell", "WireGuard", "Kerberos", "NTLM", "Ollama", "Nmap", "Nessus",
+    "nuclei", "GitHub", "Microsoft 365", "Entra", "Sub-GHz", "NFC", "USB", "PIN", "SSID", "JSON", "CSV",
+    "Linux", "Windows", "macOS"
+  ],
+  "terms": {
+    "finding": {
+      "es": "hallazgo", "fr": "constat", "de": "Befund", "it": "rilievo", "pt": "achado",
+      "ja": "指摘事項", "ko": "발견 사항", "zh-Hans": "发现项", "zh-Hant": "發現事項"
+    },
+    "control": {
+      "es": "control", "fr": "mesure de sécurité (contrôle)", "de": "Kontrolle (Sicherheitsmaßnahme)", "it": "controllo",
+      "pt": "controle", "ja": "管理策", "ko": "통제 항목", "zh-Hans": "控制措施", "zh-Hant": "控制措施"
+    },
+    "evidence": {
+      "es": "evidencia", "fr": "preuve", "de": "Nachweis", "it": "evidenza", "pt": "evidência",
+      "ja": "証拠", "ko": "증거", "zh-Hans": "证据", "zh-Hant": "證據"
+    },
+    "host key fingerprint": {
+      "es": "huella de la clave de host", "fr": "empreinte de la clé d'hôte", "de": "Host-Key-Fingerabdruck",
+      "it": "impronta della chiave host", "pt": "impressão digital da chave do host",
+      "ja": "ホストキーのフィンガープリント", "ko": "호스트 키 지문", "zh-Hans": "主机密钥指纹", "zh-Hant": "主機金鑰指紋"
+    },
+    "allow-list": {
+      "es": "lista de permitidos", "fr": "liste d'autorisation", "de": "Positivliste (Allowlist)",
+      "it": "elenco consentiti (allow-list)", "pt": "lista de permissões",
+      "ja": "許可リスト", "ko": "허용 목록", "zh-Hans": "允许列表", "zh-Hant": "允許清單"
+    },
+    "potential": {
+      "es": "potencial", "fr": "potentiel", "de": "potenziell", "it": "potenziale", "pt": "potencial",
+      "ja": "潜在的", "ko": "잠재적", "zh-Hans": "潜在", "zh-Hant": "潛在"
+    },
+    "confirmed": {
+      "es": "confirmado", "fr": "confirmé", "de": "bestätigt", "it": "confermato", "pt": "confirmado",
+      "ja": "確認済み", "ko": "확인됨", "zh-Hans": "已确认", "zh-Hant": "已確認"
+    }
+  },
+  "tone": {
+    "es": "Formal register: address the user as usted (revise, compruebe), never tú.",
+    "fr": "Formal register: vouvoiement (vous, vérifiez), never tu. Non-breaking space before : ; ? !.",
+    "de": "Formal register: Sie (prüfen Sie), never du. German quotation marks „...“.",
+    "it": "Neutral-formal register: impersonal infinitive for instructions (controllare la cartella) or Lei; never tu.",
+    "pt": "Brazilian Portuguese (pt-BR) spelling and vocabulary (registro, arquivo, controle, usuário, tela, salvar, configurações, escopo, varredura); address the user as você with polite imperatives (verifique, clique), never tu.",
+    "ja": "Polite desu/masu form (〜します / 〜してください); plain form only in short labels and headings.",
+    "ko": "Formal hamnida style (〜합니다 / 〜하십시오) in sentences; noun phrases allowed in short labels.",
+    "zh-Hans": "Simplified Chinese, neutral-formal register; address the user as 您; full-width punctuation in Chinese text.",
+    "zh-Hant": "Traditional Chinese (Taiwan usage: 檔案, 資料夾, 裝置); address the user as 您; full-width punctuation."
+  }
+}

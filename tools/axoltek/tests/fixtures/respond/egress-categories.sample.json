@@ -1,0 +1,10 @@
+{
+  "schema": "axoltek.egress-categories/1",
+  "generated_at": "2026-11-17T00:00:00Z",
+  "categories": {
+    "webhook": {"domains": ["webhook.site", "requestbin.net"]},
+    "oast": {"domains": ["oast.fun", "interact.sh"]},
+    "tunnel": {"domains": ["ngrok.io", "trycloudflare.com"]},
+    "llm_api": {"domains": ["api.openai.com"]}
+  }
+}

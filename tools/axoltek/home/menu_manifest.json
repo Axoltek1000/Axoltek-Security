@@ -1,0 +1,427 @@
+{
+ "schema": 1,
+ "comment": "P05 single source of truth for the device menu tables (firmware SUBMENU_ITEMS / SUBMENU_COUNTS / isTransmitClassItem, device_bridge.SUBMENU_ITEMS, gui_server RF_TRANSMIT_SUBMENUS + JS AXOLTEK_SUBMENUS / AXOLTEK_TRANSMIT_SUBMENUS). tests/test_home_a0_foundations.py checks every copy against it; menu_manifest.py renders each copy.",
+ "menus": [
+  {
+   "index": 0,
+   "name": "Wi-Fi & Network",
+   "label": "1. [Wi] Wi-Fi/Network",
+   "items": [
+    {
+     "label": "1. Scan & Inspect APs",
+     "transmit": false
+    },
+    {
+     "label": "2. Probe/EAPOL Sniff",
+     "transmit": false
+    },
+    {
+     "label": "3. Captive Portal AP",
+     "transmit": true
+    },
+    {
+     "label": "4. Deauth WIDS Check",
+     "transmit": false
+    },
+    {
+     "label": "5. LAN Tripwire",
+     "transmit": false
+    },
+    {
+     "label": "6. Set LAN Baseline",
+     "transmit": false
+    },
+    {
+     "label": "7. New-Device Watch",
+     "transmit": false
+    },
+    {
+     "label": "8. Show LAN Devices",
+     "transmit": false
+    },
+    {
+     "label": "9. Net Diagnostics",
+     "transmit": false
+    },
+    {
+     "label": "10. WireGuard VPN",
+     "transmit": false
+    },
+    {
+     "label": "11. Travel Router",
+     "transmit": true
+    },
+    {
+     "label": "12. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "name": "Sub-GHz Radio",
+   "label": "2. [Sb] Sub-GHz RF",
+   "items": [
+    {
+     "label": "1. Cycle Band (NZ/AU)",
+     "transmit": false
+    },
+    {
+     "label": "2. Freq Hopper Sweep",
+     "transmit": false
+    },
+    {
+     "label": "3. Capture Remote",
+     "transmit": false
+    },
+    {
+     "label": "4. Saved Remotes (Play)",
+     "transmit": true
+    },
+    {
+     "label": "5. Universal Remote",
+     "transmit": true
+    },
+    {
+     "label": "6. Spectrum View",
+     "transmit": false
+    },
+    {
+     "label": "7. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "name": "NFC 13.56MHz",
+   "label": "3. [NF] NFC 13.56M",
+   "items": [
+    {
+     "label": "1. Capture NFC Badge",
+     "transmit": false
+    },
+    {
+     "label": "2. MIFARE Key Audit",
+     "transmit": false
+    },
+    {
+     "label": "3. Saved Tags / Play",
+     "transmit": true
+    },
+    {
+     "label": "4. Reset PN532 Bus",
+     "transmit": false
+    },
+    {
+     "label": "5. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "name": "BLE & 2.4GHz",
+   "label": "4. [BL] BLE & 2.4G",
+   "items": [
+    {
+     "label": "1. BLE Device Scan",
+     "transmit": false
+    },
+    {
+     "label": "2. Tracker/Skimmer",
+     "transmit": false
+    },
+    {
+     "label": "3. nRF24 MouseJack",
+     "transmit": false
+    },
+    {
+     "label": "4. BadBLE HID Test",
+     "transmit": true
+    },
+    {
+     "label": "5. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "name": "Infrared",
+   "label": "5. [IR] Infrared",
+   "items": [
+    {
+     "label": "1. Capture IR Remote",
+     "transmit": false
+    },
+    {
+     "label": "2. Universal Remote",
+     "transmit": true
+    },
+    {
+     "label": "3. Saved Remotes (Play)",
+     "transmit": true
+    },
+    {
+     "label": "4. Test Projector IR",
+     "transmit": true
+    },
+    {
+     "label": "5. Home Remotes",
+     "transmit": true
+    },
+    {
+     "label": "6. Rooms",
+     "transmit": true
+    },
+    {
+     "label": "7. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "name": "BadUSB",
+   "label": "6. [bU] BadUSB HID",
+   "items": [
+    {
+     "label": "1. Safe HID Verify",
+     "transmit": true
+    },
+    {
+     "label": "2. Run DuckyScript",
+     "transmit": true
+    },
+    {
+     "label": "3. Check USB Lockout",
+     "transmit": false
+    },
+    {
+     "label": "4. Reset HID State",
+     "transmit": false
+    },
+    {
+     "label": "5. USB SD Drive",
+     "transmit": false
+    },
+    {
+     "label": "6. USB Mode / Build",
+     "transmit": false
+    },
+    {
+     "label": "7. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "name": "Voice & Audio",
+   "label": "7. [Au] Voice & Mic",
+   "items": [
+    {
+     "label": "1. Ask Ollama Voice",
+     "transmit": false
+    },
+    {
+     "label": "2. Acoustic dB Meter",
+     "transmit": false
+    },
+    {
+     "label": "3. RF Fox-Hunt Tone",
+     "transmit": false
+    },
+    {
+     "label": "4. Pair BT Headset",
+     "transmit": false
+    },
+    {
+     "label": "5. Voice Commands",
+     "transmit": false
+    },
+    {
+     "label": "6. Wake Word On/Off",
+     "transmit": false
+    },
+    {
+     "label": "7. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "name": "Guided Field Walk",
+   "label": "8. [Wk] Field Walk",
+   "items": [
+    {
+     "label": "1. Mark Checkpoint",
+     "transmit": false
+    },
+    {
+     "label": "2. Next Checkpoint",
+     "transmit": false
+    },
+    {
+     "label": "3. Reset Walk Log",
+     "transmit": false
+    },
+    {
+     "label": "4. Walk Summary",
+     "transmit": false
+    },
+    {
+     "label": "5. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "name": "System Settings",
+   "label": "9. [St] Settings/OS",
+   "items": [
+    {
+     "label": "1. Connect Local WiFi",
+     "transmit": false
+    },
+    {
+     "label": "2. Set Ollama IP/Host",
+     "transmit": false
+    },
+    {
+     "label": "3. Set LLM API Key",
+     "transmit": false
+    },
+    {
+     "label": "4. GUI Pairing Code",
+     "transmit": false
+    },
+    {
+     "label": "5. Pair BT Audio/Mic",
+     "transmit": false
+    },
+    {
+     "label": "6. Set Clock & Timer",
+     "transmit": false
+    },
+    {
+     "label": "7. Time Zone",
+     "transmit": false
+    },
+    {
+     "label": "8. Internet Radio",
+     "transmit": false
+    },
+    {
+     "label": "9. Device Volume",
+     "transmit": false
+    },
+    {
+     "label": "10. Add LLM / Voice",
+     "transmit": false
+    },
+    {
+     "label": "11. Rotate Screen 180",
+     "transmit": false
+    },
+    {
+     "label": "12. Brightness/Stealth",
+     "transmit": false
+    },
+    {
+     "label": "13. Clear Captures",
+     "transmit": false
+    },
+    {
+     "label": "14. Factory Reset",
+     "transmit": false
+    },
+    {
+     "label": "15. Power Off Device",
+     "transmit": false
+    },
+    {
+     "label": "16. Hardware Self-Test",
+     "transmit": false
+    },
+    {
+     "label": "17. [Back to Main]",
+     "transmit": false
+    }
+   ]
+  }
+ ],
+ "universal_remote": {
+  "comment": "v2.9.8 R1: 5. Infrared > 2. Universal Remote opens this category picker (features/home-remote.cpp home_remote_menu / hrCategory). Category classes and labels = home-codelib.h HOME_LIB_CLASSES / HOME_LIB_CLASS_LABELS = libcatalog.LIB_CLASSES / CLASS_LABELS = libdata.CATEGORY_ORDER. Rows marked send start a transmit: a remote (GUI) select is refused on them and the device shows 'Press the wheel on device'.",
+  "title": "UNIVERSAL REMOTE",
+  "categories": [
+   {
+    "class": "tv",
+    "label": "TV"
+   },
+   {
+    "class": "projector",
+    "label": "Projector"
+   },
+   {
+    "class": "av",
+    "label": "Soundbar / AV"
+   },
+   {
+    "class": "stb",
+    "label": "Set-top box"
+   },
+   {
+    "class": "climate_off",
+    "label": "Heat pump / AC (OFF)"
+   },
+   {
+    "class": "fan",
+    "label": "Fan"
+   },
+   {
+    "class": "light",
+    "label": "LED light"
+   },
+   {
+    "class": "purifier",
+    "label": "Air purifier"
+   }
+  ],
+  "extra_rows": [
+   "Learn or capture",
+   "My remotes"
+  ],
+  "category_rows": [
+   {
+    "label": "Power sweep (N)",
+    "send": true,
+    "note": "climate_off: OFF sweep (N); N = sweep steps of the category"
+   },
+   {
+    "label": "TV power sweep (quick)",
+    "send": true,
+    "only": "tv",
+    "note": "the old 9-brand sweep + 433.92 MHz burst"
+   },
+   {
+    "label": "Full remote set-up",
+    "send": false,
+    "only": "climate_off",
+    "note": "v2.9.9 R2: pre-programmed heat pump / AC remote: brand > model family > OFF test (its own physical press per family) > saved profile"
+   },
+   {
+    "label": "Find my brand",
+    "send": false,
+    "note": "climate_off: Find my brand (OFF only)"
+   },
+   {
+    "label": "Brand list A-Z",
+    "send": false
+   }
+  ]
+ }
+}

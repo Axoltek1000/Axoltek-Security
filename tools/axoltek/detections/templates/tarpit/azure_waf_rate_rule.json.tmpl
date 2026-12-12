@@ -1,0 +1,25 @@
+{
+  "axoltek_review_before_deploy": "${banner}",
+  "axoltek_owned_scope": ${hosts_json},
+  "axoltek_generated_at": "${generated_at}",
+  "axoltek_rollback": "Delete the custom rule named ${rule_name} from the WAF policy.",
+  "customRule": {
+    "name": "${rule_name}",
+    "priority": ${priority},
+    "ruleType": "RateLimitRule",
+    "rateLimitDurationInMinutes": ${azure_duration},
+    "rateLimitThreshold": ${azure_threshold},
+    "groupBy": [ { "variableName": "SocketAddr" } ],
+    "matchConditions": [
+      {
+        "matchVariables": [ { "variableName": "RequestUri" } ],
+        "operator": "BeginsWith",
+        "negationConditon": false,
+        "matchValues": ${paths_json},
+        "transforms": [ "Lowercase" ]
+      }${azure_exempt_condition}
+    ],
+    "action": "${azure_action}",
+    "state": "Enabled"
+  }
+}

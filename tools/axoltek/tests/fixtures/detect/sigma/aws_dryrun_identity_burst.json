@@ -1,0 +1,245 @@
+{
+ "agentic_aws_dryrun_identity": {
+  "positive": [
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "eventName": "RunInstances",
+    "eventSource": "ec2.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "Client.DryRunOperation",
+    "timestamp": "2026-11-17T10:00:01Z"
+   }
+  ],
+  "negative": [
+   {
+    "eventName": "AssumeRole",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ]
+ },
+ "agentic_aws_dryrun_identity_burst": {
+  "positive": [
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:05Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:10Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:15Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:20Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:25Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:30Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:35Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:40Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:45Z"
+   }
+  ],
+  "negative": [
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:01:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:02:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:03:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:04:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:05:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:06:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:07:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:08:00Z"
+   },
+   {
+    "eventName": "GetCallerIdentity",
+    "eventSource": "sts.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:09:00Z"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1017 @@
+{
+  "_license": "Apache-2.0",
+  "schema": "axoltek.warroom.card-templates/1",
+  "version": 1,
+  "fact_params": [
+    "asns",
+    "baseline_days",
+    "scopes_count",
+    "minutes_silent",
+    "drivers",
+    "tool",
+    "hosts",
+    "deletes"
+  ],
+  "verbs": {
+    "ad.disable_account": {
+      "suffix": "ad_disable_account",
+      "asset_class": "user_account",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [
+          "who"
+        ],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "ad.enable_account": {
+      "suffix": "ad_enable_account",
+      "asset_class": "user_account",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [],
+        "risk_wait": [
+          "who"
+        ],
+        "why": []
+      }
+    },
+    "entra.disable_user": {
+      "suffix": "entra_disable_user",
+      "asset_class": "user_account",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [
+          "who"
+        ],
+        "risk_wait": [
+          "who"
+        ],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "entra.enable_user": {
+      "suffix": "entra_enable_user",
+      "asset_class": "user_account",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [],
+        "risk_wait": [
+          "who"
+        ],
+        "why": []
+      }
+    },
+    "entra.revoke_sessions": {
+      "suffix": "entra_revoke_sessions",
+      "asset_class": "user_account",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [
+          "who"
+        ],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "entra.remove_mfa_methods": {
+      "suffix": "entra_remove_mfa_methods",
+      "asset_class": "user_account",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who",
+          "since"
+        ],
+        "risk_go": [],
+        "risk_wait": [
+          "who"
+        ],
+        "why": []
+      }
+    },
+    "entra.restore_mfa_methods": {
+      "suffix": "entra_restore_mfa_methods",
+      "asset_class": "user_account",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [],
+        "risk_go": [],
+        "risk_wait": [
+          "who"
+        ],
+        "why": []
+      }
+    },
+    "exchange.delete_inbox_rule": {
+      "suffix": "exchange_delete_inbox_rule",
+      "asset_class": "mailbox",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "count",
+          "who"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "exchange.restore_inbox_rule": {
+      "suffix": "exchange_restore_inbox_rule",
+      "asset_class": "mailbox",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "entra.revoke_oauth_grant": {
+      "suffix": "entra_revoke_oauth_grant",
+      "asset_class": "oauth_app",
+      "params": {
+        "what": [],
+        "analogy": [],
+        "go": [],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "entra.restore_oauth_grant": {
+      "suffix": "entra_restore_oauth_grant",
+      "asset_class": "oauth_app",
+      "params": {
+        "what": [],
+        "analogy": [],
+        "go": [],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "entra.disable_service_principal": {
+      "suffix": "entra_disable_service_principal",
+      "asset_class": "service_principal",
+      "params": {
+        "what": [],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "entra.enable_service_principal": {
+      "suffix": "entra_enable_service_principal",
+      "asset_class": "service_principal",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "aws.deactivate_access_key": {
+      "suffix": "aws_deactivate_access_key",
+      "asset_class": "cloud_key",
+      "params": {
+        "what": [
+          "key_tail"
+        ],
+        "analogy": [],
+        "go": [
+          "key_tail"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "aws.activate_access_key": {
+      "suffix": "aws_activate_access_key",
+      "asset_class": "cloud_key",
+      "params": {
+        "what": [
+          "key_tail"
+        ],
+        "analogy": [],
+        "go": [
+          "key_tail"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "windows_firewall.block_ip": {
+      "suffix": "windows_firewall_block_ip",
+      "asset_class": "network_address",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where",
+          "ttl"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "windows_firewall.unblock_ip": {
+      "suffix": "windows_firewall_unblock_ip",
+      "asset_class": "network_address",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "linux_firewall.block_ip": {
+      "suffix": "linux_firewall_block_ip",
+      "asset_class": "network_address",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where",
+          "ttl"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "linux_firewall.unblock_ip": {
+      "suffix": "linux_firewall_unblock_ip",
+      "asset_class": "network_address",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "opnsense.block_ip": {
+      "suffix": "opnsense_block_ip",
+      "asset_class": "network_address",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where",
+          "ttl"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "opnsense.unblock_ip": {
+      "suffix": "opnsense_unblock_ip",
+      "asset_class": "network_address",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "defender.isolate_machine": {
+      "suffix": "defender_isolate_machine",
+      "asset_class": "computer",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "defender.unisolate_machine": {
+      "suffix": "defender_unisolate_machine",
+      "asset_class": "computer",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "network.isolate_host": {
+      "suffix": "network_isolate_host",
+      "asset_class": "computer",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where",
+          "ttl"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "network.release_host": {
+      "suffix": "network_release_host",
+      "asset_class": "computer",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "vpn.terminate_sessions": {
+      "suffix": "vpn_terminate_sessions",
+      "asset_class": "vpn",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [
+          "who"
+        ],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "webhook.contain": {
+      "suffix": "webhook_contain",
+      "asset_class": "computer",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": [
+          "signals"
+        ]
+      }
+    },
+    "webhook.rollback": {
+      "suffix": "webhook_rollback",
+      "asset_class": "computer",
+      "params": {
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "go": [
+          "where"
+        ],
+        "risk_go": [],
+        "risk_wait": [],
+        "why": []
+      }
+    }
+  },
+  "bundles": {
+    "identity_kill_chain": {
+      "suffix": "identity_kill_chain",
+      "asset_class": "user_account",
+      "params": {
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "go": [
+          "who"
+        ],
+        "risk_go": [
+          "who"
+        ],
+        "risk_wait": [
+          "who"
+        ],
+        "why": [
+          "signals",
+          "sources"
+        ]
+      }
+    }
+  },
+  "detections": {
+    "risky_signin_inbox_rule": {
+      "detector": "D1",
+      "advice": false,
+      "asset_class": "mailbox",
+      "extra_assets": [
+        "user_account"
+      ],
+      "params": {
+        "title": [],
+        "what": [
+          "who",
+          "minutes"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "token_replay": {
+      "detector": "D2",
+      "advice": false,
+      "asset_class": "user_account",
+      "extra_assets": [
+        "mailbox"
+      ],
+      "params": {
+        "title": [],
+        "what": [
+          "who",
+          "asns",
+          "minutes"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "device_code_phish": {
+      "detector": "D3",
+      "advice": false,
+      "asset_class": "user_account",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [
+          "who",
+          "baseline_days"
+        ],
+        "analogy": [],
+        "risk_wait": [
+          "who"
+        ],
+        "why": []
+      }
+    },
+    "mfa_reset_new_device": {
+      "detector": "D4",
+      "advice": false,
+      "asset_class": "user_account",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "oauth_consent_abuse": {
+      "detector": "D5",
+      "advice": false,
+      "asset_class": "oauth_app",
+      "extra_assets": [
+        "mailbox"
+      ],
+      "params": {
+        "title": [],
+        "what": [
+          "scopes_count"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "sp_credential_added": {
+      "detector": "D5",
+      "advice": false,
+      "asset_class": "service_principal",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "cloud_key_anomaly": {
+      "detector": "D8",
+      "advice": false,
+      "asset_class": "cloud_key",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "edr_heartbeat_lost": {
+      "detector": "D7",
+      "advice": false,
+      "asset_class": "alarm",
+      "extra_assets": [
+        "computer"
+      ],
+      "params": {
+        "title": [],
+        "what": [
+          "where",
+          "minutes_silent"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "external_attack_source": {
+      "detector": "SIEM",
+      "advice": false,
+      "asset_class": "network_address",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "vpn_session_anomaly": {
+      "detector": "D9",
+      "advice": false,
+      "asset_class": "vpn",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [
+          "who"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "soar_contain": {
+      "detector": "SIEM",
+      "advice": false,
+      "asset_class": "computer",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "rmm_unsanctioned": {
+      "detector": "D6",
+      "advice": false,
+      "asset_class": "computer",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [
+          "tool",
+          "hosts"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "byovd_driver_load": {
+      "detector": "D7",
+      "advice": false,
+      "asset_class": "alarm",
+      "extra_assets": [
+        "computer"
+      ],
+      "params": {
+        "title": [],
+        "what": [
+          "where",
+          "drivers"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "edr_silent_host": {
+      "detector": "D7",
+      "advice": false,
+      "asset_class": "alarm",
+      "extra_assets": [
+        "computer"
+      ],
+      "params": {
+        "title": [],
+        "what": [
+          "where",
+          "minutes_silent"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "cloud_ransom_precursor": {
+      "detector": "D8",
+      "advice": false,
+      "asset_class": "cloud_backup",
+      "extra_assets": [
+        "cloud_key"
+      ],
+      "params": {
+        "title": [],
+        "what": [
+          "deletes",
+          "minutes"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "tenant_trust_change": {
+      "detector": "D5",
+      "advice": true,
+      "asset_class": "admin_account",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "edge_log_silence": {
+      "detector": "D9",
+      "advice": true,
+      "asset_class": "edge_device",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [
+          "where",
+          "minutes_silent"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    },
+    "edge_config_change": {
+      "detector": "D9",
+      "advice": true,
+      "asset_class": "edge_device",
+      "extra_assets": [],
+      "params": {
+        "title": [],
+        "what": [
+          "where"
+        ],
+        "analogy": [],
+        "risk_wait": [],
+        "why": []
+      }
+    }
+  },
+  "why": {
+    "two_sources": [
+      "signals",
+      "sources"
+    ],
+    "two_detectors": [],
+    "detector_and_alert": [],
+    "waiting_second_source": [],
+    "advice": [],
+    "rollback": []
+  },
+  "composition": {
+    "wr.undo.yes": [],
+    "wr.undo.no": [],
+    "wr.undo.partial": [],
+    "wr.undo.ends_itself": [
+      "ttl"
+    ],
+    "wr.rollback.what": [],
+    "wr.rollback.analogy": [],
+    "wr.rollback.risk_wait": [],
+    "wr.advice.go": [],
+    "wr.advice.risk_go": [],
+    "wr.advice.checked_note": [],
+    "wr.advice.not_needed_note": [],
+    "wr.watch.go": [],
+    "wr.watch.risk_go": [],
+    "wr.plan.steps": [
+      "steps"
+    ],
+    "wr.plan.needs_override": [
+      "what"
+    ],
+    "wr.plan.refused": [
+      "what"
+    ],
+    "wr.state.waiting": [],
+    "wr.state.waiting_second": [
+      "who"
+    ],
+    "wr.state.approved": [],
+    "wr.state.running": [],
+    "wr.state.done": [],
+    "wr.state.refused": [],
+    "wr.state.expired": [],
+    "wr.state.advice": [],
+    "wr.state.watching": [],
+    "wr.countdown.breakout": [
+      "minutes"
+    ],
+    "wr.countdown.seal": [
+      "minutes"
+    ],
+    "wr.countdown.over": [],
+    "wr.countdown.sr": [
+      "minutes"
+    ]
+  },
+  "claim_words": {
+    "en": [
+      "done",
+      "blocked",
+      "contained",
+      "removed",
+      "fixed",
+      "safe",
+      "stopped",
+      "isolated",
+      "disabled",
+      "revoked",
+      "secured",
+      "resolved"
+    ],
+    "es": [
+      "hecho",
+      "bloqueado",
+      "bloqueada",
+      "contenido",
+      "contenida",
+      "eliminado",
+      "eliminada",
+      "resuelto",
+      "seguro",
+      "segura",
+      "aislado",
+      "aislada",
+      "desactivado",
+      "desactivada",
+      "revocado",
+      "revocada"
+    ],
+    "fr": [
+      "fait",
+      "bloqué",
+      "bloquée",
+      "contenu",
+      "contenue",
+      "supprimé",
+      "supprimée",
+      "résolu",
+      "corrigé",
+      "sécurisé",
+      "isolé",
+      "isolée",
+      "désactivé",
+      "désactivée",
+      "révoqué",
+      "révoquée"
+    ],
+    "de": [
+      "erledigt",
+      "blockiert",
+      "eingedämmt",
+      "entfernt",
+      "behoben",
+      "sicher",
+      "gestoppt",
+      "isoliert",
+      "deaktiviert",
+      "widerrufen",
+      "gesperrt"
+    ],
+    "it": [
+      "fatto",
+      "bloccato",
+      "bloccata",
+      "contenuto",
+      "contenuta",
+      "rimosso",
+      "rimossa",
+      "risolto",
+      "sicuro",
+      "sicura",
+      "isolato",
+      "isolata",
+      "disattivato",
+      "disattivata",
+      "revocato",
+      "revocata"
+    ],
+    "pt": [
+      "feito",
+      "bloqueado",
+      "bloqueada",
+      "contido",
+      "contida",
+      "removido",
+      "removida",
+      "resolvido",
+      "seguro",
+      "segura",
+      "isolado",
+      "isolada",
+      "desativado",
+      "desativada",
+      "revogado",
+      "revogada"
+    ],
+    "ja": [
+      "完了しました",
+      "ブロックしました",
+      "封じ込めました",
+      "削除しました",
+      "解決しました",
+      "安全です",
+      "隔離しました",
+      "無効にしました",
+      "取り消しました"
+    ],
+    "ko": [
+      "완료했습니다",
+      "차단했습니다",
+      "봉쇄했습니다",
+      "제거했습니다",
+      "해결했습니다",
+      "안전합니다",
+      "격리했습니다",
+      "비활성화했습니다",
+      "취소했습니다"
+    ],
+    "zh-Hans": [
+      "已完成",
+      "已阻止",
+      "已拦截",
+      "已遏制",
+      "已删除",
+      "已解决",
+      "已安全",
+      "已隔离",
+      "已禁用",
+      "已撤销"
+    ],
+    "zh-Hant": [
+      "已完成",
+      "已阻擋",
+      "已攔截",
+      "已遏制",
+      "已刪除",
+      "已解決",
+      "已安全",
+      "已隔離",
+      "已停用",
+      "已撤銷"
+    ]
+  }
+}

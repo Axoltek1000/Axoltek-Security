@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: New SSH Key Pair, Elastic IP Or Small Instance In Unusual Region
+id: 902ac6b0-d727-5f4c-8632-a525e9128c3a
+name: agentic_cloud_persistence_unusual_region
+status: experimental
+description: >-
+  Detects creation or import of EC2 key pairs, allocation of Elastic IPs, or launch of
+  small burstable instances outside the organisation's approved regions. Agents leave
+  small jump hosts and static addresses behind as persistence. TUNE
+  filter_approved_regions.
+references:
+  - https://attack.mitre.org/techniques/T1578/002/
+  - https://attack.mitre.org/techniques/T1098/004/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.persistence
+  - attack.defense_evasion
+  - attack.t1578.002
+  - attack.t1098.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_keypair:
+    eventSource: ec2.amazonaws.com
+    eventName:
+      - CreateKeyPair
+      - ImportKeyPair
+  selection_eip:
+    eventSource: ec2.amazonaws.com
+    eventName: AllocateAddress
+  selection_small_instance:
+    eventSource: ec2.amazonaws.com
+    eventName: RunInstances
+    requestParameters.instanceType|startswith:
+      - t2.
+      - t3.
+      - t3a.
+      - t4g.
+  filter_approved_regions:
+    awsRegion:
+      - us-east-1
+      - us-west-2
+      - eu-west-1
+      - ap-southeast-2
+  filter_failed:
+    errorCode|exists: true
+  condition: 1 of selection_* and not 1 of filter_*
+falsepositives:
+  - Legitimate expansion into a new region (update filter_approved_regions)
+level: medium
+axoltek:
+  tier: behaviour
+  category: cloud
+  counter_ids: [C09, C07]
+  mandiant_layer: 4
+  verification: V

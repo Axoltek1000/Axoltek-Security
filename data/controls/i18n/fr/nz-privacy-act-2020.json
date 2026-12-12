@@ -1,0 +1,71 @@
+{
+  "_comment": "French display text for NZ-Privacy-Act-2020 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "NZPA-IPP-1": {
+    "title": "Ne collecter des informations personnelles que dans un but légitime et seulement si nécessaire",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-2": {
+    "title": "Collecter les informations personnelles directement auprès de la personne lorsque c'est possible",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-3": {
+    "title": "Informer les personnes de la collecte, de sa raison et de leurs droits",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-3A": {
+    "title": "Informer les personnes lorsque leurs informations ont été recueillies auprès d'un tiers",
+    "assess_note": "Ajouté par le Privacy Amendment Act 2025 ; entrée en vigueur annoncée au 1er mai 2026 (vérifiez la date d'entrée en vigueur et la formulation)"
+  },
+  "NZPA-IPP-4": {
+    "title": "Collecter les informations personnelles de manière licite, loyale et sans intrusion excessive",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-5": {
+    "title": "Protéger les informations personnelles détenues par des mesures de sécurité raisonnables",
+    "assess_note": "Mesures de protection techniques uniquement (correctifs, chiffrement, contrôle d'accès, exposition) ; les mesures liées aux politiques et aux personnes doivent être prouvées par l'organisation"
+  },
+  "NZPA-IPP-6": {
+    "title": "Donner aux personnes, sur demande, l'accès aux informations personnelles détenues à leur sujet",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-7": {
+    "title": "Permettre aux personnes de demander la correction de leurs informations personnelles",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-8": {
+    "title": "Vérifier que les informations personnelles sont exactes et à jour avant de les utiliser",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-9": {
+    "title": "Ne pas conserver les informations personnelles plus longtemps que nécessaire",
+    "assess_note": "Les espaces de stockage de données obsolètes ou oubliés relevés dans le périmètre ne sont qu'indicatifs ; le calendrier de conservation doit être prouvé par l'organisation"
+  },
+  "NZPA-IPP-10": {
+    "title": "N'utiliser les informations personnelles que pour la finalité de leur collecte, sauf exceptions limitées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-11": {
+    "title": "Ne communiquer des informations personnelles à des tiers que pour des motifs limités",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-IPP-12": {
+    "title": "N'envoyer des informations personnelles à l'étranger que si une protection comparable s'applique",
+    "assess_note": "Les flux sortants observés vers l'IA ou le cloud et les régions d'hébergement des données ne sont qu'indicatifs ; la base légale de chaque transfert doit être prouvée par l'organisation"
+  },
+  "NZPA-IPP-13": {
+    "title": "N'attribuer et n'utiliser des identifiants uniques que dans les limites autorisées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZPA-P6-ASSESS": {
+    "title": "Évaluer rapidement si une atteinte à la vie privée risque de causer un préjudice grave",
+    "assess_note": "Obligation de réponse aux violations ; l'organisation doit prouver son processus et les éventuelles notifications"
+  },
+  "NZPA-P6-NOTIFY-COMMISSIONER": {
+    "title": "Notifier au Privacy Commissioner, dès que possible, une atteinte à la vie privée à déclarer",
+    "assess_note": "Obligation de réponse aux violations ; l'organisation doit prouver son processus et les éventuelles notifications"
+  },
+  "NZPA-P6-NOTIFY-INDIVIDUALS": {
+    "title": "Notifier les personnes concernées, ou publier un avis public, d'une atteinte à la vie privée à déclarer",
+    "assess_note": "Obligation de réponse aux violations ; l'organisation doit prouver son processus et les éventuelles notifications"
+  }
+}

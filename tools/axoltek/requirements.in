@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Source for requirements.txt (hash-locked): the runtime set plus the test runner.
+-r ../packaging/runtime-requirements.in
+pytest

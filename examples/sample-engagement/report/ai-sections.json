@@ -1,0 +1,19 @@
+{
+  "$comment": "SAMPLE / FAKE DATA - illustrative only. Hand-written example of the optional narrative sidecar (report/ai-sections.json). In a real engagement a local AI model may draft it; every claim must cite a finding ID, and claims that cite unknown findings are marked as unverified hypotheses.",
+  "schema": "axoltek.ai-sections/1",
+  "provider": "sample",
+  "model": "none (hand-written example)",
+  "sections": [
+    {
+      "id": "sec-leadership-summary",
+      "title": "Summary for leaders (example narrative)",
+      "blocks": [
+        {"type": "paragraph", "text": "The sample organisation's biggest risk is how easily one stolen password could lead to control of the whole network. Three fixes would remove most of that risk."},
+        {"type": "claim", "text": "The same local administrator password is used on many servers, so one compromised server can unlock the others.", "cites_findings": ["F-0001"]},
+        {"type": "claim", "text": "Service accounts can be attacked offline to recover their passwords without anyone noticing.", "cites_findings": ["F-0009"]},
+        {"type": "claim", "text": "An end-of-life server that still offers a service to the network can no longer be patched and should be replaced or isolated.", "cites_findings": ["F-0003"]},
+        {"type": "callout", "text": "Recommended first step: give every server a unique local administrator password (for example with Windows LAPS) this week."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "generated_at": "__GENERATED_AT__",
+  "stale": false,
+  "items": [
+    {"advisory_id": "ADV-HARNESS-1", "source": "CISA", "title": "Harness advisory </script><img src=x onerror=alert(7)>\n# INJECTED-ADV-HEADING | pipe", "published": "2026-11-15T00:00:00Z",
+     "url": "javascript:alert(1)", "cves": ["CVE-2026-11111", "not-a-cve"], "products": ["Example Gateway"],
+     "matched_assets": ["gw01.corp.example.internal", "10.50.20.40"], "kev": true, "due_by": "2026-11-01T00:00:00Z", "status": "open", "verification": "V"},
+    {"advisory_id": "ADV-HARNESS-2", "source": "NCSC NZ", "title": "Unverified vendor bulletin", "published": "2026-11-16",
+     "url": "https://example.org/advisory/2", "cves": ["CVE-2026-22222"], "products": ["Example App"],
+     "matched_assets": ["10.50.20.45"], "kev": false, "due_by": null, "status": "open", "verification": "U"},
+    {"advisory_id": "ADV-HARNESS-3", "source": "ASD", "title": "Does not match inventory", "published": "2026-11-16",
+     "url": "https://example.org/advisory/3", "cves": ["CVE-2026-33333"], "products": ["Other"],
+     "matched_assets": [], "kev": false, "due_by": null, "status": "open", "verification": "S"}
+  ]
+}

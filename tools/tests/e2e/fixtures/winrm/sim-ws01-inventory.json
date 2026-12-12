@@ -1,0 +1,46 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date.",
+ "os": {
+  "productName": "Windows 10 Enterprise",
+  "displayVersion": "23H2",
+  "currentBuild": "22631",
+  "ubr": 4317,
+  "editionId": "Enterprise",
+  "installationType": "Client",
+  "arch": "AMD64",
+  "domainRole": 1,
+  "hostname": "SIM-WS01"
+ },
+ "apps": [
+  {
+   "n": "7-Zip 22.01 (x64)",
+   "v": "22.01",
+   "p": "Example Archiver Project",
+   "o": "hklm64"
+  },
+  {
+   "n": "Example PDF Reader",
+   "v": "23.0.1",
+   "p": "Example Software Ltd",
+   "o": "hklm32"
+  },
+  {
+   "n": "Example Browser",
+   "v": "118.0.1",
+   "p": "Example Browser Org",
+   "o": "hklm64"
+  },
+  {
+   "n": "Example Runtime 2015-2022 Redistributable (x64) - 14.38.33130",
+   "v": "14.38.33130.0",
+   "p": "Example Corp",
+   "o": "hklm64"
+  }
+ ],
+ "appsTruncated": false,
+ "appsCollected": true,
+ "hotfixes": [
+  "KB5990001",
+  "KB5980011"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+  "$comment": "AXOLTEK SCOPE PRESET 03 — TIER 2 (Operator-Approved Validation) | Mid-Market Hybrid Enterprise (100 - 2,500 Staff) with Active Directory, Entra ID, Multi-VLAN Campus & Internal Databases. BEFORE USE: inScopeDomains match exactly, so hosts inside a zone need an explicit '*.<domain>' entry and every address a name resolves to must lie inside inScopeCidrs/inScopeHosts; an outOfScope hostname that does not resolve blocks EVERY scan until it resolves or is replaced by its IPv4 address(es) (the example names below do not resolve).",
+  "presetId": "tier2-midmarket-hybrid-ad-and-vlan",
+  "recommendedTier": 2,
+  "organizationProfile": "Mid-Market Hybrid Enterprise (100 - 2,500 Staff)",
+  "engagement": "Hybrid AD / Entra ID, Multi-VLAN Segmentation & DSPM Validation",
+  "authorizedBy": "REPLACE - VP of IT / CISO",
+  "window": {
+    "$comment": "Mandatory. Fill in the signed rules-of-engagement window with an explicit time zone offset, e.g. 2026-08-01T18:00:00+12:00 to 2026-08-15T06:00:00+12:00 (31 days max). Optional blackouts: [{\"start\": ..., \"end\": ..., \"reason\": ...}].",
+    "start": "",
+    "end": ""
+  },
+  "stopFlagPath": "./engagement/STOP",
+  "maxRatePps": 800,
+  "inScopeCidrs": [
+    "10.20.10.0/24",
+    "10.20.20.0/24",
+    "10.20.30.0/24",
+    "10.20.90.0/24"
+  ],
+  "inScopeHosts": [
+    "10.20.20.15",
+    "10.20.30.40"
+  ],
+  "inScopeDomains": [
+    "corp.midmarket-example.internal",
+    "*.corp.midmarket-example.internal",
+    "midmarket-example.com"
+  ],
+  "outOfScope": [
+    "10.20.10.0/28",
+    "10.20.99.0/24",
+    "legacy-pbx.corp.midmarket-example.internal"
+  ],
+  "prohibitedPatterns": [
+    "--script=exploit"
+  ],
+  "tier3Governance": {
+    "$comment": "Tier 3 remains locked; Tier-2 operator-approved validations (cross-VLAN isolation, credential audit, NHI OAuth review, DB handshake) are active upon operator sign-off.",
+    "enabled": false,
+    "socNotified": false,
+    "changeWindowTicket": "",
+    "isolatedOrHardenedTargetConfirmed": false,
+    "maxDurationMinutes": 60
+  },
+  "authorization": {
+    "$comment": "Credentialed-access authorization record (credentialed Windows/Linux checks refuse to run without a valid one). Fill in every placeholder value from the signed rules-of-engagement: who approved (authority_basis owner or delegated; delegated needs delegation_ref), the signed document's reference, SHA-256 and date, the zone-qualified validity period, and the exact hosts/CIDRs per platform (windows method: winrm-https | winrm-kerberos | winrm-negotiate; linux method: ssh-key | ssh-agent). List systems run by a third party under third_party_systems with their consent reference. No passwords, user names or key paths ever go here.",
+    "schema": "axoltek.authorization/1",
+    "authorizer": {"name": "REPLACE - approver name", "role": "REPLACE - approver role", "organisation": "REPLACE - client organisation", "contact": ""},
+    "authority_basis": "REPLACE - owner or delegated",
+    "delegation_ref": null,
+    "signed_document": {"ref": "REPLACE - signed RoE reference", "sha256": "REPLACE - 64 lowercase hex SHA-256 of the signed document", "date": "REPLACE - yyyy-MM-dd"},
+    "valid_from": "REPLACE - e.g. 2026-08-01T18:00:00+12:00",
+    "valid_to": "REPLACE - e.g. 2026-08-15T06:00:00+12:00",
+    "credentialed": {
+      "windows": {"hosts": [], "cidrs": [], "account_label": "REPLACE - read-only service account label (not the password)", "method": "REPLACE - winrm-https"},
+      "linux": {"hosts": [], "cidrs": [], "account_label": "REPLACE - scan account label", "method": "REPLACE - ssh-agent"}
+    },
+    "third_party_systems": [],
+    "aup_text_version": "REPLACE - acceptable-use text version",
+    "recorded_by": "REPLACE - operator",
+    "recorded_at": "REPLACE - e.g. 2026-07-31T15:00:00+12:00"
+  },
+  "reporting": {
+    "credentialDisclosure": "masked",
+    "classification": "IN CONFIDENCE",
+    "disclosureApprovedBy": "",
+    "requireResetBeforeDisclosure": true,
+    "aiProcessing": {
+      "allowed": "local",
+      "providers": [],
+      "approvedBy": "",
+      "notes": "local = loopback Ollama only; set allowed=cloud, list providers and approvedBy to permit redacted cloud synthesis"
+    }
+  },
+  "notes": "Covers User VLAN (10.20.10.0/24), Server VLAN (10.20.20.0/24), Database VLAN (10.20.30.0/24), and Guest/IoT VLAN (10.20.90.0/24). Excludes core switch management /28 and legacy telephony VLAN (10.20.99.0/24). Combines Tier-1 Purple Knight / PingCastle style AD & Entra IOEs (Kerberoasting, dormant >90d, unconstrained delegation, LAPS, ADCS ESC1-8) with operator-approved Tier-2 cross-VLAN isolation and safe database handshake checks."
+}

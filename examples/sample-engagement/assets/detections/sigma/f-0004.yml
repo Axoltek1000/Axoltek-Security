@@ -1,0 +1,27 @@
+title: Detect System disk encryption (BitLocker / Device Encryption) unconfirmed or off (F-0004)
+id: 62d8fa54-40b5-513a-8c68-8b48c41ba550
+status: test
+description: >-
+  Track BitLocker encryption compliance via MDM/Intune or SIEM endpoint inventory; alert if any enrolled endpoint reports ProtectionStatus = Off or Suspended.
+references:
+  - Axoltek Finding F-0004
+  - https://attack.mitre.org/techniques/T1005/
+  - https://attack.mitre.org/techniques/T1555/004/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.detection_gap
+  - attack.t1005
+  - attack.t1555.004
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+      - powershell
+  condition: selection
+falsepositives:
+  - Authorized penetration testing activity
+  - Approved administrative maintenance scripts
+level: medium

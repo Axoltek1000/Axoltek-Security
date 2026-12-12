@@ -1,0 +1,71 @@
+{
+  "_comment": "Traditional Chinese (zh-Hant, Taiwan usage) display text for nz-privacy-act-2020.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "NZPA-IPP-1": {
+    "title": "僅為合法目的且僅在需要時收集個人資訊",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-2": {
+    "title": "在可行時直接從本人處收集個人資訊",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-3": {
+    "title": "告知當事人資訊收集的情況、原因及其享有的權利",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-3A": {
+    "title": "當資訊是從他人處收集時告知當事人",
+    "assess_note": "由《2025 年隱私修正法》新增；據報於 2026 年 5 月 1 日生效（請核實生效日期和措辭）"
+  },
+  "NZPA-IPP-4": {
+    "title": "以合法、公平且不過度侵擾的方式收集個人資訊",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-5": {
+    "title": "以合理的安全保護措施保護所持有的個人資訊",
+    "assess_note": "僅涉及技術保護措施（修補程式、加密、存取控制、暴露）；政策和人員保護措施需要組織證據"
+  },
+  "NZPA-IPP-6": {
+    "title": "應當事人請求，允許其查閱所持有的關於其本人的個人資訊",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-7": {
+    "title": "允許當事人要求更正其個人資訊",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-8": {
+    "title": "在使用個人資訊之前核實其準確且為最新",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-9": {
+    "title": "個人資訊的保留時間不超過所需的期限",
+    "assess_note": "在範圍內發現的過期或被遺忘的資料儲存僅供參考；保留期限表需要組織證據"
+  },
+  "NZPA-IPP-10": {
+    "title": "個人資訊僅用於收集時的目的，例外情形有限",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-11": {
+    "title": "僅在有限的理由範圍內向他人揭露個人資訊",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-IPP-12": {
+    "title": "僅在對方提供相當程度保護的情況下將個人資訊傳送到境外",
+    "assess_note": "觀察到的 AI 或雲端傳出流量及資料託管區域僅供參考；每次傳輸的法律依據需要組織證據"
+  },
+  "NZPA-IPP-13": {
+    "title": "僅在允許的範圍內分配和使用唯一識別碼",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "NZPA-P6-ASSESS": {
+    "title": "及時評估隱私外洩是否可能造成嚴重損害",
+    "assess_note": "屬於外洩回應義務；需要組織為其流程及任何通知提供證據"
+  },
+  "NZPA-P6-NOTIFY-COMMISSIONER": {
+    "title": "在切實可行的情況下盡快向隱私專員通報須通報的隱私外洩",
+    "assess_note": "屬於外洩回應義務；需要組織為其流程及任何通知提供證據"
+  },
+  "NZPA-P6-NOTIFY-INDIVIDUALS": {
+    "title": "就須通報的隱私外洩通知受影響的人，或發布公告",
+    "assess_note": "屬於外洩回應義務；需要組織為其流程及任何通知提供證據"
+  }
+}

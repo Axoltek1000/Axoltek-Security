@@ -1,0 +1,12 @@
+{
+  "engagement": "fixture-respond",
+  "authorizedBy": "Fixture Owner (synthetic)",
+  "window": {"start": "2000-01-01T00:00:00Z", "end": "2099-12-31T23:59:59Z"},
+  "inScopeCidrs": ["10.50.10.0/24", "10.50.20.0/24"],
+  "inScopeHosts": ["10.50.30.15", "db01.corp.example.internal"],
+  "inScopeDomains": ["corp.example.internal"],
+  "outOfScope": ["10.50.10.0/28", "ot.corp.example.internal"],
+  "neverTouchAssets": ["fin-ledger01.corp.example.internal"],
+  "tier3Governance": {"enabled": true, "socNotified": true, "changeWindowTicket": "CHG-2026-7781", "cisoSignoffRequired": true, "alertRoute": "Sentinel rule AXO-HONEY to SOC on-call"},
+  "deception": {"alertRoute": "Sentinel rule AXO-HONEY to SOC on-call"}
+}

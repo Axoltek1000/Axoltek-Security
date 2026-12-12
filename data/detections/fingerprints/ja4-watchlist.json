@@ -1,0 +1,5 @@
+{
+ "_comment": "JA4 / JA4H watchlist for AI-scanner fingerprinting (roadmap FP). Ships EMPTY on purpose: populate only from fingerprints you have verified in your own WAF/proxy telemetry or from vetted intel. Each entry: {\"ja4\" or \"ja4h\": value, \"label\": text, \"weight\": 0-1, \"verification\": \"V|S|U\", \"added\": \"YYYY-MM-DD\"}. Entries marked U are reported as unverified, never hidden.",
+ "version": "2026-11-18",
+ "items": []
+}

@@ -1,0 +1,79 @@
+{
+  "$comment": "Machine-readable scope the autonomous runner enforces. Derived from engagement/scope.md (the human source of truth). Copy to engagement/scope.json and fill in. EXAMPLE DATA ONLY — replace everything. This file, once real, must be gitignored.",
+  "engagement": "EXAMPLE - Q3 internal posture assessment",
+  "authorizedBy": "EXAMPLE - CISO name/role",
+  "window": { "$comment": "Mandatory. ISO 8601 with an explicit offset (e.g. 2026-08-01T18:00:00+12:00), 31 days max; optional blackouts: [{start, end, reason}]. The guard refuses every scan without it.", "start": "", "end": "" },
+  "stopFlagPath": "./engagement/STOP",
+  "maxRatePps": 1000,
+  "inScopeCidrs": ["10.20.0.0/16", "192.168.50.0/24"],
+  "inScopeHosts": ["10.30.1.10"],
+  "inScopeDomains": ["test.example.internal", "*.test.example.internal"],
+  "outOfScope": ["10.20.0.0/24", "10.20.255.254", "10.20.1.10", "10.20.200.0/24"],
+  "outOfScope$comment": "IPv4/CIDR placeholders (e.g. 10.20.1.10 = a domain controller, 10.20.200.0/24 = a SCADA segment). Hostnames and *.wildcards are also accepted, but an out-of-scope hostname that does not resolve blocks EVERY scan until it resolves or is replaced by its IPv4 address(es).",
+  "prohibitedPatterns": ["nse-brute", "safe-check-only-override"],
+  "engagementId": "",
+  "engagementId$comment": "Optional stable id. An approvals.json entry that carries engagementId only matches this engagement; entries may also carry argsSha256 (tools/runner/Get-ArgsSha256.ps1) to bind an approval to the exact arguments.",
+  "ownership": {
+    "$comment": "Release blocker: PUBLIC targets (globally routable IPs/CIDRs, names resolving to them, cloud accounts) are refused until ownership is proven. Private/LAN ranges need nothing. Fill the token with tools/Test-Ownership.ps1 -NewToken, publish DNS TXT 'axoltek-verify=<token>' at _axoltek-verify.<domain> (or the IPv4 reverse zone) or https://<host>/.well-known/axoltek-verify.txt, then run tools/Test-Ownership.ps1 -Verify (re-verify every 30 days). domains = extra apex domains to verify.",
+    "token": "",
+    "domains": []
+  },
+  "oast": {
+    "$comment": "nuclei out-of-band checks. Empty server = interactsh disabled (-ni), so no target name ever reaches ProjectDiscovery's public OAST servers. To use OAST, run your own server (tools/runner/Start-Interactsh.ps1) and set server to https://<your-oast-domain>; token_env is the NAME of the environment variable holding its auth token (never the token itself). requireExplicit=true makes the guard refuse nuclei runs without -ni/-iserver instead of adding -ni.",
+    "server": "",
+    "token_env": "AXOLTEK_INTERACTSH_TOKEN",
+    "requireExplicit": false
+  },
+  "cloudAccounts": [],
+  "cloudAccounts$comment": "Cloud accounts the defensive read-only posture tools (prowler, scout) may read: [{\"provider\": \"aws|azure|gcp|kubernetes|m365|github|aliyun|oci\", \"accountId\": \"...\"}]. Authorization only, never credentials. Each needs a tenant/account match recorded with tools/Test-Ownership.ps1 -RecordCloud.",
+  "inScopePaths": [],
+  "inScopePaths$comment": "Optional local folders (repositories, file systems) that gitleaks/trufflehog/trivy/osv-scanner may scan. When set, path targets outside them are refused.",
+  "inScopeImages": [],
+  "inScopeImages$comment": "Optional container image prefixes trivy image may scan (e.g. registry.example.internal/team/).",
+  "liveSecretVerification": {
+    "$comment": "Live secret verification (trufflehog authenticating to third-party APIs with discovered secrets) is never allowed at Tier 1. Setting enabled=true allows it only for Tier-2 runs that explicitly request it, with an argsSha256-bound approval.",
+    "enabled": false,
+    "approvedBy": ""
+  },
+  "nucleiPayloadDenylistExtra": { "templateIds": [], "tags": [] },
+  "tier3Governance": {
+    "$comment": "Heavily restricted governance gate for Tier-3 final hardening & Purple-Team control verification. Locked (enabled=false) by default. Even when enabled, requires dual sign-off (approvedBy + cisoSignoffBy + rollbackPlan) in approvals.json.",
+    "enabled": false,
+    "socNotified": false,
+    "changeWindowTicket": "",
+    "isolatedOrHardenedTargetConfirmed": false,
+    "maxDurationMinutes": 60
+  },
+  "authorization": {
+    "$comment": "Credentialed-access authorization record (credentialed Windows/Linux checks refuse to run without a valid one). Fill in every placeholder value from the signed rules-of-engagement: who approved (authority_basis owner or delegated; delegated needs delegation_ref), the signed document's reference, SHA-256 and date, the zone-qualified validity period, and the exact hosts/CIDRs per platform (windows method: winrm-https | winrm-kerberos | winrm-negotiate; linux method: ssh-key | ssh-agent). List systems run by a third party under third_party_systems with their consent reference. No passwords, user names or key paths ever go here.",
+    "schema": "axoltek.authorization/1",
+    "authorizer": {"name": "REPLACE - approver name", "role": "REPLACE - approver role", "organisation": "REPLACE - client organisation", "contact": ""},
+    "authority_basis": "REPLACE - owner or delegated",
+    "delegation_ref": null,
+    "signed_document": {"ref": "REPLACE - signed RoE reference", "sha256": "REPLACE - 64 lowercase hex SHA-256 of the signed document", "date": "REPLACE - yyyy-MM-dd"},
+    "valid_from": "REPLACE - e.g. 2026-08-01T18:00:00+12:00",
+    "valid_to": "REPLACE - e.g. 2026-08-15T06:00:00+12:00",
+    "credentialed": {
+      "windows": {"hosts": [], "cidrs": [], "account_label": "REPLACE - read-only service account label (not the password)", "method": "REPLACE - winrm-https"},
+      "linux": {"hosts": [], "cidrs": [], "account_label": "REPLACE - scan account label", "method": "REPLACE - ssh-agent"}
+    },
+    "third_party_systems": [],
+    "aup_text_version": "REPLACE - acceptable-use text version",
+    "recorded_by": "REPLACE - operator",
+    "recorded_at": "REPLACE - e.g. 2026-07-31T15:00:00+12:00"
+  },
+  "reporting": {
+    "$comment": "Controls how discovered credentials/secrets appear in the report. See password-and-credential-audit and posture-report-generator.",
+    "credentialDisclosure": "masked",
+    "classification": "IN CONFIDENCE",
+    "disclosureApprovedBy": "",
+    "requireResetBeforeDisclosure": true,
+    "aiProcessing": {
+      "allowed": "local",
+      "providers": [],
+      "approvedBy": "",
+      "notes": "local = loopback Ollama only; set allowed=cloud, list providers and approvedBy to permit redacted cloud synthesis"
+    }
+  },
+  "notes": "Fragile OT/SCADA segments and domain controllers are OUT of scope for active scanning. Change-freeze weekdays 06:00-18:00. SOC informed. Any Tier-2 action pauses for approval. credentialDisclosure options: 'masked' (default, no plaintext), 'values' (show weak password values + frequency/privilege context, NOT linked to identities), 'full' (plaintext linked to accounts, encrypted annex only, needs disclosureApprovedBy)."
+}

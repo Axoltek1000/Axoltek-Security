@@ -1,0 +1,23 @@
+# ${banner}
+# Axoltek TARPIT template (roadmap TARPIT) - nginx limit_req rate shaping.
+# Owned scope: ${hosts_comment}
+# Generated: ${generated_at}
+#
+# Place the "http" block lines inside http { } and the "server" lines inside the
+# matching server { } for the hosts above. Test with: nginx -t   then reload.
+# Rollback: remove these lines and reload nginx.
+
+# --- http { } context ---
+geo $$axoltek_tarpit_exempt {
+    default 0;
+${nginx_exempt_lines}}
+map $$axoltek_tarpit_exempt $$axoltek_tarpit_key {
+    0 $$binary_remote_addr;
+    1 "";
+}
+limit_req_zone $$axoltek_tarpit_key zone=${zone}:10m rate=${rate_per_minute}r/m;
+limit_req_status 429;
+limit_req_log_level warn;
+
+# --- server { } context (one block per protected path prefix) ---
+${nginx_locations}

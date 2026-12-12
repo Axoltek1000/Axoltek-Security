@@ -1,0 +1,491 @@
+{
+  "_comment": "French display text for PCI-DSS-4.0.1 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "1": {
+    "title": "Mesures de filtrage réseau et leur maintien",
+    "assess_note": "L'analyse montre les services exposés et les effets du filtrage ; les revues des jeux de règles nécessitent des documents."
+  },
+  "2": {
+    "title": "Configuration sécurisée des composants système",
+    "assess_note": "L'analyse et les vérifications authentifiées montrent la configuration ; les normes nécessitent des documents."
+  },
+  "3": {
+    "title": "Minimisation et protection des données de compte stockées",
+    "assess_note": "Pertinent uniquement pour les hôtes marqués comme environnement des données de titulaires de carte."
+  },
+  "4": {
+    "title": "Chiffrement des données de carte transitant sur des réseaux publics",
+    "assess_note": "Les vérifications TLS apportent une preuve uniquement pour les hôtes de données de carte marqués."
+  },
+  "5": {
+    "title": "Défenses contre les logiciels malveillants pour les systèmes et les réseaux",
+    "assess_note": "Les vérifications authentifiées montrent l'état de l'anti-malware ; les choix de couverture nécessitent des documents."
+  },
+  "6": {
+    "title": "Sécurité des systèmes et des logiciels tout au long de leur vie",
+    "assess_note": "Les analyses de vulnérabilités et de correctifs apportent des preuves ; les pratiques de développement nécessitent des documents."
+  },
+  "7": {
+    "title": "Accès aux composants et aux données de carte limité au besoin d'en connaître",
+    "assess_note": "Les données de comptes et de groupes apportent une preuve partielle ; les approbations d'accès nécessitent des documents."
+  },
+  "8": {
+    "title": "Identification et authentification des utilisateurs",
+    "assess_note": "Les paramètres de l'annuaire et de l'authentification apportent une preuve partielle."
+  },
+  "9": {
+    "title": "Contrôles d'accès physique aux données de carte",
+    "assess_note": "Les contrôles physiques sont hors du périmètre d'une analyse technique."
+  },
+  "10": {
+    "title": "Journalisation et surveillance des accès aux composants et aux données de carte",
+    "assess_note": "La configuration de la journalisation peut être vérifiée ; la pratique de revue doit être prouvée."
+  },
+  "11": {
+    "title": "Programme récurrent de tests de sécurité",
+    "assess_note": "Cette mission n'est qu'un test ponctuel ; le programme régulier doit être prouvé."
+  },
+  "12": {
+    "title": "Politiques et programmes de sécurité de l'organisation",
+    "assess_note": "En grande partie hors du périmètre d'une analyse technique ; les constats de découverte et de fin de vie servent uniquement au cadrage et à la revue des actifs."
+  },
+  "1.1": {
+    "title": "Rôles de gouvernance et procédures pour les mesures de sécurité réseau",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "1.2": {
+    "title": "Définition et maintien des jeux de règles de filtrage réseau",
+    "assess_note": "Les exports des jeux de règles peuvent être examinés ; les traces de modifications nécessitent des documents."
+  },
+  "1.3": {
+    "title": "Restriction du trafic de l'environnement des données de carte",
+    "assess_note": "Les analyses menées depuis l'extérieur du segment marqué montrent les services accessibles."
+  },
+  "1.4": {
+    "title": "Filtrage aux limites de confiance entre réseaux",
+    "assess_note": "Les analyses d'exposition externe montrent le filtrage en bordure."
+  },
+  "1.5": {
+    "title": "Risque des appareils à double connexion pour l'environnement des données de carte",
+    "assess_note": "Les paramètres de pare-feu des postes sur les hôtes marqués apportent une preuve partielle."
+  },
+  "2.1": {
+    "title": "Rôles de gouvernance et procédures pour la configuration sécurisée",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "2.2": {
+    "title": "État de durcissement des composants système",
+    "assess_note": "Les vérifications de durcissement apportent des preuves ; les normes de configuration nécessitent des documents."
+  },
+  "2.3": {
+    "title": "Paramètres de sécurité de l'environnement sans fil",
+    "assess_note": "L'évaluation sans fil apporte une preuve partielle lorsque le sans-fil est dans le périmètre."
+  },
+  "3.1": {
+    "title": "Rôles de gouvernance et procédures pour la protection des données de compte stockées",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "3.2": {
+    "title": "Minimisation des données de compte stockées",
+    "assess_note": "La découverte des données peut trouver des données stockées ; les règles de conservation nécessitent des documents."
+  },
+  "3.3": {
+    "title": "Conservation des données d'authentification sensibles après autorisation",
+    "assess_note": "La découverte des données peut trouver de telles données ; leur absence ne peut pas être prouvée par une analyse."
+  },
+  "3.4": {
+    "title": "Masquage et limites de copie des numéros de carte complets",
+    "assess_note": "L'examen du comportement des applications est hors du périmètre d'une analyse technique."
+  },
+  "3.5": {
+    "title": "Protection des numéros de carte stockés",
+    "assess_note": "Les paramètres de chiffrement apportent une preuve partielle sur les hôtes marqués."
+  },
+  "3.6": {
+    "title": "Garde des clés protégeant les données de compte stockées",
+    "assess_note": "La garde des clés est hors du périmètre d'une analyse technique."
+  },
+  "3.7": {
+    "title": "Gestion du cycle de vie des clés cryptographiques",
+    "assess_note": "Les procédures de gestion des clés sont hors du périmètre d'une analyse technique."
+  },
+  "4.1": {
+    "title": "Rôles de gouvernance et procédures pour le chiffrement des transmissions de données de carte",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "4.2": {
+    "title": "Chiffrement du transport des numéros de carte",
+    "assess_note": "Les vérifications TLS sur les hôtes marqués apportent des preuves ; les canaux de messagerie des utilisateurs finaux nécessitent des documents."
+  },
+  "5.1": {
+    "title": "Rôles de gouvernance et procédures pour l'anti-malware",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "5.2": {
+    "title": "Prévention, détection et traitement des logiciels malveillants",
+    "assess_note": "Les vérifications authentifiées montrent la présence de l'anti-malware."
+  },
+  "5.3": {
+    "title": "État de fonctionnement et mises à jour de l'anti-malware",
+    "assess_note": "Les vérifications authentifiées montrent l'âge des signatures et l'état."
+  },
+  "5.4": {
+    "title": "Protection des personnes contre l'hameçonnage",
+    "assess_note": "Les vérifications des domaines de messagerie apportent une preuve partielle des mesures anti-hameçonnage."
+  },
+  "6.1": {
+    "title": "Rôles de gouvernance et procédures pour des systèmes et logiciels sécurisés",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "6.2": {
+    "title": "Développement sécurisé des logiciels spécifiques et personnalisés",
+    "assess_note": "Les vérifications de la chaîne de build et du code apportent une preuve partielle lorsque les dépôts sont dans le périmètre."
+  },
+  "6.3": {
+    "title": "Identification, classement et correction des vulnérabilités",
+    "assess_note": "Les analyses de vulnérabilités et de correctifs apportent des preuves ; l'inventaire logiciel et le processus de classement nécessitent des documents."
+  },
+  "6.4": {
+    "title": "Protection des applications exposées sur le web contre les attaques",
+    "assess_note": "Les analyses web apportent une preuve partielle ; la conception de la protection nécessite des documents."
+  },
+  "6.5": {
+    "title": "Maîtrise des changements sur les composants système",
+    "assess_note": "Les traces de changements sont hors du périmètre d'une analyse technique."
+  },
+  "7.1": {
+    "title": "Rôles de gouvernance et procédures pour la restriction des accès",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "7.2": {
+    "title": "Définition et octroi des droits d'accès",
+    "assess_note": "Les données d'appartenance aux groupes apportent une preuve partielle."
+  },
+  "7.3": {
+    "title": "Application par des systèmes de contrôle d'accès",
+    "assess_note": "Les paramètres de l'annuaire apportent une preuve partielle."
+  },
+  "8.1": {
+    "title": "Rôles de gouvernance et procédures pour l'identification et l'authentification",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "8.2": {
+    "title": "Gestion des identités des utilisateurs et du cycle de vie des comptes",
+    "assess_note": "Les données des comptes de l'annuaire apportent une preuve partielle."
+  },
+  "8.3": {
+    "title": "Robustesse de l'authentification des utilisateurs et des administrateurs",
+    "assess_note": "Les paramètres de politique de mots de passe et de verrouillage apportent une preuve partielle."
+  },
+  "8.4": {
+    "title": "Couverture MFA pour l'accès à l'environnement des données de carte",
+    "assess_note": "La configuration MFA apporte une preuve partielle pour les hôtes marqués."
+  },
+  "8.5": {
+    "title": "Résistance des systèmes MFA aux usages abusifs",
+    "assess_note": "La configuration MFA apporte une preuve partielle."
+  },
+  "8.6": {
+    "title": "Contrôle de l'usage des comptes système et applicatifs",
+    "assess_note": "Les analyses de secrets et les données des comptes de service apportent une preuve partielle."
+  },
+  "9.1": {
+    "title": "Rôles de gouvernance et procédures pour la sécurité physique",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "9.2": {
+    "title": "Contrôles d'entrée sur les sites hébergeant des données de carte",
+    "assess_note": "Les contrôles physiques sont hors du périmètre d'une analyse technique."
+  },
+  "9.3": {
+    "title": "Autorisation d'accès physique du personnel et des visiteurs",
+    "assess_note": "Les contrôles physiques sont hors du périmètre d'une analyse technique."
+  },
+  "9.4": {
+    "title": "Stockage, manipulation et destruction des supports de données de carte",
+    "assess_note": "La manipulation des supports est hors du périmètre d'une analyse technique."
+  },
+  "9.5": {
+    "title": "Protection des lecteurs de carte contre la falsification et la substitution",
+    "assess_note": "L'inspection des appareils est hors du périmètre d'une analyse technique."
+  },
+  "10.1": {
+    "title": "Rôles de gouvernance et procédures pour la journalisation et la surveillance",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "10.2": {
+    "title": "Contenu des journaux d'audit sur l'activité des utilisateurs et les anomalies",
+    "assess_note": "Les paramètres de politique d'audit apportent une preuve partielle."
+  },
+  "10.3": {
+    "title": "Protection de l'intégrité des journaux d'audit et contre leur perte",
+    "assess_note": "Les autorisations sur les journaux et les paramètres de transfert apportent une preuve partielle."
+  },
+  "10.4": {
+    "title": "Revue des journaux d'audit pour détecter les anomalies",
+    "assess_note": "Les outils de journalisation peuvent être visibles ; la pratique de revue doit être prouvée."
+  },
+  "10.5": {
+    "title": "Conservation des journaux d'audit",
+    "assess_note": "Les paramètres de conservation apportent une preuve partielle."
+  },
+  "10.6": {
+    "title": "Synchronisation de l'heure entre les systèmes",
+    "assess_note": "Les paramètres de synchronisation de l'heure apportent une preuve partielle."
+  },
+  "10.7": {
+    "title": "Détection et traitement des défaillances des mesures de sécurité critiques",
+    "assess_note": "La configuration des alertes apporte une preuve partielle."
+  },
+  "11.1": {
+    "title": "Rôles de gouvernance et procédures pour les tests de sécurité",
+    "assess_note": "À prouver par l'organisation : les documents et l'attribution des rôles sont hors du périmètre d'une analyse technique."
+  },
+  "11.2": {
+    "title": "Inventaire des points d'accès sans fil et détection des points d'accès illégitimes",
+    "assess_note": "L'évaluation sans fil apporte une preuve partielle."
+  },
+  "11.3": {
+    "title": "Fréquence des analyses de vulnérabilités internes et externes et corrections",
+    "assess_note": "Cette mission n'est qu'une analyse interne ponctuelle et non une analyse par un prestataire d'analyse agréé (ASV) ; la fréquence doit être prouvée."
+  },
+  "11.4": {
+    "title": "Programme de tests d'intrusion et corrections",
+    "assess_note": "Les résultats de la mission apportent une preuve partielle ; le programme régulier nécessite des documents."
+  },
+  "11.5": {
+    "title": "Surveillance des intrusions et de l'intégrité des fichiers",
+    "assess_note": "La configuration des outils de détection apporte une preuve partielle."
+  },
+  "11.6": {
+    "title": "Détection des modifications et falsifications des pages de paiement",
+    "assess_note": "Uniquement pour les hôtes de pages de paiement marqués ; les outils doivent être prouvés."
+  },
+  "12.1": {
+    "title": "Maintien et communication de la politique de sécurité de l'information",
+    "assess_note": "Les documents de politique sont hors du périmètre d'une analyse technique."
+  },
+  "12.2": {
+    "title": "Règles d'utilisation acceptable des technologies des utilisateurs finaux",
+    "assess_note": "Les documents de politique sont hors du périmètre d'une analyse technique."
+  },
+  "12.3": {
+    "title": "Identification et traitement des risques pour l'environnement des données de carte",
+    "assess_note": "Les constats de fin de vie apportent une preuve partielle ; les analyses de risques nécessitent des documents."
+  },
+  "12.4": {
+    "title": "Responsabilité de la direction pour la sécurité des données de carte",
+    "assess_note": "La gouvernance est hors du périmètre d'une analyse technique."
+  },
+  "12.5": {
+    "title": "Documentation et confirmation du périmètre de sécurité des données de carte",
+    "assess_note": "La découverte aide au cadrage ; la confirmation du périmètre nécessite des documents."
+  },
+  "12.6": {
+    "title": "Programme continu de sensibilisation à la sécurité",
+    "assess_note": "Les registres de formation sont hors du périmètre d'une analyse technique."
+  },
+  "12.7": {
+    "title": "Filtrage du personnel face au risque interne",
+    "assess_note": "Les dossiers de vérification sont hors du périmètre d'une analyse technique."
+  },
+  "12.8": {
+    "title": "Gestion des risques liés aux prestataires de services tiers",
+    "assess_note": "Les dossiers fournisseurs sont hors du périmètre d'une analyse technique."
+  },
+  "12.9": {
+    "title": "Soutien des prestataires à la sécurité des données de carte des clients",
+    "assess_note": "Les accords avec les prestataires sont hors du périmètre d'une analyse technique."
+  },
+  "12.10": {
+    "title": "Préparation à la réponse aux incidents",
+    "assess_note": "Les plans de réponse aux incidents et les exercices sont hors du périmètre d'une analyse technique."
+  },
+  "1.2.1": {
+    "title": "Normes de configuration pour les jeux de règles de filtrage réseau",
+    "assess_note": "Les exports des jeux de règles peuvent être comparés ; les normes nécessitent des documents."
+  },
+  "1.3.1": {
+    "title": "Restriction du trafic entrant vers l'environnement des données de carte",
+    "assess_note": "Les analyses d'accessibilité vers les hôtes marqués apportent une preuve directe."
+  },
+  "1.3.2": {
+    "title": "Restriction du trafic sortant de l'environnement des données de carte",
+    "assess_note": "Les tests de flux sortants depuis les hôtes marqués apportent une preuve partielle."
+  },
+  "1.4.1": {
+    "title": "Mesures de filtrage aux limites entre réseaux de confiance et non fiables",
+    "assess_note": "Les analyses externes apportent une preuve partielle de l'existence d'une limite."
+  },
+  "1.4.2": {
+    "title": "Restriction du trafic entrant depuis les réseaux non fiables",
+    "assess_note": "Les analyses d'exposition externe apportent une preuve directe."
+  },
+  "1.5.1": {
+    "title": "Paramètres de sécurité des appareils informatiques à double connexion",
+    "assess_note": "Les paramètres de pare-feu des hôtes apportent une preuve partielle."
+  },
+  "2.2.1": {
+    "title": "Couverture des composants système par les normes de configuration",
+    "assess_note": "Les vérifications de durcissement montrent les dérives ; les normes nécessitent des documents."
+  },
+  "2.2.2": {
+    "title": "Gestion des comptes par défaut des fournisseurs",
+    "assess_note": "Les vérifications des identifiants par défaut apportent une preuve directe."
+  },
+  "2.2.4": {
+    "title": "Exposition de services, protocoles et fonctions inutiles",
+    "assess_note": "Les analyses des ports et des services apportent une preuve directe."
+  },
+  "2.2.5": {
+    "title": "Justification et protections supplémentaires pour les services non sécurisés",
+    "assess_note": "Les analyses repèrent les services non sécurisés ; leur justification nécessite des documents."
+  },
+  "2.2.7": {
+    "title": "Chiffrement des accès d'administration hors console",
+    "assess_note": "Les vérifications des protocoles d'administration à distance apportent une preuve directe."
+  },
+  "3.5.1": {
+    "title": "Illisibilité des numéros de carte stockés (hachage, troncature, jeton, chiffrement)",
+    "assess_note": "La découverte des données et les paramètres de chiffrement apportent une preuve partielle."
+  },
+  "4.2.1": {
+    "title": "Robustesse de la cryptographie de transport et confiance dans la clé du serveur pour les données de carte",
+    "assess_note": "Les vérifications du protocole TLS, des suites de chiffrement et de la confiance dans la clé du serveur apportent une preuve directe."
+  },
+  "5.2.1": {
+    "title": "Couverture du déploiement de l'anti-malware",
+    "assess_note": "Les vérifications authentifiées montrent le déploiement."
+  },
+  "5.3.1": {
+    "title": "Actualité du moteur et des signatures anti-malware",
+    "assess_note": "Les vérifications authentifiées montrent l'état des mises à jour."
+  },
+  "5.4.1": {
+    "title": "Mécanismes automatisés de protection contre l'hameçonnage",
+    "assess_note": "Les enregistrements d'authentification de la messagerie apportent une preuve partielle."
+  },
+  "6.3.1": {
+    "title": "Identification des vulnérabilités et classement selon le risque",
+    "assess_note": "Les analyses de vulnérabilités apportent une preuve directe pour les hôtes analysés."
+  },
+  "6.3.3": {
+    "title": "Rapidité d'installation des correctifs de sécurité",
+    "assess_note": "Les vérifications des correctifs et des mises à jour manquantes apportent une preuve directe."
+  },
+  "6.4.1": {
+    "title": "Évaluation ou protection des applications exposées sur le web",
+    "assess_note": "Les analyses web apportent une preuve partielle."
+  },
+  "6.4.2": {
+    "title": "Blocage automatisé des attaques pour les applications exposées sur le web",
+    "assess_note": "La détection d'une protection web apporte une preuve partielle."
+  },
+  "7.2.1": {
+    "title": "Modèle de contrôle d'accès fondé sur le moindre privilège",
+    "assess_note": "Les données des groupes à privilèges apportent une preuve partielle."
+  },
+  "8.2.1": {
+    "title": "Attribution d'un identifiant utilisateur unique",
+    "assess_note": "Les données de l'annuaire apportent une preuve partielle."
+  },
+  "8.2.2": {
+    "title": "Utilisation des comptes partagés et génériques limitée aux exceptions",
+    "assess_note": "Les données de nommage et d'utilisation des comptes apportent une preuve partielle."
+  },
+  "8.2.6": {
+    "title": "Nettoyage des comptes utilisateurs inactifs (délai de 90 jours)",
+    "assess_note": "Les données de dernière connexion apportent une preuve partielle."
+  },
+  "8.3.6": {
+    "title": "Paramètres de longueur et de complexité des mots de passe des comptes utilisateurs",
+    "assess_note": "Les paramètres de politique de mots de passe apportent une preuve partielle."
+  },
+  "8.4.1": {
+    "title": "MFA pour les accès d'administration hors console à l'environnement des données de carte",
+    "assess_note": "Les paramètres MFA des hôtes marqués apportent une preuve partielle."
+  },
+  "8.4.2": {
+    "title": "MFA pour tous les accès à l'environnement des données de carte",
+    "assess_note": "Les paramètres MFA des hôtes marqués apportent une preuve partielle."
+  },
+  "8.4.3": {
+    "title": "MFA pour les accès à distance depuis l'extérieur du réseau",
+    "assess_note": "L'exposition et les paramètres de l'accès à distance apportent une preuve partielle."
+  },
+  "8.6.1": {
+    "title": "Restriction des connexions interactives pour les comptes système et applicatifs",
+    "assess_note": "Les paramètres des comptes de service apportent une preuve partielle."
+  },
+  "8.6.2": {
+    "title": "Mots de passe de comptes système codés en dur dans les scripts et le code source",
+    "assess_note": "Les analyses de secrets apportent une preuve directe lorsque le code et les fichiers sont dans le périmètre."
+  },
+  "8.6.3": {
+    "title": "Protection et renouvellement des mots de passe des comptes système et applicatifs",
+    "assess_note": "Les données sur l'âge des mots de passe apportent une preuve partielle."
+  },
+  "10.2.1": {
+    "title": "Activation de la journalisation d'audit sur les composants système",
+    "assess_note": "Les paramètres de politique d'audit apportent une preuve partielle."
+  },
+  "10.4.1": {
+    "title": "Revue quotidienne des événements de sécurité et des journaux clés",
+    "assess_note": "Les outils de journalisation peuvent être visibles ; la revue quotidienne doit être prouvée."
+  },
+  "10.5.1": {
+    "title": "Durée de conservation des journaux d'audit (un an)",
+    "assess_note": "Les paramètres de conservation apportent une preuve partielle."
+  },
+  "10.6.1": {
+    "title": "Technologie de synchronisation des horloges",
+    "assess_note": "Les paramètres de synchronisation de l'heure apportent une preuve partielle."
+  },
+  "10.7.2": {
+    "title": "Alertes en cas de défaillance des systèmes de sécurité critiques",
+    "assess_note": "La configuration des alertes apporte une preuve partielle."
+  },
+  "11.2.1": {
+    "title": "Gestion des points d'accès sans fil autorisés et illégitimes",
+    "assess_note": "Les relevés sans fil apportent une preuve directe au moment de l'analyse."
+  },
+  "11.3.1": {
+    "title": "Analyse trimestrielle des vulnérabilités internes",
+    "assess_note": "Cette mission n'est qu'une analyse ponctuelle ; la fréquence trimestrielle doit être prouvée."
+  },
+  "11.3.2": {
+    "title": "Analyse externe trimestrielle par un prestataire d'analyse agréé",
+    "assess_note": "Il ne s'agit pas d'une analyse ASV : les résultats d'analyse externe ne sont qu'une preuve complémentaire."
+  },
+  "11.4.1": {
+    "title": "Méthodologie des tests d'intrusion",
+    "assess_note": "La méthode de la mission apporte une preuve partielle."
+  },
+  "11.4.5": {
+    "title": "Tests des mesures de segmentation isolant l'environnement des données de carte",
+    "assess_note": "Les tests d'accessibilité vers les hôtes marqués apportent une preuve partielle."
+  },
+  "11.5.1": {
+    "title": "Couverture de la détection et de la prévention des intrusions réseau",
+    "assess_note": "La configuration des capteurs apporte une preuve partielle."
+  },
+  "11.6.1": {
+    "title": "Alertes sur les modifications et falsifications des pages de paiement",
+    "assess_note": "Les vérifications des en-têtes des pages de paiement apportent une preuve partielle."
+  },
+  "12.3.4": {
+    "title": "Revue du matériel et des logiciels utilisés, y compris la fin de prise en charge",
+    "assess_note": "Les constats de fin de vie apportent une preuve partielle."
+  },
+  "12.5.1": {
+    "title": "Inventaire des composants système du périmètre",
+    "assess_note": "La découverte apporte une preuve partielle."
+  },
+  "12.5.2": {
+    "title": "Confirmation annuelle du périmètre de sécurité des données de carte",
+    "assess_note": "La découverte aide au cadrage ; la confirmation nécessite des documents."
+  },
+  "12.10.1": {
+    "title": "Préparation du plan de réponse aux incidents",
+    "assess_note": "Les plans de réponse aux incidents et les exercices sont hors du périmètre d'une analyse technique."
+  }
+}

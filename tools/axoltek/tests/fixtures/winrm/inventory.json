@@ -1,0 +1,72 @@
+{
+ "os": {
+  "productName": "Windows 10 Enterprise",
+  "displayVersion": "23H2",
+  "currentBuild": "22631",
+  "ubr": 4460,
+  "editionId": "Enterprise",
+  "installationType": "Client",
+  "arch": "AMD64",
+  "domainRole": 1,
+  "hostname": "WS05"
+ },
+ "apps": [
+  {
+   "n": "7-Zip 23.01 (x64)",
+   "v": "23.01",
+   "p": "Example Archiver Project",
+   "o": "hklm64"
+  },
+  {
+   "n": "Example PDF Reader",
+   "v": "24.1.20",
+   "p": "Example Software Ltd",
+   "o": "hklm32"
+  },
+  {
+   "n": "Example Chat Client",
+   "v": "1.6.00.1381",
+   "p": "Example Corp",
+   "o": "hkcu"
+  },
+  {
+   "n": "Example Runtime 2015-2022 Redistributable (x64) - 14.38.33130",
+   "v": "14.38.33130.0",
+   "p": "Example Corp",
+   "o": "hklm64"
+  },
+  {
+   "n": "Bad<script>Name",
+   "v": "1.0",
+   "p": "x",
+   "o": "hklm64"
+  },
+  {
+   "n": "Tool With Bad Version",
+   "v": "1.0;rm",
+   "p": "x",
+   "o": "hklm64"
+  },
+  {
+   "n": "Unknown Origin App",
+   "v": "1.0",
+   "p": "x",
+   "o": "hklm99"
+  },
+  {
+   "n": "No Version App",
+   "v": "",
+   "p": "",
+   "o": "hklm64"
+  }
+ ],
+ "appsTruncated": false,
+ "appsCollected": true,
+ "hotfixes": [
+  "KB5044285",
+  "KB5043080",
+  "kb5042099",
+  "NOTAKB",
+  "KB12"
+ ]
+}

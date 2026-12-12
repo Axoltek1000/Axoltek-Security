@@ -1,0 +1,46 @@
+﻿{
+    "$comment":  "SAMPLE / FAKE DATA — illustrative only. Do not use as real scope.",
+    "engagement":  "SAMPLE - internal posture assessment (example only)",
+    "engagementId": "SAMPLE-ENG-0001",
+  "companyName": "Example Organisation (SAMPLE)",
+  "authorizedBy":  "SAMPLE - J. Director, CISO",
+    "window":  {
+                   "start":  "2026-01-01T00:00:00",
+                   "end":  "2027-12-31T23:59:59"
+               },
+    "stopFlagPath":  "./engagement/STOP",
+    "maxRatePps":  800,
+    "inScopeCidrs":  [
+                         "10.50.10.0/24",
+                         "10.50.20.0/24"
+                     ],
+    "inScopeHosts":  [
+                         "10.50.30.15"
+                     ],
+    "inScopeDomains":  [
+                           "corp.example.internal"
+                       ],
+    "outOfScope":  [
+                       "10.50.10.0/28",
+                       "ot.example.internal",
+                       "10.50.99.0/24"
+                   ],
+    "prohibitedPatterns":  [
+
+                           ],
+    "reporting":  {
+                      "credentialDisclosure":  "values",
+                      "classification":  "IN CONFIDENCE",
+                      "disclosureApprovedBy":  "J. Director, CISO",
+                      "requireResetBeforeDisclosure":  true,
+                      "frameworks":  ["ISO-27001-2022", "NIST-CSF-2.0", "CIS-Controls-v8"]
+                  },
+    "notes":  "SAMPLE. OT segment and the first /28 (network gear) are out of scope. Change-freeze weekdays 06:00-18:00. Disclosure set to \u0027values\u0027 for internal awareness — weak password values shown, not linked to identities.",
+    "tier3Governance":  {
+                            "isolatedOrHardenedTargetConfirmed":  true,
+                            "enabled":  true,
+                            "socNotified":  true,
+                            "changeWindowTicket":  "CHG-2026-9901",
+                            "cisoSignoffRequired":  true
+                        }
+}

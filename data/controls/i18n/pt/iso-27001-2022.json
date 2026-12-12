@@ -1,0 +1,467 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for iso-27001-2022.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "A.5.1": {
+    "title": "Conjunto de políticas de segurança aprovado, publicado e revisto regularmente",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.2": {
+    "title": "Responsabilidades de segurança atribuídas a funções designadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.3": {
+    "title": "Tarefas incompatíveis repartidas por pessoas diferentes",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.4": {
+    "title": "A liderança exige que o pessoal e os prestadores sigam as regras de segurança",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.5": {
+    "title": "Contatos de trabalho mantidos com reguladores e autoridades policiais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.6": {
+    "title": "Conexões mantidas com fóruns de segurança e grupos especializados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.7": {
+    "title": "Dados sobre ameaças coletados, analisados e transformados em ações",
+    "assess_note": "A priorização com base em informações sobre ameaças neste trabalho mostra parte disto; o processo contínuo de informações precisa de revisão documental"
+  },
+  "A.5.8": {
+    "title": "Segurança integrada na forma como os projetos são gerenciados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.9": {
+    "title": "Inventário dos ativos e da informação que contêm, cada um com um responsável",
+    "assess_note": "A descoberta mostra que dispositivos e serviços existem; a responsabilidade e a manutenção do inventário precisam de revisão documental"
+  },
+  "A.5.10": {
+    "title": "Regras para a utilização e o manuseio corretos dos ativos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.11": {
+    "title": "Bens da organização devolvidos quando as pessoas saem ou os contratos terminam",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.12": {
+    "title": "Informação classificada consoante a sua sensibilidade e valor",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.13": {
+    "title": "Marcações de sensibilidade aplicadas à informação de acordo com o esquema de classificação",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.14": {
+    "title": "Regras e acordos para transferir informação em segurança, dentro e fora da organização",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.15": {
+    "title": "Acesso permitido apenas quando as necessidades do negócio e da segurança o justificam",
+    "assess_note": "As análises mostram serviços expostos e permissões amplas; as próprias regras de acesso precisam de revisão documental"
+  },
+  "A.5.16": {
+    "title": "Identidades criadas, mantidas e removidas ao longo de todo o seu ciclo de vida",
+    "assess_note": "As verificações do diretório mostram contas obsoletas ou órfãs; o processo de entradas, mudanças e saídas precisa de revisão documental"
+  },
+  "A.5.17": {
+    "title": "Senhas e outros segredos emitidos, protegidos e alterados em segurança",
+    "assess_note": "A política de senhas e as credenciais padrão e fracas podem ser verificadas; as orientações para os usuários precisam de revisão documental"
+  },
+  "A.5.18": {
+    "title": "Permissões de acesso concedidas, revistas e retiradas de acordo com as regras",
+    "assess_note": "As listagens de grupos e privilégios mostram o acesso atual; a periodicidade das revisões e as aprovações precisam de revisão documental"
+  },
+  "A.5.19": {
+    "title": "Riscos associados a fornecedores identificados e tratados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.20": {
+    "title": "Requisitos de segurança incluídos nos contratos com fornecedores",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.21": {
+    "title": "Riscos na cadeia de fornecimento de tecnologia e software tratados",
+    "assess_note": "As verificações de dependências, SBOM e cadeia de fornecimento dos pipelines mostram parte disto; a garantia dos fornecedores precisa de revisão documental"
+  },
+  "A.5.22": {
+    "title": "Segurança dos fornecedores acompanhada ao longo do tempo e as suas alterações avaliadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.23": {
+    "title": "Aquisição, utilização, supervisão e saída seguras de serviços na nuvem",
+    "assess_note": "As verificações da postura na nuvem mostram a configuração; os contratos e o planejamento de saída precisam de revisão documental"
+  },
+  "A.5.24": {
+    "title": "Planos, funções e passos de tratamento de incidentes preparados com antecedência",
+    "assess_note": "As verificações de preparação dos registros e alertas mostram parte disto; o plano e as funções precisam de revisão documental"
+  },
+  "A.5.25": {
+    "title": "Eventos de segurança triados para decidir se constituem incidentes",
+    "assess_note": "O encaminhamento de alertas e a cobertura de registros podem ser verificados; as decisões de triagem precisam de revisão documental"
+  },
+  "A.5.26": {
+    "title": "Incidentes tratados seguindo os passos preparados",
+    "assess_note": "As verificações de preparação mostram parte disto; os registros de incidentes reais precisam de revisão documental"
+  },
+  "A.5.27": {
+    "title": "Lições dos incidentes aproveitadas para reforçar os controles",
+    "assess_note": "A repetição de achados entre trabalhos dá indícios disto; as revisões pós-incidente precisam de revisão documental"
+  },
+  "A.5.28": {
+    "title": "Evidências sobre incidentes coletadas e mantidas intactas",
+    "assess_note": "As configurações de retenção e integridade dos registros podem ser verificadas; os procedimentos de tratamento de evidências precisam de revisão documental"
+  },
+  "A.5.29": {
+    "title": "Segurança mantida no nível adequado durante perturbações",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.30": {
+    "title": "Tecnologia preparada para cumprir os objetivos de continuidade do negócio",
+    "assess_note": "As verificações de cópias de segurança e redundância mostram parte disto; os objetivos e testes de continuidade precisam de revisão documental"
+  },
+  "A.5.31": {
+    "title": "Obrigações legais, regulamentares e contratuais de segurança identificadas e cumpridas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.32": {
+    "title": "Direitos de propriedade intelectual e de licenças de software respeitados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.33": {
+    "title": "Registros protegidos contra perda, adulteração e divulgação não autorizada",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.34": {
+    "title": "Dados pessoais tratados de forma a cumprir as obrigações de privacidade",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.35": {
+    "title": "Abordagem de segurança revista por alguém independente em momentos definidos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.36": {
+    "title": "Cumprimento das próprias regras de segurança da organização verificado regularmente",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.5.37": {
+    "title": "Procedimentos operacionais escritos e disponíveis para quem deles precisa",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.6.1": {
+    "title": "Verificação de antecedentes antes da entrada, proporcional à função",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.6.2": {
+    "title": "Os contratos de trabalho definem os deveres de segurança de cada parte",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.6.3": {
+    "title": "Pessoal formado e lembrado regularmente sobre segurança",
+    "assess_note": "As verificações de preparação contra phishing mostram parte disto; o programa de formação precisa de revisão documental"
+  },
+  "A.6.4": {
+    "title": "Processo formal para o pessoal que viole as regras de segurança",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.6.5": {
+    "title": "Deveres de segurança que se mantêm depois de alguém sair ou mudar de função",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.6.6": {
+    "title": "Acordos de confidencialidade em vigor e mantidos atualizados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.6.7": {
+    "title": "Proteções para quem trabalha fora do escritório",
+    "assess_note": "As verificações de acesso remoto e VPN mostram parte disto; as regras de trabalho remoto precisam de revisão documental"
+  },
+  "A.6.8": {
+    "title": "Forma simples de o pessoal comunicar suspeitas de eventos de segurança",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.1": {
+    "title": "Limites físicos definidos à volta das áreas com ativos sensíveis",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.2": {
+    "title": "Entrada nas áreas seguras limitada a pessoas autorizadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.3": {
+    "title": "Edifícios, salas e áreas de trabalho trancados e protegidos contra intrusões",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.4": {
+    "title": "Instalações vigiadas para detectar acessos físicos não autorizados",
+    "assess_note": "As evidências sem fio e de dispositivos físicos, quando coletadas, mostram parte disto; a vigilância das instalações precisa de observação"
+  },
+  "A.7.5": {
+    "title": "Proteção contra incêndio, inundação e outros perigos físicos ou ambientais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.6": {
+    "title": "Regras para trabalhar dentro das áreas seguras",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.7": {
+    "title": "Secretárias arrumadas e ecrãs bloqueados quando ficam sem vigilância",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.8": {
+    "title": "Equipamento colocado e protegido de forma a reduzir o risco físico",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.9": {
+    "title": "Proteção dos dispositivos e ativos levados para fora das instalações",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.10": {
+    "title": "Mídias removíveis e de armazenamento controladas desde a compra até o descarte",
+    "assess_note": "As configurações da política de USB e de mídias removíveis podem ser verificadas; os procedimentos de manuseio precisam de revisão documental"
+  },
+  "A.7.11": {
+    "title": "Energia e outros serviços de suporte protegidos contra falhas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.12": {
+    "title": "Cabos de energia e de dados protegidos contra danos e interceção",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.13": {
+    "title": "Equipamento mantido para continuar fiável e seguro",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.7.14": {
+    "title": "Dados apagados antes de o equipamento ser descartado ou reutilizado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.8.1": {
+    "title": "Portáteis, celulares e outros dispositivos dos usuários protegidos e configurados",
+    "assess_note": "As verificações de proteção, criptografia e agentes nos terminais mostram isto diretamente nos dispositivos analisados"
+  },
+  "A.8.2": {
+    "title": "Direitos de administração e outros direitos elevados limitados e gerenciados com rigor",
+    "assess_note": "As verificações do diretório e dos hosts listam as contas privilegiadas e a sua utilização"
+  },
+  "A.8.3": {
+    "title": "Acesso à informação restringido de acordo com as regras de acesso",
+    "assess_note": "As verificações de compartilhamentos e permissões mostram a exposição; as regras de acesso subjacentes precisam de revisão documental"
+  },
+  "A.8.4": {
+    "title": "Controle de quem pode ler ou alterar o código-fonte e as ferramentas de compilação",
+    "assess_note": "As verificações de repositórios e pipelines mostram parte disto; as aprovações de acesso precisam de revisão documental"
+  },
+  "A.8.5": {
+    "title": "Métodos de login fortes em uso, como a autenticação multifator",
+    "assess_note": "As verificações de MFA, protocolos antigos e bloqueio de contas mostram isto diretamente"
+  },
+  "A.8.6": {
+    "title": "Capacidade dos sistemas monitorada e planeada com antecedência",
+    "assess_note": "As verificações de recursos e resiliência mostram parte disto; o planejamento de capacidade precisa de revisão documental"
+  },
+  "A.8.7": {
+    "title": "Defesas contra software malicioso implementadas e mantidas atualizadas",
+    "assess_note": "O estado do antimalware, as assinaturas e a proteção contra adulteração são verificados diretamente"
+  },
+  "A.8.8": {
+    "title": "Fraquezas conhecidas do software encontradas, priorizadas e corrigidas rapidamente",
+    "assess_note": "As verificações de vulnerabilidades e do nível de correções mostram isto diretamente nos hosts analisados"
+  },
+  "A.8.9": {
+    "title": "Configurações de base seguras definidas, aplicadas e protegidas contra desvios",
+    "assess_note": "As verificações de proteção comparam os hosts com uma base de referência segura"
+  },
+  "A.8.10": {
+    "title": "Dados eliminados quando deixam de ser necessários",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.8.11": {
+    "title": "Dados sensíveis ocultados ou mascarados quando os valores completos não são necessários",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.8.12": {
+    "title": "Medidas para impedir a fuga de dados sensíveis",
+    "assess_note": "As verificações de exposição de segredos e de saída de dados mostram parte disto; as ferramentas de prevenção de perda de dados precisam de revisão documental"
+  },
+  "A.8.13": {
+    "title": "Cópias de segurança feitas, protegidas e com restauros testados",
+    "assess_note": "As verificações da configuração de cópias de segurança mostram parte disto; os testes de restauro precisam de revisão documental"
+  },
+  "A.8.14": {
+    "title": "Capacidade redundante suficiente para manter os serviços essenciais a funcionar",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.8.15": {
+    "title": "Logs de eventos gravados, protegidos e conservados",
+    "assess_note": "As configurações da política de auditoria e do reencaminhamento de registros podem ser verificadas; a revisão dos registros precisa de revisão documental"
+  },
+  "A.8.16": {
+    "title": "Sistemas e redes vigiados para detectar comportamentos invulgares",
+    "assess_note": "As verificações de cobertura de detecção mostram parte disto; o processo de monitorização precisa de revisão documental"
+  },
+  "A.8.17": {
+    "title": "Relógios dos sistemas sincronizados com uma fonte de hora fiável",
+    "assess_note": "A configuração da fonte de hora é verificada diretamente"
+  },
+  "A.8.18": {
+    "title": "Ferramentas de sistema poderosas que contornam controles estritamente restringidas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.8.19": {
+    "title": "Software instalado em sistemas em produção apenas por uma via controlada",
+    "assess_note": "As verificações do inventário de software e das listas de permissões mostram parte disto; o processo de aprovação precisa de revisão documental"
+  },
+  "A.8.20": {
+    "title": "Redes e dispositivos de rede protegidos e gerenciados",
+    "assess_note": "As verificações de portas, firewall e dispositivos mostram isto diretamente"
+  },
+  "A.8.21": {
+    "title": "Serviços de rede configurados com boas funcionalidades de segurança e níveis de serviço",
+    "assess_note": "As verificações da configuração de serviços e protocolos mostram isto diretamente"
+  },
+  "A.8.22": {
+    "title": "Redes divididas em zonas separadas para grupos diferentes",
+    "assess_note": "A acessibilidade a partir da posição de análise mostra parte disto; o desenho completo das zonas precisa de revisão documental"
+  },
+  "A.8.23": {
+    "title": "Acesso a sites nocivos filtrado",
+    "assess_note": "As verificações de filtragem de DNS e proxy mostram parte disto; as regras de filtragem precisam de revisão documental"
+  },
+  "A.8.24": {
+    "title": "Criptografia e gestão de chaves feitas segundo uma norma definida e atual",
+    "assess_note": "As verificações de TLS, cifras e criptografia de disco mostram isto diretamente"
+  },
+  "A.8.25": {
+    "title": "Segurança integrada em cada fase da construção de software e sistemas",
+    "assess_note": "As verificações dos pipelines mostram parte disto; o ciclo de vida de desenvolvimento precisa de revisão documental"
+  },
+  "A.8.26": {
+    "title": "Requisitos de segurança definidos ao desenvolver ou comprar aplicações",
+    "assess_note": "Os testes web e de API mostram parte disto; o processo de configuração de requisitos precisa de revisão documental"
+  },
+  "A.8.27": {
+    "title": "Bons princípios de concepção segura definidos e aplicados aos sistemas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.8.28": {
+    "title": "Código escrito com práticas de programação seguras",
+    "assess_note": "A análise de código e de segredos mostra parte disto; as normas de programação precisam de revisão documental"
+  },
+  "A.8.29": {
+    "title": "Testes de segurança feitos durante o desenvolvimento e antes da entrada em produção",
+    "assess_note": "As verificações de testes de segurança nos pipelines mostram parte disto; os testes de aceitação precisam de revisão documental"
+  },
+  "A.8.30": {
+    "title": "Desenvolvimento externalizado orientado, acompanhado e revisto",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.8.31": {
+    "title": "Ambientes de desenvolvimento, teste e produção mantidos separados",
+    "assess_note": "As verificações de ambientes e de rede mostram parte disto; o desenho da separação precisa de revisão documental"
+  },
+  "A.8.32": {
+    "title": "Alterações a sistemas e instalações aprovadas e controladas",
+    "assess_note": "As diferenças de configuração entre execuções dão indícios disto; o processo de alterações precisa de revisão documental"
+  },
+  "A.8.33": {
+    "title": "Dados usados em testes escolhidos e protegidos com cuidado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A.8.34": {
+    "title": "Sistemas em produção protegidos enquanto são auditados ou testados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "4.1": {
+    "title": "Questões internas e externas que moldam o sistema de gestão, incl. o clima (Amd 1:2024)",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "4.2": {
+    "title": "Partes interessadas e as suas necessidades, incluindo questões climáticas (Amd 1:2024)",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "4.3": {
+    "title": "Limites e abrangência do sistema de gestão definidos",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "4.4": {
+    "title": "Sistema de gestão estabelecido, operado e melhorado",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "5.1": {
+    "title": "A gestão de topo lidera o sistema de gestão e compromete-se com ele",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "5.2": {
+    "title": "Política de segurança de topo definida pela liderança",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "5.3": {
+    "title": "Funções, responsabilidades e autoridade para o sistema de gestão atribuídas",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "6.1": {
+    "title": "Riscos e oportunidades planeados, incl. a avaliação e o tratamento do risco",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "6.2": {
+    "title": "Objetivos de segurança definidos, com planos para os alcançar",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "6.3": {
+    "title": "Alterações ao sistema de gestão planeadas antes de serem feitas",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "7.1": {
+    "title": "Recursos para o sistema de gestão disponibilizados",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "7.2": {
+    "title": "As pessoas que fazem o trabalho são competentes",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "7.3": {
+    "title": "As pessoas conhecem a política e o seu papel nela",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "7.4": {
+    "title": "Comunicação interna e externa sobre segurança planeada",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "7.5": {
+    "title": "Informação documentada criada, controlada e conservada",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "8.1": {
+    "title": "Funcionamento diário planeado e controlado",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "8.2": {
+    "title": "Avaliações de risco realizadas em intervalos definidos e quando há alterações",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "8.3": {
+    "title": "Plano de tratamento do risco posto em prática",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "9.1": {
+    "title": "Desempenho medido, monitorado e avaliado",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "9.2": {
+    "title": "Auditorias internas ao sistema de gestão",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "9.3": {
+    "title": "A liderança revê o sistema de gestão em momentos definidos",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "10.1": {
+    "title": "Melhoria contínua do sistema de gestão",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  },
+  "10.2": {
+    "title": "Não conformidades corrigidas e as suas causas tratadas",
+    "assess_note": "Requisito do sistema de gestão; fora da varredura técnica, a organização precisa apresentar evidências disto"
+  }
+}

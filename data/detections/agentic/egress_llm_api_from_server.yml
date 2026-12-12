@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Non-Approved Process Contacting LLM API From Server
+id: 3ef5735e-2db3-5c63-a0b9-38882d33d876
+name: agentic_egress_llm_api
+status: experimental
+description: >-
+  Detects resolution of, or connections to, hosted LLM API endpoints by processes that are
+  not approved AI clients. LLM-querying malware and agent tooling dropped on servers call
+  these APIs directly. Tune the filter to your approved AI egress list.
+references:
+  - https://attack.mitre.org/techniques/T1071/001/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.command_and_control
+  - attack.t1071.001
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_dns:
+    QueryName|endswith:
+      - api.openai.com
+      - api.anthropic.com
+      - generativelanguage.googleapis.com
+      - openai.azure.com
+      - api.mistral.ai
+      - api.groq.com
+      - openrouter.ai
+      - api.together.xyz
+      - api.deepseek.com
+      - api.cohere.ai
+  selection_net:
+    DestinationHostname|endswith:
+      - api.openai.com
+      - api.anthropic.com
+      - generativelanguage.googleapis.com
+      - openai.azure.com
+      - api.mistral.ai
+      - api.groq.com
+      - openrouter.ai
+      - api.together.xyz
+      - api.deepseek.com
+      - api.cohere.ai
+  filter_approved_clients:
+    Image|endswith:
+      - \chrome.exe
+      - \msedge.exe
+      - \firefox.exe
+      - \Code.exe
+      - \claude.exe
+  condition: 1 of selection_* and not filter_approved_clients
+falsepositives:
+  - Approved AI integrations running on servers (add them to the approved list)
+level: medium
+axoltek:
+  tier: behaviour
+  category: egress
+  egress_categories: [llm_api]
+  counter_ids: [C12, C10]
+  mandiant_layer: 5
+  verification: S

@@ -1,0 +1,467 @@
+{
+  "_comment": "German (de) display text for iso-27001-2022.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "A.5.1": {
+    "title": "Genehmigte Sicherheitsrichtlinien festgelegt, veröffentlicht und regelmäßig überprüft",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.2": {
+    "title": "Sicherheitsaufgaben benannten Rollen zugewiesen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.3": {
+    "title": "Unvereinbare Aufgaben auf verschiedene Personen verteilt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.4": {
+    "title": "Die Leitung verlangt von Mitarbeitenden und Auftragnehmern die Einhaltung der Sicherheitsregeln",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.5": {
+    "title": "Arbeitskontakte zu Aufsichtsbehörden und Strafverfolgung gepflegt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.6": {
+    "title": "Verbindungen zu Sicherheitsforen und Fachgruppen gepflegt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.7": {
+    "title": "Bedrohungsdaten gesammelt, analysiert und in Maßnahmen umgesetzt",
+    "assess_note": "Die Priorisierung anhand von Bedrohungsinformationen in diesem Auftrag zeigt einen Teil davon; der laufende Informationsprozess erfordert eine Dokumentenprüfung"
+  },
+  "A.5.8": {
+    "title": "Sicherheit in die Art der Projektdurchführung eingebaut",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.9": {
+    "title": "Verzeichnis der Assets und der darin enthaltenen Informationen, jeweils mit verantwortlicher Person",
+    "assess_note": "Die Erkennung zeigt, welche Geräte und Dienste existieren; Verantwortlichkeiten und Pflege des Verzeichnisses erfordern eine Dokumentenprüfung"
+  },
+  "A.5.10": {
+    "title": "Regeln für die ordnungsgemäße Nutzung und Handhabung von Assets",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.11": {
+    "title": "Eigentum der Organisation wird beim Ausscheiden oder Vertragsende zurückgegeben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.12": {
+    "title": "Informationen nach Sensibilität und Wert eingestuft",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.13": {
+    "title": "Informationen gemäß dem Einstufungsschema gekennzeichnet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.14": {
+    "title": "Regeln und Vereinbarungen für die sichere Übertragung von Informationen intern und extern",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.15": {
+    "title": "Zugriff nur, soweit geschäftliche und sicherheitliche Erfordernisse ihn rechtfertigen",
+    "assess_note": "Scans zeigen erreichbare Dienste und weit gefasste Berechtigungen; die Zugriffsregeln selbst erfordern eine Dokumentenprüfung"
+  },
+  "A.5.16": {
+    "title": "Identitäten über ihren gesamten Lebenszyklus angelegt, gepflegt und entfernt",
+    "assess_note": "Verzeichnisprüfungen zeigen veraltete oder verwaiste Konten; der Eintritts-, Wechsel- und Austrittsprozess erfordert eine Dokumentenprüfung"
+  },
+  "A.5.17": {
+    "title": "Passwörter und andere Geheimnisse sicher ausgegeben, geschützt und geändert",
+    "assess_note": "Passwortrichtlinie sowie Standard- und schwache Zugangsdaten können geprüft werden; Hinweise für Benutzer erfordern eine Dokumentenprüfung"
+  },
+  "A.5.18": {
+    "title": "Zugriffsrechte gemäß den Regeln vergeben, überprüft und entzogen",
+    "assess_note": "Gruppen- und Berechtigungslisten zeigen den aktuellen Zugriff; Überprüfungsrhythmus und Genehmigungen erfordern eine Dokumentenprüfung"
+  },
+  "A.5.19": {
+    "title": "Risiken durch Lieferanten erkannt und behandelt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.20": {
+    "title": "Sicherheitsanforderungen in Lieferantenverträgen festgehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.21": {
+    "title": "Risiken in der Technologie- und Software-Lieferkette behandelt",
+    "assess_note": "Abhängigkeits-, SBOM- und Pipeline-Prüfungen zur Lieferkette zeigen einen Teil davon; die Absicherung bei Lieferanten erfordert eine Dokumentenprüfung"
+  },
+  "A.5.22": {
+    "title": "Sicherheit der Lieferanten laufend beobachtet und deren Änderungen bewertet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.23": {
+    "title": "Sichere Beschaffung, Nutzung, Steuerung und Beendigung von Cloud-Diensten",
+    "assess_note": "Prüfungen des Cloud-Sicherheitsstatus zeigen die Konfiguration; Verträge und Ausstiegsplanung erfordern eine Dokumentenprüfung"
+  },
+  "A.5.24": {
+    "title": "Pläne, Rollen und Schritte zur Vorfallsbearbeitung im Voraus vorbereitet",
+    "assess_note": "Bereitschaftsprüfungen zu Protokollierung und Alarmierung zeigen einen Teil davon; Plan und Rollen erfordern eine Dokumentenprüfung"
+  },
+  "A.5.25": {
+    "title": "Sicherheitsereignisse gesichtet, um zu entscheiden, ob es sich um Vorfälle handelt",
+    "assess_note": "Alarmweiterleitung und Protokollabdeckung können geprüft werden; Triage-Entscheidungen erfordern eine Dokumentenprüfung"
+  },
+  "A.5.26": {
+    "title": "Vorfälle anhand der vorbereiteten Schritte bearbeitet",
+    "assess_note": "Bereitschaftsprüfungen zeigen einen Teil davon; echte Vorfallsaufzeichnungen erfordern eine Dokumentenprüfung"
+  },
+  "A.5.27": {
+    "title": "Erkenntnisse aus Vorfällen zur Stärkung der Kontrollen genutzt",
+    "assess_note": "Wiederkehrende Befunde über mehrere Aufträge hinweg deuten darauf hin; Nachbetrachtungen von Vorfällen erfordern eine Dokumentenprüfung"
+  },
+  "A.5.28": {
+    "title": "Beweise zu Vorfällen gesammelt und unverändert aufbewahrt",
+    "assess_note": "Einstellungen zu Aufbewahrung und Integrität von Protokollen können geprüft werden; Verfahren zum Umgang mit Beweismitteln erfordern eine Dokumentenprüfung"
+  },
+  "A.5.29": {
+    "title": "Sicherheit während Störungen auf dem richtigen Niveau gehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.30": {
+    "title": "Technik bereit, um die Ziele der Geschäftskontinuität zu unterstützen",
+    "assess_note": "Backup- und Redundanzprüfungen zeigen einen Teil davon; Kontinuitätsziele und Tests erfordern eine Dokumentenprüfung"
+  },
+  "A.5.31": {
+    "title": "Gesetzliche, regulatorische und vertragliche Sicherheitspflichten ermittelt und erfüllt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.32": {
+    "title": "Geistiges Eigentum und Softwarelizenzrechte respektiert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.33": {
+    "title": "Aufzeichnungen vor Verlust, Manipulation und unbefugter Freigabe geschützt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.34": {
+    "title": "Personenbezogene Daten gemäß den Datenschutzpflichten behandelt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.35": {
+    "title": "Sicherheitsansatz in festgelegten Abständen von unabhängiger Seite überprüft",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.36": {
+    "title": "Einhaltung der eigenen Sicherheitsregeln der Organisation regelmäßig geprüft",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.5.37": {
+    "title": "Betriebsverfahren schriftlich festgehalten und für alle Betroffenen verfügbar",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.6.1": {
+    "title": "Hintergrundprüfungen vor dem Eintritt, angemessen zur Rolle",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.6.2": {
+    "title": "Arbeitsverträge regeln die Sicherheitspflichten beider Seiten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.6.3": {
+    "title": "Mitarbeitende werden zu Sicherheit geschult und regelmäßig daran erinnert",
+    "assess_note": "Prüfungen zur Phishing-Bereitschaft zeigen einen Teil davon; das Schulungsprogramm erfordert eine Dokumentenprüfung"
+  },
+  "A.6.4": {
+    "title": "Formaler Prozess für Mitarbeitende, die gegen Sicherheitsregeln verstoßen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.6.5": {
+    "title": "Sicherheitspflichten, die nach Ausscheiden oder Rollenwechsel fortbestehen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.6.6": {
+    "title": "Vertraulichkeitsvereinbarungen vorhanden und aktuell gehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.6.7": {
+    "title": "Schutzmaßnahmen für Personen, die außerhalb des Büros arbeiten",
+    "assess_note": "Prüfungen von Fernzugriff und VPN zeigen einen Teil davon; die Regeln für das mobile Arbeiten erfordern eine Dokumentenprüfung"
+  },
+  "A.6.8": {
+    "title": "Einfacher Weg für Mitarbeitende, vermutete Sicherheitsereignisse zu melden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.1": {
+    "title": "Physische Grenzen um Bereiche mit sensiblen Assets festgelegt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.2": {
+    "title": "Zutritt zu Sicherheitsbereichen auf berechtigte Personen beschränkt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.3": {
+    "title": "Gebäude, Räume und Arbeitsbereiche verschlossen und gegen Eindringen gesichert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.4": {
+    "title": "Räumlichkeiten auf unbefugten physischen Zutritt überwacht",
+    "assess_note": "Nachweise zu Funknetzen und physischen Geräten zeigen, soweit erhoben, einen Teil davon; die Überwachung des Standorts erfordert eine Begehung"
+  },
+  "A.7.5": {
+    "title": "Schutz vor Feuer, Wasser und anderen physischen oder umweltbedingten Gefahren",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.6": {
+    "title": "Regeln für das Arbeiten in Sicherheitsbereichen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.7": {
+    "title": "Aufgeräumte Schreibtische und gesperrte Bildschirme, wenn der Platz unbeaufsichtigt ist",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.8": {
+    "title": "Geräte so aufgestellt und abgeschirmt, dass physische Risiken sinken",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.9": {
+    "title": "Schutz von Geräten und Assets außerhalb der Räumlichkeiten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.10": {
+    "title": "Wechsel- und Speichermedien von der Beschaffung bis zur Entsorgung kontrolliert",
+    "assess_note": "Richtlinieneinstellungen für USB und Wechseldatenträger können geprüft werden; Verfahren zum Umgang erfordern eine Dokumentenprüfung"
+  },
+  "A.7.11": {
+    "title": "Strom und andere Versorgungsleistungen gegen Ausfall geschützt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.12": {
+    "title": "Strom- und Datenkabel vor Beschädigung und Abhören geschützt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.13": {
+    "title": "Geräte gewartet, damit sie zuverlässig und sicher bleiben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.7.14": {
+    "title": "Daten vor Entsorgung oder Wiederverwendung von Geräten gelöscht",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.8.1": {
+    "title": "Laptops, Telefone und andere Endgeräte geschützt und konfiguriert",
+    "assess_note": "Prüfungen zu Härtung, Verschlüsselung und Agenten auf Endgeräten zeigen dies für gescannte Geräte direkt"
+  },
+  "A.8.2": {
+    "title": "Administrator- und andere erhöhte Rechte begrenzt und streng verwaltet",
+    "assess_note": "Verzeichnis- und Host-Prüfungen listen privilegierte Konten und deren Nutzung auf"
+  },
+  "A.8.3": {
+    "title": "Zugriff auf Informationen gemäß den Zugriffsregeln eingeschränkt",
+    "assess_note": "Prüfungen von Freigaben und Berechtigungen zeigen die Erreichbarkeit; die zugrunde liegenden Zugriffsregeln erfordern eine Dokumentenprüfung"
+  },
+  "A.8.4": {
+    "title": "Kontrolle darüber, wer Quellcode und Build-Werkzeuge lesen oder ändern kann",
+    "assess_note": "Repository- und Pipeline-Prüfungen zeigen einen Teil davon; Zugriffsgenehmigungen erfordern eine Dokumentenprüfung"
+  },
+  "A.8.5": {
+    "title": "Starke Anmeldeverfahren wie Mehrfaktor-Authentifizierung im Einsatz",
+    "assess_note": "Prüfungen zu MFA, veralteten Protokollen und Kontosperrung zeigen dies direkt"
+  },
+  "A.8.6": {
+    "title": "Kapazität der Systeme überwacht und vorausschauend geplant",
+    "assess_note": "Ressourcen- und Resilienzprüfungen zeigen einen Teil davon; die Kapazitätsplanung erfordert eine Dokumentenprüfung"
+  },
+  "A.8.7": {
+    "title": "Schutz vor Schadsoftware vorhanden und aktuell gehalten",
+    "assess_note": "Status, Signaturen und Manipulationsschutz des Virenschutzes werden direkt geprüft"
+  },
+  "A.8.8": {
+    "title": "Bekannte Software-Schwachstellen gefunden, priorisiert und zügig behoben",
+    "assess_note": "Prüfungen von Schwachstellen und Patch-Stand zeigen dies für gescannte Hosts direkt"
+  },
+  "A.8.9": {
+    "title": "Sichere Grundeinstellungen festgelegt, angewendet und vor Abweichungen bewahrt",
+    "assess_note": "Härtungsprüfungen vergleichen Hosts mit einer sicheren Grundkonfiguration"
+  },
+  "A.8.10": {
+    "title": "Daten gelöscht, sobald sie nicht mehr benötigt werden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.8.11": {
+    "title": "Sensible Daten verborgen oder maskiert, wo vollständige Werte nicht nötig sind",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.8.12": {
+    "title": "Maßnahmen gegen den Abfluss sensibler Daten",
+    "assess_note": "Prüfungen auf offengelegte Geheimnisse und ausgehenden Datenverkehr zeigen einen Teil davon; Werkzeuge gegen Datenabfluss erfordern eine Dokumentenprüfung"
+  },
+  "A.8.13": {
+    "title": "Backups erstellt, geschützt und per Testwiederherstellung geprüft",
+    "assess_note": "Prüfungen der Backup-Konfiguration zeigen einen Teil davon; Wiederherstellungstests erfordern eine Dokumentenprüfung"
+  },
+  "A.8.14": {
+    "title": "Genug redundante Kapazität, um wichtige Dienste am Laufen zu halten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.8.15": {
+    "title": "Ereignisprotokolle aufgezeichnet, geschützt und aufbewahrt",
+    "assess_note": "Einstellungen zu Überwachungsrichtlinie und Protokollweiterleitung können geprüft werden; die Protokollauswertung erfordert eine Dokumentenprüfung"
+  },
+  "A.8.16": {
+    "title": "Systeme und Netzwerke auf ungewöhnliches Verhalten überwacht",
+    "assess_note": "Prüfungen der Erkennungsabdeckung zeigen einen Teil davon; der Überwachungsprozess erfordert eine Dokumentenprüfung"
+  },
+  "A.8.17": {
+    "title": "Systemuhren mit einer vertrauenswürdigen Zeitquelle synchron gehalten",
+    "assess_note": "Die Konfiguration der Zeitquelle wird direkt geprüft"
+  },
+  "A.8.18": {
+    "title": "Leistungsfähige Systemwerkzeuge, die Kontrollen umgehen, streng eingeschränkt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.8.19": {
+    "title": "Software auf Produktivsystemen nur über einen kontrollierten Weg installiert",
+    "assess_note": "Prüfungen von Software-Inventar und Positivlisten zeigen einen Teil davon; der Genehmigungsprozess erfordert eine Dokumentenprüfung"
+  },
+  "A.8.20": {
+    "title": "Netzwerke und Netzwerkgeräte geschützt und verwaltet",
+    "assess_note": "Port-, Firewall- und Geräteprüfungen zeigen dies direkt"
+  },
+  "A.8.21": {
+    "title": "Netzwerkdienste mit soliden Sicherheitsfunktionen und Service-Levels eingerichtet",
+    "assess_note": "Prüfungen der Dienst- und Protokollkonfiguration zeigen dies direkt"
+  },
+  "A.8.22": {
+    "title": "Netzwerke in getrennte Zonen für verschiedene Gruppen aufgeteilt",
+    "assess_note": "Die Erreichbarkeit vom Scan-Standort aus zeigt einen Teil davon; das vollständige Zonenkonzept erfordert eine Dokumentenprüfung"
+  },
+  "A.8.23": {
+    "title": "Zugriff auf schädliche Websites gefiltert",
+    "assess_note": "Prüfungen der DNS- und Proxy-Filterung zeigen einen Teil davon; die Filterregeln erfordern eine Dokumentenprüfung"
+  },
+  "A.8.24": {
+    "title": "Verschlüsselung und Schlüsselverwaltung nach einem festgelegten, aktuellen Standard",
+    "assess_note": "TLS-, Cipher- und Festplattenverschlüsselungsprüfungen zeigen dies direkt"
+  },
+  "A.8.25": {
+    "title": "Sicherheit in jede Phase der Software- und Systementwicklung eingebaut",
+    "assess_note": "Pipeline-Prüfungen zeigen einen Teil davon; der Entwicklungslebenszyklus erfordert eine Dokumentenprüfung"
+  },
+  "A.8.26": {
+    "title": "Sicherheitsanforderungen beim Entwickeln oder Kaufen von Anwendungen festgelegt",
+    "assess_note": "Web- und API-Tests zeigen einen Teil davon; der Prozess zur Festlegung von Anforderungen erfordert eine Dokumentenprüfung"
+  },
+  "A.8.27": {
+    "title": "Solide Grundsätze für sicheres Design festgelegt und auf Systeme angewendet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.8.28": {
+    "title": "Code nach sicheren Programmierpraktiken geschrieben",
+    "assess_note": "Code- und Geheimnis-Scans zeigen einen Teil davon; Programmierstandards erfordern eine Dokumentenprüfung"
+  },
+  "A.8.29": {
+    "title": "Sicherheitstests während der Entwicklung und vor dem Produktivstart durchgeführt",
+    "assess_note": "Prüfungen der Sicherheitstests in der Pipeline zeigen einen Teil davon; Abnahmetests erfordern eine Dokumentenprüfung"
+  },
+  "A.8.30": {
+    "title": "Ausgelagerte Entwicklung gesteuert, beobachtet und überprüft",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.8.31": {
+    "title": "Entwicklungs-, Test- und Produktivumgebungen voneinander getrennt",
+    "assess_note": "Umgebungs- und Netzwerkprüfungen zeigen einen Teil davon; das Trennungskonzept erfordert eine Dokumentenprüfung"
+  },
+  "A.8.32": {
+    "title": "Änderungen an Systemen und Einrichtungen genehmigt und kontrolliert",
+    "assess_note": "Konfigurationsabweichungen zwischen Durchläufen deuten darauf hin; der Änderungsprozess erfordert eine Dokumentenprüfung"
+  },
+  "A.8.33": {
+    "title": "Testdaten sorgfältig ausgewählt und geschützt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "A.8.34": {
+    "title": "Produktivsysteme während Audits und Tests geschützt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "4.1": {
+    "title": "Interne und externe Themen, die das Managementsystem prägen, inkl. Klima (Amd 1:2024)",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "4.2": {
+    "title": "Interessierte Parteien und ihre Anforderungen, inkl. Klimathemen (Amd 1:2024)",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "4.3": {
+    "title": "Grenzen und Geltungsbereich des Managementsystems festgelegt",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "4.4": {
+    "title": "Managementsystem aufgebaut, betrieben und verbessert",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "5.1": {
+    "title": "Die oberste Leitung führt das Managementsystem und bekennt sich dazu",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "5.2": {
+    "title": "Übergeordnete Sicherheitsrichtlinie von der Leitung festgelegt",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "5.3": {
+    "title": "Rollen, Aufgaben und Befugnisse für das Managementsystem zugewiesen",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "6.1": {
+    "title": "Planung für Risiken und Chancen, inkl. Risikobeurteilung und -behandlung",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "6.2": {
+    "title": "Sicherheitsziele festgelegt, mit Plänen zu ihrer Erreichung",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "6.3": {
+    "title": "Änderungen am Managementsystem vor ihrer Umsetzung geplant",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "7.1": {
+    "title": "Ressourcen für das Managementsystem bereitgestellt",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "7.2": {
+    "title": "Die ausführenden Personen sind kompetent",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "7.3": {
+    "title": "Alle kennen die Richtlinie und ihren eigenen Beitrag dazu",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "7.4": {
+    "title": "Interne und externe Kommunikation zur Sicherheit geplant",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "7.5": {
+    "title": "Dokumentierte Informationen erstellt, gelenkt und aufbewahrt",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "8.1": {
+    "title": "Laufender Betrieb geplant und gesteuert",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "8.2": {
+    "title": "Risikobeurteilungen in festgelegten Abständen und bei Änderungen durchgeführt",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "8.3": {
+    "title": "Risikobehandlungsplan umgesetzt",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "9.1": {
+    "title": "Leistung gemessen, überwacht und bewertet",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "9.2": {
+    "title": "Interne Audits des Managementsystems",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "9.3": {
+    "title": "Die Leitung überprüft das Managementsystem in festgelegten Abständen",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "10.1": {
+    "title": "Fortlaufende Verbesserung des Managementsystems",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  },
+  "10.2": {
+    "title": "Nichtkonformitäten korrigiert und ihre Ursachen behoben",
+    "assess_note": "Anforderung an das Managementsystem; außerhalb des technischen Scans, die Organisation muss dies nachweisen"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "axoltek_review_before_deploy": "${banner}",
+  "axoltek_owned_scope": ${hosts_json},
+  "axoltek_generated_at": "${generated_at}",
+  "axoltek_rollback": "Remove the rule named ${rule_name} from the web ACL (aws wafv2 update-web-acl with the rule omitted).",
+  "Rule": {
+    "Name": "${rule_name}",
+    "Priority": ${priority},
+    "Statement": {
+      "RateBasedStatement": {
+        "Limit": ${aws_limit},
+        "EvaluationWindowSec": ${aws_window},
+        "AggregateKeyType": "IP",
+        "ScopeDownStatement": ${aws_scope_down}
+      }
+    },
+    "Action": { "${aws_action}": {} },
+    "VisibilityConfig": {
+      "SampledRequestsEnabled": true,
+      "CloudWatchMetricsEnabled": true,
+      "MetricName": "${rule_name}"
+    }
+  }
+}

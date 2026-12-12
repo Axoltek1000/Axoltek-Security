@@ -1,0 +1,12 @@
+Vendor-published IP-range data
+
+Some rows in data/intel-cache/cloud_ranges.json are copied from the IP-range files that cloud
+providers publish for their customers and the public, for example:
+
+  - Amazon Web Services: https://ip-ranges.amazonaws.com/ip-ranges.json
+  - Microsoft Azure: the "Azure IP Ranges and Service Tags" download
+  - Google Cloud: https://www.gstatic.com/ipranges/cloud.json
+
+The data is used under each provider's own publication terms. Axoltek grants no licence in it and
+claims no affiliation with, or endorsement by, any provider. Provider names are used only to
+identify the source (nominative use). Check each provider's terms before you redistribute the data.

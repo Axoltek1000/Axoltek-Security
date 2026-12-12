@@ -1,0 +1,9 @@
+AXO|version|8.0.36-0ubuntu0.22.04.1
+AXO|secure_file_priv|
+AXO|general_log|0|/var/lib/mysql/db01.log
+AXO|priv|'root'@'localhost'|FILE
+AXO|priv|'root'@'localhost'|SUPER
+AXO|priv|'crm_app'@'%'|FILE
+AXO|priv|'crm_app'@'%'|SYSTEM_VARIABLES_ADMIN
+AXO|priv|'reporting'@'10.%'|FILE
+AXO|whoami|axo_readonly@%

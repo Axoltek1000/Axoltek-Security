@@ -1,0 +1,19 @@
+{
+  "_comment": "Synthetic Windows events (flat JSON export shape) for the Wave D importer tests. Made up by hand: no real computer, person or network. Addresses are documentation ranges.",
+  "_license": "SPDX-License-Identifier: Apache-2.0; SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors",
+  "records": [
+    {"EventID": 6, "Channel": "Microsoft-Windows-Sysmon/Operational", "Computer": "ws-01.example.com",
+     "TimeCreated": "2026-11-02T09:00:00Z", "ImageLoaded": "C:\\Users\\Public\\vuln.sys", "Signed": "false",
+     "SignatureStatus": "Unavailable", "Hashes": "SHA256=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},
+    {"EventID": 7045, "Channel": "System", "Computer": "ws-01.example.com", "TimeCreated": "2026-11-02T08:59:00Z",
+     "ServiceName": "vulnsvc", "ImagePath": "C:\\Users\\Public\\vuln.sys", "ServiceType": "kernel mode driver"},
+    {"EventID": 4697, "Channel": "Security", "Computer": "ws-01.example.com", "TimeCreated": "2026-11-02T09:01:00Z",
+     "SubjectUserName": "user.one", "ServiceName": "AnyDesk", "ServiceFileName": "C:\\Users\\Public\\AnyDesk.exe"},
+    {"EventID": 1, "Channel": "Microsoft-Windows-Sysmon/Operational", "Computer": "ws-01.example.com",
+     "TimeCreated": "2026-11-02T09:02:00Z", "Image": "C:\\Users\\Public\\AnyDesk.exe", "OriginalFileName": "AnyDesk.exe"},
+    {"EventID": 7045, "Channel": "Application", "Computer": "ws-01.example.com", "TimeCreated": "2026-11-02T09:03:00Z",
+     "ServiceName": "not-a-service-install"},
+    {"EventID": 4624, "Channel": "Security", "Computer": "ws-01.example.com", "TimeCreated": "2026-11-02T09:04:00Z",
+     "TargetUserName": "user.one", "IpAddress": "192.0.2.30", "LogonType": "3"}
+  ]
+}

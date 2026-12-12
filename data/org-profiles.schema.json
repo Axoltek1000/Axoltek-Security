@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axoltek.net/schemas/org-profiles-1.json",
+  "title": "Axoltek org profiles",
+  "type": "object",
+  "required": ["schema", "version", "defaultProfile", "neverAutoTouchAssetClasses", "checkDomainCatalogue", "profiles"],
+  "properties": {
+    "schema": { "const": "axoltek.org-profiles/1" },
+    "version": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "$comment": { "type": "string" },
+    "defaultProfile": { "type": "string" },
+    "neverAutoTouchAssetClasses": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 4
+    },
+    "checkDomainCatalogue": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/profile" }
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "required": ["label", "description", "audience", "scanProfile", "checkDomains", "connectors", "reportVariants", "deploymentMode", "complianceFrameworks", "automation"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "audience": { "enum": ["home", "smb", "msp", "enterprise", "regulated"] },
+        "scanProfile": { "enum": ["Quick", "Standard", "Deep"] },
+        "checkDomains": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "minItems": 1 },
+        "connectors": {
+          "type": "object",
+          "required": ["siem", "edr", "itsm", "notifications"],
+          "properties": {
+            "siem": { "type": "boolean" },
+            "edr": { "type": "boolean" },
+            "itsm": { "type": "boolean" },
+            "notifications": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "reportVariants": {
+          "type": "array",
+          "items": { "enum": ["home-plain-language", "executive", "technical", "it-admin-monday", "board-one-pager", "regulator-auditor", "insurer"] },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "deploymentMode": { "enum": ["single-host", "continuous-service", "team-server", "distributed-sensors"] },
+        "complianceFrameworks": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "adminPack": { "type": "array", "items": { "type": "string" } },
+        "llm": {
+          "type": "object",
+          "properties": {
+            "mode": { "enum": ["local-only", "local-first"] },
+            "cloudOptIn": { "type": "boolean" }
+          }
+        },
+        "automation": {
+          "type": "object",
+          "required": ["maxTierDefault", "autoPatchAllowed", "autoPatchScope", "deceptionAvailable", "containmentAvailable", "containmentRequiresTwoApprovers"],
+          "properties": {
+            "maxTierDefault": { "enum": [1, 2, 3] },
+            "autoPatchAllowed": { "type": "boolean" },
+            "autoPatchScope": { "enum": ["none", "kev-or-critical-on-allowlisted-asset-classes-in-window"] },
+            "autoPatchAssetClasses": { "type": "array", "items": { "type": "string" } },
+            "deceptionAvailable": { "type": "boolean" },
+            "containmentAvailable": { "type": "boolean" },
+            "containmentRequiresTwoApprovers": { "const": true },
+            "liveSecretVerification": { "const": false }
+          }
+        }
+      }
+    }
+  }
+}

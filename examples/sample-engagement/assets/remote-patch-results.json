@@ -1,0 +1,15 @@
+{
+  "$comment": "SAMPLE / FAKE DATA - illustrative only. Credentialed (signed-in, read-only) patch check of fictional hosts in the sample network (10.50.x.x).",
+  "schema": "axoltek.remote-patch-results/1",
+  "hosts": [
+    {
+      "ip": "10.50.20.40",
+      "collector": "winrm",
+      "reach_status": "ok",
+      "osCaption": "Microsoft Windows Server 2012 R2 Standard",
+      "osBuild": "9600",
+      "lastInstalledOn": "2023-10-10",
+      "pendingUpdates": 0
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "network-assessment",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Internal infrastructure assessment: asset discovery, vulnerability scanning, internal network penetration-test methodology, WiFi security assessment, patch/end-of-life review, and passive-first OT / ICS / building-management / IoT security (IEC 62443, Purdue Model).",
+  "keywords": ["network", "pentest", "vulnerability-scan", "wifi", "patching", "eol", "ot", "ics", "iot"]
+}

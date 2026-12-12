@@ -1,0 +1,4 @@
+Nmap scan report for fw01.example.test (203.0.113.10)
+PORT      STATE SERVICE VERSION
+443/tcp   open  https   FortiGate SSL VPN
+10443/tcp open  https   Fortinet admin console

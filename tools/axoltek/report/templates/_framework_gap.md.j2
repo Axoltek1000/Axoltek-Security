@@ -1,0 +1,66 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{#- Framework gap view, Markdown (contract 3.13 / 7.1, unit C5-report-frameworks). Included once per view with
+    `gv` and `t` in context. Untrusted values pass through |mdcell (one line, pipes escaped, no structure). -#}
+{% set _sum = gv.summary or {} %}
+{% set _rows = gv.rows or [] %}
+{% set _tech = _rows|rejectattr("status", "equalto", "not_assessable")|list %}
+{% set _outside = _rows|selectattr("status", "equalto", "not_assessable")|list %}
+
+## {{ t("gap.section_title", "Framework gap view") }}: {{ gv.title|mdcell }}{% if gv.version %} ({{ t("report.fw_version", "Version") }} {{ gv.version|mdcell }}){% endif %}
+
+
+**{{ t(gv.label_key or "gap.alignment_label", gv.label or "Alignment indicator, not certification") }}**
+
+{{ t("report.fw_section_intro", "How the technical results line up with the frameworks chosen for this report. Only direct evidence sets a control's status.") }}
+
+{% if gv.caveat_keys %}
+**{{ t("report.fw_caveats_title", "Read this first") }}**
+
+{% for k in gv.caveat_keys %}
+- {{ t(k, k)|mdcell }}
+{% endfor %}
+
+{% endif %}
+{% if gv.available %}
+**{{ t("report.fw_summary_title", "Summary") }}:** {% for st in ["gap_observed", "partial_evidence", "no_gap_observed", "coverage_unknown", "not_assessed", "out_of_cde_scope", "not_assessable"] %}{% if st != "out_of_cde_scope" or _sum.get(st) %}{{ t("gap.status_" + st, st)|mdcell }}: {{ _sum.get(st, 0) }}{% if not loop.last %} · {% endif %}{% endif %}{% endfor %}
+
+
+{{ t(_sum.get("technical_coverage_label_key") or "gap.coverage_label", "Share of technically assessable controls tested") }}: **{% if _sum.get("technical_coverage_pct") is not none %}{{ _sum.get("technical_coverage_pct") }}%{% else %}{{ t("gap.coverage_none", "No technically assessable controls in this view") }}{% endif %}**
+
+{% if _tech %}
+| {{ t("gap.col_control", "Control") }} | {{ t("gap.col_title", "Description") }} | {{ t("gap.col_status", "Status") }} | {{ t("gap.col_findings", "Findings") }} | {{ t("gap.col_checks", "Checks") }} | {{ t("gap.col_evidence", "Verified evidence files") }} |
+|---|---|---|---|---|---|
+{% for r in _tech %}
+| {{ r.control_id|mdcell }}{% if r.ref_note_key %} {{ t(r.ref_note_key, "(reference to be verified)")|mdcell }}{% endif %} | {{ r.title|mdcell }}{% if r.cde_conditional %} ({{ t("report.fw_cde_only", "Cardholder data environment only")|mdcell }}){% endif %} | {{ t(r.status_key or ("gap.status_" + r.status), r.status)|mdcell }} | {{ (r.finding_ids|join(", ") if r.finding_ids else t("report.fw_none", "None"))|mdcell }}{% if r.max_severity %} ({{ r.max_severity|mdcell }}){% endif %} | {% if r.direct_check_ids %}{{ r.direct_check_ids|join(", ")|mdcell }}{% endif %}{% if r.supporting_check_ids %}{% if r.direct_check_ids %}; {% endif %}{{ t("gap.supporting_label", "Supporting evidence (does not change the status)")|mdcell }}: {{ r.supporting_check_ids|join(", ")|mdcell }}{% endif %}{% if r.related %}{% if r.direct_check_ids or r.supporting_check_ids %}; {% endif %}{{ t("gap.related_via_hub", "Possibly related (via NIST CSF hub)")|mdcell }}: {% for rel in r.related %}{{ rel.check_id|mdcell }}{% if rel.via_hub %} ({{ rel.via_hub|join(", ")|mdcell }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% if not r.direct_check_ids and not r.supporting_check_ids and not r.related %}{{ t("report.fw_none", "None")|mdcell }}{% endif %} | {{ r.evidence_present or 0 }} |
+{% endfor %}
+
+{% endif %}
+{% if _outside %}
+**{{ t("report.fw_outside_scan", "Controls outside the technical scan ({count})")|replace("{count}", _outside|length|string) }}**
+
+{{ t("report.fw_outside_scan_note", "A scan cannot show these. Your organisation evidences them with documents, records or interviews.") }}
+
+{% for r in _outside %}
+- {{ r.control_id|mdcell }}{% if r.ref_note_key %} {{ t(r.ref_note_key, "(reference to be verified)")|mdcell }}{% endif %}{% if r.title %}: {{ r.title|mdcell }}{% endif %}{% if r.cde_conditional %} ({{ t("report.fw_cde_only", "Cardholder data environment only")|mdcell }}){% endif %}{% if r.related_finding_ids %} - {{ t("gap.col_findings", "Findings") }}: {{ r.related_finding_ids|join(", ")|mdcell }}{% endif %}
+
+{% endfor %}
+
+{% endif %}
+{% if gv.unmapped_finding_ids %}
+**{{ t("gap.unmapped_findings", "Findings not mapped to a framework control") }}:** {{ gv.unmapped_finding_ids|join(", ")|mdcell }}
+
+{% endif %}
+{% endif %}
+{% if gv.verify_items %}
+**{{ t("report.fw_verify_title", "Points in this reference list still to be checked") }}**
+
+{% for v in gv.verify_items %}
+- {{ v|mdcell }}
+{% endfor %}
+
+{% endif %}
+{% if gv.attribution %}
+_{{ t("report.fw_attribution_title", "Source and attribution") }}: {{ gv.attribution|mdcell }}_
+
+{% endif %}

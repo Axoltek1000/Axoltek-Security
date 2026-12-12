@@ -1,0 +1,207 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "NZ-PSR",
+  "display": "NZ Protective Security Requirements (PSR)",
+  "catalogue_file": "data/controls/nz-psr.json",
+  "catalogue_version": "PSR (protectivesecurity.govt.nz)",
+  "version_note": "The governance (GOV) and information security (INFOSEC) requirements as listed in data/controls/nz-psr.json (medium-confidence identifiers). The PSR website has been restructured over time: verify identifiers at protectivesecurity.govt.nz. Personnel (PERSEC) and physical (PHYSEC) requirements are not in this mapping and are not supported by Axoltek.",
+  "status_note": "PSR capability is self-assessed by agencies and reported through their own process. Axoltek output can support that self-assessment.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "NZ Protective Security Requirements (NZSIS), Crown copyright, licensed under CC BY 4.0. Requirement IDs referenced; titles are Axoltek's own paraphrases. Attribution: New Zealand Government. No endorsement is implied.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 12,
+    "operate": 4,
+    "assess": 1,
+    "evidence": 6,
+    "out_of_scope": 1
+  },
+  "controls": [
+    {
+      "id": "GOV1",
+      "title": "Establish and maintain the right governance",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GOV2",
+      "title": "Take a risk-based approach",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT",
+        "F-THREATINTEL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SIGNED-SCOPE"
+      ]
+    },
+    {
+      "id": "GOV3",
+      "title": "Prepare for business continuity",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GOV4",
+      "title": "Build security awareness",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PHISH"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GOV5",
+      "title": "Manage risks when working with others",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-THIRDPARTY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GOV6",
+      "title": "Manage security incidents",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "GOV7",
+      "title": "Be able to respond to increased threat levels",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-THREATINTEL",
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "GOV8",
+      "title": "Assess your capability",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": "Maturity benchmark and gap views support a capability self-assessment.",
+      "tool_controls": []
+    },
+    {
+      "id": "INFOSEC1",
+      "title": "Understand what you need to protect",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DISCOVERY",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "INFOSEC2",
+      "title": "Design your information security",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-ZT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON"
+      ]
+    },
+    {
+      "id": "INFOSEC3",
+      "title": "Validate your security measures",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-VULN",
+        "F-REPORT",
+        "F-APPSEC"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "INFOSEC4",
+      "title": "Keep your security up to date",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-PATCH",
+        "F-DRIFT",
+        "F-THREATINTEL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    }
+  ]
+}

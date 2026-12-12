@@ -1,0 +1,247 @@
+{
+  "_comment": "French display text for SOC2-TSC control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "CC1.1": {
+    "title": "La direction donne et entretient un ton éthique et honnête",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC1.2": {
+    "title": "Le conseil est indépendant de la direction et supervise le contrôle interne",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC1.3": {
+    "title": "La direction définit les structures, les lignes hiérarchiques et les responsabilités",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC1.4": {
+    "title": "L'organisation attire, développe et fidélise des personnes compétentes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC1.5": {
+    "title": "Chacun répond de ses responsabilités en matière de contrôle interne",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC2.1": {
+    "title": "Des informations pertinentes et de bonne qualité sont produites pour soutenir les mesures de sécurité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC2.2": {
+    "title": "Les objectifs et responsabilités de contrôle sont communiqués au sein de l'organisation",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC2.3": {
+    "title": "Les questions de contrôle sont communiquées aux parties externes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC3.1": {
+    "title": "Les objectifs sont définis assez clairement pour identifier les risques associés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC3.2": {
+    "title": "Les risques pesant sur les objectifs sont identifiés et analysés dans toute l'organisation",
+    "assess_note": "Les constats de l'analyse alimentent la partie technique de l'identification des risques ; l'appréciation des risques à l'échelle de l'organisation nécessite un examen des documents"
+  },
+  "CC3.3": {
+    "title": "Le risque de fraude est pris en compte lors de l'appréciation des risques",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC3.4": {
+    "title": "Les changements importants susceptibles d'affecter les mesures de sécurité sont repérés et évalués",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC4.1": {
+    "title": "Des évaluations continues et ponctuelles confirment que les mesures existent et fonctionnent",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC4.2": {
+    "title": "Les faiblesses de contrôle sont signalées et corrigées en temps utile",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC5.1": {
+    "title": "Les activités de contrôle sont choisies et conçues pour ramener le risque à un niveau acceptable",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC5.2": {
+    "title": "Les mesures technologiques générales sont choisies et conçues pour soutenir les objectifs",
+    "assess_note": "L'analyse montre si les mesures technologiques de base sont en place ; la manière dont elles ont été choisies nécessite un examen des documents"
+  },
+  "CC5.3": {
+    "title": "Les mesures de sécurité sont mises en place au moyen de politiques et de procédures",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC6.1": {
+    "title": "Les contrôles d'accès logiques limitent qui et quoi peut atteindre les systèmes et les données",
+    "assess_note": "L'analyse montre les services exposés, les paramètres d'authentification et les restrictions d'accès ; l'architecture des accès nécessite un examen des documents"
+  },
+  "CC6.2": {
+    "title": "Les comptes utilisateurs sont approuvés avant leur création et supprimés lorsqu'ils ne sont plus nécessaires",
+    "assess_note": "Les vérifications authentifiées peuvent révéler des comptes obsolètes, par défaut ou inutilisés ; les traces d'approbation nécessitent un examen des documents"
+  },
+  "CC6.3": {
+    "title": "Les accès sont accordés, modifiés et retirés selon le rôle, avec le moindre privilège",
+    "assess_note": "Les vérifications authentifiées peuvent révéler des privilèges et des appartenances aux groupes excessifs ; la conception des rôles et les revues nécessitent un examen des documents"
+  },
+  "CC6.4": {
+    "title": "L'accès physique aux locaux et aux actifs protégés est restreint",
+    "assess_note": "L'accès physique ne peut pas être observé par une analyse du réseau ou des hôtes ; les contrôles sur site nécessitent une observation et des registres"
+  },
+  "CC6.5": {
+    "title": "Les protections sont retirées en toute sécurité lors de la mise hors service des actifs ou des données",
+    "assess_note": "L'analyse peut révéler des systèmes retirés encore accessibles ou des espaces de stockage de données obsolètes ; les traces d'élimination nécessitent un examen des documents"
+  },
+  "CC6.6": {
+    "title": "Des protections en bordure protègent contre les menaces extérieures au système",
+    "assess_note": "L'analyse montre les services exposés et le filtrage en bordure ; la conception de la bordure nécessite un examen des documents"
+  },
+  "CC6.7": {
+    "title": "Les données en transit et les données déplacées ou retirées sont encadrées et protégées",
+    "assess_note": "L'analyse montre la robustesse du chiffrement du transport ; les règles de déplacement ou de retrait des données nécessitent un examen des documents"
+  },
+  "CC6.8": {
+    "title": "Les logiciels non autorisés ou malveillants sont bloqués ou détectés",
+    "assess_note": "Les vérifications authentifiées et sur les hôtes montrent l'état de l'anti-malware et du contrôle des applications"
+  },
+  "CC7.1": {
+    "title": "Les changements de configuration et les nouvelles vulnérabilités sont détectés et suivis",
+    "assess_note": "Les analyses de vulnérabilités et de configuration montrent les correctifs manquants et les paramètres faibles ; la fréquence de surveillance nécessite un examen des documents"
+  },
+  "CC7.2": {
+    "title": "Les composants système sont surveillés pour détecter les signes d'attaque, d'erreur ou de défaillance",
+    "assess_note": "Les vérifications sur les hôtes montrent les paramètres de journalisation et de surveillance ; le traitement des alertes nécessite un examen des journaux et des documents"
+  },
+  "CC7.3": {
+    "title": "Les événements de sécurité sont évalués pour décider s'il s'agit d'incidents",
+    "assess_note": "Les vérifications de préparation aux incidents montrent une partie de la préparation technique ; la pratique de tri nécessite un examen des documents et un entretien"
+  },
+  "CC7.4": {
+    "title": "Les incidents sont traités au moyen d'un programme de réponse défini",
+    "assess_note": "Les vérifications de préparation aux incidents montrent une partie de la préparation technique ; le programme de réponse nécessite un examen des documents"
+  },
+  "CC7.5": {
+    "title": "La reprise après un incident de sécurité est planifiée et réalisée",
+    "assess_note": "Les vérifications des sauvegardes et de la reprise montrent une partie de la préparation technique ; les activités de reprise nécessitent un examen des documents"
+  },
+  "CC8.1": {
+    "title": "Les changements apportés aux systèmes, logiciels et procédures sont autorisés, testés et approuvés",
+    "assess_note": "Les vérifications CI/CD et de configuration montrent certaines protections de maîtrise des changements ; les traces d'approbation nécessitent un examen des documents"
+  },
+  "CC9.1": {
+    "title": "Des mesures d'atténuation des risques de perturbation de l'activité sont identifiées et développées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "CC9.2": {
+    "title": "Les risques liés aux fournisseurs et aux partenaires commerciaux sont évalués et gérés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "A1.1": {
+    "title": "La capacité est surveillée et gérée pour tenir les engagements de disponibilité",
+    "assess_note": "La planification des capacités et les tendances d'utilisation ne sont pas observables par une analyse ponctuelle ; un examen des journaux et des documents est nécessaire"
+  },
+  "A1.2": {
+    "title": "Les protections environnementales, les sauvegardes et l'infrastructure de reprise sont en place",
+    "assess_note": "Les vérifications des sauvegardes montrent une partie de la configuration de sauvegarde et de reprise ; les protections environnementales nécessitent une observation et des registres"
+  },
+  "A1.3": {
+    "title": "Les plans de reprise sont testés pour confirmer que les systèmes peuvent être restaurés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "C1.1": {
+    "title": "Les informations confidentielles sont identifiées et protégées",
+    "assess_note": "Les vérifications de la posture des données montrent où peuvent se trouver les données sensibles et comment elles sont protégées ; la classification des données nécessite un examen des documents"
+  },
+  "C1.2": {
+    "title": "Les informations confidentielles sont éliminées lorsqu'elles ne sont plus nécessaires",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PI1.1": {
+    "title": "Les objectifs de traitement, les définitions de données et les spécifications sont documentés et utilisés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PI1.2": {
+    "title": "Les données d'entrée sont vérifiées pour leur exhaustivité et leur exactitude",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PI1.3": {
+    "title": "Le traitement est complet, exact et effectué en temps voulu",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PI1.4": {
+    "title": "Les résultats sont complets, exacts et ne parviennent qu'aux destinataires prévus",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PI1.5": {
+    "title": "Les entrées stockées, les travaux en cours et les résultats restent complets et exacts",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P1.1": {
+    "title": "Les personnes sont informées de la manière dont leurs informations personnelles sont traitées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P2.1": {
+    "title": "Les choix et le consentement concernant les informations personnelles sont proposés et consignés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P3.1": {
+    "title": "Les informations personnelles ne sont collectées que dans la mesure nécessaire aux finalités annoncées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P3.2": {
+    "title": "Un consentement explicite est obtenu lorsque la collecte l'exige",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P4.1": {
+    "title": "L'utilisation des informations personnelles est limitée aux finalités annoncées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P4.2": {
+    "title": "Les informations personnelles ne sont conservées que le temps nécessaire",
+    "assess_note": "Les vérifications de la posture des données peuvent révéler des stockages anciens ou oubliés de données personnelles ; le calendrier de conservation nécessite un examen des documents"
+  },
+  "P4.3": {
+    "title": "Les informations personnelles sont éliminées de façon sûre lorsqu'elles ne sont plus nécessaires",
+    "assess_note": "Les vérifications de la posture des données peuvent révéler des données personnelles restées dans des stockages retirés ; les traces d'élimination nécessitent un examen des documents"
+  },
+  "P5.1": {
+    "title": "Les personnes peuvent accéder aux informations personnelles détenues à leur sujet",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P5.2": {
+    "title": "Les personnes peuvent faire corriger leurs informations personnelles",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P6.1": {
+    "title": "Les informations personnelles ne sont partagées avec des tiers que dans les cas autorisés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P6.2": {
+    "title": "Les communications autorisées d'informations personnelles sont consignées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P6.3": {
+    "title": "Les divulgations non autorisées, y compris les violations, sont consignées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P6.4": {
+    "title": "Les fournisseurs et les tiers s'engagent à respecter les obligations de confidentialité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P6.5": {
+    "title": "Les fournisseurs et les tiers s'engagent à signaler les divulgations non autorisées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P6.6": {
+    "title": "Les personnes concernées et les autorités sont informées des violations comme l'exige la réglementation",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P6.7": {
+    "title": "Les personnes peuvent obtenir un relevé de leurs informations personnelles détenues et partagées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P7.1": {
+    "title": "Les informations personnelles sont tenues exactes, complètes et pertinentes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "P8.1": {
+    "title": "Les questions, plaintes et litiges relatifs à la vie privée sont traités et suivis",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  }
+}

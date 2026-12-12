@@ -1,0 +1,160 @@
+[
+      {
+            "ip": "172.16.10.1",
+            "hostname": "gateway.home.example",
+            "ports": [
+                  53,
+                  80,
+                  443,
+                  1900
+            ],
+            "services": [
+                  "53/domain (dnsmasq 2.89)",
+                  "80/http (lighttpd 1.4.59)",
+                  "443/https (lighttpd 1.4.59)",
+                  "1900/upnp (MiniUPnPd 2.2)"
+            ],
+            "class": "router",
+            "notes": "Network gateway / router management surface",
+            "evidence": [
+                  "services_home.txt"
+            ]
+      },
+      {
+            "ip": "172.16.10.20",
+            "hostname": "laptop-a.home.example",
+            "ports": [
+                  135,
+                  139,
+                  445
+            ],
+            "services": [
+                  "135/msrpc (Microsoft Windows RPC)",
+                  "139/netbios-ssn (Microsoft Windows netbios-ssn)",
+                  "445/microsoft-ds"
+            ],
+            "class": "pc",
+            "notes": "Windows workstation or server endpoint",
+            "evidence": [
+                  "services_home.txt"
+            ]
+      },
+      {
+            "ip": "172.16.10.21",
+            "hostname": "desktop-b.home.example",
+            "ports": [
+                  135,
+                  445,
+                  3389
+            ],
+            "services": [
+                  "135/msrpc (Microsoft Windows RPC)",
+                  "445/microsoft-ds",
+                  "3389/ms-wbt-server (Microsoft Terminal Services)"
+            ],
+            "class": "pc",
+            "notes": "Windows workstation or server endpoint",
+            "evidence": [
+                  "services_home.txt"
+            ]
+      },
+      {
+            "ip": "172.16.10.30",
+            "hostname": "printer.home.example",
+            "ports": [
+                  80,
+                  443,
+                  631,
+                  9100
+            ],
+            "services": [
+                  "80/http (Example printer web admin)",
+                  "443/https",
+                  "631/ipp (CUPS 2.4)",
+                  "9100/jetdirect"
+            ],
+            "class": "printer",
+            "notes": "Network printer / multi-protocol management surface",
+            "evidence": [
+                  "services_home.txt"
+            ]
+      },
+      {
+            "ip": "172.16.10.40",
+            "hostname": "nas.home.example",
+            "ports": [
+                  21,
+                  22,
+                  445,
+                  5000
+            ],
+            "services": [
+                  "21/ftp (vsftpd 3.0.5)",
+                  "22/ssh (OpenSSH 9.2p1 Debian)",
+                  "445/microsoft-ds (Samba smbd 4.17)",
+                  "5000/http (nginx 1.24)"
+            ],
+            "class": "pc",
+            "notes": "Windows workstation or server endpoint",
+            "evidence": [
+                  "services_home.txt"
+            ]
+      },
+      {
+            "ip": "172.16.10.50",
+            "hostname": "tv.home.example",
+            "ports": [
+                  8008,
+                  8009,
+                  8443
+            ],
+            "services": [
+                  "8008/http",
+                  "8009/ajp13",
+                  "8443/https-alt"
+            ],
+            "class": "iot",
+            "notes": "IoT / Cast / smart media endpoint",
+            "evidence": [
+                  "services_home.txt"
+            ]
+      },
+      {
+            "ip": "172.16.10.60",
+            "hostname": "camera.home.example",
+            "ports": [
+                  23,
+                  80,
+                  554
+            ],
+            "services": [
+                  "23/telnet (BusyBox telnetd)",
+                  "80/http (Boa 0.94)",
+                  "554/rtsp"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_home.txt"
+            ]
+      },
+      {
+            "ip": "172.16.10.70",
+            "hostname": "pi.home.example",
+            "ports": [
+                  22,
+                  80,
+                  8080
+            ],
+            "services": [
+                  "22/ssh (OpenSSH 9.2p1 Debian)",
+                  "80/http (Apache httpd 2.4.57)",
+                  "8080/http-proxy"
+            ],
+            "class": "iot",
+            "notes": "Web-managed appliance or network node",
+            "evidence": [
+                  "services_home.txt"
+            ]
+      }
+]

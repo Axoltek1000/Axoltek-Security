@@ -1,0 +1,223 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "GDPR",
+  "display": "GDPR Articles 25, 32, 33 and 34",
+  "catalogue_file": "data/controls/gdpr.json",
+  "catalogue_version": "2016/679",
+  "version_note": "Regulation (EU) 2016/679. Only Articles 25, 32, 33 and 34 are mapped here; the other articles in data/controls/gdpr.json are outside this mapping.",
+  "status_note": "Article 42 certification schemes are run by accredited bodies; Axoltek is not one and is not part of one. Article 33 asks for notification without undue delay and, where feasible, within 72 hours: the war room's breach reminders use 72 hours as a planning reminder only.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "Regulation (EU) 2016/679 (GDPR), source: EUR-Lex, (c) European Union. Article numbers referenced; titles are Axoltek's own paraphrases. Not a legal interpretation.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 12,
+    "operate": 2,
+    "assess": 3,
+    "evidence": 6,
+    "out_of_scope": 1
+  },
+  "controls": [
+    {
+      "id": "Art.25(1)",
+      "title": "Build data protection into the design of processing and systems",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-ZT",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-FAIL-CLOSED"
+      ]
+    },
+    {
+      "id": "Art.25(2)",
+      "title": "By default, process only the data needed and do not expose it to everyone",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DATA",
+        "F-EXPOSURE",
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": "Finds data exposed more widely than needed.",
+      "tool_controls": [
+        "T-NO-TELEMETRY",
+        "T-MASK",
+        "T-OWN-DATA-PRIVACY"
+      ]
+    },
+    {
+      "id": "Art.32(1)(a)",
+      "title": "Pseudonymise and encrypt personal data where appropriate",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-VAULT",
+        "T-MASK"
+      ]
+    },
+    {
+      "id": "Art.32(1)(b)",
+      "title": "Keep processing systems confidential, intact, available and resilient over time",
+      "coverage": [
+        "assess",
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-VULN",
+        "F-IDENTITY",
+        "F-CRED",
+        "F-LIVE-DETECT",
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-DEVICE-BIND",
+        "T-FAIL-CLOSED",
+        "T-SSRF",
+        "T-NO-TELEMETRY",
+        "T-SIGNED-SCOPE"
+      ]
+    },
+    {
+      "id": "Art.32(1)(c)",
+      "title": "Be able to restore availability of and access to personal data promptly",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "Art.32(1)(d)",
+      "title": "Regularly test, assess and evaluate how effective security measures are",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-VULN",
+        "F-REPORT",
+        "F-DRIFT",
+        "F-APPSEC"
+      ],
+      "reason": null,
+      "note": "Regular testing and evaluation of technical measures.",
+      "tool_controls": []
+    },
+    {
+      "id": "Art.32(2)",
+      "title": "Set the level of security by weighing the risks the processing presents",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "Art.32(4)",
+      "title": "People with access to personal data process it only on the controller's instruction",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "Art.33(1)",
+      "title": "Notify the supervisory authority of a personal data breach without undue delay",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "The timeline shows when the controller became aware; deciding and notifying is the controller's.",
+      "tool_controls": []
+    },
+    {
+      "id": "Art.33(3)",
+      "title": "Include the required details in a breach notification to the authority",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "Art.33(5)",
+      "title": "Document every personal data breach, its effects and the remedial action",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Hash-chained incident records; the controller's breach register is its own.",
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "Art.34(1)",
+      "title": "Tell affected people about a breach that is likely to put them at high risk",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    }
+  ]
+}

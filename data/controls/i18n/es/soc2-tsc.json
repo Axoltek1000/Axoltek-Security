@@ -1,0 +1,247 @@
+{
+  "_comment": "Spanish (es) display text for soc2-tsc.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CC1.1": {
+    "title": "La dirección marca y mantiene un tono ético y honesto",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC1.2": {
+    "title": "El consejo es independiente de la dirección y supervisa el control interno",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC1.3": {
+    "title": "La dirección define estructuras, líneas de reporte y responsabilidades",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC1.4": {
+    "title": "La organización atrae, desarrolla y retiene a personas competentes",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC1.5": {
+    "title": "Las personas rinden cuentas de sus funciones de control interno",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC2.1": {
+    "title": "Se genera información pertinente y de calidad para respaldar los controles",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC2.2": {
+    "title": "Los objetivos y las funciones de control se comunican dentro de la organización",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC2.3": {
+    "title": "Los asuntos de control se comunican a las partes externas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC3.1": {
+    "title": "Los objetivos se fijan con la claridad suficiente para identificar los riesgos asociados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC3.2": {
+    "title": "Los riesgos para los objetivos se identifican y analizan en toda la organización",
+    "assess_note": "Los hallazgos del escaneo alimentan la parte técnica de la identificación de riesgos; la evaluación de riesgos de toda la organización requiere revisión documental"
+  },
+  "CC3.3": {
+    "title": "Se tiene en cuenta la posibilidad de fraude al evaluar los riesgos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC3.4": {
+    "title": "Se detectan y evalúan los cambios importantes que podrían afectar a los controles",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC4.1": {
+    "title": "Evaluaciones continuas e independientes confirman que los controles existen y funcionan",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC4.2": {
+    "title": "Las debilidades de control se comunican y se corrigen a tiempo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC5.1": {
+    "title": "Las actividades de control se eligen y diseñan para llevar el riesgo a niveles aceptables",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC5.2": {
+    "title": "Los controles generales de tecnología se eligen y diseñan para apoyar los objetivos",
+    "assess_note": "El escaneo muestra si existen los controles tecnológicos básicos; cómo se seleccionaron requiere revisión documental"
+  },
+  "CC5.3": {
+    "title": "Los controles se implantan mediante políticas y procedimientos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC6.1": {
+    "title": "Los controles de acceso lógico limitan quién y qué puede llegar a los sistemas y los datos",
+    "assess_note": "El escaneo muestra los servicios expuestos, la configuración de autenticación y las restricciones de acceso; la arquitectura de acceso requiere revisión documental"
+  },
+  "CC6.2": {
+    "title": "Las cuentas de usuario se aprueban antes de entregarse y se eliminan cuando ya no se necesitan",
+    "assess_note": "Las comprobaciones con credenciales pueden mostrar cuentas obsoletas, predeterminadas o sin uso; los registros de aprobación requieren revisión documental"
+  },
+  "CC6.3": {
+    "title": "El acceso se concede, modifica y retira según la función, con el mínimo privilegio",
+    "assess_note": "Las comprobaciones con credenciales pueden mostrar privilegios y pertenencias a grupos excesivos; el diseño de funciones y las revisiones requieren revisión documental"
+  },
+  "CC6.4": {
+    "title": "Se restringe el acceso físico a las instalaciones y a los activos protegidos",
+    "assess_note": "Un escaneo de red o de hosts no puede observar el acceso físico; los controles del sitio requieren observación y registros"
+  },
+  "CC6.5": {
+    "title": "Las protecciones se retiran de forma segura cuando se dan de baja activos o datos",
+    "assess_note": "El escaneo puede revelar sistemas retirados que siguen siendo alcanzables o almacenes de datos obsoletos; los registros de eliminación requieren revisión documental"
+  },
+  "CC6.6": {
+    "title": "Las protecciones perimetrales defienden frente a amenazas externas al sistema",
+    "assess_note": "El escaneo muestra los servicios expuestos y el filtrado perimetral; el diseño del perímetro requiere revisión documental"
+  },
+  "CC6.7": {
+    "title": "Los datos en tránsito y los datos trasladados o retirados están restringidos y protegidos",
+    "assess_note": "El escaneo muestra la robustez del cifrado en tránsito; las normas para mover o retirar datos requieren revisión documental"
+  },
+  "CC6.8": {
+    "title": "Se impide o detecta el software no autorizado o malicioso",
+    "assess_note": "Las comprobaciones con credenciales y de hosts muestran el estado del antimalware y del control de aplicaciones"
+  },
+  "CC7.1": {
+    "title": "Se detectan y siguen los cambios de configuración y las nuevas vulnerabilidades",
+    "assess_note": "Los escaneos de vulnerabilidades y configuración muestran parches pendientes y opciones débiles; la frecuencia de supervisión requiere revisión documental"
+  },
+  "CC7.2": {
+    "title": "Los componentes del sistema se supervisan en busca de señales de ataque, error o fallo",
+    "assess_note": "Las comprobaciones de hosts muestran la configuración de registro y supervisión; la gestión de alertas requiere revisión de registros y documentos"
+  },
+  "CC7.3": {
+    "title": "Los eventos de seguridad se evalúan para decidir si son incidentes",
+    "assess_note": "Las comprobaciones de preparación ante incidentes muestran cierta preparación técnica; la práctica de clasificación requiere revisión documental y entrevista"
+  },
+  "CC7.4": {
+    "title": "Los incidentes se gestionan mediante un programa de respuesta definido",
+    "assess_note": "Las comprobaciones de preparación ante incidentes muestran cierta preparación técnica; el programa de respuesta requiere revisión documental"
+  },
+  "CC7.5": {
+    "title": "La recuperación tras incidentes de seguridad se planifica y se lleva a cabo",
+    "assess_note": "Las comprobaciones de copias de seguridad y recuperación muestran cierta preparación técnica; las actividades de recuperación requieren revisión documental"
+  },
+  "CC8.1": {
+    "title": "Los cambios en sistemas, software y procedimientos se autorizan, prueban y aprueban",
+    "assess_note": "Las comprobaciones de CI/CD y configuración muestran algunas salvaguardas de control de cambios; los registros de aprobación requieren revisión documental"
+  },
+  "CC9.1": {
+    "title": "Se identifican y desarrollan mitigaciones para los riesgos de interrupción del negocio",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "CC9.2": {
+    "title": "Los riesgos de proveedores y socios comerciales se evalúan y gestionan",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "A1.1": {
+    "title": "La capacidad se supervisa y gestiona para cumplir los compromisos de disponibilidad",
+    "assess_note": "La planificación de la capacidad y las tendencias de uso no se pueden observar en un escaneo puntual; requieren revisión de registros y documentos"
+  },
+  "A1.2": {
+    "title": "Existen protecciones ambientales, copias de seguridad e infraestructura de recuperación",
+    "assess_note": "Las comprobaciones de copias de seguridad muestran parte de la configuración de copia y recuperación; las protecciones ambientales requieren observación y registros"
+  },
+  "A1.3": {
+    "title": "Los planes de recuperación se prueban para confirmar que los sistemas se pueden restaurar",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "C1.1": {
+    "title": "La información confidencial se identifica y se mantiene protegida",
+    "assess_note": "Las comprobaciones de postura de datos muestran dónde pueden estar los datos sensibles y cómo se protegen; la clasificación de datos requiere revisión documental"
+  },
+  "C1.2": {
+    "title": "La información confidencial se elimina cuando ya no se necesita",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PI1.1": {
+    "title": "Los objetivos de procesamiento, las definiciones de datos y las especificaciones se documentan y se usan",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PI1.2": {
+    "title": "Se comprueba que las entradas estén completas y sean exactas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PI1.3": {
+    "title": "El procesamiento es completo, exacto y puntual",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PI1.4": {
+    "title": "Las salidas son completas y exactas y solo llegan a los destinatarios previstos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PI1.5": {
+    "title": "Las entradas almacenadas, el trabajo en curso y las salidas se mantienen completos y exactos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P1.1": {
+    "title": "Se informa a las personas de cómo se trata su información personal",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P2.1": {
+    "title": "Se ofrecen y registran las opciones y el consentimiento sobre la información personal",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P3.1": {
+    "title": "La información personal se recopila solo en la medida necesaria para los fines declarados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P3.2": {
+    "title": "Se obtiene el consentimiento explícito cuando la recopilación lo requiere",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P4.1": {
+    "title": "El uso de la información personal se limita a los fines declarados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P4.2": {
+    "title": "La información personal se conserva solo el tiempo necesario",
+    "assess_note": "Las comprobaciones de postura de datos pueden mostrar almacenes antiguos u olvidados de datos personales; el calendario de conservación requiere revisión documental"
+  },
+  "P4.3": {
+    "title": "La información personal se elimina de forma segura cuando ya no se necesita",
+    "assess_note": "Las comprobaciones de postura de datos pueden mostrar datos personales que quedan en almacenes retirados; los registros de eliminación requieren revisión documental"
+  },
+  "P5.1": {
+    "title": "Las personas pueden acceder a la información personal que se tiene sobre ellas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P5.2": {
+    "title": "Las personas pueden obtener la corrección de su información personal",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P6.1": {
+    "title": "La información personal se comparte con terceros solo cuando está permitido",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P6.2": {
+    "title": "Se registran las revelaciones autorizadas de información personal",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P6.3": {
+    "title": "Se registran las revelaciones no autorizadas, incluidas las violaciones de datos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P6.4": {
+    "title": "Los proveedores y terceros se comprometen a cumplir las obligaciones de privacidad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P6.5": {
+    "title": "Los proveedores y terceros se comprometen a informar de las revelaciones no autorizadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P6.6": {
+    "title": "Se notifican las violaciones a las personas afectadas y a las autoridades cuando es obligatorio",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P6.7": {
+    "title": "Las personas pueden obtener una relación de su información personal conservada y compartida",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P7.1": {
+    "title": "La información personal se mantiene exacta, completa y pertinente",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "P8.1": {
+    "title": "Las consultas, quejas y controversias sobre privacidad se gestionan y supervisan",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  }
+}

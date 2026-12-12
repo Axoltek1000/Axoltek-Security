@@ -1,0 +1,10 @@
+FIRST Exploit Prediction Scoring System (EPSS) data - terms of use as published by FIRST.org, Inc.
+
+EPSS scores are published by FIRST.org, Inc. at https://www.first.org/epss and are free to use.
+FIRST asks that users cite the source. The citation used by this project is:
+
+    See EPSS at https://www.first.org/epss
+
+The rows in data/intel-cache/epss.csv are a small set of published EPSS scores kept as an offline
+seed. Axoltek grants no licence in this data; FIRST's own terms at https://www.first.org/epss apply.
+Check those terms before you redistribute the data.

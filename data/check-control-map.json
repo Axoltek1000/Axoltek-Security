@@ -1,0 +1,2327 @@
+{
+  "schema": "axoltek.check-control-map/2",
+  "version": "2.0.0",
+  "$comment": "Check id -> framework control mapping. Contract: docs/CREDENTIALED-DEPTH-DESIGN.md 3.12. Keys are exact check ids or globs (exact wins, then the longest glob). 'controls' is direct evidence and is the only block that can set a gap-view status; 'supporting' is displayed only. 'na' records why a required framework (ISO 27001, SOC 2, PCI DSS) honestly does not apply. Control ids are references only; titles here are Axoltek's own descriptions of the check, not standard text. Alignment indicator, not certification. Validate with axoltek.governance.crosswalk.validate_check_map.",
+  "mappings": {
+    "CHK-PASS-REUSE": {
+      "title": "Local Administrator Credential Reuse Across Endpoints / Servers",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.17", "A.8.2"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["8.2.2", "8.6.3"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.4"],
+        "HIPAA-Security": ["164.308(a)(4)", "164.312(a)(1)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "CHK-PASS-WEAK": {
+      "title": "Weak or Default Passwords on Privileged / Domain Accounts",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-03"],
+        "ISO-27001-2022": ["A.5.17", "A.8.5"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["2.2.2", "8.3.6"],
+        "CIS-Controls-v8": ["CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN", "E8-MFA"],
+        "NZISM-NZPA": ["NZISM-16.7"],
+        "HIPAA-Security": ["164.308(a)(5)(ii)(D)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "CHK-BITLOCKER-MISSING": {
+      "title": "Unconfirmed or Inactive Full-Disk Encryption at Rest",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.DS-01"],
+        "ISO-27001-2022": ["A.8.1", "A.8.24"],
+        "SOC2-TSC": ["C1.1"],
+        "PCI-DSS-4.0.1": ["3.5.1"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "HIPAA-Security": ["164.312(a)(2)(iv)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(a)", "Art.5(1)(f)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "CHK-DMARC-MISSING": {
+      "title": "Email Domain Lacks Strict DMARC / SPF Reject Policy",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.DS-02", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.21"],
+        "SOC2-TSC": ["CC6.6"],
+        "PCI-DSS-4.0.1": ["5.4.1"],
+        "CIS-Controls-v8": ["CIS-9"],
+        "NZISM-NZPA": ["NZISM-15.2"]
+      },
+      "na": {}
+    },
+    "CHK-KERBEROAST": {
+      "title": "Active Directory SPN Accounts Vulnerable to Offline Kerberoasting",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.17", "A.8.2"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["8.3.6", "8.6.3"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "CHK-PORT-445": {
+      "title": "Unsegmented SMB / Database / Management Listener Exposed",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.IR-01", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.20", "A.8.22"],
+        "SOC2-TSC": ["CC6.1", "CC6.6"],
+        "PCI-DSS-4.0.1": ["1.4.2", "2.2.4"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-12"],
+        "NZISM-NZPA": ["NZISM-19.3", "NZISM-22.3"]
+      },
+      "na": {}
+    },
+    "CHK-LLM-EXPOSED": {
+      "title": "Unauthenticated AI / LLM API Endpoint Exposed on Local Network",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03", "PR.IR-01"],
+        "ISO-27001-2022": ["A.8.5", "A.8.20"],
+        "SOC2-TSC": ["CC6.1", "CC6.6"],
+        "PCI-DSS-4.0.1": ["2.2.4"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NIST-AI-RMF-1.0": ["MEASURE 2"],
+        "OWASP-LLM-Top10-2025": ["LLM02:2025", "LLM10:2025"],
+        "MITRE-ATLAS": ["AML.T0040", "AML.T0024"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.5(1)(f)", "Art.25(2)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES", "MX-CONFIDENTIALITY"]
+      },
+      "na": {}
+    },
+    "CHK-TLS-OLD": {
+      "title": "Legacy SSL / TLS 1.0/1.1 or Deprecated Cipher Suites Enabled",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.DS-02"],
+        "ISO-27001-2022": ["A.8.21", "A.8.24"],
+        "SOC2-TSC": ["CC6.7"],
+        "PCI-DSS-4.0.1": ["2.2.7", "4.2.1"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "NZISM-NZPA": ["NZISM-17.4"],
+        "HIPAA-Security": ["164.312(e)(1)", "164.312(e)(2)(ii)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(a)", "Art.5(1)(f)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "aicfg-hook-download-exec": {
+      "title": "AI agent hook or helper command downloads and executes remote code",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010", "AML.T0053"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI05"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-encoded-command": {
+      "title": "AI agent configuration contains an encoded or obfuscated command",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI05"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-mcp-download-exec": {
+      "title": "MCP server launch command downloads and executes remote code",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010", "AML.T0053"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI05"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-mcp-unpinned-launcher": {
+      "title": "MCP server launched through npx/uvx/dlx without a pinned version",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-mcp-runtime-fetch-pinned": {
+      "title": "MCP server is fetched from a package registry at every launch (version pinned)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-mcp-insecure-transport": {
+      "title": "Remote MCP server configured over plaintext HTTP",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06", "PR.DS-02"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25", "A.8.24"],
+        "SOC2-TSC": ["CC7.1", "CC8.1", "CC6.7"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI07"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-wildcard-tool-permissions": {
+      "title": "AI agent or MCP tools are pre-approved with wildcard permissions",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI02", "ASI03"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-permission-bypass-mode": {
+      "title": "AI agent configured to bypass permission prompts",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI02", "ASI09"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-auto-enable-project-mcp": {
+      "title": "AI agent automatically enables every MCP server a repository declares",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI02"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-auto-run-task": {
+      "title": "Editor task runs automatically when the folder is opened",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI05"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-task-download-exec": {
+      "title": "Editor task downloads and executes remote code",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI05"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-auto-approve-tools": {
+      "title": "Editor AI chat tools are auto-approved",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI02", "ASI09"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-workspace-trust-disabled": {
+      "title": "Editor workspace trust is disabled",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI05"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-instruction-fetch-exec": {
+      "title": "Agent instruction file tells the agent to download and run code",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025", "LLM01:2025"],
+        "MITRE-ATLAS": ["AML.T0010", "AML.T0051.001"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI01", "ASI05"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-instruction-safety-bypass": {
+      "title": "Agent instruction file tells the agent to disable safety controls or hide actions",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025", "LLM01:2025"],
+        "MITRE-ATLAS": ["AML.T0010", "AML.T0051.001"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI01"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-hidden-unicode": {
+      "title": "Agent configuration or instruction file contains hidden Unicode characters",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025", "LLM01:2025"],
+        "MITRE-ATLAS": ["AML.T0010", "AML.T0051.001"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI01", "ASI06"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-plaintext-secret": {
+      "title": "Credential stored in plaintext in AI agent or MCP configuration",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06", "PR.AA-01", "PR.DS-01"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25", "A.5.17"],
+        "SOC2-TSC": ["CC7.1", "CC8.1", "CC6.1"],
+        "PCI-DSS-4.0.1": ["8.6.2"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025", "LLM02:2025"],
+        "MITRE-ATLAS": ["AML.T0010", "AML.T0055"],
+        "OWASP-Agentic-Threats": ["ASI04", "ASI03"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.5(1)(f)", "Art.25(2)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES", "MX-CONFIDENTIALITY"]
+      },
+      "na": {}
+    },
+    "aicfg-offensive-agent-package": {
+      "title": "Offensive AI-agent framework referenced in a dependency manifest",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06", "DE.CM-09"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25", "A.8.7"],
+        "SOC2-TSC": ["CC7.1", "CC8.1", "CC6.8"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-offensive-container-image": {
+      "title": "Offensive tooling container image referenced in compose or container files",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06", "DE.CM-09"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25", "A.8.7"],
+        "SOC2-TSC": ["CC7.1", "CC8.1", "CC6.8"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-agent-config-not-codeowned": {
+      "title": "AI agent configuration paths are not covered by CODEOWNERS review",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25", "A.8.4", "A.8.32"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-unparseable-agent-config": {
+      "title": "AI agent configuration file could not be parsed",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-01", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.9", "A.8.25"],
+        "SOC2-TSC": ["CC7.1", "CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NZISM-NZPA": ["NZISM-14.4"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "aicfg-scan": {
+      "title": "AI dev-tool and agent-configuration integrity scan (pass record)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["GV.SC-07", "PR.PS-06"],
+        "ISO-27001-2022": ["A.5.21", "A.8.25"],
+        "SOC2-TSC": ["CC8.1"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "NIST-AI-RMF-1.0": ["GOVERN 6", "MANAGE 3"],
+        "ISO-IEC-42001-2023": ["A.6", "A.10"],
+        "OWASP-LLM-Top10-2025": ["LLM03:2025", "LLM06:2025"],
+        "MITRE-ATLAS": ["AML.T0010"],
+        "OWASP-Agentic-Threats": ["ASI04"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Developer AI-tool configuration is not card-data environment evidence by itself; map manually only when the workstation is tagged as CDE in scope."
+      }
+    },
+    "telemetry-d0-win-audit-4688": {
+      "title": "Telemetry prerequisite: Process creation auditing (4688) disabled",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-audit-4662": {
+      "title": "Telemetry prerequisite: Directory Service Access auditing (4662) disabled on domain controllers",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-audit-4769": {
+      "title": "Telemetry prerequisite: Kerberos service ticket auditing (4769) disabled on domain controllers",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-4688-cmdline": {
+      "title": "Telemetry prerequisite: Process-creation events lack command lines",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-ps-scriptblock": {
+      "title": "Telemetry prerequisite: PowerShell Script Block logging disabled",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-ps-module": {
+      "title": "Telemetry prerequisite: PowerShell Module logging disabled",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-sysmon": {
+      "title": "Telemetry prerequisite: Sysmon (or equivalent endpoint telemetry) absent",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-seclog-size": {
+      "title": "Telemetry prerequisite: Security event log too small to retain evidence",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1", "10.5.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-timesync": {
+      "title": "Telemetry prerequisite: Host time not synchronised to a trusted source",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16", "A.8.17"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1", "10.6.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-win-ntlm-audit": {
+      "title": "Telemetry prerequisite: Incoming NTLM traffic not audited",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-linux-auditd": {
+      "title": "Telemetry prerequisite: Linux audit daemon not running",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-linux-journald-persistent": {
+      "title": "Telemetry prerequisite: systemd journal not persistent",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1", "10.5.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-macos-unified-log": {
+      "title": "Telemetry prerequisite: macOS unified log retention not reviewed",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1", "10.5.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-aws-cloudtrail-multiregion": {
+      "title": "Telemetry prerequisite: No multi-region AWS CloudTrail trail",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16", "A.5.23"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6", "NZISM-23.5"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-aws-cloudtrail-data-events": {
+      "title": "Telemetry prerequisite: AWS CloudTrail data events not recorded",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16", "A.5.23"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6", "NZISM-23.5"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-az-activity-log-diag": {
+      "title": "Telemetry prerequisite: Azure Activity Log not exported",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16", "A.5.23"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6", "NZISM-23.5"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "telemetry-d0-entra-diag-settings": {
+      "title": "Telemetry prerequisite: Entra ID sign-in/audit logs not exported",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-01", "DE.CM-03", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15", "A.8.16", "A.5.23"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6", "NZISM-23.5"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "edge-mgmt-interface-exposed": {
+      "title": "Edge device management interface exposed (443/8443/10443/4443)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.IR-01", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9", "A.8.20", "A.8.22"],
+        "SOC2-TSC": ["CC6.6"],
+        "PCI-DSS-4.0.1": ["1.4.2", "2.2.4"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-12"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-18.1"]
+      },
+      "na": {}
+    },
+    "ad-adcs-esc1-template": {
+      "title": "AD CS template allows enrollee-supplied subject for authentication (ESC1)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.15", "A.5.18", "A.8.2"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "ad-dcsync-rights-nondefault": {
+      "title": "Non-default principals hold directory replication (DCSync) rights",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.15", "A.5.18", "A.8.2"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "ad-tier0-not-protected-users": {
+      "title": "Tier-0 accounts not in Protected Users",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.15", "A.5.18", "A.8.2"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "ad-gmsa-not-adopted": {
+      "title": "Service accounts use SPN user accounts instead of gMSA",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.15", "A.5.18", "A.8.2"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1", "8.6.3"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "ad-ldap-signing-not-required": {
+      "title": "Domain controllers do not require LDAP signing",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05", "PR.DS-02"],
+        "ISO-27001-2022": ["A.5.15", "A.5.18", "A.8.2", "A.8.21"],
+        "SOC2-TSC": ["CC6.1", "CC6.3", "CC6.7"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "ad-ldap-channel-binding-not-enforced": {
+      "title": "Domain controllers do not enforce LDAP channel binding",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05", "PR.DS-02"],
+        "ISO-27001-2022": ["A.5.15", "A.5.18", "A.8.2", "A.8.21"],
+        "SOC2-TSC": ["CC6.1", "CC6.3", "CC6.7"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "ad-ntlm-audit-not-enabled": {
+      "title": "NTLM authentication not audited on domain controllers",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05", "PR.PS-04"],
+        "ISO-27001-2022": ["A.5.15", "A.5.18", "A.8.2", "A.8.15"],
+        "SOC2-TSC": ["CC6.1", "CC6.3", "CC7.2"],
+        "PCI-DSS-4.0.1": ["7.2.1", "10.2.1"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "azure-appservice-basic-publishing-auth": {
+      "title": "Azure App Service allows basic-auth publishing (SCM/Kudu, FTP)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01"],
+        "ISO-27001-2022": ["A.5.15", "A.5.23", "A.8.2", "A.8.9"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1", "2.2.7"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-6"],
+        "NZISM-NZPA": ["NZISM-16.1", "NZISM-23.3"]
+      },
+      "na": {}
+    },
+    "azure-storage-shared-key-enabled": {
+      "title": "Azure Storage permits Shared Key authorization",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01"],
+        "ISO-27001-2022": ["A.5.15", "A.5.23", "A.8.2", "A.8.9"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1", "8.6.3"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-6"],
+        "NZISM-NZPA": ["NZISM-16.1", "NZISM-23.3"]
+      },
+      "na": {}
+    },
+    "aws-iam-passrole-unscoped": {
+      "title": "AWS IAM iam:PassRole without iam:PassedToService condition",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01"],
+        "ISO-27001-2022": ["A.5.15", "A.5.23", "A.8.2", "A.8.9"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-6"],
+        "NZISM-NZPA": ["NZISM-16.1", "NZISM-23.3"]
+      },
+      "na": {}
+    },
+    "aws-iam-static-access-key-age": {
+      "title": "AWS static access key older than the rotation limit",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01"],
+        "ISO-27001-2022": ["A.5.15", "A.5.23", "A.8.2", "A.8.9"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1", "8.6.3"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-6"],
+        "NZISM-NZPA": ["NZISM-16.1", "NZISM-23.3"]
+      },
+      "na": {}
+    },
+    "aws-root-access-key-active": {
+      "title": "AWS root user has an active access key",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01"],
+        "ISO-27001-2022": ["A.5.15", "A.5.23", "A.8.2", "A.8.9"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1", "8.2.2"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-6"],
+        "NZISM-NZPA": ["NZISM-16.1", "NZISM-23.3"]
+      },
+      "na": {}
+    },
+    "aws-root-mfa": {
+      "title": "AWS root user has no multi-factor authentication",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.23", "A.8.5", "A.8.2"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.4.3"],
+        "CIS-Controls-v8": ["CIS-6"],
+        "ASD-Essential-Eight": ["E8-MFA", "E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.7", "NZISM-23.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "aws-root-access-keys": {
+      "title": "AWS root user has access keys",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01"],
+        "ISO-27001-2022": ["A.5.15", "A.5.23", "A.8.2", "A.8.9"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1", "8.2.2"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-6"],
+        "NZISM-NZPA": ["NZISM-16.4", "NZISM-23.3"]
+      },
+      "na": {}
+    },
+    "aws-users-without-mfa": {
+      "title": "AWS IAM users without multi-factor authentication",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03"],
+        "ISO-27001-2022": ["A.5.23", "A.8.5"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.4.3"],
+        "CIS-Controls-v8": ["CIS-6"],
+        "ASD-Essential-Eight": ["E8-MFA"],
+        "NZISM-NZPA": ["NZISM-16.7", "NZISM-23.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "entra-no-baseline-mfa": {
+      "title": "Entra ID has no baseline multi-factor authentication policy",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03"],
+        "ISO-27001-2022": ["A.5.23", "A.8.5"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.4.3"],
+        "CIS-Controls-v8": ["CIS-6"],
+        "ASD-Essential-Eight": ["E8-MFA"],
+        "NZISM-NZPA": ["NZISM-16.7", "NZISM-23.3"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "entra-too-many-global-admins": {
+      "title": "Entra ID has more Global Administrators than needed",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05"],
+        "ISO-27001-2022": ["A.5.15", "A.8.2"],
+        "SOC2-TSC": ["CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.4", "NZISM-23.3"]
+      },
+      "na": {}
+    },
+    "gcp-primitive-owner": {
+      "title": "GCP project grants the broad primitive Owner role",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05"],
+        "ISO-27001-2022": ["A.5.15", "A.8.2"],
+        "SOC2-TSC": ["CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-6"],
+        "NZISM-NZPA": ["NZISM-23.3"]
+      },
+      "na": {}
+    },
+    "gcp-public-buckets": {
+      "title": "GCP storage bucket readable by the public",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.DS-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.23", "A.8.3", "A.8.12"],
+        "SOC2-TSC": ["CC6.1", "C1.1"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "NZISM-NZPA": ["NZISM-23.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.5(1)(f)", "Art.25(2)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES", "MX-CONFIDENTIALITY"]
+      },
+      "na": {}
+    },
+    "secret-gitleaks-*": {
+      "title": "Hard-coded secret found by gitleaks (prefix; rule id follows)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.DS-01"],
+        "ISO-27001-2022": ["A.5.17", "A.8.28"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.6.2"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "NZISM-NZPA": ["NZISM-14.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.5(1)(f)", "Art.25(2)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES", "MX-CONFIDENTIALITY"]
+      },
+      "na": {}
+    },
+    "secret-trufflehog-*": {
+      "title": "Credential found by trufflehog (prefix; detector follows)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.DS-01"],
+        "ISO-27001-2022": ["A.5.17", "A.8.28"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.6.2"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "NZISM-NZPA": ["NZISM-14.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.5(1)(f)", "Art.25(2)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES", "MX-CONFIDENTIALITY"]
+      },
+      "na": {}
+    },
+    "secret-trivy-*": {
+      "title": "Secret pattern found by Trivy (prefix; rule id follows)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.DS-01"],
+        "ISO-27001-2022": ["A.5.17", "A.8.28"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.6.2"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "NZISM-NZPA": ["NZISM-14.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.5(1)(f)", "Art.25(2)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES", "MX-CONFIDENTIALITY"]
+      },
+      "na": {}
+    },
+    "pingcastle-*": {
+      "title": "PingCastle healthcheck risk rule (prefix; rule id follows)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.2", "A.8.9"],
+        "SOC2-TSC": ["CC6.3", "CC7.1"],
+        "PCI-DSS-4.0.1": ["2.2", "7.2.1"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.4"]
+      },
+      "na": {}
+    },
+    "prowler-*": {
+      "title": "Prowler cloud check failed (prefix; check id follows)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01"],
+        "ISO-27001-2022": ["A.5.23", "A.8.9"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-22.1"]
+      },
+      "na": {}
+    },
+    "tls-testssl-*": {
+      "title": "testssl.sh TLS issue (prefix; testssl id follows)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.DS-02"],
+        "ISO-27001-2022": ["A.8.21", "A.8.24"],
+        "SOC2-TSC": ["CC6.7"],
+        "PCI-DSS-4.0.1": ["2.2.7", "4.2.1"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "NZISM-NZPA": ["NZISM-17.4"],
+        "HIPAA-Security": ["164.312(e)(1)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(a)", "Art.5(1)(f)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "vuln-trivy-*": {
+      "title": "Trivy critical/high vulnerability (prefix; CVE follows)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.1", "6.3.3", "11.3.1"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-APPS"],
+        "NZISM-NZPA": ["NZISM-6.2", "NZISM-12.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "misconfig-trivy-*": {
+      "title": "Trivy misconfiguration (prefix; check id follows)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "vuln-osv-*": {
+      "title": "OSV-Scanner dependency advisory (prefix; advisory id follows)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02", "GV.SC-07"],
+        "ISO-27001-2022": ["A.5.21", "A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.1", "6.3.3"],
+        "CIS-Controls-v8": ["CIS-7", "CIS-2"],
+        "NZISM-NZPA": ["NZISM-6.2"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "cve-on-host": {
+      "title": "Known vulnerability present on a host",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.1", "6.3.3", "11.3.1"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS", "E8-PATCH-APPS"],
+        "NZISM-NZPA": ["NZISM-6.2", "NZISM-12.4"],
+        "HIPAA-Security": ["164.308(a)(1)(ii)(B)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "nvd-cpe-correlation": {
+      "title": "Known vulnerability present on a host (retired id; now cve-on-host)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.1", "6.3.3", "11.3.1"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS", "E8-PATCH-APPS"],
+        "NZISM-NZPA": ["NZISM-6.2", "NZISM-12.4"],
+        "HIPAA-Security": ["164.308(a)(1)(ii)(B)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {},
+      "$comment": "Retired check id kept so findings from older engagements still resolve; lifecycle/supersede migrate it to cve-on-host."
+    },
+    "credentialed-eol": {
+      "title": "Operating system or software past its end of support",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.AM-02", "PR.PS-02"],
+        "ISO-27001-2022": ["A.5.9", "A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3", "12.3.4"],
+        "CIS-Controls-v8": ["CIS-2"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS", "E8-PATCH-APPS"],
+        "NZISM-NZPA": ["NZISM-12.4"],
+        "HIPAA-Security": ["164.308(a)(1)(ii)(B)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "credentialed-inventory": {
+      "title": "Credentialed hardware and software inventory collected (positive evidence)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.AM-01", "ID.AM-02"],
+        "ISO-27001-2022": ["A.5.9"],
+        "PCI-DSS-4.0.1": ["12.5.1"],
+        "CIS-Controls-v8": ["CIS-1", "CIS-2"]
+      },
+      "supporting": {
+        "SOC2-TSC": ["CC6.1"]
+      },
+      "na": {
+        "SOC2-TSC": "Inventory is scoping evidence only; it is listed as supporting for CC6.1."
+      }
+    },
+    "credentialed-os-patch-age": {
+      "title": "Operating system security updates are older than the allowed age",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"],
+        "HIPAA-Security": ["164.308(a)(1)(ii)(B)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "credentialed-pending-updates": {
+      "title": "Operating system updates are waiting to be installed",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"],
+        "HIPAA-Security": ["164.308(a)(1)(ii)(B)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "os-patch-currency": {
+      "title": "Local host operating system is not patched to a current level",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"],
+        "HIPAA-Security": ["164.308(a)(1)(ii)(B)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "os-updates-pending": {
+      "title": "Local host has operating-system updates waiting to be installed",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"],
+        "HIPAA-Security": ["164.308(a)(1)(ii)(B)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "app-updates-pending": {
+      "title": "Local host has application updates waiting to be installed",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["ID.RA-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-APPS"],
+        "NZISM-NZPA": ["NZISM-12.4"],
+        "HIPAA-Security": ["164.308(a)(1)(ii)(B)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "device-firmware-currency": {
+      "title": "Network appliance firmware currency could not be confirmed",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-02", "PR.PS-03"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-1", "CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"]
+      },
+      "na": {}
+    },
+    "insecure-exposure-*": {
+      "title": "Risky or legacy network service exposed (prefix; port follows)",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.IR-01", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.20", "A.8.21"],
+        "SOC2-TSC": ["CC6.6"],
+        "PCI-DSS-4.0.1": ["1.4.2", "2.2.4"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-12"],
+        "NZISM-NZPA": ["NZISM-19.3"]
+      },
+      "na": {}
+    },
+    "D1-*": {
+      "title": "Agentic-attack detection rule matched (prefix; rule name follows)",
+      "assurance": "direct",
+      "evidence_kind": "log",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-09", "DE.AE-02"],
+        "ISO-27001-2022": ["A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.4"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-7.1"],
+        "OWASP-LLM-Top10-2025": ["LLM06:2025"],
+        "OWASP-Agentic-Threats": ["ASI02"]
+      },
+      "na": {}
+    },
+    "D3-*": {
+      "title": "Post-patch compromise hunt indicator (prefix; hunt check follows)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-09", "DE.AE-02", "DE.CM-03"],
+        "ISO-27001-2022": ["A.8.16"],
+        "SOC2-TSC": ["CC7.2", "CC7.3"],
+        "PCI-DSS-4.0.1": ["10.4", "11.5"],
+        "CIS-Controls-v8": ["CIS-13"],
+        "NZISM-NZPA": ["NZISM-7.1"]
+      },
+      "na": {}
+    },
+    "D3-new_local_admins": {
+      "title": "New local administrators since disclosure",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-09", "DE.AE-02", "DE.CM-03", "PR.AA-05"],
+        "ISO-27001-2022": ["A.8.16", "A.8.2"],
+        "SOC2-TSC": ["CC7.2", "CC6.3", "CC7.3"],
+        "PCI-DSS-4.0.1": ["10.4", "7.2.1"],
+        "CIS-Controls-v8": ["CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-7.1"]
+      },
+      "na": {}
+    },
+    "D3-new_ad_admins": {
+      "title": "New AD privileged-group members since disclosure",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-09", "DE.AE-02", "DE.CM-03", "PR.AA-05"],
+        "ISO-27001-2022": ["A.8.16", "A.8.2"],
+        "SOC2-TSC": ["CC7.2", "CC6.3", "CC7.3"],
+        "PCI-DSS-4.0.1": ["10.4", "7.2.1"],
+        "CIS-Controls-v8": ["CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-7.1"]
+      },
+      "na": {}
+    },
+    "D3-suspicious_egress": {
+      "title": "Outbound connections to webhook / OAST / tunnel / LLM-API services",
+      "assurance": "direct",
+      "evidence_kind": "log",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-09", "DE.AE-02", "DE.CM-01"],
+        "ISO-27001-2022": ["A.8.16", "A.8.20"],
+        "SOC2-TSC": ["CC7.2", "CC7.3"],
+        "PCI-DSS-4.0.1": ["10.4", "11.5.1"],
+        "CIS-Controls-v8": ["CIS-13"],
+        "NZISM-NZPA": ["NZISM-7.1"]
+      },
+      "na": {}
+    },
+    "D6-*": {
+      "title": "AI-service spend or API-key usage anomaly (prefix; anomaly type follows)",
+      "assurance": "direct",
+      "evidence_kind": "log",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-06", "DE.AE-02"],
+        "ISO-27001-2022": ["A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "NIST-AI-RMF-1.0": ["MEASURE 3"],
+        "OWASP-LLM-Top10-2025": ["LLM10:2025"],
+        "MITRE-ATLAS": ["AML.T0034"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "AI-service usage anomaly; not card-data environment evidence."
+      }
+    },
+    "FP-ai-scanner": {
+      "title": "Automated AI-driven scanner activity seen on the network",
+      "assurance": "direct",
+      "evidence_kind": "log",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-01", "DE.AE-02"],
+        "ISO-27001-2022": ["A.8.16"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["11.5.1"],
+        "CIS-Controls-v8": ["CIS-13"],
+        "NZISM-NZPA": ["NZISM-18.4"]
+      },
+      "na": {}
+    },
+    "axoltek.capture.*": {
+      "title": "Radio, NFC or infrared capture shows a weak access token (prefix; capture type follows)",
+      "assurance": "direct",
+      "evidence_kind": "observation",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03"],
+        "ISO-27001-2022": ["A.8.5"]
+      },
+      "na": {
+        "PCI-DSS-4.0.1": "Radio and contactless captures are not evidence about the card-data environment.",
+        "SOC2-TSC": "Weak physical-access tokens relate to physical access (CC6.4), which a scan cannot evidence; the organisation evidences it."
+      }
+    },
+    "axoltek.home.*": {
+      "title": "Axoltek handheld device administration record (prefix; record type follows)",
+      "assurance": "direct",
+      "evidence_kind": "log",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04"]
+      },
+      "na": {
+        "ISO-27001-2022": "Operational record of the assessment device itself, not of the assessed environment.",
+        "PCI-DSS-4.0.1": "Records about the Axoltek handheld itself, not about the assessed environment.",
+        "SOC2-TSC": "Operational record of the assessment device itself, not of the assessed environment."
+      }
+    },
+    "AXH-LNX-001": {
+      "title": "SSH allows direct root sign-in",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03", "PR.AA-05"],
+        "ISO-27001-2022": ["A.8.2", "A.8.5"],
+        "SOC2-TSC": ["CC6.1", "CC6.3"],
+        "PCI-DSS-4.0.1": ["8.2.2", "8.3"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-17.5"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-002": {
+      "title": "SSH accepts password sign-in",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03"],
+        "ISO-27001-2022": ["A.8.5"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.3"],
+        "CIS-Controls-v8": ["CIS-6"],
+        "NZISM-NZPA": ["NZISM-17.5"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-003": {
+      "title": "SSH accepts accounts with empty passwords",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-03"],
+        "ISO-27001-2022": ["A.5.17", "A.8.5"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.3", "8.3.6"],
+        "CIS-Controls-v8": ["CIS-5"],
+        "NZISM-NZPA": ["NZISM-17.5"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-004": {
+      "title": "No host firewall is active",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.IR-01"],
+        "ISO-27001-2022": ["A.8.20"],
+        "SOC2-TSC": ["CC6.6"],
+        "PCI-DSS-4.0.1": ["1.4.1", "1.5.1"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-12"],
+        "NZISM-NZPA": ["NZISM-19.3"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-005": {
+      "title": "Automatic security updates are not enabled",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-006": {
+      "title": "Linux host is waiting for a restart to finish installing updates",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-007": {
+      "title": "A newer kernel is installed but not yet running",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-008": {
+      "title": "More than one account has root user id 0",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.16", "A.8.2"],
+        "SOC2-TSC": ["CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1", "8.2.1"],
+        "CIS-Controls-v8": ["CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-009": {
+      "title": "Password hash file can be read by every user",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.DS-01"],
+        "ISO-27001-2022": ["A.5.17", "A.8.3"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.3"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-010": {
+      "title": "Mandatory access control (SELinux or AppArmor) is not enforcing",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9"],
+        "SOC2-TSC": ["CC6.8"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-011": {
+      "title": "Linux audit daemon is not running",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-012": {
+      "title": "IP forwarding is enabled on a host that is not a router",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.IR-01", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.20", "A.8.22"],
+        "SOC2-TSC": ["CC6.6"],
+        "PCI-DSS-4.0.1": ["1.5.1", "2.2.4"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-12"],
+        "NZISM-NZPA": ["NZISM-19.3"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-013": {
+      "title": "Address space layout randomisation is weakened",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-014": {
+      "title": "Legacy clear-text network services are listening",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01", "PR.DS-02"],
+        "ISO-27001-2022": ["A.8.9", "A.8.21"],
+        "SOC2-TSC": ["CC6.6", "CC6.7"],
+        "PCI-DSS-4.0.1": ["2.2.4", "2.2.5", "2.2.7"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(a)", "Art.5(1)(f)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-015": {
+      "title": "System clock is not synchronised",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04"],
+        "ISO-27001-2022": ["A.8.17"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.6.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"]
+      },
+      "na": {}
+    },
+    "AXH-LNX-016": {
+      "title": "Account or SSH server configuration file can be changed by every user",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.8.3", "A.8.9"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-3", "CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-001": {
+      "title": "Microsoft Defender real-time protection is off",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-09", "PR.PS-05"],
+        "ISO-27001-2022": ["A.8.7"],
+        "SOC2-TSC": ["CC6.8"],
+        "PCI-DSS-4.0.1": ["5.2.1", "5.3"],
+        "CIS-Controls-v8": ["CIS-10"],
+        "HIPAA-Security": ["164.308(a)(5)(ii)(B)"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-002": {
+      "title": "Microsoft Defender signatures are more than a week old",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-09", "PR.PS-05"],
+        "ISO-27001-2022": ["A.8.7"],
+        "SOC2-TSC": ["CC6.8"],
+        "PCI-DSS-4.0.1": ["5.3.1"],
+        "CIS-Controls-v8": ["CIS-10"],
+        "HIPAA-Security": ["164.308(a)(5)(ii)(B)"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-003": {
+      "title": "Microsoft Defender tamper protection is off",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["DE.CM-09", "PR.PS-05"],
+        "ISO-27001-2022": ["A.8.7"],
+        "SOC2-TSC": ["CC6.8"],
+        "PCI-DSS-4.0.1": ["5.3"],
+        "CIS-Controls-v8": ["CIS-10"],
+        "HIPAA-Security": ["164.308(a)(5)(ii)(B)"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-004": {
+      "title": "Legacy SMBv1 file sharing is switched on",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01", "PR.DS-02"],
+        "ISO-27001-2022": ["A.8.9", "A.8.21"],
+        "SOC2-TSC": ["CC6.7"],
+        "PCI-DSS-4.0.1": ["2.2.4", "2.2.5"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-005": {
+      "title": "BitLocker does not protect the operating-system drive",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.DS-01"],
+        "ISO-27001-2022": ["A.8.1", "A.8.24"],
+        "SOC2-TSC": ["C1.1"],
+        "PCI-DSS-4.0.1": ["3.5.1"],
+        "CIS-Controls-v8": ["CIS-3"],
+        "HIPAA-Security": ["164.312(a)(2)(iv)"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(a)", "Art.5(1)(f)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-006": {
+      "title": "LLMNR name resolution is still enabled",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01", "PR.IR-01"],
+        "ISO-27001-2022": ["A.8.9", "A.8.20"],
+        "SOC2-TSC": ["CC6.6"],
+        "PCI-DSS-4.0.1": ["2.2.4"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-007": {
+      "title": "Windows Firewall is off for at least one network profile",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.IR-01"],
+        "ISO-27001-2022": ["A.8.20"],
+        "SOC2-TSC": ["CC6.6"],
+        "PCI-DSS-4.0.1": ["1.4.1", "1.5.1"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-12"],
+        "NZISM-NZPA": ["NZISM-19.3"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-008": {
+      "title": "Windows Firewall does not block unsolicited inbound traffic by default",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.IR-01"],
+        "ISO-27001-2022": ["A.8.20"],
+        "SOC2-TSC": ["CC6.6"],
+        "PCI-DSS-4.0.1": ["1.4.1", "1.5.1"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-12"],
+        "NZISM-NZPA": ["NZISM-19.3"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-009": {
+      "title": "No local administrator password management (LAPS) in use",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.AA-05"],
+        "ISO-27001-2022": ["A.5.17", "A.8.2"],
+        "SOC2-TSC": ["CC6.3"],
+        "PCI-DSS-4.0.1": ["8.2.2", "8.6.3"],
+        "CIS-Controls-v8": ["CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-010": {
+      "title": "Remote Desktop is enabled without Network Level Authentication",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03"],
+        "ISO-27001-2022": ["A.8.5"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.3"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-16.5"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-011": {
+      "title": "PowerShell script block logging is off",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04", "DE.CM-09"],
+        "ISO-27001-2022": ["A.8.15"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.2.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-012": {
+      "title": "PowerShell version 2 engine is still installed",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01", "PR.PS-02"],
+        "ISO-27001-2022": ["A.8.9", "A.8.19"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["2.2.4"],
+        "CIS-Controls-v8": ["CIS-2", "CIS-4"],
+        "ASD-Essential-Eight": ["E8-USER-HARDENING"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-013": {
+      "title": "More than two non-default accounts hold local administrator rights",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05"],
+        "ISO-27001-2022": ["A.5.15", "A.8.2"],
+        "SOC2-TSC": ["CC6.3"],
+        "PCI-DSS-4.0.1": ["7.2.1"],
+        "CIS-Controls-v8": ["CIS-5", "CIS-6"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-16.4"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-014": {
+      "title": "WDigest keeps sign-in passwords readable in memory",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.PS-01"],
+        "ISO-27001-2022": ["A.5.17", "A.8.9"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["8.3"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "supporting": {
+        "NZ-Privacy-Act-2020": ["NZPA-IPP-5"],
+        "GDPR": ["Art.32(1)(b)"],
+        "MX-LFPDPPP-2025": ["MX-SEC-MEASURES"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-015": {
+      "title": "Local Security Authority is not running as a protected process",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-01", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9"],
+        "SOC2-TSC": ["CC6.1"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-016": {
+      "title": "Older LM or NTLMv1 authentication responses are still accepted",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-03", "PR.DS-02"],
+        "ISO-27001-2022": ["A.8.5", "A.8.21"],
+        "SOC2-TSC": ["CC6.1", "CC6.7"],
+        "PCI-DSS-4.0.1": ["2.2.5", "8.3"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-17.3"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-017": {
+      "title": "Server does not require SMB signing",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.DS-02", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9", "A.8.21"],
+        "SOC2-TSC": ["CC6.7"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-018": {
+      "title": "Print Spooler service is running on a domain controller",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["2.2.4"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-019": {
+      "title": "User Account Control is switched off",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.AA-05", "PR.PS-01"],
+        "ISO-27001-2022": ["A.8.2", "A.8.9"],
+        "SOC2-TSC": ["CC6.3"],
+        "PCI-DSS-4.0.1": ["2.2", "7.2.1"],
+        "CIS-Controls-v8": ["CIS-4", "CIS-5"],
+        "ASD-Essential-Eight": ["E8-RESTRICT-ADMIN"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-020": {
+      "title": "Windows host is waiting for a restart to finish installing updates",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-02"],
+        "ISO-27001-2022": ["A.8.8"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["6.3.3"],
+        "CIS-Controls-v8": ["CIS-7"],
+        "ASD-Essential-Eight": ["E8-PATCH-OS"],
+        "NZISM-NZPA": ["NZISM-12.4"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-021": {
+      "title": "Security event log is too small to keep useful history",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-04"],
+        "ISO-27001-2022": ["A.8.15"],
+        "SOC2-TSC": ["CC7.2"],
+        "PCI-DSS-4.0.1": ["10.5.1"],
+        "CIS-Controls-v8": ["CIS-8"],
+        "NZISM-NZPA": ["NZISM-16.6"],
+        "HIPAA-Security": ["164.312(b)"]
+      },
+      "na": {}
+    },
+    "AXH-WIN-*": {
+      "title": "Windows hardening rule without its own mapping (generic secure-configuration baseline)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {},
+      "$comment": "Fallback for rule ids added after this map was written; exact keys win."
+    },
+    "AXH-LNX-*": {
+      "title": "Linux hardening rule without its own mapping (generic secure-configuration baseline)",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": ["PR.PS-01"],
+        "ISO-27001-2022": ["A.8.9"],
+        "SOC2-TSC": ["CC7.1"],
+        "PCI-DSS-4.0.1": ["2.2"],
+        "CIS-Controls-v8": ["CIS-4"],
+        "NZISM-NZPA": ["NZISM-12.2"]
+      },
+      "na": {},
+      "$comment": "Fallback for rule ids added after this map was written; exact keys win."
+    }
+  }
+}

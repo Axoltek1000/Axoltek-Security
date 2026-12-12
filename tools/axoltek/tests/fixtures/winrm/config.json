@@ -1,0 +1,69 @@
+{
+ "currentBuild": "22631",
+ "ubr": 4460,
+ "installationType": "Client",
+ "domainRole": 1,
+ "mpRealtime": true,
+ "mpSigAge": 1,
+ "mpTamper": true,
+ "mpService": true,
+ "asrBlockCount": 3,
+ "blProtection": 1,
+ "smb1Server": 0,
+ "smbSignRequired": 0,
+ "mrxsmb10Present": false,
+ "mrxsmb10Start": null,
+ "llmnrMulticast": null,
+ "fw": [
+  {
+   "name": "Domain",
+   "enabled": "True",
+   "inbound": "NotConfigured"
+  },
+  {
+   "name": "Private",
+   "enabled": "True",
+   "inbound": "Block"
+  },
+  {
+   "name": "Public",
+   "enabled": "False",
+   "inbound": "Allow"
+  }
+ ],
+ "lapsBackup": 2,
+ "lapsLegacy": null,
+ "rdpDeny": 0,
+ "rdpNla": 1,
+ "psSbl": 1,
+ "psMod": null,
+ "psTrans": null,
+ "psV2Version": null,
+ "laCount": 3,
+ "laMembers": [
+  {
+   "n": "WS05\\Administrator",
+   "rid500": true,
+   "da": false
+  },
+  {
+   "n": "CORP\\Domain Admins",
+   "rid500": false,
+   "da": true
+  },
+  {
+   "n": "WS05\\helpdesk-local",
+   "rid500": false,
+   "da": false
+  }
+ ],
+ "runAsPPL": null,
+ "lmCompat": 5,
+ "wdigest": null,
+ "enableLua": 1,
+ "spooler": "Running",
+ "w32time": "Running",
+ "secLogMax": 20971520,
+ "rebootRequired": false,
+ "noAutoUpdate": null
+}

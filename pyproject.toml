@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+#
+# Tool configuration only. Axoltek is not packaged from this file (no [project] table): the runtime
+# dependencies are the hash-locked tools/axoltek/requirements.txt. With this file, a plain
+#   python -m pytest
+# from the repository root finds the suite and imports `axoltek` and `gui_server` from tools/.
+
+[tool.pytest.ini_options]
+pythonpath = ["tools"]
+testpaths = ["tools/axoltek/tests"]
+addopts = "-p no:cacheprovider"
+
+# Non-blocking lint baseline (CI does not fail on it yet): syntax errors and undefined names only.
+#   uvx ruff check tools
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["firmware", "Utilities", "graphify-out"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]

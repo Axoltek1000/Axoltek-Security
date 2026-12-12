@@ -1,0 +1,1 @@
+SNMP agent v5.9 started; message to the agent queue flushed; user agent string recorded

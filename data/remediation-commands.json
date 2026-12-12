@@ -1,0 +1,2069 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0. Signed remediation command catalogue (roadmap R-3). Edit, then re-sign: python -m axoltek.remediation sign --key <operator.key>. Commands are argv arrays run WITHOUT a shell; {{name}} placeholders are filled only from strictly validated parameters. The LLM never selects or edits entries.",
+  "schema_version": "1.0",
+  "catalogue_version": "2026.11.18",
+  "description": "Axoltek reviewed remediation commands: targeted package upgrades and audit-then-enforce hardening templates.",
+  "entries": [
+    {
+      "id": "legacy-winget-upgrade-all",
+      "title": "Update all applications with winget (review first)",
+      "description": "Catalogue mirror of the original single-entry Tier-2 map in report/remediation_agent.py. Upgrades every package winget can see.",
+      "os": [
+        "windows"
+      ],
+      "tier": 2,
+      "category": "package",
+      "stage": "enforce",
+      "precheck": [
+        "winget",
+        "upgrade",
+        "--include-unknown"
+      ],
+      "command": [
+        "winget",
+        "upgrade",
+        "--all",
+        "--accept-source-agreements",
+        "--include-unknown"
+      ],
+      "postcheck": [
+        "winget",
+        "upgrade",
+        "--include-unknown"
+      ],
+      "rollback": {
+        "method": "snapshot",
+        "argv": [],
+        "notes": "Take a system restore point / VM snapshot first (rings pre-flight step). Individual packages can be reverted with pkg-winget-upgrade rollback (winget install --version)."
+      },
+      "dry_run": [
+        "winget",
+        "upgrade",
+        "--include-unknown"
+      ],
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "app-updates"
+        ],
+        "keywords": []
+      },
+      "counter_ids": [
+        "C02"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows/package-manager/winget/upgrade"
+      ]
+    },
+    {
+      "id": "pkg-winget-upgrade",
+      "title": "Upgrade one Windows package with winget",
+      "os": [
+        "windows",
+        "windows-server"
+      ],
+      "tier": 2,
+      "category": "package",
+      "stage": "enforce",
+      "params": {
+        "package": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]{0,127}$",
+          "description": "winget package identifier (exact match).",
+          "example": "Mozilla.Firefox"
+        },
+        "previous_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+:~_-]{0,63}$",
+          "description": "Exact previously-installed version recorded by the pre-check (used only for rollback).",
+          "example": "1.2.3"
+        }
+      },
+      "precheck": [
+        "winget",
+        "list",
+        "--id",
+        "{{package}}",
+        "--exact"
+      ],
+      "command": [
+        "winget",
+        "upgrade",
+        "--id",
+        "{{package}}",
+        "--exact",
+        "--accept-source-agreements",
+        "--accept-package-agreements",
+        "--disable-interactivity"
+      ],
+      "postcheck": [
+        "winget",
+        "list",
+        "--id",
+        "{{package}}",
+        "--exact"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "winget",
+          "install",
+          "--id",
+          "{{package}}",
+          "--exact",
+          "--version",
+          "{{previous_version}}",
+          "--force",
+          "--accept-source-agreements",
+          "--accept-package-agreements",
+          "--disable-interactivity"
+        ],
+        "notes": "Reinstalls the exact version recorded by the pre-check."
+      },
+      "dry_run": [
+        "winget",
+        "show",
+        "--id",
+        "{{package}}",
+        "--exact"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "app-patch",
+          "winget"
+        ],
+        "keywords": [
+          "winget"
+        ]
+      },
+      "counter_ids": [
+        "C02",
+        "C03"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows/package-manager/winget/upgrade"
+      ]
+    },
+    {
+      "id": "pkg-apt-upgrade",
+      "title": "Upgrade one Debian/Ubuntu package with apt",
+      "os": [
+        "debian",
+        "ubuntu"
+      ],
+      "tier": 2,
+      "category": "package",
+      "stage": "enforce",
+      "params": {
+        "package": {
+          "pattern": "^[a-z0-9][a-z0-9+.-]{1,127}$",
+          "description": "Debian binary package name (Debian policy 5.6.1).",
+          "example": "openssh-server"
+        },
+        "previous_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+:~_-]{0,63}$",
+          "description": "Exact previously-installed version recorded by the pre-check (used only for rollback).",
+          "example": "1.2.3"
+        }
+      },
+      "precheck": [
+        "dpkg-query",
+        "-W",
+        "-f=${Version}",
+        "{{package}}"
+      ],
+      "command": [
+        "apt-get",
+        "install",
+        "--only-upgrade",
+        "-y",
+        "{{package}}"
+      ],
+      "postcheck": [
+        "dpkg-query",
+        "-W",
+        "-f=${Version}",
+        "{{package}}"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "apt-get",
+          "install",
+          "-y",
+          "--allow-downgrades",
+          "{{package}}={{previous_version}}"
+        ],
+        "notes": "Requires the previous version to still be in an enabled apt source or the local cache."
+      },
+      "dry_run": [
+        "apt-get",
+        "install",
+        "--only-upgrade",
+        "-s",
+        "{{package}}"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "apt"
+        ],
+        "keywords": [
+          "debian",
+          "ubuntu"
+        ]
+      },
+      "counter_ids": [
+        "C02",
+        "C03"
+      ],
+      "references": [
+        "https://manpages.debian.org/apt-get"
+      ]
+    },
+    {
+      "id": "pkg-dnf-upgrade",
+      "title": "Upgrade one RHEL/Fedora package with dnf",
+      "os": [
+        "rhel",
+        "fedora"
+      ],
+      "tier": 2,
+      "category": "package",
+      "stage": "enforce",
+      "params": {
+        "package": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$",
+          "description": "RPM package name.",
+          "example": "openssl"
+        },
+        "previous_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+:~_-]{0,63}$",
+          "description": "Exact previously-installed version recorded by the pre-check (used only for rollback).",
+          "example": "1.2.3"
+        }
+      },
+      "precheck": [
+        "rpm",
+        "-q",
+        "{{package}}"
+      ],
+      "command": [
+        "dnf",
+        "upgrade",
+        "-y",
+        "{{package}}"
+      ],
+      "postcheck": [
+        "rpm",
+        "-q",
+        "{{package}}"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "dnf",
+          "downgrade",
+          "-y",
+          "{{package}}-{{previous_version}}"
+        ],
+        "notes": "Alternatively use 'dnf history undo <id>' for the transaction recorded in the post-check."
+      },
+      "dry_run": [
+        "dnf",
+        "upgrade",
+        "--assumeno",
+        "{{package}}"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "dnf",
+          "rpm"
+        ],
+        "keywords": [
+          "rhel",
+          "fedora"
+        ]
+      },
+      "counter_ids": [
+        "C02",
+        "C03"
+      ],
+      "references": [
+        "https://dnf.readthedocs.io/en/latest/command_ref.html"
+      ]
+    },
+    {
+      "id": "pkg-zypper-upgrade",
+      "title": "Upgrade one SUSE package with zypper",
+      "os": [
+        "suse"
+      ],
+      "tier": 2,
+      "category": "package",
+      "stage": "enforce",
+      "params": {
+        "package": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$",
+          "description": "RPM package name.",
+          "example": "openssl"
+        },
+        "previous_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+:~_-]{0,63}$",
+          "description": "Exact previously-installed version recorded by the pre-check (used only for rollback).",
+          "example": "1.2.3"
+        }
+      },
+      "precheck": [
+        "rpm",
+        "-q",
+        "{{package}}"
+      ],
+      "command": [
+        "zypper",
+        "--non-interactive",
+        "update",
+        "{{package}}"
+      ],
+      "postcheck": [
+        "rpm",
+        "-q",
+        "{{package}}"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "zypper",
+          "--non-interactive",
+          "install",
+          "--oldpackage",
+          "{{package}}-{{previous_version}}"
+        ],
+        "notes": "On btrfs root, a snapper pre-snapshot (rings pre-flight) is the preferred rollback."
+      },
+      "dry_run": [
+        "zypper",
+        "--non-interactive",
+        "update",
+        "--dry-run",
+        "{{package}}"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "zypper"
+        ],
+        "keywords": [
+          "suse"
+        ]
+      },
+      "counter_ids": [
+        "C02",
+        "C03"
+      ],
+      "references": [
+        "https://doc.opensuse.org/documentation/leap/reference/html/book-reference/cha-sw-cl.html"
+      ]
+    },
+    {
+      "id": "pkg-brew-upgrade",
+      "title": "Upgrade one macOS Homebrew package",
+      "os": [
+        "macos"
+      ],
+      "tier": 2,
+      "category": "package",
+      "stage": "enforce",
+      "params": {
+        "package": {
+          "pattern": "^[a-z0-9][a-z0-9@._+-]{0,99}(/[a-z0-9][a-z0-9@._+-]{0,99}){0,2}$",
+          "description": "Homebrew formula or cask name (optionally tap-qualified).",
+          "example": "openssl@3"
+        }
+      },
+      "precheck": [
+        "brew",
+        "list",
+        "--versions",
+        "{{package}}"
+      ],
+      "command": [
+        "brew",
+        "upgrade",
+        "{{package}}"
+      ],
+      "postcheck": [
+        "brew",
+        "list",
+        "--versions",
+        "{{package}}"
+      ],
+      "rollback": {
+        "method": "snapshot",
+        "argv": [],
+        "notes": "Homebrew has no supported downgrade. Take an APFS local snapshot (tmutil localsnapshot) in the pre-flight step and restore from it if the post-check fails."
+      },
+      "dry_run": [
+        "brew",
+        "upgrade",
+        "--dry-run",
+        "{{package}}"
+      ],
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "brew"
+        ],
+        "keywords": [
+          "homebrew"
+        ]
+      },
+      "counter_ids": [
+        "C02"
+      ],
+      "references": [
+        "https://docs.brew.sh/Manpage"
+      ]
+    },
+    {
+      "id": "pkg-softwareupdate-install",
+      "title": "Install one macOS software update by label",
+      "os": [
+        "macos"
+      ],
+      "tier": 2,
+      "category": "package",
+      "stage": "enforce",
+      "params": {
+        "label": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._()+-]{0,127}$",
+          "description": "Update label exactly as shown by 'softwareupdate --list'.",
+          "example": "Safari18.1-18.1"
+        }
+      },
+      "precheck": [
+        "softwareupdate",
+        "--list"
+      ],
+      "command": [
+        "softwareupdate",
+        "--install",
+        "{{label}}"
+      ],
+      "postcheck": [
+        "softwareupdate",
+        "--history"
+      ],
+      "rollback": {
+        "method": "snapshot",
+        "argv": [],
+        "notes": "macOS updates cannot be uninstalled. Rely on the pre-flight APFS snapshot / Time Machine backup."
+      },
+      "dry_run": [
+        "softwareupdate",
+        "--list"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "softwareupdate",
+          "macos-update"
+        ],
+        "keywords": [
+          "macos"
+        ]
+      },
+      "counter_ids": [
+        "C02"
+      ],
+      "references": [
+        "https://support.apple.com/guide/deployment/use-mdm-to-deploy-software-updates-depafd2fad80/web"
+      ]
+    },
+    {
+      "id": "win-smb-signing-audit",
+      "title": "SMB signing: audit clients that cannot sign (audit stage)",
+      "description": "Turns on auditing of SMB clients that do not support signing before signing is required.",
+      "os": [
+        "windows",
+        "windows-server"
+      ],
+      "tier": 2,
+      "category": "hardening",
+      "stage": "audit",
+      "precheck": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "Get-SmbServerConfiguration | Select-Object RequireSecuritySignature,EnableSecuritySignature,AuditClientDoesNotSupportSigning | ConvertTo-Json -Compress"
+      ],
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "Set-SmbServerConfiguration -AuditClientDoesNotSupportSigning $true -Force"
+      ],
+      "postcheck": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "(Get-SmbServerConfiguration).AuditClientDoesNotSupportSigning"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Set-SmbServerConfiguration -AuditClientDoesNotSupportSigning $false -Force"
+        ],
+        "notes": "Disables the audit flag only."
+      },
+      "dry_run": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "Set-SmbServerConfiguration -AuditClientDoesNotSupportSigning $true -WhatIf"
+      ],
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "smb-signing"
+        ],
+        "keywords": [
+          "smb signing"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows-server/storage/file-server/smb-signing"
+      ]
+    },
+    {
+      "id": "win-smb-signing-enforce",
+      "title": "SMB signing: require signing on the SMB server (enforce stage)",
+      "os": [
+        "windows",
+        "windows-server"
+      ],
+      "tier": 2,
+      "category": "hardening",
+      "stage": "enforce",
+      "requires_stage": "win-smb-signing-audit",
+      "precheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+        "/v",
+        "RequireSecuritySignature"
+      ],
+      "command": [
+        "reg",
+        "add",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+        "/v",
+        "RequireSecuritySignature",
+        "/t",
+        "REG_DWORD",
+        "/d",
+        "1",
+        "/f"
+      ],
+      "postcheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+        "/v",
+        "RequireSecuritySignature"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "reg",
+          "add",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+          "/v",
+          "RequireSecuritySignature",
+          "/t",
+          "REG_DWORD",
+          "/d",
+          "0",
+          "/f"
+        ],
+        "notes": "Restores 'not required'. If the pre-check showed a different value, restore that value instead."
+      },
+      "dry_run": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+        "/v",
+        "RequireSecuritySignature"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "smb-signing"
+        ],
+        "keywords": [
+          "smb signing"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows-server/storage/file-server/smb-signing"
+      ]
+    },
+    {
+      "id": "win-ldap-signing-audit",
+      "title": "LDAP signing / channel binding: enable event 2889/3039 diagnostics (audit stage)",
+      "description": "Raises '16 LDAP Interface Events' to 2 so unsigned binds (2889) and missing channel binding (3039) are logged before enforcement. Runs on domain controllers, so it is Tier 3.",
+      "os": [
+        "windows-server"
+      ],
+      "tier": 3,
+      "category": "identity",
+      "stage": "audit",
+      "domain_wide": true,
+      "precheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Diagnostics",
+        "/v",
+        "16 LDAP Interface Events"
+      ],
+      "command": [
+        "reg",
+        "add",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Diagnostics",
+        "/v",
+        "16 LDAP Interface Events",
+        "/t",
+        "REG_DWORD",
+        "/d",
+        "2",
+        "/f"
+      ],
+      "postcheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Diagnostics",
+        "/v",
+        "16 LDAP Interface Events"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "reg",
+          "add",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Diagnostics",
+          "/v",
+          "16 LDAP Interface Events",
+          "/t",
+          "REG_DWORD",
+          "/d",
+          "0",
+          "/f"
+        ],
+        "notes": "Returns diagnostics to the default (0)."
+      },
+      "dry_run": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Diagnostics",
+        "/v",
+        "16 LDAP Interface Events"
+      ],
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "ldap-signing",
+          "ldap-channel-binding"
+        ],
+        "keywords": [
+          "ldap signing",
+          "channel binding"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server"
+      ]
+    },
+    {
+      "id": "win-ldap-signing-enforce",
+      "title": "LDAP signing: require signing on domain controllers (enforce stage)",
+      "os": [
+        "windows-server"
+      ],
+      "tier": 3,
+      "category": "identity",
+      "stage": "enforce",
+      "requires_stage": "win-ldap-signing-audit",
+      "domain_wide": true,
+      "precheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+        "/v",
+        "LDAPServerIntegrity"
+      ],
+      "command": [
+        "reg",
+        "add",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+        "/v",
+        "LDAPServerIntegrity",
+        "/t",
+        "REG_DWORD",
+        "/d",
+        "2",
+        "/f"
+      ],
+      "postcheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+        "/v",
+        "LDAPServerIntegrity"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "reg",
+          "add",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+          "/v",
+          "LDAPServerIntegrity",
+          "/t",
+          "REG_DWORD",
+          "/d",
+          "1",
+          "/f"
+        ],
+        "notes": "Returns to 'negotiate signing' (1)."
+      },
+      "dry_run": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+        "/v",
+        "LDAPServerIntegrity"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "ldap-signing"
+        ],
+        "keywords": [
+          "ldap signing"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server"
+      ]
+    },
+    {
+      "id": "win-ldap-channel-binding-enforce",
+      "title": "LDAP channel binding: always require (enforce stage)",
+      "os": [
+        "windows-server"
+      ],
+      "tier": 3,
+      "category": "identity",
+      "stage": "enforce",
+      "requires_stage": "win-ldap-signing-audit",
+      "domain_wide": true,
+      "precheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+        "/v",
+        "LdapEnforceChannelBinding"
+      ],
+      "command": [
+        "reg",
+        "add",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+        "/v",
+        "LdapEnforceChannelBinding",
+        "/t",
+        "REG_DWORD",
+        "/d",
+        "2",
+        "/f"
+      ],
+      "postcheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+        "/v",
+        "LdapEnforceChannelBinding"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "reg",
+          "add",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+          "/v",
+          "LdapEnforceChannelBinding",
+          "/t",
+          "REG_DWORD",
+          "/d",
+          "1",
+          "/f"
+        ],
+        "notes": "Returns to 'when supported' (1). Restore the pre-check value if it was 0."
+      },
+      "dry_run": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
+        "/v",
+        "LdapEnforceChannelBinding"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "ldap-channel-binding"
+        ],
+        "keywords": [
+          "channel binding"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/troubleshoot/windows-server/active-directory/ldap-channel-binding-and-ldap-signing-requirements"
+      ]
+    },
+    {
+      "id": "win-ntlm-audit",
+      "title": "NTLM: audit incoming NTLM traffic (audit stage)",
+      "os": [
+        "windows",
+        "windows-server"
+      ],
+      "tier": 2,
+      "category": "identity",
+      "stage": "audit",
+      "precheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0",
+        "/v",
+        "AuditReceivingNTLMTraffic"
+      ],
+      "command": [
+        "reg",
+        "add",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0",
+        "/v",
+        "AuditReceivingNTLMTraffic",
+        "/t",
+        "REG_DWORD",
+        "/d",
+        "2",
+        "/f"
+      ],
+      "postcheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0",
+        "/v",
+        "AuditReceivingNTLMTraffic"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "reg",
+          "add",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0",
+          "/v",
+          "AuditReceivingNTLMTraffic",
+          "/t",
+          "REG_DWORD",
+          "/d",
+          "0",
+          "/f"
+        ],
+        "notes": "Turns NTLM auditing off again."
+      },
+      "dry_run": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0",
+        "/v",
+        "AuditReceivingNTLMTraffic"
+      ],
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "ntlmv1",
+          "ntlm"
+        ],
+        "keywords": [
+          "ntlmv1",
+          "lm compatibility"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-audit-incoming-ntlm-traffic"
+      ]
+    },
+    {
+      "id": "win-ntlmv1-disable-enforce",
+      "title": "NTLMv1: send NTLMv2 only, refuse LM and NTLMv1 (enforce stage)",
+      "os": [
+        "windows",
+        "windows-server"
+      ],
+      "tier": 2,
+      "category": "identity",
+      "stage": "enforce",
+      "requires_stage": "win-ntlm-audit",
+      "precheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+        "/v",
+        "LmCompatibilityLevel"
+      ],
+      "command": [
+        "reg",
+        "add",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+        "/v",
+        "LmCompatibilityLevel",
+        "/t",
+        "REG_DWORD",
+        "/d",
+        "5",
+        "/f"
+      ],
+      "postcheck": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+        "/v",
+        "LmCompatibilityLevel"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "reg",
+          "add",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+          "/v",
+          "LmCompatibilityLevel",
+          "/t",
+          "REG_DWORD",
+          "/d",
+          "3",
+          "/f"
+        ],
+        "notes": "Returns to the Windows default (3). Restore the pre-check value if it differed. Domain-wide rollout belongs in GPO (Tier 3)."
+      },
+      "dry_run": [
+        "reg",
+        "query",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+        "/v",
+        "LmCompatibilityLevel"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "ntlmv1"
+        ],
+        "keywords": [
+          "ntlmv1"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/network-security-lan-manager-authentication-level"
+      ]
+    },
+    {
+      "id": "ad-protected-users-audit",
+      "title": "Protected Users: list current members (audit stage)",
+      "description": "Read-only. Before adding tier-0 accounts, review their services for NTLM, DES/RC4, delegation and cached-credential dependencies.",
+      "os": [
+        "windows-server"
+      ],
+      "tier": 1,
+      "category": "identity",
+      "stage": "audit",
+      "precheck": [],
+      "command": [
+        "net",
+        "group",
+        "Protected Users",
+        "/domain"
+      ],
+      "postcheck": [],
+      "rollback": {
+        "method": "not_applicable",
+        "argv": [],
+        "notes": "Read-only."
+      },
+      "dry_run": null,
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "protected-users"
+        ],
+        "keywords": [
+          "protected users"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows-server/security/credentials-protection-and-management/protected-users-security-group"
+      ]
+    },
+    {
+      "id": "ad-protected-users-add",
+      "title": "Add a tier-0 account to Protected Users",
+      "description": "Tier 3: changes domain group membership. Test service compatibility first (Protected Users blocks NTLM, DES/RC4 and delegation).",
+      "os": [
+        "windows-server"
+      ],
+      "tier": 3,
+      "category": "identity",
+      "stage": "enforce",
+      "requires_stage": "ad-protected-users-audit",
+      "domain_wide": true,
+      "params": {
+        "account": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,19}$",
+          "description": "sAMAccountName of the tier-0 user (max 20 chars, no spaces).",
+          "example": "adm-jsmith"
+        }
+      },
+      "precheck": [
+        "net",
+        "user",
+        "{{account}}",
+        "/domain"
+      ],
+      "command": [
+        "net",
+        "group",
+        "Protected Users",
+        "{{account}}",
+        "/add",
+        "/domain"
+      ],
+      "postcheck": [
+        "net",
+        "group",
+        "Protected Users",
+        "/domain"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "net",
+          "group",
+          "Protected Users",
+          "{{account}}",
+          "/delete",
+          "/domain"
+        ],
+        "notes": "Removes the account from Protected Users. Existing Kerberos tickets stay until they expire."
+      },
+      "dry_run": [
+        "net",
+        "group",
+        "Protected Users",
+        "/domain"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "protected-users"
+        ],
+        "keywords": [
+          "protected users"
+        ]
+      },
+      "counter_ids": [
+        "C08"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows-server/security/credentials-protection-and-management/protected-users-security-group"
+      ]
+    },
+    {
+      "id": "az-storage-shared-key-audit",
+      "title": "Azure Storage: read allowSharedKeyAccess (audit stage)",
+      "os": [
+        "azure"
+      ],
+      "tier": 1,
+      "category": "cloud",
+      "stage": "audit",
+      "params": {
+        "storage_account": {
+          "pattern": "^[a-z0-9]{3,24}$",
+          "description": "Storage account name.",
+          "example": "stprodlogs01"
+        },
+        "resource_group": {
+          "pattern": "^[A-Za-z0-9_(][A-Za-z0-9._()-]{0,89}$",
+          "description": "Azure resource group name.",
+          "example": "rg-prod-web"
+        }
+      },
+      "precheck": [
+        "az",
+        "storage",
+        "account",
+        "show",
+        "--name",
+        "{{storage_account}}",
+        "--resource-group",
+        "{{resource_group}}",
+        "--query",
+        "allowSharedKeyAccess",
+        "--output",
+        "tsv"
+      ],
+      "command": [
+        "az",
+        "storage",
+        "account",
+        "show",
+        "--name",
+        "{{storage_account}}",
+        "--resource-group",
+        "{{resource_group}}",
+        "--query",
+        "{allowSharedKeyAccess:allowSharedKeyAccess,minimumTlsVersion:minimumTlsVersion}",
+        "--output",
+        "json"
+      ],
+      "postcheck": [],
+      "rollback": {
+        "method": "not_applicable",
+        "argv": [],
+        "notes": "Read-only."
+      },
+      "dry_run": null,
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "shared-key",
+          "allowsharedkeyaccess"
+        ],
+        "keywords": [
+          "shared key"
+        ]
+      },
+      "counter_ids": [
+        "C07"
+      ],
+      "references": [
+        "https://learn.microsoft.com/azure/storage/common/shared-key-authorization-prevent"
+      ]
+    },
+    {
+      "id": "az-storage-shared-key-disable",
+      "title": "Azure Storage: set allowSharedKeyAccess=false (enforce stage)",
+      "os": [
+        "azure"
+      ],
+      "tier": 2,
+      "category": "cloud",
+      "stage": "enforce",
+      "requires_stage": "az-storage-shared-key-audit",
+      "params": {
+        "storage_account": {
+          "pattern": "^[a-z0-9]{3,24}$",
+          "description": "Storage account name.",
+          "example": "stprodlogs01"
+        },
+        "resource_group": {
+          "pattern": "^[A-Za-z0-9_(][A-Za-z0-9._()-]{0,89}$",
+          "description": "Azure resource group name.",
+          "example": "rg-prod-web"
+        }
+      },
+      "precheck": [
+        "az",
+        "storage",
+        "account",
+        "show",
+        "--name",
+        "{{storage_account}}",
+        "--resource-group",
+        "{{resource_group}}",
+        "--query",
+        "allowSharedKeyAccess",
+        "--output",
+        "tsv"
+      ],
+      "command": [
+        "az",
+        "storage",
+        "account",
+        "update",
+        "--name",
+        "{{storage_account}}",
+        "--resource-group",
+        "{{resource_group}}",
+        "--allow-shared-key-access",
+        "false"
+      ],
+      "postcheck": [
+        "az",
+        "storage",
+        "account",
+        "show",
+        "--name",
+        "{{storage_account}}",
+        "--resource-group",
+        "{{resource_group}}",
+        "--query",
+        "allowSharedKeyAccess",
+        "--output",
+        "tsv"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "az",
+          "storage",
+          "account",
+          "update",
+          "--name",
+          "{{storage_account}}",
+          "--resource-group",
+          "{{resource_group}}",
+          "--allow-shared-key-access",
+          "true"
+        ],
+        "notes": "Re-enables Shared Key. Check Storage metrics for SharedKey requests during the audit stage first."
+      },
+      "dry_run": [
+        "az",
+        "storage",
+        "account",
+        "show",
+        "--name",
+        "{{storage_account}}",
+        "--resource-group",
+        "{{resource_group}}",
+        "--output",
+        "json"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "shared-key",
+          "allowsharedkeyaccess"
+        ],
+        "keywords": [
+          "shared key"
+        ]
+      },
+      "counter_ids": [
+        "C07"
+      ],
+      "references": [
+        "https://learn.microsoft.com/azure/storage/common/shared-key-authorization-prevent"
+      ]
+    },
+    {
+      "id": "az-appservice-scm-basic-auth-audit",
+      "title": "App Service: read SCM basic-auth publishing policy (audit stage)",
+      "os": [
+        "azure"
+      ],
+      "tier": 1,
+      "category": "cloud",
+      "stage": "audit",
+      "params": {
+        "app_name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,59}$",
+          "description": "App Service (site) name.",
+          "example": "app-prod-portal"
+        },
+        "resource_group": {
+          "pattern": "^[A-Za-z0-9_(][A-Za-z0-9._()-]{0,89}$",
+          "description": "Azure resource group name.",
+          "example": "rg-prod-web"
+        }
+      },
+      "precheck": [],
+      "command": [
+        "az",
+        "resource",
+        "show",
+        "--resource-group",
+        "{{resource_group}}",
+        "--name",
+        "scm",
+        "--namespace",
+        "Microsoft.Web",
+        "--resource-type",
+        "basicPublishingCredentialsPolicies",
+        "--parent",
+        "sites/{{app_name}}",
+        "--query",
+        "properties.allow",
+        "--output",
+        "tsv"
+      ],
+      "postcheck": [],
+      "rollback": {
+        "method": "not_applicable",
+        "argv": [],
+        "notes": "Read-only."
+      },
+      "dry_run": null,
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "scm-basic-auth",
+          "kudu"
+        ],
+        "keywords": [
+          "scm",
+          "kudu",
+          "basic auth"
+        ]
+      },
+      "counter_ids": [
+        "C07"
+      ],
+      "references": [
+        "https://learn.microsoft.com/azure/app-service/configure-basic-auth-disable"
+      ]
+    },
+    {
+      "id": "az-appservice-scm-basic-auth-disable",
+      "title": "App Service: disable SCM (Kudu) basic-auth publishing (enforce stage)",
+      "os": [
+        "azure"
+      ],
+      "tier": 2,
+      "category": "cloud",
+      "stage": "enforce",
+      "requires_stage": "az-appservice-scm-basic-auth-audit",
+      "params": {
+        "app_name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,59}$",
+          "description": "App Service (site) name.",
+          "example": "app-prod-portal"
+        },
+        "resource_group": {
+          "pattern": "^[A-Za-z0-9_(][A-Za-z0-9._()-]{0,89}$",
+          "description": "Azure resource group name.",
+          "example": "rg-prod-web"
+        }
+      },
+      "precheck": [
+        "az",
+        "resource",
+        "show",
+        "--resource-group",
+        "{{resource_group}}",
+        "--name",
+        "scm",
+        "--namespace",
+        "Microsoft.Web",
+        "--resource-type",
+        "basicPublishingCredentialsPolicies",
+        "--parent",
+        "sites/{{app_name}}",
+        "--query",
+        "properties.allow",
+        "--output",
+        "tsv"
+      ],
+      "command": [
+        "az",
+        "resource",
+        "update",
+        "--resource-group",
+        "{{resource_group}}",
+        "--name",
+        "scm",
+        "--namespace",
+        "Microsoft.Web",
+        "--resource-type",
+        "basicPublishingCredentialsPolicies",
+        "--parent",
+        "sites/{{app_name}}",
+        "--set",
+        "properties.allow=false"
+      ],
+      "postcheck": [
+        "az",
+        "resource",
+        "show",
+        "--resource-group",
+        "{{resource_group}}",
+        "--name",
+        "scm",
+        "--namespace",
+        "Microsoft.Web",
+        "--resource-type",
+        "basicPublishingCredentialsPolicies",
+        "--parent",
+        "sites/{{app_name}}",
+        "--query",
+        "properties.allow",
+        "--output",
+        "tsv"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "az",
+          "resource",
+          "update",
+          "--resource-group",
+          "{{resource_group}}",
+          "--name",
+          "scm",
+          "--namespace",
+          "Microsoft.Web",
+          "--resource-type",
+          "basicPublishingCredentialsPolicies",
+          "--parent",
+          "sites/{{app_name}}",
+          "--set",
+          "properties.allow=true"
+        ],
+        "notes": "Re-enables basic auth for SCM. Move deployment pipelines to Entra ID / OIDC before enforcing."
+      },
+      "dry_run": [
+        "az",
+        "resource",
+        "show",
+        "--resource-group",
+        "{{resource_group}}",
+        "--name",
+        "scm",
+        "--namespace",
+        "Microsoft.Web",
+        "--resource-type",
+        "basicPublishingCredentialsPolicies",
+        "--parent",
+        "sites/{{app_name}}"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "scm-basic-auth",
+          "kudu"
+        ],
+        "keywords": [
+          "scm",
+          "kudu",
+          "basic auth"
+        ]
+      },
+      "counter_ids": [
+        "C07"
+      ],
+      "references": [
+        "https://learn.microsoft.com/azure/app-service/configure-basic-auth-disable"
+      ]
+    },
+    {
+      "id": "mysql-file-privilege-audit",
+      "title": "MySQL: list grants for the application user (audit stage)",
+      "os": [
+        "mysql"
+      ],
+      "tier": 1,
+      "category": "database",
+      "stage": "audit",
+      "params": {
+        "db_user": {
+          "pattern": "^[A-Za-z0-9_]{1,32}$",
+          "description": "MySQL application user (letters, digits, underscore only; no quotes).",
+          "example": "app_web"
+        },
+        "db_host": {
+          "pattern": "^[A-Za-z0-9._%-]{1,60}$",
+          "description": "MySQL account host part (no quotes).",
+          "example": "10.0.0.%"
+        }
+      },
+      "precheck": [],
+      "command": [
+        "mysql",
+        "--batch",
+        "--execute",
+        "SHOW GRANTS FOR '{{db_user}}'@'{{db_host}}'"
+      ],
+      "postcheck": [],
+      "rollback": {
+        "method": "not_applicable",
+        "argv": [],
+        "notes": "Read-only."
+      },
+      "dry_run": null,
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "db-file-priv",
+          "mysql-file"
+        ],
+        "keywords": [
+          "file privilege"
+        ]
+      },
+      "counter_ids": [
+        "C05"
+      ],
+      "references": [
+        "https://dev.mysql.com/doc/refman/8.4/en/privileges-provided.html#priv_file"
+      ]
+    },
+    {
+      "id": "mysql-file-privilege-revoke",
+      "title": "MySQL: revoke FILE privilege from the application user (enforce stage)",
+      "description": "Credentials come from the operator's MySQL option file / login path; Axoltek never supplies or stores them.",
+      "os": [
+        "mysql"
+      ],
+      "tier": 2,
+      "category": "database",
+      "stage": "enforce",
+      "requires_stage": "mysql-file-privilege-audit",
+      "params": {
+        "db_user": {
+          "pattern": "^[A-Za-z0-9_]{1,32}$",
+          "description": "MySQL application user (letters, digits, underscore only; no quotes).",
+          "example": "app_web"
+        },
+        "db_host": {
+          "pattern": "^[A-Za-z0-9._%-]{1,60}$",
+          "description": "MySQL account host part (no quotes).",
+          "example": "10.0.0.%"
+        }
+      },
+      "precheck": [
+        "mysql",
+        "--batch",
+        "--execute",
+        "SHOW GRANTS FOR '{{db_user}}'@'{{db_host}}'"
+      ],
+      "command": [
+        "mysql",
+        "--batch",
+        "--execute",
+        "REVOKE FILE ON *.* FROM '{{db_user}}'@'{{db_host}}'"
+      ],
+      "postcheck": [
+        "mysql",
+        "--batch",
+        "--execute",
+        "SHOW GRANTS FOR '{{db_user}}'@'{{db_host}}'"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "mysql",
+          "--batch",
+          "--execute",
+          "GRANT FILE ON *.* TO '{{db_user}}'@'{{db_host}}'"
+        ],
+        "notes": "Re-grants FILE. Only do this if an application genuinely breaks."
+      },
+      "dry_run": [
+        "mysql",
+        "--batch",
+        "--execute",
+        "SHOW GRANTS FOR '{{db_user}}'@'{{db_host}}'"
+      ],
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "db-file-priv",
+          "mysql-file"
+        ],
+        "keywords": [
+          "file privilege"
+        ]
+      },
+      "counter_ids": [
+        "C05"
+      ],
+      "references": [
+        "https://dev.mysql.com/doc/refman/8.4/en/privileges-provided.html#priv_file"
+      ]
+    },
+    {
+      "id": "mysql-secure-file-priv-audit",
+      "title": "MySQL: read secure_file_priv (audit stage)",
+      "os": [
+        "mysql"
+      ],
+      "tier": 1,
+      "category": "database",
+      "stage": "audit",
+      "precheck": [],
+      "command": [
+        "mysql",
+        "--batch",
+        "--execute",
+        "SHOW GLOBAL VARIABLES LIKE 'secure_file_priv'"
+      ],
+      "postcheck": [],
+      "rollback": {
+        "method": "not_applicable",
+        "argv": [],
+        "notes": "Read-only."
+      },
+      "dry_run": null,
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "secure-file-priv"
+        ],
+        "keywords": [
+          "secure_file_priv"
+        ]
+      },
+      "counter_ids": [
+        "C05"
+      ],
+      "references": [
+        "https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_secure_file_priv"
+      ]
+    },
+    {
+      "id": "mysql-secure-file-priv-set",
+      "title": "MySQL: restrict secure_file_priv to a dedicated directory (enforce stage)",
+      "description": "Writes a drop-in config file (content fixed in this catalogue, passed on stdin). Takes effect after a MySQL restart inside the maintenance window.",
+      "os": [
+        "mysql",
+        "debian",
+        "ubuntu",
+        "rhel",
+        "fedora"
+      ],
+      "tier": 2,
+      "category": "database",
+      "stage": "enforce",
+      "requires_stage": "mysql-secure-file-priv-audit",
+      "precheck": [
+        "mysql",
+        "--batch",
+        "--execute",
+        "SHOW GLOBAL VARIABLES LIKE 'secure_file_priv'"
+      ],
+      "command": [
+        "tee",
+        "/etc/mysql/conf.d/zz-axoltek-secure-file-priv.cnf"
+      ],
+      "stdin": "[mysqld]\nsecure_file_priv = /var/lib/mysql-files\n",
+      "postcheck": [
+        "cat",
+        "/etc/mysql/conf.d/zz-axoltek-secure-file-priv.cnf"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "rm",
+          "-f",
+          "/etc/mysql/conf.d/zz-axoltek-secure-file-priv.cnf"
+        ],
+        "notes": "Removes the drop-in file; restart MySQL to apply."
+      },
+      "dry_run": [
+        "mysqld",
+        "--verbose",
+        "--help"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "secure-file-priv"
+        ],
+        "keywords": [
+          "secure_file_priv"
+        ]
+      },
+      "counter_ids": [
+        "C05"
+      ],
+      "references": [
+        "https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_secure_file_priv"
+      ]
+    },
+    {
+      "id": "egress-deny-linux-audit",
+      "title": "Egress: log outbound traffic to a destination (audit stage, Linux iptables)",
+      "os": [
+        "linux",
+        "debian",
+        "ubuntu",
+        "rhel",
+        "fedora",
+        "suse",
+        "alpine"
+      ],
+      "tier": 2,
+      "category": "network",
+      "stage": "audit",
+      "params": {
+        "remote_cidr": {
+          "pattern": "^(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])){3}/([0-9]|[12][0-9]|3[0-2])$",
+          "description": "Destination IPv4 CIDR to deny. /0 to /7 are refused (self-DoS guard).",
+          "validator": "ipv4_cidr_not_default",
+          "example": "203.0.113.0/24"
+        }
+      },
+      "precheck": [
+        "iptables",
+        "-S",
+        "OUTPUT"
+      ],
+      "command": [
+        "iptables",
+        "-I",
+        "OUTPUT",
+        "-d",
+        "{{remote_cidr}}",
+        "-m",
+        "comment",
+        "--comment",
+        "axoltek-egress-audit",
+        "-j",
+        "LOG",
+        "--log-prefix",
+        "axoltek-egress-audit: "
+      ],
+      "postcheck": [
+        "iptables",
+        "-S",
+        "OUTPUT"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "iptables",
+          "-D",
+          "OUTPUT",
+          "-d",
+          "{{remote_cidr}}",
+          "-m",
+          "comment",
+          "--comment",
+          "axoltek-egress-audit",
+          "-j",
+          "LOG",
+          "--log-prefix",
+          "axoltek-egress-audit: "
+        ],
+        "notes": "Deletes the exact rule that was inserted."
+      },
+      "dry_run": [
+        "iptables",
+        "-C",
+        "OUTPUT",
+        "-d",
+        "{{remote_cidr}}",
+        "-m",
+        "comment",
+        "--comment",
+        "axoltek-egress-audit",
+        "-j",
+        "LOG",
+        "--log-prefix",
+        "axoltek-egress-audit: "
+      ],
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "egress"
+        ],
+        "keywords": [
+          "egress"
+        ]
+      },
+      "counter_ids": [
+        "C10",
+        "C12"
+      ],
+      "references": [
+        "https://www.netfilter.org/documentation/"
+      ]
+    },
+    {
+      "id": "egress-deny-linux-enforce",
+      "title": "Egress: reject outbound traffic to a destination (enforce stage, Linux iptables)",
+      "os": [
+        "linux",
+        "debian",
+        "ubuntu",
+        "rhel",
+        "fedora",
+        "suse",
+        "alpine"
+      ],
+      "tier": 2,
+      "category": "network",
+      "stage": "enforce",
+      "requires_stage": "egress-deny-linux-audit",
+      "params": {
+        "remote_cidr": {
+          "pattern": "^(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])){3}/([0-9]|[12][0-9]|3[0-2])$",
+          "description": "Destination IPv4 CIDR to deny. /0 to /7 are refused (self-DoS guard).",
+          "validator": "ipv4_cidr_not_default",
+          "example": "203.0.113.0/24"
+        }
+      },
+      "precheck": [
+        "iptables",
+        "-S",
+        "OUTPUT"
+      ],
+      "command": [
+        "iptables",
+        "-I",
+        "OUTPUT",
+        "-d",
+        "{{remote_cidr}}",
+        "-m",
+        "comment",
+        "--comment",
+        "axoltek-egress-deny",
+        "-j",
+        "REJECT"
+      ],
+      "postcheck": [
+        "iptables",
+        "-C",
+        "OUTPUT",
+        "-d",
+        "{{remote_cidr}}",
+        "-m",
+        "comment",
+        "--comment",
+        "axoltek-egress-deny",
+        "-j",
+        "REJECT"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "iptables",
+          "-D",
+          "OUTPUT",
+          "-d",
+          "{{remote_cidr}}",
+          "-m",
+          "comment",
+          "--comment",
+          "axoltek-egress-deny",
+          "-j",
+          "REJECT"
+        ],
+        "notes": "Deletes the exact rule. Rules are not persisted across reboot unless the operator saves them."
+      },
+      "dry_run": [
+        "iptables",
+        "-S",
+        "OUTPUT"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "egress"
+        ],
+        "keywords": [
+          "egress"
+        ]
+      },
+      "counter_ids": [
+        "C10",
+        "C12"
+      ],
+      "references": [
+        "https://www.netfilter.org/documentation/"
+      ]
+    },
+    {
+      "id": "egress-deny-windows-enforce",
+      "title": "Egress: block outbound traffic to a destination (Windows Firewall)",
+      "os": [
+        "windows",
+        "windows-server"
+      ],
+      "tier": 2,
+      "category": "network",
+      "stage": "enforce",
+      "requires_stage": "egress-deny-windows-audit",
+      "params": {
+        "remote_cidr": {
+          "pattern": "^(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])){3}/([0-9]|[12][0-9]|3[0-2])$",
+          "description": "Destination IPv4 CIDR to deny. /0 to /7 are refused (self-DoS guard).",
+          "validator": "ipv4_cidr_not_default",
+          "example": "203.0.113.0/24"
+        },
+        "rule_suffix": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,39}$",
+          "description": "Short rule-name suffix.",
+          "example": "webhook-site"
+        }
+      },
+      "precheck": [
+        "netsh",
+        "advfirewall",
+        "firewall",
+        "show",
+        "rule",
+        "name=Axoltek-Egress-Deny-{{rule_suffix}}"
+      ],
+      "command": [
+        "netsh",
+        "advfirewall",
+        "firewall",
+        "add",
+        "rule",
+        "name=Axoltek-Egress-Deny-{{rule_suffix}}",
+        "dir=out",
+        "action=block",
+        "remoteip={{remote_cidr}}",
+        "enable=yes"
+      ],
+      "postcheck": [
+        "netsh",
+        "advfirewall",
+        "firewall",
+        "show",
+        "rule",
+        "name=Axoltek-Egress-Deny-{{rule_suffix}}"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "netsh",
+          "advfirewall",
+          "firewall",
+          "delete",
+          "rule",
+          "name=Axoltek-Egress-Deny-{{rule_suffix}}"
+        ],
+        "notes": "Deletes the named rule."
+      },
+      "dry_run": [
+        "netsh",
+        "advfirewall",
+        "firewall",
+        "show",
+        "rule",
+        "name=all",
+        "dir=out"
+      ],
+      "requires_maintenance_window": true,
+      "applies_to": {
+        "check_ids": [
+          "egress"
+        ],
+        "keywords": [
+          "egress"
+        ]
+      },
+      "counter_ids": [
+        "C10",
+        "C12"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/"
+      ]
+    },
+    {
+      "id": "egress-deny-windows-audit",
+      "title": "Egress: enable Windows Filtering Platform connection auditing (audit stage)",
+      "os": [
+        "windows",
+        "windows-server"
+      ],
+      "tier": 2,
+      "category": "network",
+      "stage": "audit",
+      "precheck": [
+        "auditpol",
+        "/get",
+        "/subcategory:Filtering Platform Connection"
+      ],
+      "command": [
+        "auditpol",
+        "/set",
+        "/subcategory:Filtering Platform Connection",
+        "/success:enable",
+        "/failure:enable"
+      ],
+      "postcheck": [
+        "auditpol",
+        "/get",
+        "/subcategory:Filtering Platform Connection"
+      ],
+      "rollback": {
+        "method": "argv",
+        "argv": [
+          "auditpol",
+          "/set",
+          "/subcategory:Filtering Platform Connection",
+          "/success:disable",
+          "/failure:disable"
+        ],
+        "notes": "Event 5156 volume is high: keep the audit window short."
+      },
+      "dry_run": [
+        "auditpol",
+        "/get",
+        "/subcategory:Filtering Platform Connection"
+      ],
+      "requires_maintenance_window": false,
+      "applies_to": {
+        "check_ids": [
+          "egress"
+        ],
+        "keywords": [
+          "egress"
+        ]
+      },
+      "counter_ids": [
+        "C10",
+        "C12"
+      ],
+      "references": [
+        "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-filtering-platform-connection"
+      ]
+    }
+  ]
+}

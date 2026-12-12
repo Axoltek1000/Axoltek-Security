@@ -1,0 +1,53 @@
+{
+  "$comment": "AXOLTEK SCOPE PRESET 02 — TIER 1 (Autonomous Read-Only) | External Attack Surface, DNS/Email Anti-Spoofing & Multi-Cloud Posture (AWS / Azure / GCP / Entra ID). Zero internal LAN CIDR sweeps. BEFORE USE: inScopeDomains match exactly, so hosts inside a zone need an explicit '*.<domain>' entry and every address a name resolves to must lie inside inScopeCidrs/inScopeHosts; an outOfScope hostname that does not resolve blocks EVERY scan until it resolves or is replaced by its IPv4 address(es) (the example names below do not resolve).",
+  "presetId": "tier1-external-cloud-and-email-surface",
+  "recommendedTier": 1,
+  "organizationProfile": "Cloud-First / SaaS / Distributed Workforce (External & Multi-Cloud Only)",
+  "engagement": "External Domain, Email Anti-Spoofing & Multi-Cloud Control-Plane Review",
+  "authorizedBy": "REPLACE - Head of Cloud & Security",
+  "window": {
+    "$comment": "Mandatory. Fill in the signed rules-of-engagement window with an explicit time zone offset, e.g. 2026-08-01T18:00:00+12:00 to 2026-08-15T06:00:00+12:00 (31 days max). Optional blackouts: [{\"start\": ..., \"end\": ..., \"reason\": ...}].",
+    "start": "",
+    "end": ""
+  },
+  "stopFlagPath": "./engagement/STOP",
+  "maxRatePps": 500,
+  "inScopeCidrs": [],
+  "inScopeHosts": [
+    "198.51.100.10",
+    "198.51.100.25"
+  ],
+  "inScopeDomains": [
+    "enterprise-example.com",
+    "api.enterprise-example.com",
+    "portal.enterprise-example.com"
+  ],
+  "outOfScope": [
+    "status.thirdparty-vendor.example.com",
+    "198.51.100.254"
+  ],
+  "prohibitedPatterns": [
+    "nse-brute",
+    "--fuzz"
+  ],
+  "tier3Governance": {
+    "enabled": false,
+    "socNotified": false,
+    "changeWindowTicket": "",
+    "isolatedOrHardenedTargetConfirmed": false,
+    "maxDurationMinutes": 45
+  },
+  "reporting": {
+    "credentialDisclosure": "masked",
+    "classification": "IN CONFIDENCE",
+    "disclosureApprovedBy": "",
+    "requireResetBeforeDisclosure": true,
+    "aiProcessing": {
+      "allowed": "local",
+      "providers": [],
+      "approvedBy": "",
+      "notes": "local = loopback Ollama only; set allowed=cloud, list providers and approvedBy to permit redacted cloud synthesis"
+    }
+  },
+  "notes": "Ideal for remote-first or cloud-native organisations wanting an Argon AI / ScoutSuite / Prowler style external & cloud posture assessment without touching office LANs. Audits DNS/MX/SPF/DKIM/DMARC/MTA-STS/BIMI across public domains, public edge TLS/PQC posture, and authenticated read-only AWS, Azure, GCP, and Entra ID / M365 configurations."
+}

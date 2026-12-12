@@ -1,0 +1,2 @@
+CreationDate,UserIds,Operations,AuditData
+2026-11-17T11:07:00,bob@example.test,Reset user password.,"{""CreationTime"":""2026-11-17T11:07:00"",""Operation"":""Reset user password."",""Workload"":""AzureActiveDirectory"",""UserId"":""bob@example.test"",""ClientIP"":""198.51.100.4"",""ResultStatus"":""Success"",""ObjectId"":""carol@example.test""}"

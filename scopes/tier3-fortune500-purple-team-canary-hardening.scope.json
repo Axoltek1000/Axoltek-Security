@@ -1,0 +1,76 @@
+{
+  "$comment": "AXOLTEK SCOPE PRESET 07 — TIER 3 (Heavily Restricted Dual-Approval) | Fortune 500 / Global Enterprise Final Pre-Audit Hardening & Full 12-Domain Purple-Team Canary Telemetry Verification. BEFORE USE: inScopeDomains match exactly, so hosts inside a zone need an explicit '*.<domain>' entry and every address a name resolves to must lie inside inScopeCidrs/inScopeHosts; an outOfScope hostname that does not resolve blocks EVERY scan until it resolves or is replaced by its IPv4 address(es) (the example names below do not resolve).",
+  "presetId": "tier3-fortune500-purple-team-canary-hardening",
+  "recommendedTier": 3,
+  "organizationProfile": "Fortune 500 / Global Enterprise (2,500+ Staff — Full 12-Domain Purple Team)",
+  "engagement": "Fortune 500 Final Hardening Review & 12-Domain SIEM/EDR/ITDR Canary Review",
+  "authorizedBy": "REPLACE - Global Chief Information Security Officer (CISO)",
+  "window": {
+    "$comment": "Mandatory. Fill in the signed rules-of-engagement window with an explicit time zone offset, e.g. 2026-08-01T18:00:00+12:00 to 2026-08-15T06:00:00+12:00 (31 days max). Optional blackouts: [{\"start\": ..., \"end\": ..., \"reason\": ...}].",
+    "start": "",
+    "end": ""
+  },
+  "stopFlagPath": "./engagement/STOP",
+  "maxRatePps": 1000,
+  "inScopeCidrs": [
+    "10.100.10.0/24",
+    "10.100.20.0/24",
+    "10.100.40.0/24"
+  ],
+  "inScopeHosts": [
+    "10.100.20.10",
+    "10.100.40.25"
+  ],
+  "inScopeDomains": [
+    "corp.global500-example.internal",
+    "*.corp.global500-example.internal",
+    "global500-example.com",
+    "ai.global500-example.internal"
+  ],
+  "outOfScope": [
+    "10.100.0.0/28",
+    "10.100.250.0/24",
+    "dr-vault.global500-example.internal"
+  ],
+  "prohibitedPatterns": [],
+  "tier3Governance": {
+    "$comment": "Ships LOCKED: a human must set enabled, socNotified and isolatedOrHardenedTargetConfirmed to true in the engagement scope.json after real sign-off. Execution STILL requires Dual Sign-Off (-ApprovedBy Admin + -CisoSignoffBy CISO + -RollbackPlan) in approvals.json with a 4-hour auto-expiring window.",
+    "enabled": false,
+    "socNotified": false,
+    "changeWindowTicket": "",
+    "isolatedOrHardenedTargetConfirmed": false,
+    "cisoSignoffRequired": true,
+    "maxDurationMinutes": 120
+  },
+  "authorization": {
+    "$comment": "Credentialed-access authorization record (credentialed Windows/Linux checks refuse to run without a valid one). Fill in every placeholder value from the signed rules-of-engagement: who approved (authority_basis owner or delegated; delegated needs delegation_ref), the signed document's reference, SHA-256 and date, the zone-qualified validity period, and the exact hosts/CIDRs per platform (windows method: winrm-https | winrm-kerberos | winrm-negotiate; linux method: ssh-key | ssh-agent). List systems run by a third party under third_party_systems with their consent reference. No passwords, user names or key paths ever go here.",
+    "schema": "axoltek.authorization/1",
+    "authorizer": {"name": "REPLACE - approver name", "role": "REPLACE - approver role", "organisation": "REPLACE - client organisation", "contact": ""},
+    "authority_basis": "REPLACE - owner or delegated",
+    "delegation_ref": null,
+    "signed_document": {"ref": "REPLACE - signed RoE reference", "sha256": "REPLACE - 64 lowercase hex SHA-256 of the signed document", "date": "REPLACE - yyyy-MM-dd"},
+    "valid_from": "REPLACE - e.g. 2026-08-01T18:00:00+12:00",
+    "valid_to": "REPLACE - e.g. 2026-08-15T06:00:00+12:00",
+    "credentialed": {
+      "windows": {"hosts": [], "cidrs": [], "account_label": "REPLACE - read-only service account label (not the password)", "method": "REPLACE - winrm-https"},
+      "linux": {"hosts": [], "cidrs": [], "account_label": "REPLACE - scan account label", "method": "REPLACE - ssh-agent"}
+    },
+    "third_party_systems": [],
+    "aup_text_version": "REPLACE - acceptable-use text version",
+    "recorded_by": "REPLACE - operator",
+    "recorded_at": "REPLACE - e.g. 2026-07-31T15:00:00+12:00"
+  },
+  "reporting": {
+    "credentialDisclosure": "masked",
+    "classification": "BOARD CONFIDENTIAL // PURPLE-TEAM AUDIT",
+    "disclosureApprovedBy": "",
+    "requireResetBeforeDisclosure": true,
+    "aiProcessing": {
+      "allowed": "local",
+      "providers": [],
+      "approvedBy": "",
+      "notes": "local = loopback Ollama only; set allowed=cloud, list providers and approvedBy to permit redacted cloud synthesis"
+    }
+  },
+  "notes": "Full 12-domain Tier 1 + Tier 2 + Tier 3 engagement for large enterprises verifying final hardening and SOC alert fidelity. Executes exhaustive 65,535-port cryptographic/PQC checks and all 12 benign Purple-Team canary probes (NDR sweep, EDR/Sysmon Atomic canary, AD/Entra ITDR Event 4769/4662 canary, NHI OAuth canary, DAM database canary, Multi-Cloud GuardDuty/Defender/SCC canary, BEC/DMARC canary, WAF/CI-CD canary, K8s eBPF canary, OT boundary NDR canary, ADCS Event 4886/4887 canary, and MITRE ATLAS AI guardrail canary). Immutable air-gapped cyber-recovery vault (dr-vault) excluded."
+}

@@ -1,0 +1,247 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for soc2-tsc.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CC1.1": {
+    "title": "A liderança define e mantém um tom ético e honesto",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC1.2": {
+    "title": "O conselho de administração é independente da gestão e supervisiona o controle interno",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC1.3": {
+    "title": "A gestão define estruturas, linhas hierárquicas e responsabilidades",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC1.4": {
+    "title": "A organização atrai, desenvolve e retém pessoas competentes",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC1.5": {
+    "title": "As pessoas são responsabilizadas pelos seus deveres de controle interno",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC2.1": {
+    "title": "É produzida informação relevante e de boa qualidade para apoiar os controles",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC2.2": {
+    "title": "Os objetivos e deveres de controle são comunicados dentro da organização",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC2.3": {
+    "title": "As questões de controle são comunicadas a partes externas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC3.1": {
+    "title": "Os objetivos são definidos com clareza suficiente para identificar os riscos associados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC3.2": {
+    "title": "Os riscos para os objetivos são identificados e analisados em toda a organização",
+    "assess_note": "Os achados da análise alimentam a parte técnica da identificação de riscos; a avaliação de risco de toda a organização precisa de revisão documental"
+  },
+  "CC3.3": {
+    "title": "A possibilidade de fraude é tida em conta na avaliação do risco",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC3.4": {
+    "title": "As alterações significativas que possam afetar os controles são detectadas e avaliadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC4.1": {
+    "title": "Avaliações contínuas e independentes confirmam que os controles existem e funcionam",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC4.2": {
+    "title": "As fraquezas dos controles são comunicadas e corrigidas atempadamente",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC5.1": {
+    "title": "As atividades de controle são escolhidas e criadas para reduzir o risco a níveis aceitáveis",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC5.2": {
+    "title": "Os controles gerais de tecnologia são escolhidos e criados para apoiar os objetivos",
+    "assess_note": "A análise mostra se os controles tecnológicos de base estão implementados; a forma como foram escolhidos precisa de revisão documental"
+  },
+  "CC5.3": {
+    "title": "Os controles são implementados através de políticas e procedimentos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC6.1": {
+    "title": "Os controles de acesso lógico restringem quem e o que pode chegar aos sistemas e dados",
+    "assess_note": "A análise mostra os serviços expostos, as configurações de autenticação e as restrições de acesso; a arquitetura de acesso precisa de revisão documental"
+  },
+  "CC6.2": {
+    "title": "As contas de usuário são aprovadas antes de serem emitidas e removidas quando deixam de ser necessárias",
+    "assess_note": "As verificações com credenciais podem mostrar contas obsoletas, padrão ou não utilizadas; os registros de aprovação precisam de revisão documental"
+  },
+  "CC6.3": {
+    "title": "O acesso é concedido, alterado e removido por função, com o menor privilégio",
+    "assess_note": "As verificações com credenciais podem mostrar privilégios e membros de grupos excessivos; o desenho das funções e as revisões precisam de revisão documental"
+  },
+  "CC6.4": {
+    "title": "O acesso físico às instalações e aos ativos protegidos é restringido",
+    "assess_note": "O acesso físico não pode ser observado por uma análise de rede ou de host; os controles das instalações precisam de observação e registros"
+  },
+  "CC6.5": {
+    "title": "As proteções são retiradas em segurança quando os ativos ou dados são desativados",
+    "assess_note": "A análise pode revelar sistemas desativados ainda acessíveis ou repositórios de dados obsoletos; os registros de eliminação precisam de revisão documental"
+  },
+  "CC6.6": {
+    "title": "As proteções de perímetro defendem contra ameaças vindas de fora do sistema",
+    "assess_note": "A análise mostra os serviços expostos e a filtragem no perímetro; o desenho do perímetro precisa de revisão documental"
+  },
+  "CC6.7": {
+    "title": "Os dados em trânsito e os dados movidos ou retirados são restringidos e protegidos",
+    "assess_note": "A análise mostra a robustez da criptografia no transporte; as regras para mover ou retirar dados precisam de revisão documental"
+  },
+  "CC6.8": {
+    "title": "O software não autorizado ou malicioso é impedido ou detectado",
+    "assess_note": "As verificações com credenciais e de hosts mostram o estado do antimalware e do controle de aplicações"
+  },
+  "CC7.1": {
+    "title": "As alterações de configuração e as novas vulnerabilidades são detectadas e acompanhadas",
+    "assess_note": "As análises de vulnerabilidades e de configuração mostram correções em falta e configurações fracas; a periodicidade da monitorização precisa de revisão documental"
+  },
+  "CC7.2": {
+    "title": "Os componentes do sistema são monitorados para detectar sinais de ataque, erro ou falha",
+    "assess_note": "As verificações dos hosts mostram as configurações de registros e monitorização; o tratamento de alertas precisa de revisão dos registros e documental"
+  },
+  "CC7.3": {
+    "title": "Os eventos de segurança são avaliados para decidir se são incidentes",
+    "assess_note": "As verificações de preparação para incidentes mostram alguma preparação técnica; a prática de triagem precisa de revisão documental e entrevista"
+  },
+  "CC7.4": {
+    "title": "Os incidentes são tratados através de um programa de resposta definido",
+    "assess_note": "As verificações de preparação para incidentes mostram alguma preparação técnica; o programa de resposta precisa de revisão documental"
+  },
+  "CC7.5": {
+    "title": "A recuperação de incidentes de segurança é planeada e executada",
+    "assess_note": "As verificações de cópias de segurança e recuperação mostram alguma preparação técnica; as atividades de recuperação precisam de revisão documental"
+  },
+  "CC8.1": {
+    "title": "As alterações a sistemas, software e procedimentos são autorizadas, testadas e aprovadas",
+    "assess_note": "As verificações de CI/CD e de configuração mostram algumas salvaguardas de controle de alterações; os registros de aprovação precisam de revisão documental"
+  },
+  "CC9.1": {
+    "title": "São identificadas e desenvolvidas medidas de mitigação para os riscos de perturbação do negócio",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "CC9.2": {
+    "title": "Os riscos de fornecedores e parceiros de negócio são avaliados e gerenciados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "A1.1": {
+    "title": "A capacidade é monitorada e gerenciada para cumprir os compromissos de disponibilidade",
+    "assess_note": "O planejamento de capacidade e as tendências de utilização não são observáveis em uma análise pontual; precisam de revisão dos registros e documental"
+  },
+  "A1.2": {
+    "title": "Existem proteções ambientais, cópias de segurança e infraestrutura de recuperação",
+    "assess_note": "As verificações de cópias de segurança mostram alguma configuração de cópia e recuperação; as proteções ambientais precisam de observação e registros"
+  },
+  "A1.3": {
+    "title": "Os planos de recuperação são testados para confirmar que os sistemas podem ser restaurados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "C1.1": {
+    "title": "A informação confidencial é identificada e mantida protegida",
+    "assess_note": "As verificações da postura dos dados mostram onde podem estar os dados sensíveis e como estão protegidos; a classificação dos dados precisa de revisão documental"
+  },
+  "C1.2": {
+    "title": "A informação confidencial é eliminada quando deixa de ser necessária",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PI1.1": {
+    "title": "Os objetivos do processamento, as configurações de dados e as especificações são documentados e usados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PI1.2": {
+    "title": "Os dados de entrada são verificados quanto à integralidade e exatidão",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PI1.3": {
+    "title": "O processamento é completo, exato e atempado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PI1.4": {
+    "title": "Os resultados são completos, exatos e chegam apenas aos destinatários previstos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PI1.5": {
+    "title": "Os dados de entrada armazenados, o trabalho em curso e os resultados mantêm-se completos e exatos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P1.1": {
+    "title": "As pessoas são informadas sobre como as suas informações pessoais são tratadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P2.1": {
+    "title": "São oferecidas e registradas escolhas e consentimentos sobre as informações pessoais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P3.1": {
+    "title": "As informações pessoais só são coletadas na medida necessária para as finalidades declaradas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P3.2": {
+    "title": "É obtido consentimento explícito quando a coleta o exige",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P4.1": {
+    "title": "A utilização das informações pessoais limita-se às finalidades declaradas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P4.2": {
+    "title": "As informações pessoais são conservadas apenas pelo tempo necessário",
+    "assess_note": "As verificações da postura dos dados podem mostrar repositórios antigos ou esquecidos de dados pessoais; o calendário de retenção precisa de revisão documental"
+  },
+  "P4.3": {
+    "title": "As informações pessoais são eliminadas em segurança quando deixam de ser necessárias",
+    "assess_note": "As verificações da postura dos dados podem mostrar dados pessoais deixados em repositórios desativados; os registros de eliminação precisam de revisão documental"
+  },
+  "P5.1": {
+    "title": "As pessoas podem acessar as informações pessoais armazenadas sobre elas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P5.2": {
+    "title": "As pessoas podem obter a correção das suas informações pessoais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P6.1": {
+    "title": "As informações pessoais só são compartilhadas com terceiros quando permitido",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P6.2": {
+    "title": "As divulgações autorizadas de informações pessoais são registradas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P6.3": {
+    "title": "As divulgações não autorizadas, incluindo violações, são registradas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P6.4": {
+    "title": "Os fornecedores e terceiros comprometem-se com as obrigações de privacidade",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P6.5": {
+    "title": "Os fornecedores e terceiros comprometem-se a comunicar divulgações não autorizadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P6.6": {
+    "title": "As pessoas afetadas e as autoridades são notificadas das violações conforme exigido",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P6.7": {
+    "title": "As pessoas podem obter um relato das suas informações pessoais armazenadas e compartilhadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P7.1": {
+    "title": "As informações pessoais são mantidas exatas, completas e relevantes",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "P8.1": {
+    "title": "As questões, reclamações e litígios sobre privacidade são tratados e acompanhados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "_comment": "Spanish (es) display text for data/hardening/windows.json. Rule IDs, commands, setting names, registry values and paths are unchanged.",
+  "AXH-WIN-001": {
+    "title": "La protección en tiempo real de Microsoft Defender está desactivada",
+    "what": "El antivirus integrado no analiza los archivos cuando se abren, se descargan o se ejecutan en este equipo.",
+    "why": "Sin análisis en tiempo real, el malware, como el ransomware, puede iniciarse y propagarse antes de que nadie lo note, porque nada comprueba los archivos en el momento en que se usan.",
+    "fix": "Vuelva a activar la protección en tiempo real en Seguridad de Windows (configuración de Protección antivirus y contra amenazas) o mediante su herramienta de administración, y averigüe por qué se desactivó. Si otro antivirus debe sustituir a Defender, confirme que ese producto está instalado y en funcionamiento.",
+    "verify": "Ejecute Get-MpComputerStatus en PowerShell y compruebe que RealTimeProtectionEnabled muestra True; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-002": {
+    "title": "Las definiciones del antivirus tienen más de una semana",
+    "what": "Las definiciones de malware de Microsoft Defender de este equipo se actualizaron por última vez hace más de 7 días.",
+    "why": "Cada día aparece malware nuevo. Con definiciones antiguas, el equipo no reconoce las amenazas recientes aunque el antivirus esté en funcionamiento.",
+    "fix": "Compruebe que el equipo puede llegar a Windows Update o a su servidor de actualizaciones y después actualice las definiciones (Seguridad de Windows, o Update-MpSignature en PowerShell). Corrija la causa, por ejemplo un origen de actualizaciones bloqueado o un servicio de actualización detenido.",
+    "verify": "Ejecute Get-MpComputerStatus y compruebe que AntivirusSignatureAge es 1 o menos; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-003": {
+    "title": "La protección contra alteraciones de Defender está desactivada",
+    "what": "La protección contra alteraciones, que impide que los programas cambien en silencio la configuración de seguridad de Defender, no está activada.",
+    "why": "Los atacantes suelen desactivar el antivirus antes de ejecutar ransomware. La protección contra alteraciones lo hace mucho más difícil, incluso para un programa que se ejecuta con permisos de administrador.",
+    "fix": "Active la protección contra alteraciones en Seguridad de Windows (configuración de Protección antivirus y contra amenazas) o de forma centralizada mediante Microsoft Intune o Defender for Endpoint.",
+    "verify": "Ejecute Get-MpComputerStatus y compruebe que IsTamperProtected muestra True; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-004": {
+    "title": "El uso compartido de archivos heredado SMBv1 está activado",
+    "what": "El equipo sigue aceptando conexiones mediante SMB versión 1, un protocolo para compartir archivos de los años ochenta que Microsoft ha retirado.",
+    "why": "SMBv1 no tiene protecciones modernas y fue la vía que usaron gusanos como WannaCry y NotPetya para propagarse por redes enteras en cuestión de minutos.",
+    "fix": "Quite la característica SMB 1.0/CIFS (Características de Windows, o Disable-WindowsOptionalFeature -FeatureName SMB1Protocol) o ponga a 0 el valor del servidor SMB1. Antes, compruebe que ninguna impresora, escáner o dispositivo de almacenamiento antiguo sigue dependiendo de él.",
+    "verify": "Ejecute Get-SmbServerConfiguration y compruebe que EnableSMB1Protocol muestra False; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-005": {
+    "title": "La unidad del sistema de una estación de trabajo no está cifrada con BitLocker",
+    "what": "La unidad en la que está instalado Windows no está protegida con el cifrado de disco BitLocker en este equipo de sobremesa o portátil.",
+    "why": "Si el dispositivo se pierde o lo roban, cualquiera puede extraer el disco y leer los archivos, las contraseñas guardadas y los datos de la empresa almacenados en caché.",
+    "fix": "Active BitLocker en la unidad del sistema con un protector TPM y guarde la clave de recuperación en un lugar seguro (por ejemplo, en Entra ID o Active Directory) antes de cifrar.",
+    "verify": "Ejecute manage-bde -status C: y compruebe que el estado de protección indica Protection On; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-006": {
+    "title": "Las búsquedas de nombres LLMNR siguen activadas",
+    "what": "El equipo usa LLMNR, un mecanismo de reserva que pide a todos los dispositivos de la red local que respondan cuando un nombre no se encuentra en DNS.",
+    "why": "Cualquier dispositivo de la misma red puede responder a esas peticiones y engañar al equipo para que le envíe el hash de la contraseña de un usuario, un primer paso habitual en los ataques internos.",
+    "fix": "Desactive la resolución de nombres por multidifusión con una directiva de grupo (configuración del Cliente DNS) o poniendo a 0 el valor de directiva EnableMulticast, después de comprobar que DNS funciona para todos los nombres internos.",
+    "verify": "Compruebe que el valor del registro EnableMulticast bajo la clave de directiva DNSClient es 0; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-007": {
+    "title": "El Firewall de Windows está desactivado para al menos un tipo de red",
+    "what": "Uno o varios perfiles del Firewall de Windows (red de dominio, privada o pública) están desactivados.",
+    "why": "Con el firewall desactivado, otros dispositivos de esa red pueden llegar a todos los servicios del equipo, lo que facilita mucho la entrada de un atacante o de un gusano.",
+    "fix": "Active el firewall en los tres perfiles, de forma centralizada mediante directiva de grupo o Intune cuando sea posible. Si lo sustituye un firewall de otro fabricante, confirme que ese producto está activo.",
+    "verify": "Ejecute Get-NetFirewallProfile y compruebe que Enabled muestra True para Domain, Private y Public; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-008": {
+    "title": "El Firewall de Windows admite por defecto conexiones no solicitadas",
+    "what": "En al menos un tipo de red, el firewall permite conexiones entrantes que ninguna regla ha pedido, en lugar de bloquearlas.",
+    "why": "Permitir por defecto significa que cualquier servicio nuevo u olvidado queda expuesto a la red sin que nadie lo haya decidido.",
+    "fix": "Establezca la acción de entrada predeterminada en Block para los perfiles de dominio, privado y público, y añada reglas de permiso explícitas solo para los servicios que este equipo necesite ofrecer de verdad.",
+    "verify": "Ejecute Get-NetFirewallProfile y compruebe que DefaultInboundAction es Block o NotConfigured en todos los perfiles; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-009": {
+    "title": "La contraseña del administrador local no está gestionada por LAPS",
+    "what": "Ni Windows LAPS ni el antiguo Microsoft LAPS gestionan la contraseña del administrador local integrado de este equipo.",
+    "why": "Sin LAPS, la contraseña del administrador local suele ser la misma en muchos equipos, de modo que una sola contraseña o un solo hash robado permite a un atacante iniciar sesión en todos ellos.",
+    "fix": "Active Windows LAPS mediante directiva para que cada equipo tenga su propia contraseña de administrador aleatoria, que se cambie automáticamente y se guarde en Entra ID o Active Directory.",
+    "verify": "Ejecute Get-LapsDiagnostics o compruebe que la directiva de LAPS está aplicada y que hay una contraseña guardada para este equipo; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-010": {
+    "title": "Escritorio remoto está activado sin autenticación a nivel de red",
+    "what": "Escritorio remoto está activado y acepta conexiones antes de que el usuario haya demostrado quién es (la autenticación a nivel de red, NLA, está desactivada).",
+    "why": "Sin ese paso previo de inicio de sesión, cualquiera que llegue al equipo ve la pantalla de inicio de sesión completa, lo que lo expone a la adivinación de contraseñas y a fallos de seguridad previos al inicio de sesión.",
+    "fix": "Exija la autenticación a nivel de red para Escritorio remoto (Propiedades del sistema, pestaña Acceso remoto, o el valor de directiva UserAuthentication a 1). Desactive Escritorio remoto donde no se necesite.",
+    "verify": "Compruebe que el valor del registro UserAuthentication bajo la clave RDP-Tcp es 1; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-011": {
+    "title": "El registro de bloques de script de PowerShell está desactivado",
+    "what": "Windows no registra los comandos y scripts de PowerShell que se ejecutan en este equipo.",
+    "why": "Los atacantes usan mucho PowerShell. Sin estos registros es muy difícil saber después qué ejecutó un intruso, lo que ralentiza la investigación.",
+    "fix": "Active el registro de bloques de script de PowerShell con una directiva de grupo (configuración de Windows PowerShell) y asegúrese de que su sistema de supervisión recopila el registro PowerShell Operational.",
+    "verify": "Compruebe que EnableScriptBlockLogging bajo la clave de directiva ScriptBlockLogging es 1; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-012": {
+    "title": "El antiguo motor de PowerShell versión 2 sigue instalado",
+    "what": "El obsoleto motor de PowerShell 2.0 sigue presente en este equipo junto a la versión actual.",
+    "why": "Los atacantes inician PowerShell 2.0 a propósito para eludir el registro y el análisis de malware que ofrecen las versiones más recientes.",
+    "fix": "Quite la característica Windows PowerShell 2.0 (Características de Windows, o Disable-WindowsOptionalFeature -FeatureName MicrosoftWindowsPowerShellV2Root) después de comprobar que ningún script antiguo la necesita.",
+    "verify": "Ejecute Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root y compruebe que State es Disabled; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-013": {
+    "title": "Demasiadas cuentas adicionales tienen permisos de administrador local",
+    "what": "Más de dos cuentas o grupos, además del administrador integrado y Domain Admins, son miembros del grupo local Administradores.",
+    "why": "Cada administrador adicional es otra cuenta que un atacante puede robar para tomar el control total del equipo, y los permisos de administrador amplios ayudan a que el malware se propague.",
+    "fix": "Revise el grupo local Administradores, quite las cuentas que no lo necesiten y dé a las personas cuentas de administrador separadas que usen solo para tareas de administración. Gestione la pertenencia de forma centralizada cuando sea posible.",
+    "verify": "Ejecute Get-LocalGroupMember -SID S-1-5-32-544 y confirme que solo quedan miembros aprobados; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-014": {
+    "title": "WDigest mantiene legibles en memoria las contraseñas de inicio de sesión",
+    "what": "La opción WDigest está activada, por lo que Windows guarda en memoria las contraseñas de los usuarios que han iniciado sesión de una forma que puede leerse como texto sin cifrar.",
+    "why": "Las herramientas de ataque habituales leen estas contraseñas directamente de la memoria, de modo que un solo equipo comprometido se convierte en contraseñas robadas de todos los usuarios que iniciaron sesión en él.",
+    "fix": "Ponga UseLogonCredential a 0 bajo la clave WDigest (directiva de grupo o registro) y después cierre la sesión de los usuarios afectados o reinicie para borrar las contraseñas guardadas.",
+    "verify": "Compruebe que el valor del registro UseLogonCredential bajo la clave WDigest es 0 o no existe; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-015": {
+    "title": "La protección LSA de los secretos de inicio de sesión está desactivada",
+    "what": "El proceso Local Security Authority (LSA), que guarda los secretos de inicio de sesión, no se ejecuta como proceso protegido.",
+    "why": "Sin esta protección, los programas maliciosos con permisos de administrador pueden leer de la memoria hashes de contraseñas y tickets y reutilizarlos para llegar a otros sistemas.",
+    "fix": "Active la protección LSA (valor RunAsPPL 1 o 2, o la opción de protección de la autoridad de seguridad local en Seguridad de Windows) y pruebe los controladores y las herramientas de seguridad antes de implantarla de forma amplia.",
+    "verify": "Compruebe que RunAsPPL bajo la clave Lsa es 1 o 2 y que el equipo se ha reiniciado; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-016": {
+    "title": "Se siguen aceptando los antiguos métodos de inicio de sesión LM y NTLMv1",
+    "what": "El nivel de autenticación de LAN Manager es inferior a 5, por lo que el equipo aún puede enviar o aceptar los obsoletos métodos de inicio de sesión LM y NTLMv1.",
+    "why": "Las respuestas LM y NTLMv1 se pueden descifrar rápidamente, así que cualquiera que las capture en la red puede recuperar la contraseña o reutilizarla.",
+    "fix": "Configure mediante directiva de grupo el nivel de autenticación de LAN Manager para enviar solo NTLMv2 y rechazar LM y NTLM (LmCompatibilityLevel 5), después de comprobar si hay dispositivos muy antiguos que necesiten los métodos anteriores.",
+    "verify": "Compruebe que LmCompatibilityLevel bajo la clave Lsa es 5; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-017": {
+    "title": "El servidor de archivos no exige la firma SMB",
+    "what": "Este servidor Windows acepta conexiones para compartir archivos (SMB) sin exigir que cada mensaje esté firmado.",
+    "why": "Sin firma, un atacante en la red puede retransmitir o modificar el tráfico SMB, por ejemplo para iniciar sesión en el servidor haciéndose pasar por otra persona.",
+    "fix": "Exija la firma SMB en el servidor (Microsoft network server: always digitally sign, o RequireSecuritySignature 1) mediante directiva de grupo, después de confirmar que los clientes que se conectan la admiten.",
+    "verify": "Ejecute Get-SmbServerConfiguration y compruebe que RequireSecuritySignature muestra True; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-018": {
+    "title": "El servicio Cola de impresión se ejecuta en un controlador de dominio",
+    "what": "El servicio Cola de impresión (Print Spooler) se está ejecutando en este controlador de dominio, que normalmente no tiene motivo para compartir impresoras.",
+    "why": "La cola de impresión ha tenido fallos graves (como PrintNightmare) y puede usarse para que un controlador de dominio inicie sesión ante un atacante, lo que puede llevar a tomar el control de todo el dominio.",
+    "fix": "Detenga el servicio Cola de impresión en los controladores de dominio y establezca su tipo de inicio en Deshabilitado, mediante directiva de grupo para todos los controladores de dominio.",
+    "verify": "Ejecute Get-Service Spooler y compruebe que Status es Stopped y StartType es Disabled; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-019": {
+    "title": "El Control de cuentas de usuario está desactivado",
+    "what": "El Control de cuentas de usuario (UAC) está deshabilitado, por lo que los programas que inician los administradores se ejecutan con todos los derechos sin ningún aviso.",
+    "why": "Cualquier malware que abra un usuario obtiene de inmediato el control total del equipo, y muchas protecciones de Windows que dependen de UAC dejan de funcionar.",
+    "fix": "Vuelva a activar el Control de cuentas de usuario (valor EnableLUA a 1, mediante directiva de grupo o el registro) y reinicie el equipo.",
+    "verify": "Compruebe que EnableLUA bajo la clave Policies System es 1 tras reiniciar; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-020": {
+    "title": "Windows espera un reinicio para terminar de instalar actualizaciones",
+    "what": "Se instalaron actualizaciones en este equipo Windows, pero no se ha reiniciado, así que algunas correcciones aún no están activas.",
+    "why": "Hasta el reinicio, el equipo puede seguir expuesto a los fallos que corrigen esas actualizaciones, aunque parezca estar al día.",
+    "fix": "Reinicie el equipo en la próxima ventana de mantenimiento y fije un plazo de reinicio automático en su directiva de actualizaciones para que esto no se prolongue.",
+    "verify": "Tras el reinicio, compruebe que la clave del registro RebootRequired de WindowsUpdate ya no existe; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-WIN-021": {
+    "title": "El registro de eventos de seguridad es demasiado pequeño para guardar suficiente historial",
+    "what": "El registro de eventos de seguridad de Windows está limitado a menos de 192 MB, por lo que los eventos de inicio de sesión y seguridad más antiguos se sobrescriben rápidamente.",
+    "why": "Cuando un incidente se descubre días o semanas después, es posible que los registros necesarios para ver qué ocurrió ya hayan desaparecido.",
+    "fix": "Aumente el tamaño máximo del registro de seguridad a al menos 196608 KB mediante directiva de grupo (configuración del Registro de eventos) y reenvíe los eventos de seguridad a un almacén de registros central.",
+    "verify": "Ejecute wevtutil gl Security y compruebe que maxSize es al menos 201326592 bytes; después vuelva a ejecutar la comprobación con credenciales."
+  }
+}

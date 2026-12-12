@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Source for runtime-requirements.txt (hash-locked). Minimum versions clear known advisories (SC-02).
+jinja2>=3.1.6
+markupsafe
+jsonschema>=4.23.0
+attrs
+rpds-py
+referencing
+cryptography>=49.0.0

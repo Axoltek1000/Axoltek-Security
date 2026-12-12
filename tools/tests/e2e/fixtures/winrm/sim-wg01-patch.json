@@ -1,0 +1,10 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: a computer that is not on a domain (workgroup, W5); not a real host.",
+ "osCaption": "Microsoft Windows 11 Pro",
+ "osVersion": "10.0.26100",
+ "osBuild": "26100",
+ "hotfixCount": 9,
+ "lastHotfix": "KB5990002",
+ "lastInstalledOn": "2026-11-20",
+ "pendingUpdates": 0
+}

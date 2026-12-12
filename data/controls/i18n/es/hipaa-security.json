@@ -1,0 +1,255 @@
+{
+  "_comment": "Spanish (es) display text for hipaa-security.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "164.308(a)(1)": {
+    "title": "Proceso continuo para detectar, priorizar y reducir los riesgos para la ePHI",
+    "assess_note": "Los hallazgos del escaneo alimentan la parte técnica del trabajo de riesgos; el proceso completo requiere revisión documental"
+  },
+  "164.308(a)(1)(ii)(A)": {
+    "title": "Análisis de riesgos que cubre las amenazas y debilidades que afectan a la ePHI",
+    "assess_note": "El escaneo aporta datos de vulnerabilidades; el análisis de riesgos escrito y de toda la organización requiere revisión documental"
+  },
+  "164.308(a)(1)(ii)(B)": {
+    "title": "Medidas que reducen los riesgos para la ePHI a un nivel razonable",
+    "assess_note": "El escaneo muestra las carencias abiertas de parches y configuración; el plan de tratamiento de riesgos requiere revisión documental"
+  },
+  "164.308(a)(1)(ii)(C)": {
+    "title": "Sanciones al personal que incumple la política de seguridad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(1)(ii)(D)": {
+    "title": "Revisión periódica de los registros de actividad del sistema, como logs e informes de acceso",
+    "assess_note": "El escaneo muestra si el registro está activado; si alguien revisa los registros requiere revisión documental"
+  },
+  "164.308(a)(2)": {
+    "title": "Una persona designada es responsable de la seguridad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(3)": {
+    "title": "El personal solo tiene el acceso a la ePHI que su función requiere",
+    "assess_note": "Las comprobaciones con credenciales pueden mostrar cuentas obsoletas o excesivas; los procesos de RR. HH. requieren revisión documental"
+  },
+  "164.308(a)(3)(ii)(A)": {
+    "title": "El personal que trabaja con ePHI está autorizado o supervisado",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(3)(ii)(B)": {
+    "title": "Comprobación de que el acceso de una persona a la ePHI es adecuado antes de concederlo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(3)(ii)(C)": {
+    "title": "Retirada del acceso al terminar la relación laboral o la función",
+    "assess_note": "Las comprobaciones con credenciales pueden mostrar cuentas inactivas aún habilitadas; el proceso de bajas requiere revisión documental"
+  },
+  "164.308(a)(4)": {
+    "title": "Aprobar y limitar quién puede acceder a la ePHI",
+    "assess_note": "Las comprobaciones con credenciales muestran la configuración de grupos y privilegios; la política de acceso requiere revisión documental"
+  },
+  "164.308(a)(4)(ii)(A)": {
+    "title": "Funciones de cámara de compensación separadas del resto de la organización",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(4)(ii)(B)": {
+    "title": "Proceso para conceder acceso a los sistemas con ePHI",
+    "assess_note": "El escaneo muestra quién tiene acceso; el proceso de aprobación requiere revisión documental"
+  },
+  "164.308(a)(4)(ii)(C)": {
+    "title": "Proceso para crear, revisar y modificar el acceso de los usuarios",
+    "assess_note": "El escaneo muestra el estado actual de las cuentas; los registros de revisión y de cambios requieren revisión documental"
+  },
+  "164.308(a)(5)": {
+    "title": "Programa de concienciación y formación en seguridad para todo el personal",
+    "assess_note": "El escaneo cubre los aspectos técnicos (malware, inicio de sesión, contraseñas); la formación requiere revisión documental"
+  },
+  "164.308(a)(5)(ii)(A)": {
+    "title": "Recordatorios periódicos de seguridad para el personal",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(5)(ii)(B)": {
+    "title": "Protección frente al software malicioso, y su detección y notificación",
+    "assess_note": "El escaneo muestra si el antimalware está presente, en funcionamiento y actualizado; el procedimiento para notificar malware requiere revisión documental"
+  },
+  "164.308(a)(5)(ii)(C)": {
+    "title": "Vigilancia de los intentos de inicio de sesión y aviso de patrones extraños",
+    "assess_note": "El escaneo muestra si se registran los eventos de inicio de sesión; la supervisión y la notificación requieren revisión documental"
+  },
+  "164.308(a)(5)(ii)(D)": {
+    "title": "Normas para crear, cambiar y proteger las contraseñas",
+    "assess_note": "El escaneo muestra la configuración de la política de contraseñas; las indicaciones para los usuarios requieren revisión documental"
+  },
+  "164.308(a)(6)": {
+    "title": "Existen procedimientos para incidentes de seguridad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(6)(ii)": {
+    "title": "Los incidentes se identifican, se responden, se contienen y se registran",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(7)": {
+    "title": "Plan de contingencia para emergencias que dañen los sistemas con ePHI",
+    "assess_note": "El escaneo puede mostrar la configuración de las copias de seguridad; el plan de contingencia requiere revisión documental"
+  },
+  "164.308(a)(7)(ii)(A)": {
+    "title": "Se hacen y conservan copias exactas y recuperables de la ePHI",
+    "assess_note": "El escaneo puede mostrar que existen tareas de copia de seguridad; la capacidad de restauración requiere registros de pruebas"
+  },
+  "164.308(a)(7)(ii)(B)": {
+    "title": "Plan para restaurar los datos perdidos tras un desastre",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(7)(ii)(C)": {
+    "title": "Mantener la seguridad esencial en funcionamiento durante el modo de emergencia",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(7)(ii)(D)": {
+    "title": "Los planes de contingencia se prueban y revisan periódicamente",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(7)(ii)(E)": {
+    "title": "Importancia de cada aplicación y conjunto de datos para el trabajo de contingencia",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(a)(8)": {
+    "title": "Evaluación periódica, técnica y no técnica, de la seguridad",
+    "assess_note": "Una ejecución del escaneo aporta evidencias de evaluación técnica; el programa periódico requiere revisión documental"
+  },
+  "164.308(b)(1)": {
+    "title": "Los socios comerciales garantizan por escrito que protegen la ePHI",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.308(b)(3)": {
+    "title": "Esas garantías constan en un contrato o acuerdo por escrito",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(a)(1)": {
+    "title": "Acceso a las instalaciones limitado a personas autorizadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(a)(2)(i)": {
+    "title": "Acceso a las instalaciones organizado para facilitar la recuperación en una emergencia",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(a)(2)(ii)": {
+    "title": "Plan que protege las instalaciones y los equipos del acceso no autorizado",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(a)(2)(iii)": {
+    "title": "Comprobación del acceso de cada persona a las instalaciones según su función, incluidas las visitas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(a)(2)(iv)": {
+    "title": "Registros de reparaciones y cambios en los componentes de seguridad física",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(b)": {
+    "title": "Normas sobre cómo y dónde se usan las estaciones de trabajo con acceso a ePHI",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(c)": {
+    "title": "Estaciones de trabajo con acceso a ePHI protegidas físicamente",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(d)(1)": {
+    "title": "Control del hardware y los soportes con ePHI cuando se trasladan o salen",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(d)(2)(i)": {
+    "title": "Eliminación final segura de la ePHI y de los soportes que la contienen",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(d)(2)(ii)": {
+    "title": "Borrado de la ePHI de los soportes antes de reutilizarlos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(d)(2)(iii)": {
+    "title": "Registro de los movimientos de hardware y soportes y de quién es responsable",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.310(d)(2)(iv)": {
+    "title": "Copia exacta de la ePHI antes de trasladar los equipos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.312(a)(1)": {
+    "title": "Control de acceso técnico para que solo usuarios y software autorizados lleguen a la ePHI",
+    "assess_note": "El escaneo muestra la configuración de cuentas, privilegios y exposición; la política de acceso requiere revisión documental"
+  },
+  "164.312(a)(2)(i)": {
+    "title": "Cada usuario tiene un nombre o número único para su seguimiento",
+    "assess_note": "Las comprobaciones con credenciales pueden mostrar cuentas compartidas o predeterminadas; los registros completos de identidades requieren revisión"
+  },
+  "164.312(a)(2)(ii)": {
+    "title": "Forma de acceder a la ePHI necesaria durante una emergencia",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.312(a)(2)(iii)": {
+    "title": "Las sesiones inactivas se cierran o bloquean automáticamente",
+    "assess_note": "Las comprobaciones con credenciales muestran la configuración del bloqueo de pantalla y del tiempo de inactividad"
+  },
+  "164.312(a)(2)(iv)": {
+    "title": "ePHI cifrada y descifrada con un mecanismo adecuado",
+    "assess_note": "Las comprobaciones con credenciales muestran si el cifrado de disco está activado en los equipos escaneados; el cifrado de la ePHI en bases de datos, aplicaciones y copias de seguridad requiere revisión documental"
+  },
+  "164.312(b)": {
+    "title": "Mecanismos de auditoría que registran la actividad en los sistemas con ePHI y permiten revisarla",
+    "assess_note": "Las comprobaciones con credenciales muestran la política de auditoría, auditd y el tamaño de los registros; la práctica de revisar los registros requiere revisión documental"
+  },
+  "164.312(c)(1)": {
+    "title": "ePHI protegida frente a cambios o destrucción indebidos",
+    "assess_note": "El escaneo muestra algunas opciones de integridad; los controles de manejo de datos requieren revisión documental"
+  },
+  "164.312(c)(2)": {
+    "title": "Medios electrónicos para confirmar que la ePHI no se ha alterado ni destruido",
+    "assess_note": "El escaneo muestra las herramientas de integridad cuando existen; las comprobaciones a nivel de aplicación requieren revisión"
+  },
+  "164.312(d)": {
+    "title": "Se confirma la identidad de personas o sistemas antes de acceder a la ePHI",
+    "assess_note": "El escaneo muestra autenticación débil u obsoleta; la cobertura completa, como la MFA, requiere revisión"
+  },
+  "164.312(e)(1)": {
+    "title": "ePHI protegida mientras viaja por las redes",
+    "assess_note": "El escaneo muestra las versiones de TLS, los servicios sin cifrar y la configuración de firma"
+  },
+  "164.312(e)(2)(i)": {
+    "title": "Los cambios en la ePHI en tránsito se pueden detectar hasta su eliminación",
+    "assess_note": "El escaneo muestra la firma de mensajes y la protección de integridad en los protocolos de red"
+  },
+  "164.312(e)(2)(ii)": {
+    "title": "ePHI cifrada en tránsito cuando proceda",
+    "assess_note": "El escaneo muestra si los servicios usan TLS actual u otro cifrado"
+  },
+  "164.314(a)(1)": {
+    "title": "Los contratos o acuerdos con socios comerciales se ajustan a los términos de la norma",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.314(a)(2)": {
+    "title": "Cláusulas contractuales para socios comerciales, otros acuerdos y subcontratistas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.314(b)(1)": {
+    "title": "Los documentos del plan de salud grupal protegen la ePHI que maneja el patrocinador del plan",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.314(b)(2)": {
+    "title": "Cláusulas del documento del plan sobre salvaguardas, separación, agentes y notificación de incidentes",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.316(a)": {
+    "title": "Se adoptan políticas y procedimientos de seguridad razonables y por escrito",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.316(b)(1)": {
+    "title": "Políticas, acciones y evaluaciones conservadas por escrito o en formato electrónico",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.316(b)(2)(i)": {
+    "title": "Documentación conservada seis años desde su creación o su última fecha de vigencia",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.316(b)(2)(ii)": {
+    "title": "Documentación disponible para quienes la aplican",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "164.316(b)(2)(iii)": {
+    "title": "Documentación revisada y actualizada cuando sea necesario",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  }
+}

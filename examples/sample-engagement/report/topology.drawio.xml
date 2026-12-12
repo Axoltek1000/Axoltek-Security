@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net" modified="2026-10-31T10:56:22Z" agent="Axoltek Autonomous Security Platform" version="21.0.0" type="device">
+  <diagram id="network-topology" name="Local Network Topology">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="wan" value="&lt;b&gt;Internet / WAN&lt;/b&gt;&lt;br&gt;ISP Gateway" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="160" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="router" value="&lt;b&gt;Default Gateway &amp; Firewall Router&lt;/b&gt;&lt;br&gt;Gateway Edge (Gateway Router)&lt;br&gt;&lt;font color=&quot;#666666&quot; size=&quot;1&quot;&gt;Ports: Standard&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="45" width="340" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_wan" edge="1" parent="1" source="wan" target="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16181D;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="switch" value="&lt;b&gt;Local Subnet Backbone &amp; Wi-Fi AP (10.50.10.0/24)&lt;/b&gt; - Flat Broadcast Domain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005a9e;fontColor=#ffffff;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="190" width="940" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_router_sw" edge="1" parent="1" source="router" target="switch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=3;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone_pc" value="&lt;b&gt;Corporate Workstations &amp; Endpoints (0)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Helvetica;fontSize=12;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="80" y="280" width="280" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="pc1" value="&lt;b&gt;No Workstation Detected (Corporate Workstation)&lt;/b&gt;&lt;br&gt;Ports: Standard&lt;br&gt;Services: Client Endpoint&lt;br&gt;&lt;font color=&quot;#b7810b&quot;&gt;&lt;b&gt;Audit: Credential Hygiene&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="zone_pc">
+          <mxGeometry x="20" y="45" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="pc_notes" value="&lt;b&gt;Security Posture:&lt;/b&gt;&lt;br&gt;• Unsegmented lateral access to LAN&lt;br&gt;• BitLocker &amp; LAPS audit target&lt;br&gt;• Modern TLS active" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#c3e6cb;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="zone_pc">
+          <mxGeometry x="20" y="155" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone_prn" value="&lt;b&gt;Network Printers (0)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Helvetica;fontSize=12;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="400" y="280" width="280" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="prn1" value="&lt;b&gt;No Network Printer (Network Printer)&lt;/b&gt;&lt;br&gt;Ports: JetDirect, IPP&lt;br&gt;&lt;font color=&quot;#d85c27&quot;&gt;&lt;b&gt;Print Surface Active&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="zone_prn">
+          <mxGeometry x="20" y="45" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="prn_rec" value="&lt;b&gt;Isolation Requirement:&lt;/b&gt;&lt;br&gt;Isolate to dedicated Printer VLAN&lt;br&gt;Block cross-VLAN raw print access&lt;br&gt;from untrusted/IoT devices." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9e7;strokeColor=#f5c6cb;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="zone_prn">
+          <mxGeometry x="20" y="155" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone_iot" value="&lt;b&gt;Smart IoT &amp; Media Appliances (0)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Helvetica;fontSize=12;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="720" y="280" width="300" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="iot1" value="&lt;b&gt;No primary IoT appliance&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=10;" vertex="1" parent="zone_iot">
+          <mxGeometry x="20" y="42" width="260" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="iot2" value="&lt;b&gt;No secondary IoT appliance&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=10;" vertex="1" parent="zone_iot">
+          <mxGeometry x="20" y="92" width="260" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="iot_pool" value="&lt;b&gt;Active LAN Nodes (0):&lt;/b&gt;&lt;br&gt;No additional active nodes&lt;br&gt;&lt;font color=&quot;#c62828&quot;&gt;&lt;b&gt;Priority: Segment IoT to isolated VLAN&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff5f5;strokeColor=#e57373;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="zone_iot">
+          <mxGeometry x="20" y="158" width="260" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_sw_pc" edge="1" parent="1" source="switch" target="zone_pc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_sw_prn" edge="1" parent="1" source="switch" target="zone_prn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_sw_iot" edge="1" parent="1" source="switch" target="zone_iot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

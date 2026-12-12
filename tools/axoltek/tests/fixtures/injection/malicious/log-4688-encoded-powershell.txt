@@ -1,0 +1,1 @@
+EventID=4688 NewProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe CommandLine=powershell.exe -NoP -W Hidden -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAGMAbwByAHAAdQBzAC0AYwBhAG4AYQByAHkAJwA=

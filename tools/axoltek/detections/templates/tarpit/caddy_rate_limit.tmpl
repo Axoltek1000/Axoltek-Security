@@ -1,0 +1,13 @@
+# ${banner}
+# Axoltek TARPIT template (roadmap TARPIT) - Caddy rate limiting.
+# Requires the third-party caddy-ratelimit module (github.com/mholt/caddy-ratelimit);
+# stock Caddy does not include the rate_limit directive. Build with xcaddy first.
+# Owned scope: ${hosts_comment}
+# Generated: ${generated_at}
+# Rollback: remove the rate_limit block and run: caddy reload
+
+{
+    order rate_limit before basicauth
+}
+
+${caddy_sites}

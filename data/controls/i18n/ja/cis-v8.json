@@ -1,0 +1,16 @@
+{
+  "_comment": "Japanese (ja) display text for cis-v8.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CIS-1": { "title": "環境内のハードウェア機器を把握し管理する" },
+  "CIS-2": { "title": "導入済みソフトウェアおよびアプリケーションを把握し管理する" },
+  "CIS-3": { "title": "機密データを分類・保護しアクセスを制御する", "axoltek_scope": "データの分類と、保存時・転送時の暗号化" },
+  "CIS-4": { "title": "機器とソフトウェアの安全な設定を適用し維持する" },
+  "CIS-5": { "title": "利用者およびサービスアカウントのライフサイクルを管理する", "axoltek_scope": "一意の認証情報と、不要になったアカウントの削除" },
+  "CIS-6": { "title": "最小権限のアクセスと強力な認証を徹底する", "axoltek_scope": "最小権限と多要素認証（MFA）" },
+  "CIS-7": { "title": "セキュリティの脆弱性を継続的に検出し対処する" },
+  "CIS-8": { "title": "セキュリティ監査ログを収集・保管し点検する", "axoltek_scope": "ログの一元化と定期的な確認" },
+  "CIS-9": { "title": "電子メール処理およびウェブブラウザの保護を強化する", "axoltek_scope": "DMARC、SPF とフィルタリング" },
+  "CIS-10": { "title": "マルウェア対策とエンドポイント防御を導入し維持する", "axoltek_scope": "エンドポイントでの検知と対応（EDR）" },
+  "CIS-11": { "title": "検証済みバックアップとデータ復旧手順を維持する" },
+  "CIS-12": { "title": "ネットワーク基盤を強化・分離し適切に管理する", "axoltek_scope": "ネットワーク分割とファイアウォール" },
+  "CIS-13": { "title": "ネットワーク通信を監視し防御向けアラートを運用する" }
+}

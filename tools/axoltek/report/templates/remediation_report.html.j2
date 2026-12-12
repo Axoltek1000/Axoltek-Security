@@ -1,0 +1,231 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+<!doctype html>
+<html lang="{{ lang|default('en') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{ csp_header | safe }}">
+{%- set _rem_who = (model.engagement.name if model.engagement and model.engagement.name else model.company_name) -%}
+<title>{% if _rem_who %}{{ _rem_who }} - {% endif %}Axoltek — {{ t("rem.title", "Remediation Plan") }}</title>
+<style>
+  /* Palette mirrored from posture_report.html.j2 so every Axoltek deliverable matches. */
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface-2: #0f1620; --border: #30363d;
+    --text: #c9d1d9; --text-bright: #f0f6fc; --muted: #9aa4af;
+    --accent: #e4572e; --accent-soft: rgba(228,87,46,0.14);
+    --crit: #f85149; --high: #d29922; --med: #db6d28; --low: #3fb950; --ok: #3fb950; --warn: #d29922;
+    /* Remediation-local aliases, resolved from the shared palette above. */
+    --card: var(--surface); --line: var(--border); --t1: #3fb950; --t2: #d29922; --chip-ink: #061018;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  /* Light palette: auto when the OS prefers light (and the viewer hasn't toggled), or when forced. */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f8fa; --surface: #ffffff; --surface-2: #f0f3f6; --border: #d0d7de;
+      --text: #1f2328; --text-bright: #0a0c10; --muted: #57606a;
+      --accent: #c2410c; --accent-soft: rgba(194,65,12,0.10);
+      --crit: #cf222e; --high: #7d5300; --med: #bc4c00; --low: #1a7f37; --ok: #1a7f37; --warn: #9a6700;
+      --t1: #1a7f37; --t2: #7d5300; --chip-ink: #ffffff;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f8fa; --surface: #ffffff; --surface-2: #f0f3f6; --border: #d0d7de;
+    --text: #1f2328; --text-bright: #0a0c10; --muted: #57606a;
+    --accent: #c2410c; --accent-soft: rgba(194,65,12,0.10);
+    --crit: #cf222e; --high: #7d5300; --med: #bc4c00; --low: #1a7f37; --ok: #1a7f37; --warn: #9a6700;
+    --t1: #1a7f37; --t2: #7d5300; --chip-ink: #ffffff;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 18px 60px; }
+  /* Brand bar (mirrors posture_report.html.j2) */
+  .brand-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:10px; padding:14px 20px; margin-bottom:22px; flex-wrap:wrap; }
+  .brand-id { display:flex; align-items:center; gap:14px; min-width:0; }
+  .brand-id img { width:46px; height:46px; object-fit:contain; flex-shrink:0; }
+  .brand-name { font-size:18px; font-weight:800; color:var(--text-bright); letter-spacing:0.02em; line-height:1.1; }
+  .brand-sub { font-size:12px; color:var(--muted); }
+  .brand-sub a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+  a { color:var(--accent); text-decoration:underline; }
+  .skip-link { position:absolute; left:-10000px; top:8px; padding:8px 12px; background:var(--text-bright); color:var(--bg); border-radius:6px; font-weight:700; z-index:100; }
+  .skip-link:focus { left:12px; }
+  .report-controls { display:flex; gap:8px; flex-shrink:0; }
+  .rctl-btn { background:var(--surface-2); color:var(--text-bright); border:1px solid var(--border);
+              border-radius:8px; padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer;
+              font-family:inherit; }
+  .rctl-btn:hover { border-color:var(--accent); color:var(--accent); }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:20px; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; margin:14px 0 22px; font-size:12.5px; color:var(--muted); }
+  .chip { padding:2px 9px; border-radius:999px; font-weight:700; font-size:11px; color:var(--chip-ink); }
+  .chip.t1 { background:var(--t1); } .chip.t2 { background:var(--t2); }
+  .item { background:var(--card); border:1px solid var(--line); border-left-width:5px;
+          border-radius:10px; padding:16px 18px; margin-bottom:16px; overflow-wrap:anywhere; }
+  .item.critical { border-left-color:var(--crit); } .item.high { border-left-color:var(--high); }
+  .item.medium { border-left-color:var(--med); } .item.low { border-left-color:var(--low); }
+  .item.info { border-left-color:var(--muted); }
+  .title { font-size:16px; font-weight:700; margin:0 0 2px; color:var(--text-bright); }
+  .meta { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .tier { margin-top:12px; }
+  .tier h3 { font-size:13px; margin:0 0 6px; display:flex; align-items:center; gap:8px; }
+  .steps { margin:0; padding-left:18px; }
+  .steps li { margin:4px 0; }
+  pre { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px;
+        white-space:pre-wrap; overflow-wrap:anywhere; font-size:12.5px; color:var(--text); font-family:var(--font-mono); }
+  .hitl { background:var(--accent-soft); border:1px solid var(--high); border-radius:8px;
+          padding:8px 12px; font-size:12.5px; color:var(--high); margin:8px 0; }
+  .glance { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:20px; }
+  .glance h2 { font-size:17px; margin:0 0 8px; color:var(--text-bright); }
+  .diagram-wrap { max-width:100%; overflow-x:auto; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:12px; }
+  .muted-note { font-size:13px; color:var(--muted); margin:0 0 8px; }
+{% include "_viz_styles.css.j2" %}
+  .foot { color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--line); padding-top:14px; }
+  /* Print / PDF: force light, keep every section, hide the on-screen controls. */
+  @media print {
+    :root { --bg:#ffffff; --surface:#ffffff; --surface-2:#f5f5f5; --border:#cccccc; --text:#111111; --text-bright:#000000; --muted:#555555; }
+    body { padding:0; }
+    .item, .brand-bar, .tier, .glance { break-inside: avoid; }
+    .report-controls { display:none !important; }
+    a { color:#000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">{{ t("report.skip_to_main", "Skip to the report") }}</a>
+<div class="wrap">
+  {% include "_viz_defs.html.j2" %}
+  <header class="brand-bar">
+    <div class="brand-id">
+      {% if logo_data_uri %}<img src="{{ logo_data_uri }}" alt="Axoltek">{% endif %}
+      <div>
+        <div class="brand-name">AXOLTEK <span style="color:var(--accent)">&middot;</span> {{ t("brand.tagline", "Cybersecurity & AI") }}</div>
+        <div class="brand-sub"><a href="https://www.axoltek.net" target="_blank" rel="noopener">www.axoltek.net</a> &middot; {{ t("brand.rem_deliverable", "Prioritised Remediation Plan") }}</div>
+      </div>
+    </div>
+    <div class="report-controls">
+      <button type="button" id="theme-toggle" class="rctl-btn">&#9681; {{ t("btn.theme", "Dark / Light") }}</button>
+      <button type="button" id="print-btn" class="rctl-btn">&#128438; {{ t("btn.print", "Print / PDF") }}</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+  <h1>{{ t("rem.title") }}</h1>
+  <div class="sub">
+    {{ t("rem.subtitle") }}{% if _rem_who %} &mdash; {{ _rem_who }}{% endif %}
+  </div>
+  {% if lang and lang != 'en' and (body_in_lang is defined and body_in_lang) %}<div class="translation-notice" role="note">{{ t("report.translation_notice", "Machine-translated from English. The English version is the reference version; if they differ, the English version prevails.") }}</div>{% endif %}
+  {% if lang and lang != 'en' and not (body_in_lang is defined and body_in_lang) %}<div class="translation-notice body-english-note" role="note">{{ t("report.body_english_note", "Finding details (titles, descriptions and fix steps) are shown in English, except for some standard checks that have a prepared translation. Headings, labels and explanations are in your chosen language. The English version is the reference version; if they differ, the English version prevails.") }}</div>{% endif %}
+
+  <div class="legend">
+    <span><span class="chip t1">TIER 1</span> {{ t("rem.tier1_legend") }}</span>
+    <span><span class="chip t2">TIER 2</span> {{ t("rem.tier2_legend") }}</span>
+  </div>
+
+  {# Plan at a glance: KPI tiles, severity donut and the Now / 30 / 90 / later roadmap (report/visuals.py) #}
+  {% if kpi_tiles_html or severity_donut_svg %}
+  <section class="glance" id="plan-at-a-glance" aria-labelledby="plan-at-a-glance-h">
+    <h2 id="plan-at-a-glance-h">{{ t("viz.glance_title", "At a glance") }}</h2>
+    {% if kpi_tiles_html %}{{ kpi_tiles_html | safe }}{% endif %}
+    {% if severity_donut_svg %}<div class="diagram-wrap" style="display:flex;justify-content:center;">{{ severity_donut_svg | safe }}</div>{% endif %}
+  </section>
+  {% endif %}
+  {% if roadmap_svg %}
+  <section class="glance" id="remediation-roadmap" aria-labelledby="remediation-roadmap-h">
+    <h2 id="remediation-roadmap-h">{{ t("viz.rm_heading", "Remediation roadmap") }}</h2>
+    <p class="muted-note">{{ t("viz.rm_intro", "When each open finding should be fixed, based on its target date or, where there is none, its severity. Overdue items sit in the first lane with a dashed outline.") }}</p>
+    <div class="diagram-wrap">{{ roadmap_svg | safe }}</div>
+  </section>
+  {% endif %}
+
+  {% if not rem_items %}
+    <p style="color:var(--muted)">{{ t("rem.none") }}</p>
+  {% endif %}
+
+  {% for r in rem_items %}
+  <div class="item {{ r.severity.lower() }}">
+    <h2 class="title">{{ loop.index }}. {{ r.title }}</h2>
+    <div class="meta">{{ t("rem.priority") }}: {{ r.priority }} &bull; {{ t("rem.area") }}: {{ code_label(t, "fnd.ws_", r.workstream) }}
+      {% if r.assets %}&bull; {{ t("rem.affects") }}: {{ r.assets }}{% endif %}</div>
+
+    <div class="tier">
+      <h3><span class="chip t1">TIER 1</span> {{ t("rem.tier1_heading") }}
+        {% if r.tier1_source == "local-llm" %}<span style="font-size:10px;color:var(--muted);font-weight:400">· {{ t("rem.written_by_ai") }}</span>{% endif %}
+      </h3>
+      {% if r.tier1_steps %}
+      <ol class="steps">
+        {% for s in r.tier1_steps %}<li>{{ s }}</li>{% endfor %}
+      </ol>
+      {% else %}
+      <p style="color:var(--muted);font-size:13px;">{{ r.tier1_text }}</p>
+      {% endif %}
+    </div>
+
+    {% if r.catalogue_entries %}
+    <div class="tier catalogue">
+      <h3><span class="chip t2">TIER 2</span> {{ t("rem.catalog_heading") }}</h3>
+      <div class="hitl">⚠ {% if r.catalogue_signed %}{{ t("rem.catalog_signed") }}{% else %}{{ t("rem.catalog_unsigned") }}{% endif %} {{ t("rem.nothing_auto") }}</div>
+      {% for e in r.catalogue_entries %}
+      <p style="font-size:13px;margin:8px 0 2px"><b>{{ e.title }}</b>
+        {% if e.guidance_source == "local-llm" %}<span style="font-size:10px;color:var(--muted);font-weight:400">· {{ t("rem.written_by_ai") }}</span>{% endif %}</p>
+      {% if e.guidance %}<ol class="steps">{% for s in e.guidance %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if r.tier2_action and r.tier2_action.kind == "assisted" %}
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> {{ r.tier2_action.label }}</h3>
+      <div class="hitl">⚠ {{ t("rem.hitl_inline") }} {{ r.tier2_action.caution }} {{ t("rem.nothing_auto") }}</div>
+      {% if r.tier2_action.command %}<pre aria-label="{{ r.tier2_action.label }}">{{ r.tier2_action.command }}</pre>{% endif %}
+    </div>
+    {% elif r.tier2_action and r.tier2_action.command %}
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> {{ r.tier2_action.label }}</h3>
+      <p style="font-size:13px;color:var(--muted)">{{ r.tier2_action.caution }}</p>
+    </div>
+    {% endif %}
+
+    {% if r.tier2_script %}
+    <div class="tier">
+      <h3><span class="chip t2">TIER 2</span> {{ t("rem.prepared_script") }}</h3>
+      <div class="hitl">⚠ {{ t("rem.hitl_review_lines") }}</div>
+      <pre aria-label="{{ t("rem.prepared_script") }}">{{ r.tier2_script }}</pre>
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <div class="foot">
+    {{ t("rem.foot") }}
+  </div>
+  </main>
+  {% include "_legal_footer.html.j2" %}
+</div>
+<script>
+// Single CSP-hashed control block: theme toggle + print (mirrors posture_report.html.j2).
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem("axoltek_report_theme");
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  } catch (e) {}
+  function currentTheme() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t;
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark"; } catch (e) { return "dark"; }
+  }
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("axoltek_report_theme", next); } catch (e) {}
+  });
+  var printBtn = document.getElementById("print-btn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

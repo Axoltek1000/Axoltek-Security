@@ -1,0 +1,21 @@
+{
+  "schema": "axoltek.control-catalog/1",
+  "framework": "OWASP-LLM-Top10-2025",
+  "title": "OWASP Top 10 for LLM Applications 2025",
+  "version": "2025",
+  "attribution": "OWASP Top 10 for LLM Applications 2025, OWASP Foundation, licensed under CC BY-SA 4.0. IDs referenced; titles are Axoltek's own paraphrases. No OWASP endorsement is implied.",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text. 'confidence' marks how sure the maintainers are that the ID and scope are exact; verify 'medium' or 'unverified' entries against the published standard before relying on them.",
+  "source": "https://genai.owasp.org/llm-top-10/",
+  "controls": [
+    {"id": "LLM01:2025", "category": "LLM", "title": "Prompt injection (direct and indirect)", "confidence": "high"},
+    {"id": "LLM02:2025", "category": "LLM", "title": "Sensitive information disclosure", "confidence": "high"},
+    {"id": "LLM03:2025", "category": "LLM", "title": "Supply chain (models, datasets, plugins, packages)", "confidence": "high"},
+    {"id": "LLM04:2025", "category": "LLM", "title": "Data and model poisoning", "confidence": "high"},
+    {"id": "LLM05:2025", "category": "LLM", "title": "Improper output handling", "confidence": "high"},
+    {"id": "LLM06:2025", "category": "LLM", "title": "Excessive agency (tools, permissions, autonomy)", "confidence": "high"},
+    {"id": "LLM07:2025", "category": "LLM", "title": "System prompt leakage", "confidence": "high"},
+    {"id": "LLM08:2025", "category": "LLM", "title": "Vector and embedding weaknesses", "confidence": "high"},
+    {"id": "LLM09:2025", "category": "LLM", "title": "Misinformation", "confidence": "high"},
+    {"id": "LLM10:2025", "category": "LLM", "title": "Unbounded consumption (cost and resource abuse)", "confidence": "high"}
+  ]
+}

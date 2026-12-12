@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "reporting-and-benchmark",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Consistent risk scoring (versioned CVSS vectors, KEV / EPSS / SSVC), a maturity benchmark mapped to NZISM / NZ PSR / CIS v8 / Essential Eight / NIST CSF 2.0, and a consolidated executive + technical report generator.",
+  "keywords": ["report", "risk", "scoring", "cvss", "maturity", "benchmark", "nzism", "cis"]
+}

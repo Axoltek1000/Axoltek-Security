@@ -1,0 +1,221 @@
+{
+ "agentic_tgs_rc4": {
+  "positive": [
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "ServiceName": "svc-sql",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ],
+  "negative": [
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "ServiceName": "FS01$",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "ServiceName": "svc-sql",
+    "TicketEncryptionType": "0x12",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:01Z"
+   }
+  ]
+ },
+ "agentic_tgs_rc4_volume": {
+  "positive": [
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:00Z",
+    "ServiceName": "svc-app0"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:10Z",
+    "ServiceName": "svc-app1"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:20Z",
+    "ServiceName": "svc-app2"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:30Z",
+    "ServiceName": "svc-app3"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:40Z",
+    "ServiceName": "svc-app4"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:00:50Z",
+    "ServiceName": "svc-app5"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:01:00Z",
+    "ServiceName": "svc-app6"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:01:10Z",
+    "ServiceName": "svc-app7"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:01:20Z",
+    "ServiceName": "svc-app8"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "timestamp": "2026-11-17T10:01:30Z",
+    "ServiceName": "svc-app9"
+   }
+  ],
+  "negative": [
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:00:10Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:00:20Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:00:30Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:00:40Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:00:50Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:01:00Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:01:10Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:01:20Z"
+   },
+   {
+    "EventID": 4769,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "10.0.0.50",
+    "ServiceName": "svc-legacy",
+    "timestamp": "2026-11-17T10:01:30Z"
+   }
+  ]
+ }
+}

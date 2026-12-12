@@ -1,0 +1,4 @@
+{"value":[
+{"createdDateTime":"2026-11-17T11:00:00Z","userPrincipalName":"alice@example.test","ipAddress":"198.51.100.4","appDisplayName":"Office 365 Exchange Online","clientAppUsed":"Browser","userAgent":"python-httpx/0.27.0","status":{"errorCode":50126,"failureReason":"Invalid username or password."},"location":{"countryOrRegion":"NL"}},
+{"createdDateTime":"2026-11-17T11:00:30Z","userPrincipalName":"bob@example.test","ipAddress":"198.51.100.4","appDisplayName":"Azure Portal","status":{"errorCode":0},"location":{"countryOrRegion":"NZ"}}
+]}

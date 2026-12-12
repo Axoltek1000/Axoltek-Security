@@ -1,0 +1,32 @@
+{
+ "agentic_agent_config_tampering": {
+  "positive": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\Users\\dev\\repo\\.claude\\settings.json",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\Users\\dev\\repo\\.vscode\\mcp.json",
+    "Image": "C:\\Python312\\python.exe"
+   }
+  ],
+  "negative": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\Users\\dev\\repo\\.claude\\settings.json",
+    "Image": "C:\\Users\\dev\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 11,
+    "TargetFilename": "C:\\Users\\dev\\repo\\package.json",
+    "Image": "C:\\Windows\\System32\\cmd.exe"
+   }
+  ]
+ }
+}

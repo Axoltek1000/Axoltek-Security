@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Large EBS Volume Creation Or Expansion
+id: 22024400-a03b-5a43-8e58-58e56d693ade
+name: agentic_cloud_large_volume
+status: experimental
+description: >-
+  Detects creation of, or expansion to, an EBS volume of 500 GiB or more, which agents
+  used to stage bulk collected data. TUNE the size threshold.
+references:
+  - https://attack.mitre.org/techniques/T1074/002/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.collection
+  - attack.t1074.002
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_create:
+    eventName: CreateVolume
+    requestParameters.size|gte: 500
+  selection_modify:
+    eventName: ModifyVolume
+    requestParameters.ModifyVolumeRequest.Size|gte: 500
+  condition: 1 of selection_*
+falsepositives:
+  - Planned storage growth for databases or analytics
+level: medium
+axoltek:
+  tier: behaviour
+  category: cloud
+  counter_ids: [C11]
+  mandiant_layer: 4
+  verification: V

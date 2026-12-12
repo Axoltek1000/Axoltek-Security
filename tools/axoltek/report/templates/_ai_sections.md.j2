@@ -1,0 +1,83 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{% set adv = model.advisories or {} %}
+{% set air = model.ai_readiness or {} %}
+{% set lm = (model.lifecycle or {}).metrics or {} %}
+## {{ t("adv.title", "This week's advisories: does it affect you?") }}
+
+{% if not adv.assessed %}
+_{{ t("adv.not_assessed", "Not assessed: no advisory matches were produced for this engagement (intel/advisory-matches.json). Update the threat-intelligence feeds and re-run matching to fill this section.") }}_
+{% else %}
+{% if adv.freshness == "not_current" %}
+> **{{ t("adv.not_current_title", "Threat intelligence is NOT current.") }}** {{ t("adv.not_current_body", "The advisory data is more than 7 days old, so this section cannot show what affects you this week. Update the intel feeds before relying on it.") }}
+{% elif adv.freshness == "stale" %}
+> **{{ t("adv.stale_title", "Threat intelligence may be stale.") }}** {{ t("adv.stale_body", "The advisory data is more than 24 hours old or was marked stale by the feed manager. Refresh the feeds for the latest view.") }}
+{% endif %}
+
+{% if adv.rows %}
+| {{ t("adv.col_advisory", "Advisory") }} | {{ t("adv.col_cve", "CVE") }} | {{ t("adv.col_assets", "Matched assets") }} | {{ t("adv.col_status", "Status") }} | {{ t("adv.col_action", "Action") }} | {{ t("adv.col_due", "Due") }} |
+|:---|:---|:---|:---|:---|:---|
+{% for r in adv.rows %}
+| {{ r.advisory_id|mdcell }} {{ r.title|mdcell }}{% if r.kev %} (KEV){% endif %}{% if r.verification == "U" %} ({{ t("adv.unverified", "unverified") }}){% endif %}{% if r.confirm_version %} ({{ t("adv.confirm_version", "Product match only: confirm the installed version") }}){% endif %} | {{ r.cves|join(", ")|mdcell }} | {{ r.matched_assets|join(", ")|mdcell }} | {{ t("adv.status_" + r.status, r.status) }} | {{ t("adv.action_" + r.action, r.action) }} | {{ r.due_by or "—" }}{% if r.overdue %} ({{ t("adv.overdue", "overdue") }}){% endif %} |
+{% endfor %}
+{% else %}
+_{{ t("adv.none_match", "No advisory in the matching window matched your asset inventory.") }}_
+{% endif %}
+{% if adv.kev_rows %}
+
+### {{ t("kev.title", "Known-exploited (KEV) emergency patch clock") }}
+
+| {{ t("adv.col_cve", "CVE") }} | {{ t("kev.col_asset", "Asset") }} | {{ t("kev.col_product", "Product") }} | {{ t("kev.col_state", "State") }} | {{ t("adv.col_due", "Due") }} |
+|:---|:---|:---|:---|:---|
+{% for k in adv.kev_rows %}
+| {{ k.cve|mdcell }} | {{ k.asset|mdcell }} | {{ k.product|mdcell }} | {{ t("kev.state_" + k.state, k.state) }}{% if not k.still_detected %} ({{ t("kev.not_detected", "no longer detected; not verified fixed") }}){% endif %} | {{ k.due_date or "—" }}{% if k.overdue %} ({{ t("adv.overdue", "overdue") }}){% endif %} |
+{% endfor %}
+{% endif %}
+{% endif %}
+
+---
+
+## {{ t("air.title", "Would an automated AI attacker succeed here?") }}
+
+{{ t("air.intro", "AI agent frameworks seen in real intrusions run known techniques at machine speed: 15 minutes to 4 hours from a foothold to deep access. Google's own assessment is that detecting the attack in time does little to stop it, so this scorecard is written in prevention terms: for each of Mandiant's five defence layers, do we see gaps an agent could use?") }}
+
+| {{ t("air.col_layer", "Defence layer") }} | {{ t("air.col_verdict", "Would an agent get through?") }} | {{ t("air.col_gaps", "Counter rows with gaps") }} | {{ t("air.col_open", "Open findings") }} |
+|:---|:---|:---|:---:|
+{% for l in air.layers or [] %}
+| {{ l.layer }}. {{ t("air.layer_" ~ l.key ~ "_title", l.title)|mdcell }} | {{ t("air.verdict_" + l.verdict, l.verdict) }}{% if l.reason %} ({{ t("air.reason_" + l.reason, l.reason) }}){% endif %} | {{ l.gap_rows|join(", ") or "—" }} | {{ l.open_findings }} |
+{% endfor %}
+
+{% set tp = air.tempo or {} %}
+**{{ t("air.tempo_title", "Time to contain vs agent tempo") }}:** {% if tp.provenance == "measured" or tp.provenance == "estimate" %}{{ t("air.measured", "Measured") if tp.provenance == "measured" else t("air.estimate", "Operator estimate - not measured") }}: {{ t("air.total", "Total") }} {{ tp.total_minutes }} min {{ t("air.vs_window", "against an attacker window of 15-240 min") }} - {{ t("air.tempo_" + tp.verdict, tp.verdict) }}.{% else %}{{ t("air.tempo_not_assessed", "Not assessed: no measured time to detect / contain (findings/tempo.json) and no operator estimate (assets/tempo-estimate.json). Run a benign detection exercise to measure it.") }}{% endif %}
+
+{% if tp.attacker_tempo %}{% set at = tp.attacker_tempo %}**{{ t("air.attacker_tempo", "Attacker tempo measured in imported logs (findings/tempo.json)") }}:** {{ at.identities }} {{ t("air.tempo_identities", "identities") }}, {{ at.agent_like_identities }} {{ t("air.tempo_agent_like", "agent-like") }}; {{ t("air.tempo_fastest", "fastest anomaly to privilege change") }} {{ at.fastest_anomaly_to_privilege_minutes if at.fastest_anomaly_to_privilege_minutes is not none else "—" }} min.{% if tp.provenance != "measured" %} {{ t("air.org_tempo_not_measured", "The organisation's own time to detect / contain is not measured by these logs.") }}{% endif %}
+{% endif %}
+
+{% if tp.remediation %}
+**{{ t("air.remediation_velocity", "Measured mean time to remediate a finding") }}:** {{ tp.remediation.mttr_hours }} h {{ t("air.vs_exploit", "vs about 24 h for AI-assisted exploit development after disclosure") }}.
+{% endif %}
+
+> {{ t("air.gtig_title", "Context: GTIG's 7-stage model of AI use by attackers") }}: {% for s in (air.gtig or {}).stages or [] %}{{ loop.index }}. {{ s }}{% if loop.index == (air.gtig or {}).current_stage %} (**{{ t("air.gtig_now", "where activity is now (Nov 2026)") }}**){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.
+
+---
+
+## {{ t("trend.title", "SLA, time to remediate and KEV exposure") }}
+
+{% if lm and lm.total %}
+- **{{ t("trend.sla_card", "Within SLA") }}:** {{ (lm.sla_compliance_pct|string + "%") if lm.sla_compliance_pct is not none else "—" }}
+- **{{ t("trend.mttr_card", "Mean days to verified fix") }}:** {{ lm.mttr_days if lm.mttr_days is not none else t("trend.no_mttr", "No finding has been verified fixed by a retest yet, so time to remediate is not measured.") }}
+- **{{ t("trend.open_card", "Open") }}:** {{ lm.open }} ({{ lm.overdue_count }} {{ t("trend.overdue", "overdue") }})
+- **{{ t("trend.kev_card", "Longest open KEV exposure (h)") }}:** {{ lm.kev_exposure_window_hours_max if lm.kev_exposure_window_hours_max is not none else "—" }}
+{% if (model.trends or {}).points and (model.trends or {}).points|length > 1 %}
+
+| {{ t("trend.col_date", "Run") }} | {{ t("trend.sla_card", "Within SLA") }} | {{ t("trend.open_card", "Open") }} | {{ t("trend.mttr_card", "Mean days to verified fix") }} |
+|:---|:---:|:---:|:---:|
+{% for p in model.trends.points %}
+| {{ (p.at or "")[:10] }} | {{ p.sla_compliance_pct if p.sla_compliance_pct is not none else "—" }} | {{ p.open if p.open is not none else "—" }} | {{ p.mttr_days if p.mttr_days is not none else "—" }} |
+{% endfor %}
+{% endif %}
+{% else %}
+_{{ t("trend.not_assessed", "Not assessed: no finding lifecycle has been recorded yet (lifecycle/triage.json).") }}_
+{% endif %}
+
+---

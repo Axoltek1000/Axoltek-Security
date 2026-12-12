@@ -1,0 +1,1 @@
+{"id": "x/basicPublishingCredentialsPolicies/scm", "name": "scm", "type": "Microsoft.Web/sites/basicPublishingCredentialsPolicies", "properties": {"allow": false}}

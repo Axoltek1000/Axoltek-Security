@@ -1,0 +1,35 @@
+{
+ "schema": "axoltek.telemetry-prereqs/1",
+ "generated_at": "2026-11-18T00:00:00Z",
+ "synthetic": false,
+ "checks": [
+  {
+   "id": "D0-WIN-SYSMON",
+   "domain": "windows",
+   "description": "Sysmon installed and running",
+   "status": "fail",
+   "evidence": "no Sysmon/Sysmon64 service"
+  },
+  {
+   "id": "D0-WIN-PS-SCRIPTBLOCK",
+   "domain": "windows",
+   "description": "PowerShell Script Block logging (event 4104)",
+   "status": "pass",
+   "evidence": "EnableScriptBlockLogging=1"
+  },
+  {
+   "id": "D0-AWS-CLOUDTRAIL-DATA-EVENTS",
+   "domain": "cloud",
+   "description": "AWS CloudTrail data events (S3/Lambda/DynamoDB) recorded",
+   "status": "fail",
+   "evidence": "no trail records data events (2 trail(s) checked)"
+  },
+  {
+   "id": "D0-ENTRA-DIAG-SETTINGS",
+   "domain": "cloud",
+   "description": "Entra ID sign-in and audit logs exported by a diagnostic setting",
+   "status": "not_assessed",
+   "evidence": "not readable"
+  }
+ ]
+}

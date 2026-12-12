@@ -1,0 +1,15 @@
+{
+  "svc-sql-reporting (MSSQLSvc/db01.corp.example.internal:1433)": "ACCT-01",
+  "svc-backup (BackupSvc/bkp01.corp.example.internal)": "ACCT-02",
+  "jdoe_contractor": "ACCT-03",
+  "tstark_temp": "ACCT-04",
+  "bwayne_consultant": "ACCT-05",
+  "msmith_former": "ACCT-06",
+  "svc_legacy_sql": "ACCT-07",
+  "APP-SRV-01$": "ACCT-08",
+  "WS-101": "ACCT-09",
+  "WS-104": "ACCT-10",
+  "SRV-TEST-02": "ACCT-11",
+  "OfficeWiFi": "SSID-01",
+  "EXAMPLE-PC": "HOST-01"
+}

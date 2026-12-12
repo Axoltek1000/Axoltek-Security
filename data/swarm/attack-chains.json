@@ -1,0 +1,64 @@
+{
+  "schema": "axoltek.swarm.attack-chains/1",
+  "_comment": "SPDX-License-Identifier: Apache-2.0. SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors. Likely attacker routes used by adaptive defence (Pathfinder, Wave 4). Original wording; no framework text is copied. Each step names a phase, a fixed fact pattern the code knows, where it applies (the entry device or the target device) and the fixed actions that cut it. Routes built from these are predictions (hypotheses), never proof.",
+  "version": "2026-12-06",
+  "templates": [
+    {
+      "id": "CHAIN-EXPOSED-ADMIN",
+      "key": "exposed_admin",
+      "weight": 45,
+      "steps": [
+        {"phase": "recon", "pattern": "open_service", "on": "entry", "counter": ["DETECTION-RULE-FILE"]},
+        {"phase": "foothold", "pattern": "admin_plane", "on": "entry", "counter": ["HARDEN-PLAN-FILE", "HARDEN-TICKET-FILE"]},
+        {"phase": "lateral_movement", "pattern": "admin_plane", "on": "target", "counter": ["HARDEN-PLAN-FILE"]},
+        {"phase": "objectives", "pattern": "crown_data", "on": "target", "counter": ["HARDEN-PLAN-FILE"]}
+      ]
+    },
+    {
+      "id": "CHAIN-CLEARTEXT-CREDS",
+      "key": "cleartext_creds",
+      "weight": 50,
+      "steps": [
+        {"phase": "recon", "pattern": "open_service", "on": "entry", "counter": ["DETECTION-RULE-FILE"]},
+        {"phase": "foothold", "pattern": "cleartext_login", "on": "entry", "counter": ["HARDEN-PLAN-FILE", "HARDEN-TICKET-FILE"]},
+        {"phase": "privilege_escalation", "pattern": "cleartext_login", "on": "entry", "counter": ["HARDEN-PLAN-FILE"]},
+        {"phase": "lateral_movement", "pattern": "smb_share", "on": "target", "counter": ["HARDEN-PLAN-FILE"]},
+        {"phase": "objectives", "pattern": "crown_data", "on": "target", "counter": ["HARDEN-PLAN-FILE"]}
+      ]
+    },
+    {
+      "id": "CHAIN-KNOWN-EXPLOITED",
+      "key": "known_exploited",
+      "weight": 60,
+      "steps": [
+        {"phase": "foothold", "pattern": "kev_match", "on": "entry", "counter": ["HARDEN-PLAN-FILE", "HARDEN-TICKET-FILE"]},
+        {"phase": "internal_recon", "pattern": "open_service", "on": "entry", "counter": ["DETECTION-RULE-FILE"]},
+        {"phase": "lateral_movement", "pattern": "smb_share", "on": "target", "counter": ["HARDEN-PLAN-FILE"]},
+        {"phase": "persistence", "pattern": "kev_match", "on": "entry", "counter": ["DETECTION-RULE-FILE"]},
+        {"phase": "objectives", "pattern": "crown_data", "on": "target", "counter": ["HARDEN-PLAN-FILE"]}
+      ]
+    },
+    {
+      "id": "CHAIN-DIRECTORY-TAKEOVER",
+      "key": "directory_takeover",
+      "weight": 50,
+      "steps": [
+        {"phase": "foothold", "pattern": "smb_share", "on": "entry", "counter": ["HARDEN-PLAN-FILE"]},
+        {"phase": "privilege_escalation", "pattern": "smb_share", "on": "entry", "counter": ["HARDEN-PLAN-FILE", "DETECTION-RULE-FILE"]},
+        {"phase": "lateral_movement", "pattern": "directory", "on": "target", "counter": ["DETECTION-RULE-FILE"]},
+        {"phase": "objectives", "pattern": "directory", "on": "target", "counter": ["HARDEN-PLAN-FILE"]}
+      ]
+    },
+    {
+      "id": "CHAIN-EXPOSED-DATABASE",
+      "key": "exposed_database",
+      "weight": 45,
+      "steps": [
+        {"phase": "recon", "pattern": "web_service", "on": "entry", "counter": ["DETECTION-RULE-FILE"]},
+        {"phase": "foothold", "pattern": "web_service", "on": "entry", "counter": ["HARDEN-PLAN-FILE"]},
+        {"phase": "lateral_movement", "pattern": "database", "on": "target", "counter": ["HARDEN-PLAN-FILE"]},
+        {"phase": "objectives", "pattern": "database", "on": "target", "counter": ["HARDEN-PLAN-FILE", "HARDEN-TICKET-FILE"]}
+      ]
+    }
+  ]
+}

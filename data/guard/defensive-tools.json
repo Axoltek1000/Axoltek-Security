@@ -1,0 +1,252 @@
+{
+  "schema": "axoltek.guard.defensive-tools/v1",
+  "$comment": "AI-adversary defence S-2. Argument policy for the defensive, read-only tools that run through the scope guard (tools/runner/Invoke-SafeScan.ps1 and invoke-safescan.sh). Both guards read this one file so the two stay in parity; a missing or unreadable file means none of these tools is allowlisted (fail closed). Flag names are compared case-sensitively without their leading dashes. Field meanings: minTier = lowest tier the tool may run at; platforms = where the guard may run it (the bash guard refuses windows-only tools); subcommands = allowed leading argv tokens (space separated, '(none)' = no subcommand) mapped to the target kind (network = scope-checked IPv4/CIDR/name/URL, path = local filesystem path, image = container image reference, cloud = '<provider>:<account id>' listed in scope.cloudAccounts) and how the guard hands the target to the tool (positional, flag:<name>, file-url, none); valueFlags = flags whose value may be the next argv element; multiValueFlags = flags that consume every following bare token; allowedFlags = if non-empty, the only flags accepted; deniedFlags = refused flags with the reason; tier2Flags = flags that raise the derived minimum tier to 2; valueRules = a flag's value must match the regex (case-insensitive); valueDenyRules = a flag's value must NOT match the regex (case-insensitive); requiredFlags = must be present; liveVerification = live secret verification is off unless explicitly requested at Tier 2 with the scope opt-in; autoAppend = arguments the guard adds when none of 'unless' is present; jsonOutput = the normalised output the guard adds when none of 'unless' is present ({out} = engagement/evidence/defensive/<tool>/<label>.<ext>, kind file|dir|stdout|cwd); argparse = the tool parses with Python argparse, so the guard refuses long-option abbreviations of a denied flag and attached/combined short options; denyArgPrefixes = argv tokens starting with one of these are refused (kingpin expands '@file' into more arguments); redactOutputJsonFields = JSON string fields of the tool's stdout replaced by *** before the console/evidence file (raw secrets). Output parsing into findings belongs to the discovery lane (see docs/integration/WS-guard.md).",
+  "tools": {
+    "gitleaks": {
+      "minTier": 1,
+      "platforms": ["windows", "linux", "macos"],
+      "subcommands": {
+        "dir": { "targetKind": "path", "targetVia": "positional" },
+        "directory": { "targetKind": "path", "targetVia": "positional" },
+        "git": { "targetKind": "path", "targetVia": "positional" },
+        "detect": { "targetKind": "path", "targetVia": "flag:--source" }
+      },
+      "valueFlags": ["c", "config", "r", "report-path", "f", "report-format", "b", "baseline-path", "l", "log-level", "log-opts", "max-target-megabytes", "max-decode-depth", "max-archive-depth", "i", "gitleaks-ignore-path", "enable-rule", "report-template", "timeout"],
+      "multiValueFlags": [],
+      "allowedFlags": [],
+      "deniedFlags": {
+        "s": "the repository path is the guard target; do not pass -s/--source",
+        "source": "the repository path is the guard target; do not pass -s/--source"
+      },
+      "tier2Flags": {},
+      "valueRules": {},
+      "valueDenyRules": {
+        "log-opts": "(^|[ \t])--?(output|ext-diff|textconv)(=|[ \t]|$)"
+      },
+      "requiredFlags": [],
+      "autoAppend": [
+        { "unless": ["redact"], "args": ["--redact"] },
+        { "unless": ["no-banner"], "args": ["--no-banner"] }
+      ],
+      "jsonOutput": { "unless": ["r", "report-path"], "args": ["--report-format", "json", "--report-path", "{out}"], "ext": "json", "kind": "file" }
+    },
+    "trufflehog": {
+      "minTier": 1,
+      "platforms": ["windows", "linux", "macos"],
+      "subcommands": {
+        "filesystem": { "targetKind": "path", "targetVia": "positional" },
+        "git": { "targetKind": "path", "targetVia": "file-url" }
+      },
+      "valueFlags": ["concurrency", "include-paths", "exclude-paths", "exclude-globs", "since-commit", "branch", "max-depth", "config", "log-level", "results", "archive-max-size", "archive-max-depth", "archive-timeout", "include-detectors", "exclude-detectors"],
+      "multiValueFlags": [],
+      "allowedFlags": [],
+      "deniedFlags": {
+        "verifier": "a custom verifier sends discovered secrets to another endpoint",
+        "custom-verifiers-only": "a custom verifier sends discovered secrets to another endpoint",
+        "directory": "the path is the guard target; do not pass --directory",
+        "repo": "the repository is the guard target; do not pass --repo",
+        "uri": "the repository is the guard target; do not pass --uri"
+      },
+      "tier2Flags": {},
+      "valueRules": {},
+      "valueDenyRules": {},
+      "requiredFlags": [],
+      "liveVerification": {
+        "disableFlag": "no-verification",
+        "requestFlags": ["only-verified"],
+        "requestValueRules": { "results": "(^|,)verified(,|$)" },
+        "scopeOptIn": "liveSecretVerification"
+      },
+      "denyArgPrefixes": ["@"],
+      "redactOutputJsonFields": ["Raw", "RawV2"],
+      "autoAppend": [
+        { "unless": ["no-update"], "args": ["--no-update"] }
+      ],
+      "jsonOutput": { "unless": ["json", "j"], "args": ["--json"], "ext": "jsonl", "kind": "stdout" }
+    },
+    "pingcastle": {
+      "minTier": 2,
+      "platforms": ["windows"],
+      "$comment": "Domain controllers are a never-auto-touch asset class: PingCastle therefore needs a named Tier-2 approval for every run and only the read-only --healthcheck mode is accepted.",
+      "subcommands": {
+        "(none)": { "targetKind": "network", "targetVia": "flag:--server" }
+      },
+      "valueFlags": ["level"],
+      "multiValueFlags": [],
+      "allowedFlags": ["healthcheck", "level", "no-enum-limit", "log"],
+      "deniedFlags": {
+        "server": "the domain controller is the guard target; do not pass --server",
+        "user": "credentials must not be passed on the command line (they would be stored in the evidence manifest)",
+        "password": "credentials must not be passed on the command line (they would be stored in the evidence manifest)"
+      },
+      "tier2Flags": {},
+      "valueRules": { "level": "^(Full|Normal|Light)$" },
+      "valueDenyRules": {},
+      "requiredFlags": ["healthcheck"],
+      "autoAppend": [],
+      "jsonOutput": { "unless": [], "args": [], "ext": "xml", "kind": "cwd" }
+    },
+    "prowler": {
+      "minTier": 1,
+      "argparse": true,
+      "platforms": ["windows", "linux", "macos"],
+      "subcommands": {
+        "aws": { "targetKind": "cloud", "targetVia": "none" },
+        "azure": { "targetKind": "cloud", "targetVia": "none" },
+        "gcp": { "targetKind": "cloud", "targetVia": "none" },
+        "kubernetes": { "targetKind": "cloud", "targetVia": "none" },
+        "m365": { "targetKind": "cloud", "targetVia": "none" },
+        "github": { "targetKind": "cloud", "targetVia": "none" }
+      },
+      "valueFlags": ["p", "profile", "f", "region", "filter-region", "M", "output-formats", "o", "output-directory", "F", "output-filename", "severity", "compliance", "c", "checks", "s", "services", "e", "excluded-checks", "excluded-services", "categories", "config-file", "w", "mutelist-file", "R", "role", "T", "session-duration", "I", "external-id", "role-session-name", "log-level", "log-file", "subscription-ids", "tenant-id", "project-ids", "context", "kubeconfig-file", "namespace"],
+      "multiValueFlags": ["f", "region", "filter-region", "M", "output-formats", "severity", "compliance", "c", "checks", "s", "services", "e", "excluded-checks", "excluded-services", "categories", "subscription-ids", "project-ids", "namespace"],
+      "allowedFlags": [],
+      "deniedFlags": {
+        "B": "writing results to a cloud bucket is a write action on the account",
+        "output-bucket": "writing results to a cloud bucket is a write action on the account",
+        "D": "writing results to a cloud bucket is a write action on the account",
+        "output-bucket-no-assume": "writing results to a cloud bucket is a write action on the account",
+        "security-hub": "sending findings to Security Hub is a write action on the account",
+        "sh": "sending findings to Security Hub is a write action on the account",
+        "send-sh-only-fails": "sending findings to Security Hub is a write action on the account",
+        "slack": "sending results to Slack sends assessment data to a third party",
+        "fixer": "prowler fixers change the cloud account (remediation is a separate Tier-2 catalogue)",
+        "fix": "prowler fixers change the cloud account (remediation is a separate Tier-2 catalogue)",
+        "N": "the Shodan integration sends account IP addresses to a third party",
+        "shodan": "the Shodan integration sends account IP addresses to a third party"
+      },
+      "tier2Flags": {},
+      "valueRules": {},
+      "valueDenyRules": {},
+      "requiredFlags": [],
+      "autoAppend": [
+        { "unless": ["M", "output-formats"], "args": ["--output-formats", "json-ocsf"] },
+        { "unless": ["b", "no-banner"], "args": ["--no-banner"] }
+      ],
+      "jsonOutput": { "unless": ["o", "output-directory"], "args": ["--output-directory", "{out}"], "ext": "", "kind": "dir" }
+    },
+    "scout": {
+      "minTier": 1,
+      "argparse": true,
+      "platforms": ["windows", "linux", "macos"],
+      "subcommands": {
+        "aws": { "targetKind": "cloud", "targetVia": "none" },
+        "azure": { "targetKind": "cloud", "targetVia": "none" },
+        "gcp": { "targetKind": "cloud", "targetVia": "none" },
+        "aliyun": { "targetKind": "cloud", "targetVia": "none" },
+        "oci": { "targetKind": "cloud", "targetVia": "none" }
+      },
+      "valueFlags": ["profile", "report-dir", "report-name", "regions", "exclude-regions", "services", "skip", "max-workers", "max-rate", "timestamp", "ruleset", "exceptions", "result-format", "subscription-ids", "tenant", "project-id", "organization-id", "folder-id"],
+      "multiValueFlags": ["regions", "exclude-regions", "services", "skip", "subscription-ids"],
+      "allowedFlags": [],
+      "deniedFlags": {
+        "access-keys": "credentials must not be passed on the command line (use a read-only profile)",
+        "access-key-id": "credentials must not be passed on the command line (use a read-only profile)",
+        "secret-access-key": "credentials must not be passed on the command line (use a read-only profile)",
+        "session-token": "credentials must not be passed on the command line (use a read-only profile)",
+        "client-secret": "credentials must not be passed on the command line (use a read-only profile)",
+        "password": "credentials must not be passed on the command line (use a read-only profile)"
+      },
+      "tier2Flags": {},
+      "valueRules": {},
+      "valueDenyRules": {},
+      "requiredFlags": [],
+      "autoAppend": [
+        { "unless": ["no-browser"], "args": ["--no-browser"] }
+      ],
+      "jsonOutput": { "unless": ["report-dir"], "args": ["--report-dir", "{out}"], "ext": "", "kind": "dir" }
+    },
+    "scoutsuite": { "aliasOf": "scout" },
+    "testssl.sh": {
+      "minTier": 1,
+      "platforms": ["windows", "linux", "macos"],
+      "subcommands": {
+        "(none)": { "targetKind": "network", "targetVia": "positional" }
+      },
+      "valueFlags": ["t", "starttls", "xmpphost", "ip", "nodns", "jsonfile", "jsonfile-pretty", "csvfile", "htmlfile", "logfile", "outFile", "outfile", "oJ", "oj", "oC", "oH", "oL", "oA", "connect-timeout", "openssl-timeout", "warnings", "color", "mapping", "severity", "outprefix", "add-ca", "reqheader"],
+      "multiValueFlags": [],
+      "allowedFlags": [],
+      "deniedFlags": {
+        "file": "mass testing from a file adds targets outside the guard target",
+        "iL": "mass testing from a file adds targets outside the guard target",
+        "mx": "--mx tests every MX host of the domain, not the guard target",
+        "proxy": "a proxy relays the scan through another host",
+        "openssl": "a custom OpenSSL binary would be executed",
+        "basicauth": "credentials must not be passed on the command line"
+      },
+      "tier2Flags": {
+        "phone-out": "--phone-out contacts third-party CRL/OCSP endpoints"
+      },
+      "valueRules": { "ip": "^one$" },
+      "valueDenyRules": {},
+      "requiredFlags": [],
+      "autoAppend": [
+        { "unless": ["warnings"], "args": ["--warnings", "batch"] }
+      ],
+      "jsonOutput": { "unless": ["jsonfile", "jsonfile-pretty", "oJ", "oj", "oA"], "args": ["--jsonfile", "{out}"], "ext": "json", "kind": "file" }
+    },
+    "testssl": { "aliasOf": "testssl.sh" },
+    "trivy": {
+      "minTier": 1,
+      "platforms": ["windows", "linux", "macos"],
+      "subcommands": {
+        "fs": { "targetKind": "path", "targetVia": "positional" },
+        "filesystem": { "targetKind": "path", "targetVia": "positional" },
+        "rootfs": { "targetKind": "path", "targetVia": "positional" },
+        "config": { "targetKind": "path", "targetVia": "positional" },
+        "sbom": { "targetKind": "path", "targetVia": "positional" },
+        "image": { "targetKind": "image", "targetVia": "positional" },
+        "i": { "targetKind": "image", "targetVia": "positional" }
+      },
+      "valueFlags": ["f", "format", "o", "output", "s", "severity", "scanners", "skip-dirs", "skip-files", "cache-dir", "timeout", "t", "template", "exit-code", "ignorefile", "ignore-policy", "c", "config", "platform", "image-src", "input", "pkg-types", "vuln-type", "secret-config", "misconfig-scanners", "parallel", "compliance", "sbom-sources", "report", "file-patterns", "tf-vars", "helm-values", "config-policy", "config-data", "policy-namespaces", "detection-priority", "distro"],
+      "multiValueFlags": [],
+      "allowedFlags": [],
+      "deniedFlags": {
+        "server": "client mode sends the scan to a remote Trivy server",
+        "listen": "server mode is not a read-only scan",
+        "token": "credentials must not be passed on the command line",
+        "token-header": "credentials must not be passed on the command line",
+        "registry-token": "credentials must not be passed on the command line",
+        "username": "credentials must not be passed on the command line",
+        "password": "credentials must not be passed on the command line",
+        "custom-headers": "custom headers are only used for remote server mode",
+        "db-repository": "alternative vulnerability database repositories are a supply-chain risk; use the default or --skip-db-update/--offline-scan",
+        "java-db-repository": "alternative vulnerability database repositories are a supply-chain risk; use the default or --skip-java-db-update",
+        "checks-bundle-repository": "alternative check bundle repositories are a supply-chain risk; use the default"
+      },
+      "tier2Flags": {},
+      "valueRules": {},
+      "valueDenyRules": {
+        "o": "^plugin=",
+        "output": "^plugin="
+      },
+      "requiredFlags": [],
+      "autoAppend": [],
+      "jsonOutput": { "unless": ["o", "output", "f", "format"], "args": ["--format", "json", "--output", "{out}"], "ext": "json", "kind": "file" }
+    },
+    "osv-scanner": {
+      "minTier": 1,
+      "platforms": ["windows", "linux", "macos"],
+      "subcommands": {
+        "(none)": { "targetKind": "path", "targetVia": "positional" },
+        "scan": { "targetKind": "path", "targetVia": "positional" },
+        "scan source": { "targetKind": "path", "targetVia": "positional" }
+      },
+      "valueFlags": ["L", "lockfile", "M", "sbom", "format", "output", "output-file", "config", "verbosity", "experimental-local-db-path", "call-analysis", "no-call-analysis"],
+      "multiValueFlags": [],
+      "allowedFlags": [],
+      "deniedFlags": {
+        "serve": "serving the HTML report starts a local HTTP server",
+        "port": "serving the HTML report starts a local HTTP server",
+        "D": "scanning a docker image runs docker; use 'trivy image' through the guard",
+        "docker": "scanning a docker image runs docker; use 'trivy image' through the guard"
+      },
+      "tier2Flags": {},
+      "valueRules": {},
+      "valueDenyRules": {},
+      "requiredFlags": [],
+      "autoAppend": [],
+      "jsonOutput": { "unless": ["output", "output-file", "format"], "args": ["--format", "json", "--output", "{out}"], "ext": "json", "kind": "file" }
+    }
+  }
+}

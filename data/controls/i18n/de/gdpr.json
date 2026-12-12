@@ -1,0 +1,99 @@
+{
+  "_comment": "German (de) display text for gdpr.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "Art.5(1)(f)": {
+    "title": "Personenbezogene Daten vor unbefugter Nutzung, Verlust oder Beschädigung schützen",
+    "assess_note": "Nur technische Schutzmaßnahmen; organisatorische Maßnahmen müssen nachgewiesen werden"
+  },
+  "Art.5(2)": {
+    "title": "Der Verantwortliche trägt die Verantwortung für die Einhaltung der Grundsätze und kann sie belegen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.24(1)": {
+    "title": "Der Verantwortliche setzt geeignete Maßnahmen um und kann deren Wirksamkeit zeigen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.25(1)": {
+    "title": "Datenschutz von Anfang an in die Gestaltung von Verarbeitung und Systemen einbauen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.25(2)": {
+    "title": "Standardmäßig nur die nötigen Daten verarbeiten und sie nicht für alle zugänglich machen",
+    "assess_note": "Öffentlich erreichbare Datenspeicher und zu weit gefasster Standardzugriff im Prüfumfang sind nur ein Hinweis"
+  },
+  "Art.28(1)": {
+    "title": "Nur Auftragsverarbeiter einsetzen, die ausreichende Sicherheitsgarantien bieten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.28(3)(c)": {
+    "title": "Der Vertrag verpflichtet den Auftragsverarbeiter zu Sicherheitsmaßnahmen nach Art.32",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.29": {
+    "title": "Personen, die für Verantwortliche oder Auftragsverarbeiter handeln, verarbeiten Daten nur auf Weisung",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.30": {
+    "title": "Ein Verzeichnis der Verarbeitungstätigkeiten führen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.32(1)(a)": {
+    "title": "Personenbezogene Daten wo sinnvoll pseudonymisieren und verschlüsseln",
+    "assess_note": "Verschlüsselung gespeicherter und übertragener Daten auf gescannten Hosts beobachtet; Pseudonymisierung erfordert einen organisatorischen Nachweis"
+  },
+  "Art.32(1)(b)": {
+    "title": "Verarbeitungssysteme dauerhaft vertraulich, unversehrt, verfügbar und belastbar halten",
+    "assess_note": "Technischer Nachweis nur für den geprüften Umfang"
+  },
+  "Art.32(1)(c)": {
+    "title": "Verfügbarkeit von und Zugang zu personenbezogenen Daten rasch wiederherstellen können",
+    "assess_note": "Nur Nachweis der Backup-Konfiguration; Wiederherstellungstests erfordern einen organisatorischen Nachweis"
+  },
+  "Art.32(1)(d)": {
+    "title": "Die Wirksamkeit der Sicherheitsmaßnahmen regelmäßig testen, bewerten und beurteilen",
+    "assess_note": "Dieser Auftrag ist ein einzelner Testdurchlauf; den regelmäßigen Prozess muss die Organisation nachweisen"
+  },
+  "Art.32(2)": {
+    "title": "Das Sicherheitsniveau anhand der Risiken der Verarbeitung festlegen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.32(4)": {
+    "title": "Personen mit Zugang zu personenbezogenen Daten verarbeiten sie nur auf Weisung des Verantwortlichen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.33(1)": {
+    "title": "Eine Verletzung des Schutzes personenbezogener Daten unverzüglich der Aufsichtsbehörde melden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.33(3)": {
+    "title": "Die erforderlichen Angaben in die Meldung einer Verletzung an die Behörde aufnehmen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.33(5)": {
+    "title": "Jede Datenschutzverletzung, ihre Folgen und die ergriffenen Abhilfemaßnahmen dokumentieren",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.34(1)": {
+    "title": "Betroffene über eine Verletzung informieren, die für sie voraussichtlich ein hohes Risiko bedeutet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.35(1)": {
+    "title": "Für Verarbeitungen mit hohem Risiko eine Datenschutz-Folgenabschätzung durchführen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.35(7)": {
+    "title": "Die Mindestinhalte einer Folgenabschätzung abdecken",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.37": {
+    "title": "Wo erforderlich, einen Datenschutzbeauftragten benennen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "Art.44": {
+    "title": "Personenbezogene Daten nur unter den Bedingungen von Kapitel V aus dem EWR übermitteln",
+    "assess_note": "Beobachteter KI- oder Cloud-Datenverkehr nach außen und Hosting-Regionen sind nur ein Hinweis; die Grundlage der Übermittlung erfordert einen organisatorischen Nachweis"
+  },
+  "Art.46": {
+    "title": "Bei Übermittlungen ohne Angemessenheitsbeschluss geeignete Garantien nutzen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  }
+}

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/axoltek/axoltek/security/advisories/new
+    about: Never report vulnerabilities in a public issue. Use private vulnerability reporting or email security@axoltek.net (see SECURITY.md).
+  - name: Security policy
+    url: https://github.com/axoltek/axoltek/blob/main/SECURITY.md
+    about: How we handle reports, response targets and disclosure.

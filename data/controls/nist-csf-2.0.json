@@ -1,0 +1,2281 @@
+{
+  "schema": "axoltek.control-catalog/2",
+  "framework": "NIST-CSF-2.0",
+  "title": "NIST Cybersecurity Framework 2.0",
+  "version": "2.0",
+  "edition_date": "2024-02-26",
+  "source": "https://www.nist.gov/cyberframework",
+  "jurisdiction": null,
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text; IDs are referenced for interoperability only.",
+  "attribution": "NIST Cybersecurity Framework 2.0 (NIST CSWP 29), U.S. Government work, public domain. Subcategory IDs referenced; titles are Axoltek's own short paraphrases. No NIST endorsement is implied.",
+  "licence_note": "Subcategory IDs and own-words titles only; NIST outcome text, implementation examples and informative references are not reproduced.",
+  "title_policy": "own-words-paraphrase",
+  "completeness": {
+    "scope": "All CSF 2.0 subcategories: 6 functions, 22 categories (withdrawn CSF 1.1 ids excluded)",
+    "expected_count": 106
+  },
+  "allow_hub_inheritance": true,
+  "verify_items": [],
+  "last_reviewed": "2026-11-28",
+  "reviewed_by": "maintainer",
+  "is_hub": true,
+  "controls": [
+    {
+      "id": "GV.OC-01",
+      "function": "GOVERN",
+      "category": "Organizational Context",
+      "group": "GV.OC",
+      "title": "Mission and stakeholder cybersecurity dependencies understood",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.OC-02",
+      "function": "GOVERN",
+      "category": "Organizational Context",
+      "group": "GV.OC",
+      "title": "Needs and expectations of internal and external stakeholders understood",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.OC-03",
+      "function": "GOVERN",
+      "category": "Organizational Context",
+      "group": "GV.OC",
+      "title": "Legal, regulatory and contractual cybersecurity obligations understood and managed",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.OC-04",
+      "function": "GOVERN",
+      "category": "Organizational Context",
+      "group": "GV.OC",
+      "title": "Critical objectives and services that others rely on are understood",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.OC-05",
+      "function": "GOVERN",
+      "category": "Organizational Context",
+      "group": "GV.OC",
+      "title": "Outcomes, capabilities and services the organisation depends on are understood",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RM-01",
+      "function": "GOVERN",
+      "category": "Risk Management Strategy",
+      "group": "GV.RM",
+      "title": "Risk management objectives established and agreed",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RM-02",
+      "function": "GOVERN",
+      "category": "Risk Management Strategy",
+      "group": "GV.RM",
+      "title": "Risk appetite and tolerance statements set, communicated and kept current",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RM-03",
+      "function": "GOVERN",
+      "category": "Risk Management Strategy",
+      "group": "GV.RM",
+      "title": "Cybersecurity risk activities built into enterprise risk management",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RM-04",
+      "function": "GOVERN",
+      "category": "Risk Management Strategy",
+      "group": "GV.RM",
+      "title": "Strategic direction on risk response options set and communicated",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RM-05",
+      "function": "GOVERN",
+      "category": "Risk Management Strategy",
+      "group": "GV.RM",
+      "title": "Communication paths for cybersecurity risk set up, including with suppliers",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RM-06",
+      "function": "GOVERN",
+      "category": "Risk Management Strategy",
+      "group": "GV.RM",
+      "title": "A standard way to calculate, record, categorise and rank risks is in use",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RM-07",
+      "function": "GOVERN",
+      "category": "Risk Management Strategy",
+      "group": "GV.RM",
+      "title": "Strategic opportunities (positive risks) described and included in risk talks",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-07"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RR-01",
+      "function": "GOVERN",
+      "category": "Roles, Responsibilities, and Authorities",
+      "group": "GV.RR",
+      "title": "Leadership is accountable for cyber risk and promotes a risk-aware culture",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RR-02",
+      "function": "GOVERN",
+      "category": "Roles, Responsibilities, and Authorities",
+      "group": "GV.RR",
+      "title": "Cybersecurity roles, responsibilities and authorities set, shared and enforced",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RR-03",
+      "function": "GOVERN",
+      "category": "Roles, Responsibilities, and Authorities",
+      "group": "GV.RR",
+      "title": "Enough resources allocated in line with risk strategy and policy",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.RR-04",
+      "function": "GOVERN",
+      "category": "Roles, Responsibilities, and Authorities",
+      "group": "GV.RR",
+      "title": "Cybersecurity included in human resources practices",
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.PO-01",
+      "function": "GOVERN",
+      "category": "Policy",
+      "group": "GV.PO",
+      "title": "Organizational cybersecurity policies established and communicated",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.PO-02",
+      "function": "GOVERN",
+      "category": "Policy",
+      "group": "GV.PO",
+      "title": "Cybersecurity policy reviewed and updated as needs, threats and technology change",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.OV-01",
+      "function": "GOVERN",
+      "category": "Oversight",
+      "group": "GV.OV",
+      "title": "Results of the risk strategy reviewed to inform and adjust direction",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OV-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.OV-02",
+      "function": "GOVERN",
+      "category": "Oversight",
+      "group": "GV.OV",
+      "title": "Risk strategy reviewed and adjusted so it covers organisational needs and risks",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OV-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.OV-03",
+      "function": "GOVERN",
+      "category": "Oversight",
+      "group": "GV.OV",
+      "title": "Performance of cyber risk management evaluated and reviewed for changes",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OV-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-01",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Supply chain risk programme, strategy and objectives set and agreed",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-02",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Supply chain security roles for suppliers, customers and partners set and coordinated",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-03",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Supply chain risk management built into wider cyber and enterprise risk processes",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-04",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Suppliers known and ranked by how critical they are",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-05",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Supply chain security requirements set and written into supplier agreements",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-06",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Due diligence and planning done before entering supplier relationships",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-07",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Supplier and third-party risks identified, assessed, responded to and monitored",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Third-party and SaaS reviews show some supplier exposure; contracts and monitoring need document review",
+      "hub_refs": [
+        "GV.SC-07"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-08",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Relevant suppliers included in incident planning, response and recovery",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-08"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-09",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Supply chain security built into and monitored across the product lifecycle",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-09"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "GV.SC-10",
+      "function": "GOVERN",
+      "category": "Cybersecurity Supply Chain Risk Management",
+      "group": "GV.SC",
+      "title": "Supply chain plans cover what happens after an agreement or partnership ends",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-10"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.AM-01",
+      "function": "IDENTIFY",
+      "category": "Asset Management",
+      "group": "ID.AM",
+      "title": "Hardware inventories maintained and tracked",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Discovery shows which devices answer on the network; the maintained inventory needs document review",
+      "hub_refs": [
+        "ID.AM-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.AM-02",
+      "function": "IDENTIFY",
+      "category": "Asset Management",
+      "group": "ID.AM",
+      "title": "Software, operating systems, and platforms inventoried",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Credentialed checks list installed software; the maintained inventory needs document review",
+      "hub_refs": [
+        "ID.AM-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.AM-03",
+      "function": "IDENTIFY",
+      "category": "Asset Management",
+      "group": "ID.AM",
+      "title": "Authorised network communications and data flows documented",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scans show reachable services and paths; the documented flow diagrams need document review",
+      "hub_refs": [
+        "ID.AM-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.AM-04",
+      "function": "IDENTIFY",
+      "category": "Asset Management",
+      "group": "ID.AM",
+      "title": "Inventories of services provided by suppliers maintained",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Cloud and SaaS checks show some supplier services; the inventory itself needs document review",
+      "hub_refs": [
+        "ID.AM-04"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.AM-05",
+      "function": "IDENTIFY",
+      "category": "Asset Management",
+      "group": "ID.AM",
+      "title": "Assets prioritised by classification, criticality and business impact",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.AM-07",
+      "function": "IDENTIFY",
+      "category": "Asset Management",
+      "group": "ID.AM",
+      "title": "Inventories of designated data types and their metadata maintained",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Data-posture checks find some data stores; the data inventory needs document review",
+      "hub_refs": [
+        "ID.AM-07"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.AM-08",
+      "function": "IDENTIFY",
+      "category": "Asset Management",
+      "group": "ID.AM",
+      "title": "Systems, software, services and data managed across their whole life cycle",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "End-of-life and patch checks show lifecycle gaps; lifecycle procedures need document review",
+      "hub_refs": [
+        "ID.AM-08"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-01",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Asset vulnerabilities identified and documented",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Vulnerability and patch scans identify known weaknesses on in-scope assets",
+      "hub_refs": [
+        "ID.RA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-02",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Cyber threat intelligence received from sharing forums and sources",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Threat-intel feed use can be observed; membership of sharing forums needs interview",
+      "hub_refs": [
+        "ID.RA-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-03",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Internal and external threats to the organisation identified and recorded",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-04",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Likely impact and likelihood of threats exploiting weaknesses recorded",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-05",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Threats, weaknesses, likelihood and impact used to rank risk responses",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-06",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Risk responses chosen, ranked, planned, tracked and communicated",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-07",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Changes and exceptions managed, risk-assessed, recorded and tracked",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-07"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-08",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Processes for receiving, analysing and responding to vulnerability disclosures established",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "A published security contact can be observed; the handling process needs document review",
+      "hub_refs": [
+        "ID.RA-08"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-09",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Authenticity and integrity of hardware and software checked before use",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Supply-chain and signing checks show part of this; acquisition procedures need document review",
+      "hub_refs": [
+        "ID.RA-09"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.RA-10",
+      "function": "IDENTIFY",
+      "category": "Risk Assessment",
+      "group": "ID.RA",
+      "title": "Critical suppliers assessed before they are taken on",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-10"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.IM-01",
+      "function": "IDENTIFY",
+      "category": "Improvement",
+      "group": "ID.IM",
+      "title": "Improvements identified from evaluations",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.IM-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.IM-02",
+      "function": "IDENTIFY",
+      "category": "Improvement",
+      "group": "ID.IM",
+      "title": "Improvements identified from security tests and exercises",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "This engagement is one test that produces improvement items; the ongoing process needs evidence",
+      "hub_refs": [
+        "ID.IM-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.IM-03",
+      "function": "IDENTIFY",
+      "category": "Improvement",
+      "group": "ID.IM",
+      "title": "Improvements identified from running operational processes",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.IM-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "ID.IM-04",
+      "function": "IDENTIFY",
+      "category": "Improvement",
+      "group": "ID.IM",
+      "title": "Incident response and other cyber plans set, shared, maintained and improved",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.IM-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.AA-01",
+      "function": "PROTECT",
+      "category": "Identity Management, Authentication, and Access Control",
+      "group": "PR.AA",
+      "title": "Identities and credentials managed for authorized entities",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Directory and identity reviews show stale or risky accounts; joiner-leaver process needs document review",
+      "hub_refs": [
+        "PR.AA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.AA-02",
+      "function": "PROTECT",
+      "category": "Identity Management, Authentication, and Access Control",
+      "group": "PR.AA",
+      "title": "Identities verified and bound to credentials before issuance",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.AA-03",
+      "function": "PROTECT",
+      "category": "Identity Management, Authentication, and Access Control",
+      "group": "PR.AA",
+      "title": "Users, services and hardware authenticated",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Scans and configuration checks show weak or missing authentication, including MFA gaps",
+      "hub_refs": [
+        "PR.AA-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.AA-04",
+      "function": "PROTECT",
+      "category": "Identity Management, Authentication, and Access Control",
+      "group": "PR.AA",
+      "title": "Identity claims passed between systems are protected and checked",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Token and federation settings can be checked; the full design needs document review",
+      "hub_refs": [
+        "PR.AA-04"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.AA-05",
+      "function": "PROTECT",
+      "category": "Identity Management, Authentication, and Access Control",
+      "group": "PR.AA",
+      "title": "Least privilege access permissions enforced",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Privilege and group-membership checks show excess rights; access reviews need document review",
+      "hub_refs": [
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.AA-06",
+      "function": "PROTECT",
+      "category": "Identity Management, Authentication, and Access Control",
+      "group": "PR.AA",
+      "title": "Physical access to assets managed, monitored and enforced by risk",
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.AT-01",
+      "function": "PROTECT",
+      "category": "Awareness and Training",
+      "group": "PR.AT",
+      "title": "Staff given awareness and training to do general tasks with security risks in mind",
+      "kind": "control",
+      "nature": "people",
+      "assessable": "partial",
+      "assess_note": "Phishing-readiness results give a signal; the training programme needs document review",
+      "hub_refs": [
+        "PR.AT-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.AT-02",
+      "function": "PROTECT",
+      "category": "Awareness and Training",
+      "group": "PR.AT",
+      "title": "People in specialised roles given training suited to those roles",
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AT-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.DS-01",
+      "function": "PROTECT",
+      "category": "Data Security",
+      "group": "PR.DS",
+      "title": "Stored data kept confidential, intact and available",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Disk-encryption and storage checks show part of this; data handling rules need document review",
+      "hub_refs": [
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.DS-02",
+      "function": "PROTECT",
+      "category": "Data Security",
+      "group": "PR.DS",
+      "title": "Data moving between systems kept confidential, intact and available",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "TLS and protocol scans show weak or missing transport protection",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.DS-10",
+      "function": "PROTECT",
+      "category": "Data Security",
+      "group": "PR.DS",
+      "title": "Data being processed kept confidential, intact and available",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Some host settings can be checked; most protections need document review",
+      "hub_refs": [
+        "PR.DS-10"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.DS-11",
+      "function": "PROTECT",
+      "category": "Data Security",
+      "group": "PR.DS",
+      "title": "Backups of data created, protected, maintained and tested",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Backup checks show configuration; restore testing needs records from the organisation",
+      "hub_refs": [
+        "PR.DS-11"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.PS-01",
+      "function": "PROTECT",
+      "category": "Platform Security",
+      "group": "PR.PS",
+      "title": "Configuration baselines applied and maintained",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Hardening checks compare hosts against Axoltek's own baseline logic",
+      "hub_refs": [
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.PS-02",
+      "function": "PROTECT",
+      "category": "Platform Security",
+      "group": "PR.PS",
+      "title": "Software maintained, replaced and removed commensurate with risk",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Patch, end-of-life and credentialed package checks show outdated or unsupported software",
+      "hub_refs": [
+        "PR.PS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.PS-03",
+      "function": "PROTECT",
+      "category": "Platform Security",
+      "group": "PR.PS",
+      "title": "Hardware maintained, replaced and removed in line with risk",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Firmware and end-of-life checks show part of this; replacement plans need document review",
+      "hub_refs": [
+        "PR.PS-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.PS-04",
+      "function": "PROTECT",
+      "category": "Platform Security",
+      "group": "PR.PS",
+      "title": "Log records generated and made available for continuous monitoring",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Logging configuration can be checked on hosts; central collection needs document review",
+      "hub_refs": [
+        "PR.PS-04"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.PS-05",
+      "function": "PROTECT",
+      "category": "Platform Security",
+      "group": "PR.PS",
+      "title": "Installation and running of unauthorised software prevented",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Application-control settings can be checked; the approval process needs document review",
+      "hub_refs": [
+        "PR.PS-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.PS-06",
+      "function": "PROTECT",
+      "category": "Platform Security",
+      "group": "PR.PS",
+      "title": "Secure software development practices built in and monitored",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "CI/CD and code checks show part of this; the development lifecycle needs document review",
+      "hub_refs": [
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.IR-01",
+      "function": "PROTECT",
+      "category": "Technology Infrastructure Resilience",
+      "group": "PR.IR",
+      "title": "Networks and environments protected from unauthorised logical access",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Segmentation and exposure scans show reachable paths that cross trust boundaries",
+      "hub_refs": [
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.IR-02",
+      "function": "PROTECT",
+      "category": "Technology Infrastructure Resilience",
+      "group": "PR.IR",
+      "title": "Technology assets protected from environmental threats",
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.IR-03",
+      "function": "PROTECT",
+      "category": "Technology Infrastructure Resilience",
+      "group": "PR.IR",
+      "title": "Resilience mechanisms meet needs in normal and adverse conditions",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Redundancy and DDoS-resilience checks show part of this; resilience design needs document review",
+      "hub_refs": [
+        "PR.IR-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "PR.IR-04",
+      "function": "PROTECT",
+      "category": "Technology Infrastructure Resilience",
+      "group": "PR.IR",
+      "title": "Enough resource capacity kept to ensure availability",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.CM-01",
+      "function": "DETECT",
+      "category": "Continuous Monitoring",
+      "group": "DE.CM",
+      "title": "Networks and network services watched for possible adverse events",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Detection-coverage checks show sensor presence; monitoring operations need interview",
+      "hub_refs": [
+        "DE.CM-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.CM-02",
+      "function": "DETECT",
+      "category": "Continuous Monitoring",
+      "group": "DE.CM",
+      "title": "Physical environment monitored for possible adverse events",
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "DE.CM-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.CM-03",
+      "function": "DETECT",
+      "category": "Continuous Monitoring",
+      "group": "DE.CM",
+      "title": "Personnel activity and technology use monitored for adverse events",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Audit-policy settings can be checked; review of the activity needs interview",
+      "hub_refs": [
+        "DE.CM-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.CM-06",
+      "function": "DETECT",
+      "category": "Continuous Monitoring",
+      "group": "DE.CM",
+      "title": "External service provider activity monitored for adverse events",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Cloud audit-log settings can be checked; provider monitoring needs document review",
+      "hub_refs": [
+        "DE.CM-06"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.CM-09",
+      "function": "DETECT",
+      "category": "Continuous Monitoring",
+      "group": "DE.CM",
+      "title": "Hardware, software, runtime environments and their data monitored for adverse events",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "EDR and logging presence can be checked; alert handling needs interview",
+      "hub_refs": [
+        "DE.CM-09"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.AE-02",
+      "function": "DETECT",
+      "category": "Adverse Event Analysis",
+      "group": "DE.AE",
+      "title": "Potentially adverse cybersecurity events analyzed",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Adversary-emulation results show whether events were picked up; analysis practice needs interview",
+      "hub_refs": [
+        "DE.AE-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.AE-03",
+      "function": "DETECT",
+      "category": "Adverse Event Analysis",
+      "group": "DE.AE",
+      "title": "Information from multiple sources correlated",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "SIEM presence can be observed; correlation rules need document review",
+      "hub_refs": [
+        "DE.AE-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.AE-04",
+      "function": "DETECT",
+      "category": "Adverse Event Analysis",
+      "group": "DE.AE",
+      "title": "Estimated impact and scope of adverse events understood",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "DE.AE-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.AE-06",
+      "function": "DETECT",
+      "category": "Adverse Event Analysis",
+      "group": "DE.AE",
+      "title": "Information on adverse events given to authorised staff and tools",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Alert routing settings can be checked; on-call practice needs interview",
+      "hub_refs": [
+        "DE.AE-06"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.AE-07",
+      "function": "DETECT",
+      "category": "Adverse Event Analysis",
+      "group": "DE.AE",
+      "title": "Threat intelligence and other context used in event analysis",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Feed integration can be observed; analyst practice needs interview",
+      "hub_refs": [
+        "DE.AE-07"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "DE.AE-08",
+      "function": "DETECT",
+      "category": "Adverse Event Analysis",
+      "group": "DE.AE",
+      "title": "Incidents declared when adverse events meet set criteria",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "DE.AE-08"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.MA-01",
+      "function": "RESPOND",
+      "category": "Incident Management",
+      "group": "RS.MA",
+      "title": "Incident response plans executed when events detected",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Incident-readiness checks show preparation; plan execution needs records and interview",
+      "hub_refs": [
+        "RS.MA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.MA-02",
+      "function": "RESPOND",
+      "category": "Incident Management",
+      "group": "RS.MA",
+      "title": "Reported incidents sorted and confirmed as genuine",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MA-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.MA-03",
+      "function": "RESPOND",
+      "category": "Incident Management",
+      "group": "RS.MA",
+      "title": "Incidents classified and ranked by urgency",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MA-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.MA-04",
+      "function": "RESPOND",
+      "category": "Incident Management",
+      "group": "RS.MA",
+      "title": "Incidents handed up the chain when warranted",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MA-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.MA-05",
+      "function": "RESPOND",
+      "category": "Incident Management",
+      "group": "RS.MA",
+      "title": "Criteria for starting incident recovery applied",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.AN-03",
+      "function": "RESPOND",
+      "category": "Incident Analysis",
+      "group": "RS.AN",
+      "title": "Analysis done to find what happened and the root cause",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.AN-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.AN-06",
+      "function": "RESPOND",
+      "category": "Incident Analysis",
+      "group": "RS.AN",
+      "title": "Investigation actions recorded with integrity and provenance kept",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.AN-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.AN-07",
+      "function": "RESPOND",
+      "category": "Incident Analysis",
+      "group": "RS.AN",
+      "title": "Incident data and metadata collected with integrity and provenance kept",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Log retention and evidence settings can be checked; forensic procedures need document review",
+      "hub_refs": [
+        "RS.AN-07"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.AN-08",
+      "function": "RESPOND",
+      "category": "Incident Analysis",
+      "group": "RS.AN",
+      "title": "Size of an incident estimated and validated",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.AN-08"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.CO-02",
+      "function": "RESPOND",
+      "category": "Incident Response Reporting and Communication",
+      "group": "RS.CO",
+      "title": "Internal and external stakeholders notified of incidents",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.CO-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.CO-03",
+      "function": "RESPOND",
+      "category": "Incident Response Reporting and Communication",
+      "group": "RS.CO",
+      "title": "Information shared with designated internal and external stakeholders",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.MI-01",
+      "function": "RESPOND",
+      "category": "Incident Mitigation",
+      "group": "RS.MI",
+      "title": "Spread of an incident stopped",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MI-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RS.MI-02",
+      "function": "RESPOND",
+      "category": "Incident Mitigation",
+      "group": "RS.MI",
+      "title": "Cause of an incident removed from the environment",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MI-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RC.RP-01",
+      "function": "RECOVER",
+      "category": "Incident Recovery Plan Execution",
+      "group": "RC.RP",
+      "title": "Recovery plans executed to restore affected systems",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.RP-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RC.RP-02",
+      "function": "RECOVER",
+      "category": "Incident Recovery Plan Execution",
+      "group": "RC.RP",
+      "title": "Recovery actions chosen, scoped, prioritised and carried out",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.RP-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RC.RP-03",
+      "function": "RECOVER",
+      "category": "Incident Recovery Plan Execution",
+      "group": "RC.RP",
+      "title": "Integrity of backups and restore assets checked before use",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Backup integrity settings can be checked; restore checks need records from the organisation",
+      "hub_refs": [
+        "RC.RP-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RC.RP-04",
+      "function": "RECOVER",
+      "category": "Incident Recovery Plan Execution",
+      "group": "RC.RP",
+      "title": "Critical functions and risk considered when setting post-incident norms",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.RP-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RC.RP-05",
+      "function": "RECOVER",
+      "category": "Incident Recovery Plan Execution",
+      "group": "RC.RP",
+      "title": "Restored assets verified and normal operation confirmed",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.RP-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RC.RP-06",
+      "function": "RECOVER",
+      "category": "Incident Recovery Plan Execution",
+      "group": "RC.RP",
+      "title": "End of recovery declared on set criteria and records completed",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.RP-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RC.CO-03",
+      "function": "RECOVER",
+      "category": "Incident Recovery Communication",
+      "group": "RC.CO",
+      "title": "Recovery progress shared with designated stakeholders",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "RC.CO-04",
+      "function": "RECOVER",
+      "category": "Incident Recovery Communication",
+      "group": "RC.CO",
+      "title": "Public updates on recovery shared through approved channels and messages",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.CO-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    }
+  ]
+}

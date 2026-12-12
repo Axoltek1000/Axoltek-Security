@@ -1,0 +1,30 @@
+﻿{
+    "collectedAt":  "2026-10-30T17:50:59+00:00",
+    "azure":  {
+                  "active":  false,
+                  "subscription":  "",
+                  "publicStorage":  [
+
+                                    ],
+                  "openPorts":  [
+
+                                ]
+              },
+    "aws":  {
+                "active":  false,
+                "account":  "",
+                "publicBuckets":  [
+
+                                  ],
+                "openSecurityGroups":  [
+
+                                       ]
+            },
+    "gcp":  {
+                "active":  true,
+                "project":  "example-project-000000",
+                "publicBuckets":  [
+
+                                  ]
+            }
+}

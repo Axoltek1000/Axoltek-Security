@@ -1,0 +1,427 @@
+{
+  "_comment": "Italian display text for NIST-CSF-2.0 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "GV.OC-01": {
+    "title": "Dipendenze di cybersicurezza della missione e delle parti interessate comprese",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.OC-02": {
+    "title": "Esigenze e aspettative delle parti interessate interne ed esterne comprese",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.OC-03": {
+    "title": "Obblighi di cybersicurezza legali, normativi e contrattuali compresi e gestiti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.OC-04": {
+    "title": "Obiettivi e servizi critici su cui altri fanno affidamento compresi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.OC-05": {
+    "title": "Risultati, capacità e servizi da cui dipende l'organizzazione compresi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RM-01": {
+    "title": "Obiettivi di gestione del rischio stabiliti e concordati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RM-02": {
+    "title": "Dichiarazioni di propensione e tolleranza al rischio definite, comunicate e mantenute aggiornate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RM-03": {
+    "title": "Attività sul rischio di cybersicurezza integrate nella gestione del rischio aziendale",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RM-04": {
+    "title": "Indirizzo strategico sulle opzioni di risposta al rischio definito e comunicato",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RM-05": {
+    "title": "Canali di comunicazione sul rischio di cybersicurezza istituiti, anche con i fornitori",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RM-06": {
+    "title": "In uso un metodo standard per calcolare, registrare, classificare e ordinare i rischi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RM-07": {
+    "title": "Opportunità strategiche (rischi positivi) descritte e incluse nelle discussioni sul rischio",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RR-01": {
+    "title": "La direzione risponde del rischio cyber e promuove una cultura attenta al rischio",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RR-02": {
+    "title": "Ruoli, responsabilità e autorità di cybersicurezza definiti, condivisi e fatti rispettare",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RR-03": {
+    "title": "Risorse sufficienti assegnate in linea con strategia e politica sul rischio",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.RR-04": {
+    "title": "Cybersicurezza inclusa nelle pratiche di gestione delle risorse umane",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.PO-01": {
+    "title": "Politiche di cybersicurezza dell'organizzazione stabilite e comunicate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.PO-02": {
+    "title": "Politica di cybersicurezza rivista e aggiornata al variare di esigenze, minacce e tecnologia",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.OV-01": {
+    "title": "Risultati della strategia di rischio esaminati per orientare e correggere la direzione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.OV-02": {
+    "title": "Strategia di rischio rivista e adattata per coprire le esigenze e i rischi dell'organizzazione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.OV-03": {
+    "title": "Prestazioni della gestione del rischio cyber valutate e riesaminate per eventuali modifiche",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-01": {
+    "title": "Programma, strategia e obiettivi sul rischio della catena di fornitura definiti e concordati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-02": {
+    "title": "Ruoli di sicurezza della catena di fornitura per fornitori, clienti e partner definiti e coordinati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-03": {
+    "title": "Gestione del rischio della catena di fornitura integrata nei processi più ampi di rischio cyber e aziendale",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-04": {
+    "title": "Fornitori conosciuti e classificati in base alla loro criticità",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-05": {
+    "title": "Requisiti di sicurezza della catena di fornitura definiti e inseriti negli accordi con i fornitori",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-06": {
+    "title": "Due diligence e pianificazione svolte prima di avviare rapporti con i fornitori",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-07": {
+    "title": "Rischi di fornitori e terze parti individuati, valutati, gestiti e monitorati",
+    "assess_note": "Le revisioni di terze parti e SaaS mostrano parte dell'esposizione verso i fornitori; contratti e monitoraggio richiedono una revisione documentale"
+  },
+  "GV.SC-08": {
+    "title": "Fornitori pertinenti inclusi nella pianificazione, risposta e ripristino in caso di incidente",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-09": {
+    "title": "Sicurezza della catena di fornitura integrata e monitorata lungo tutto il ciclo di vita del prodotto",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "GV.SC-10": {
+    "title": "I piani per la catena di fornitura coprono cosa accade alla fine di un accordo o di una collaborazione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.AM-01": {
+    "title": "Inventari dell'hardware mantenuti e tracciati",
+    "assess_note": "Il rilevamento mostra quali dispositivi rispondono in rete; l'inventario aggiornato richiede una revisione documentale"
+  },
+  "ID.AM-02": {
+    "title": "Software, sistemi operativi e piattaforme inventariati",
+    "assess_note": "I controlli con credenziali elencano il software installato; l'inventario aggiornato richiede una revisione documentale"
+  },
+  "ID.AM-03": {
+    "title": "Comunicazioni di rete e flussi di dati autorizzati documentati",
+    "assess_note": "Le scansioni mostrano servizi e percorsi raggiungibili; i diagrammi dei flussi documentati richiedono una revisione documentale"
+  },
+  "ID.AM-04": {
+    "title": "Inventari dei servizi forniti dai fornitori mantenuti",
+    "assess_note": "I controlli su cloud e SaaS mostrano alcuni servizi dei fornitori; l'inventario in sé richiede una revisione documentale"
+  },
+  "ID.AM-05": {
+    "title": "Beni prioritizzati per classificazione, criticità e impatto sul business",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.AM-07": {
+    "title": "Inventari dei tipi di dati designati e dei relativi metadati mantenuti",
+    "assess_note": "I controlli sulla postura dei dati individuano alcuni archivi di dati; l'inventario dei dati richiede una revisione documentale"
+  },
+  "ID.AM-08": {
+    "title": "Sistemi, software, servizi e dati gestiti lungo tutto il loro ciclo di vita",
+    "assess_note": "I controlli su fine del supporto e patch mostrano lacune nel ciclo di vita; le procedure del ciclo di vita richiedono una revisione documentale"
+  },
+  "ID.RA-01": {
+    "title": "Vulnerabilità dei beni individuate e documentate",
+    "assess_note": "Le scansioni di vulnerabilità e patch individuano i punti deboli noti sui beni nell'ambito"
+  },
+  "ID.RA-02": {
+    "title": "Threat intelligence ricevuta da forum e fonti di condivisione",
+    "assess_note": "L'uso di feed di threat intelligence è osservabile; la partecipazione a forum di condivisione richiede un colloquio"
+  },
+  "ID.RA-03": {
+    "title": "Minacce interne ed esterne all'organizzazione individuate e registrate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.RA-04": {
+    "title": "Impatto e probabilità che le minacce sfruttino i punti deboli registrati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.RA-05": {
+    "title": "Minacce, punti deboli, probabilità e impatto usati per ordinare le risposte al rischio",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.RA-06": {
+    "title": "Risposte al rischio scelte, ordinate, pianificate, monitorate e comunicate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.RA-07": {
+    "title": "Modifiche ed eccezioni gestite, valutate sotto il profilo del rischio, registrate e monitorate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.RA-08": {
+    "title": "Processi istituiti per ricevere, analizzare e gestire le segnalazioni di vulnerabilità",
+    "assess_note": "Un contatto di sicurezza pubblicato è osservabile; il processo di gestione richiede una revisione documentale"
+  },
+  "ID.RA-09": {
+    "title": "Autenticità e integrità di hardware e software verificate prima dell'uso",
+    "assess_note": "I controlli su catena di fornitura e firme ne mostrano una parte; le procedure di acquisizione richiedono una revisione documentale"
+  },
+  "ID.RA-10": {
+    "title": "Fornitori critici valutati prima di essere ingaggiati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.IM-01": {
+    "title": "Miglioramenti individuati dalle valutazioni",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.IM-02": {
+    "title": "Miglioramenti individuati da test ed esercitazioni di sicurezza",
+    "assess_note": "Questo incarico è un singolo test che produce azioni di miglioramento; il processo continuo richiede evidenza"
+  },
+  "ID.IM-03": {
+    "title": "Miglioramenti individuati dall'esecuzione dei processi operativi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "ID.IM-04": {
+    "title": "Piani di risposta agli incidenti e altri piani cyber definiti, condivisi, mantenuti e migliorati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PR.AA-01": {
+    "title": "Identità e credenziali gestite per le entità autorizzate",
+    "assess_note": "Le revisioni di directory e identità mostrano account obsoleti o rischiosi; il processo di ingresso e uscita richiede una revisione documentale"
+  },
+  "PR.AA-02": {
+    "title": "Identità verificate e associate alle credenziali prima del rilascio",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PR.AA-03": {
+    "title": "Utenti, servizi e hardware autenticati",
+    "assess_note": "Scansioni e controlli di configurazione mostrano autenticazioni deboli o assenti, incluse lacune MFA"
+  },
+  "PR.AA-04": {
+    "title": "Asserzioni di identità scambiate tra sistemi protette e verificate",
+    "assess_note": "È possibile verificare le impostazioni di token e federazione; il progetto completo richiede una revisione documentale"
+  },
+  "PR.AA-05": {
+    "title": "Permessi di accesso con privilegio minimo applicati",
+    "assess_note": "I controlli su privilegi e appartenenza ai gruppi mostrano diritti eccessivi; le revisioni degli accessi richiedono una revisione documentale"
+  },
+  "PR.AA-06": {
+    "title": "Accesso fisico ai beni gestito, monitorato e applicato in base al rischio",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PR.AT-01": {
+    "title": "Personale sensibilizzato e formato per svolgere le attività generali tenendo conto dei rischi di sicurezza",
+    "assess_note": "I risultati sulla preparazione al phishing danno un segnale; il programma di formazione richiede una revisione documentale"
+  },
+  "PR.AT-02": {
+    "title": "Persone con ruoli specialistici formate in modo adatto a tali ruoli",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PR.DS-01": {
+    "title": "Dati archiviati mantenuti riservati, integri e disponibili",
+    "assess_note": "I controlli su cifratura del disco e archiviazione ne mostrano una parte; le regole di trattamento dei dati richiedono una revisione documentale"
+  },
+  "PR.DS-02": {
+    "title": "Dati in transito tra sistemi mantenuti riservati, integri e disponibili",
+    "assess_note": "Le scansioni di TLS e protocolli mostrano protezioni del trasporto deboli o assenti"
+  },
+  "PR.DS-10": {
+    "title": "Dati in elaborazione mantenuti riservati, integri e disponibili",
+    "assess_note": "Alcune impostazioni degli host sono verificabili; la maggior parte delle protezioni richiede una revisione documentale"
+  },
+  "PR.DS-11": {
+    "title": "Backup dei dati creati, protetti, mantenuti e testati",
+    "assess_note": "I controlli sui backup mostrano la configurazione; le prove di ripristino richiedono registri dell'organizzazione"
+  },
+  "PR.PS-01": {
+    "title": "Baseline di configurazione applicate e mantenute",
+    "assess_note": "I controlli di hardening confrontano gli host con la logica di baseline propria di Axoltek"
+  },
+  "PR.PS-02": {
+    "title": "Software mantenuto, sostituito e rimosso in proporzione al rischio",
+    "assess_note": "I controlli su patch, fine del supporto e pacchetti con credenziali mostrano software obsoleto o non supportato"
+  },
+  "PR.PS-03": {
+    "title": "Hardware mantenuto, sostituito e rimosso in linea con il rischio",
+    "assess_note": "I controlli su firmware e fine del supporto ne mostrano una parte; i piani di sostituzione richiedono una revisione documentale"
+  },
+  "PR.PS-04": {
+    "title": "Registri di log generati e resi disponibili per il monitoraggio continuo",
+    "assess_note": "La configurazione della registrazione è verificabile sugli host; la raccolta centralizzata richiede una revisione documentale"
+  },
+  "PR.PS-05": {
+    "title": "Installazione ed esecuzione di software non autorizzato impedite",
+    "assess_note": "Le impostazioni di controllo delle applicazioni sono verificabili; il processo di approvazione richiede una revisione documentale"
+  },
+  "PR.PS-06": {
+    "title": "Pratiche di sviluppo software sicuro integrate e monitorate",
+    "assess_note": "I controlli su CI/CD e codice ne mostrano una parte; il ciclo di vita dello sviluppo richiede una revisione documentale"
+  },
+  "PR.IR-01": {
+    "title": "Reti e ambienti protetti da accessi logici non autorizzati",
+    "assess_note": "Le scansioni di segmentazione ed esposizione mostrano percorsi raggiungibili che attraversano confini di fiducia"
+  },
+  "PR.IR-02": {
+    "title": "Beni tecnologici protetti dalle minacce ambientali",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "PR.IR-03": {
+    "title": "I meccanismi di resilienza soddisfano le esigenze in condizioni normali e avverse",
+    "assess_note": "I controlli su ridondanza e resilienza ai DDoS ne mostrano una parte; il progetto di resilienza richiede una revisione documentale"
+  },
+  "PR.IR-04": {
+    "title": "Capacità delle risorse sufficiente a garantire la disponibilità",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "DE.CM-01": {
+    "title": "Reti e servizi di rete monitorati per possibili eventi avversi",
+    "assess_note": "I controlli sulla copertura del rilevamento mostrano la presenza di sensori; le attività di monitoraggio richiedono un colloquio"
+  },
+  "DE.CM-02": {
+    "title": "Ambiente fisico monitorato per possibili eventi avversi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "DE.CM-03": {
+    "title": "Attività del personale e uso della tecnologia monitorati per eventi avversi",
+    "assess_note": "Le impostazioni dei criteri di audit sono verificabili; la revisione delle attività richiede un colloquio"
+  },
+  "DE.CM-06": {
+    "title": "Attività dei fornitori di servizi esterni monitorate per eventi avversi",
+    "assess_note": "Le impostazioni dei log di audit cloud sono verificabili; il monitoraggio dei fornitori richiede una revisione documentale"
+  },
+  "DE.CM-09": {
+    "title": "Hardware, software, ambienti di esecuzione e relativi dati monitorati per eventi avversi",
+    "assess_note": "La presenza di EDR e registrazione è verificabile; la gestione degli avvisi richiede un colloquio"
+  },
+  "DE.AE-02": {
+    "title": "Eventi di cybersicurezza potenzialmente avversi analizzati",
+    "assess_note": "I risultati dell'emulazione dell'avversario mostrano se gli eventi sono stati rilevati; la prassi di analisi richiede un colloquio"
+  },
+  "DE.AE-03": {
+    "title": "Informazioni da più fonti correlate",
+    "assess_note": "La presenza di un SIEM è osservabile; le regole di correlazione richiedono una revisione documentale"
+  },
+  "DE.AE-04": {
+    "title": "Impatto e portata stimati degli eventi avversi compresi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "DE.AE-06": {
+    "title": "Informazioni sugli eventi avversi fornite al personale e agli strumenti autorizzati",
+    "assess_note": "Le impostazioni di instradamento degli avvisi sono verificabili; la prassi di reperibilità richiede un colloquio"
+  },
+  "DE.AE-07": {
+    "title": "Threat intelligence e altro contesto usati nell'analisi degli eventi",
+    "assess_note": "L'integrazione dei feed è osservabile; la prassi degli analisti richiede un colloquio"
+  },
+  "DE.AE-08": {
+    "title": "Incidenti dichiarati quando gli eventi avversi soddisfano criteri stabiliti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.MA-01": {
+    "title": "Piani di risposta agli incidenti eseguiti quando vengono rilevati eventi",
+    "assess_note": "I controlli sulla preparazione agli incidenti mostrano il livello di preparazione; l'esecuzione del piano richiede registri e colloqui"
+  },
+  "RS.MA-02": {
+    "title": "Incidenti segnalati smistati e confermati come reali",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.MA-03": {
+    "title": "Incidenti classificati e ordinati per urgenza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.MA-04": {
+    "title": "Incidenti portati ai livelli superiori quando necessario",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.MA-05": {
+    "title": "Criteri per l'avvio del ripristino dopo un incidente applicati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.AN-03": {
+    "title": "Analisi svolta per capire cosa è successo e la causa principale",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.AN-06": {
+    "title": "Azioni di indagine registrate preservandone integrità e provenienza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.AN-07": {
+    "title": "Dati e metadati degli incidenti raccolti preservandone integrità e provenienza",
+    "assess_note": "Le impostazioni di conservazione dei log e delle evidenze sono verificabili; le procedure forensi richiedono una revisione documentale"
+  },
+  "RS.AN-08": {
+    "title": "Portata di un incidente stimata e convalidata",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.CO-02": {
+    "title": "Parti interessate interne ed esterne informate degli incidenti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.CO-03": {
+    "title": "Informazioni condivise con le parti interessate interne ed esterne designate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.MI-01": {
+    "title": "Propagazione di un incidente arrestata",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RS.MI-02": {
+    "title": "Causa di un incidente eliminata dall'ambiente",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RC.RP-01": {
+    "title": "Piani di ripristino eseguiti per riportare in funzione i sistemi colpiti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RC.RP-02": {
+    "title": "Azioni di ripristino scelte, delimitate, prioritizzate ed eseguite",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RC.RP-03": {
+    "title": "Integrità di backup e risorse di ripristino verificata prima dell'uso",
+    "assess_note": "Le impostazioni di integrità dei backup sono verificabili; le verifiche di ripristino richiedono registri dell'organizzazione"
+  },
+  "RC.RP-04": {
+    "title": "Funzioni critiche e rischio considerati nel definire le condizioni operative dopo l'incidente",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RC.RP-05": {
+    "title": "Beni ripristinati verificati e normale operatività confermata",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RC.RP-06": {
+    "title": "Fine del ripristino dichiarata in base a criteri stabiliti e documentazione completata",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RC.CO-03": {
+    "title": "Avanzamento del ripristino condiviso con le parti interessate designate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "RC.CO-04": {
+    "title": "Aggiornamenti pubblici sul ripristino condivisi tramite canali e messaggi approvati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  }
+}

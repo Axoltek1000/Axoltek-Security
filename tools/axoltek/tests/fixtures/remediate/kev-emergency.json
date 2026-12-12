@@ -1,0 +1,8 @@
+{
+  "items": [
+    {"cve": "CVE-2026-0001", "asset": "ws-01", "product": "Mozilla Firefox", "kev_date_added": "2026-11-15", "sla_hours": 72, "due_by": "2026-11-21T00:00:00+00:00", "state": "open", "ticket_ref": null, "entry_id": "pkg-winget-upgrade", "params": {"package": "Mozilla.Firefox", "previous_version": "131.0.2"}},
+    {"cve": "CVE-2026-0002", "asset": "dc-01", "product": "Windows Server", "kev_date_added": "2026-11-15", "sla_hours": 72, "due_by": "2026-11-21T00:00:00+00:00", "state": "open", "ticket_ref": null},
+    {"cve": "CVE-2026-0003", "asset": "web-01", "product": "OpenSSH", "kev_date_added": "2026-11-16", "sla_hours": 72, "due_by": "2026-11-22T00:00:00+00:00", "state": "open", "ticket_ref": null, "entry_id": "pkg-apt-upgrade", "params": {"package": "openssh-server", "previous_version": "1:9.2p1-2+deb12u3"}},
+    {"cve": "CVE-2026-0004", "asset": "web-01", "product": "OpenSSL", "kev_date_added": "2026-11-01", "sla_hours": 72, "due_by": "2026-11-05T00:00:00+00:00", "state": "patched", "ticket_ref": "CHG-1"}
+  ]
+}

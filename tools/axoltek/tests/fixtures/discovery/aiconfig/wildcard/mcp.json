@@ -1,0 +1,1 @@
+{"mcpServers": {"cline-like": {"command": "node", "args": ["server.js"], "alwaysAllow": ["*"]}}}

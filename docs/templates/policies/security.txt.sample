@@ -1,0 +1,14 @@
+# Sample RFC 9116 security.txt - replace every [[PLACEHOLDER]] and publish at
+#   https://[[YOUR_DOMAIN]]/.well-known/security.txt
+# Lines starting with "#" are comments. "Contact" and "Expires" are required.
+# Set Expires to less than one year ahead and put a reminder in your calendar.
+# Optionally sign the file with OpenPGP (cleartext signature) as RFC 9116 allows.
+
+Contact: mailto:[[SECURITY_EMAIL]]
+Contact: [[REPORT_FORM_URL]]
+Expires: [[EXPIRES_ISO8601]]
+Encryption: [[PGP_KEY_URL]]
+Acknowledgments: [[HALL_OF_FAME_URL]]
+Preferred-Languages: en
+Canonical: https://[[YOUR_DOMAIN]]/.well-known/security.txt
+Policy: https://[[YOUR_DOMAIN]]/[[VDP_PATH]]

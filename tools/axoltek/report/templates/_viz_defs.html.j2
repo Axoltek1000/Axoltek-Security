@@ -1,0 +1,13 @@
+{#- SPDX-License-Identifier: Apache-2.0
+    SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+    Hidden pattern definitions for black-and-white printing. Only the @media print rules in _viz_styles.css.j2 use
+    them (fill:url(#axv-pat-...)), so on screen every chart keeps its plain theme colours. Ids are prefixed "axv-"
+    so they never clash with the ids of other SVGs on the page. -#}
+{%- set _viz_pat_label = t("viz.patterns", "Print patterns for black-and-white printing") -%}
+<svg class="viz-defs" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ _viz_pat_label }}" aria-hidden="true" focusable="false" width="0" height="0"><title>{{ _viz_pat_label }}</title><defs>
+<pattern id="axv-pat-critical" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--crit, #cf222e)"/><path d="M0,0L6,6M6,0L0,6" style="stroke:#000;stroke-width:1.1;stroke-opacity:0.75"/></pattern>
+<pattern id="axv-pat-high" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--high, #9a6700)"/><path d="M-1,1L1,-1M0,6L6,0M5,7L7,5" style="stroke:#000;stroke-width:1;stroke-opacity:0.7"/></pattern>
+<pattern id="axv-pat-medium" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--med, #bc4c00)"/><circle cx="3" cy="3" r="1.2" style="fill:#000;fill-opacity:0.7"/></pattern>
+<pattern id="axv-pat-low" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--low, #1a7f37)"/><path d="M0,3H6" style="stroke:#fff;stroke-width:1.2"/></pattern>
+<pattern id="axv-pat-info" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" style="fill:var(--muted, #57606a)"/></pattern>
+</defs></svg>

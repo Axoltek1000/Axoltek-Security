@@ -1,0 +1,207 @@
+{
+  "_comment": "French display text for NZISM-NZPA control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "NZISM-2.4": {
+    "title": "Préparation de la migration vers la cryptographie post-quantique",
+    "assess_note": "Inventaire des algorithmes vulnérables aux ordinateurs quantiques observés dans le périmètre uniquement ; le plan de migration doit être prouvé par l'organisation"
+  },
+  "NZISM-4.3": {
+    "title": "Audits de sécurité des systèmes par rapport à leurs mesures documentées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-5.5": {
+    "title": "Procédures d'exploitation standard pour faire fonctionner les systèmes en sécurité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-6.1": {
+    "title": "Revues régulières de la sécurité de l'information",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-6.2": {
+    "title": "Analyse et correction des vulnérabilités des systèmes",
+    "assess_note": "Preuves issues de l'analyse de vulnérabilités et des vérifications authentifiées des correctifs pour le périmètre testé"
+  },
+  "NZISM-6.3": {
+    "title": "Gestion maîtrisée des changements sur les systèmes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-6.4": {
+    "title": "Capacité de continuité d'activité et de reprise après sinistre",
+    "assess_note": "Preuve de la configuration des sauvegardes uniquement ; les plans de continuité et leurs tests doivent être prouvés par l'organisation"
+  },
+  "NZISM-7.1": {
+    "title": "Détection des incidents de sécurité de l'information",
+    "assess_note": "Prérequis de télémétrie de détection observés dans le périmètre uniquement"
+  },
+  "NZISM-7.2": {
+    "title": "Signalement des incidents de sécurité de l'information",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-7.3": {
+    "title": "Gestion des incidents de sécurité de l'information",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-9.1": {
+    "title": "Sensibilisation et formation du personnel à la sécurité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-10.8": {
+    "title": "Conception et architecture du réseau, gestion des adresses IP",
+    "assess_note": "Topologie et adressage découverts uniquement ; la documentation de conception doit être prouvée par l'organisation"
+  },
+  "NZISM-11.8": {
+    "title": "Sécurité des appareils multifonctions et des imprimantes réseau",
+    "assess_note": "Services d'imprimantes et d'appareils multifonctions exposés relevés dans le périmètre uniquement"
+  },
+  "NZISM-12.1": {
+    "title": "Sélection et acquisition de produits de sécurité évalués",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-12.2": {
+    "title": "Installation et configuration sécurisées des produits",
+    "assess_note": "Vérifications de la configuration et des paramètres par défaut pour le périmètre testé"
+  },
+  "NZISM-12.4": {
+    "title": "Application des correctifs et mises à jour des produits et des micrologiciels",
+    "assess_note": "Preuves de correctifs manquants et de fin de vie pour le périmètre testé"
+  },
+  "NZISM-12.7": {
+    "title": "Risques liés à la chaîne d'approvisionnement des produits et services",
+    "assess_note": "Constats sur la composition logicielle et les dépendances uniquement ; la gestion des risques fournisseurs doit être prouvée par l'organisation"
+  },
+  "NZISM-13.4": {
+    "title": "Nettoyage des supports et équipements informatiques avant réutilisation ou cession",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "NZISM-14.1": {
+    "title": "Environnements d'exploitation standard durcis pour les postes de travail et les serveurs",
+    "assess_note": "Vérifications du durcissement des hôtes pour le périmètre testé"
+  },
+  "NZISM-14.2": {
+    "title": "Liste d'autorisation des applications sur les postes de travail et les serveurs",
+    "assess_note": "Configuration de la liste d'autorisation observée sur les hôtes analysés uniquement"
+  },
+  "NZISM-14.3": {
+    "title": "Protection des applications web et de leur configuration",
+    "assess_note": "Vérifications des applications web et des API pour le périmètre testé"
+  },
+  "NZISM-14.4": {
+    "title": "Pratiques de développement logiciel sécurisé",
+    "assess_note": "Constats sur la chaîne de build, les dépôts et la configuration des agents uniquement ; le processus de développement doit être prouvé par l'organisation"
+  },
+  "NZISM-14.5": {
+    "title": "Développement sécurisé des applications web",
+    "assess_note": "Résultats des tests d'applications web uniquement ; le processus de développement doit être prouvé par l'organisation"
+  },
+  "NZISM-15.2": {
+    "title": "Protections de l'infrastructure de messagerie, y compris l'authentification de l'expéditeur",
+    "assess_note": "Enregistrements SPF, DKIM et DMARC vérifiés pour les domaines du périmètre"
+  },
+  "NZISM-16.1": {
+    "title": "Identification, authentification et autorisation des utilisateurs",
+    "assess_note": "Vérifications de la configuration d'authentification et des identifiants faibles pour le périmètre testé"
+  },
+  "NZISM-16.3": {
+    "title": "Restriction et contrôle des accès des utilisateurs à privilèges",
+    "assess_note": "Vérifications des comptes et groupes à privilèges pour le périmètre testé"
+  },
+  "NZISM-16.4": {
+    "title": "Processus et outils de gestion des accès à privilèges",
+    "assess_note": "Indicateurs techniques uniquement (par exemple la gestion des mots de passe administrateur local)"
+  },
+  "NZISM-16.5": {
+    "title": "Sécurisation de l'accès à distance aux systèmes",
+    "assess_note": "Services d'accès à distance exposés et leur authentification pour le périmètre testé"
+  },
+  "NZISM-16.6": {
+    "title": "Surveillance des événements, journalisation et audit",
+    "assess_note": "Prérequis de politique d'audit, de transfert des journaux et de synchronisation de l'heure pour le périmètre testé"
+  },
+  "NZISM-16.7": {
+    "title": "Authentification multifacteur",
+    "assess_note": "Configuration MFA de l'annuaire et du cloud observée dans le périmètre uniquement"
+  },
+  "NZISM-17.1": {
+    "title": "Fondamentaux cryptographiques, y compris le chiffrement des données au repos",
+    "assess_note": "Vérifications du chiffrement des disques et du stockage pour le périmètre testé"
+  },
+  "NZISM-17.2": {
+    "title": "Utilisation d'algorithmes cryptographiques approuvés",
+    "assess_note": "Algorithmes proposés par les services analysés"
+  },
+  "NZISM-17.3": {
+    "title": "Utilisation de protocoles cryptographiques approuvés",
+    "assess_note": "Versions de protocoles proposées par les services analysés"
+  },
+  "NZISM-17.4": {
+    "title": "Configuration de Transport Layer Security",
+    "assess_note": "Vérifications des versions TLS et des suites de chiffrement pour le périmètre testé"
+  },
+  "NZISM-17.5": {
+    "title": "Configuration de Secure Shell",
+    "assess_note": "Vérifications de la configuration du serveur SSH pour le périmètre testé"
+  },
+  "NZISM-17.9": {
+    "title": "Gestion des clés cryptographiques",
+    "assess_note": "Constats sur les clés TLS, leur expiration et les secrets exposés uniquement ; les processus de gestion des clés doivent être prouvés par l'organisation"
+  },
+  "NZISM-18.1": {
+    "title": "Gestion du réseau, y compris les interfaces d'administration et la segmentation",
+    "assess_note": "Interfaces d'administration exposées et accessibilité entre zones pour le périmètre testé"
+  },
+  "NZISM-18.2": {
+    "title": "Sécurité des réseaux locaux sans fil",
+    "assess_note": "Résultats de l'évaluation sans fil pour le périmètre testé"
+  },
+  "NZISM-18.4": {
+    "title": "Détection et prévention des intrusions",
+    "assess_note": "Indicateurs de couverture de détection uniquement"
+  },
+  "NZISM-19.3": {
+    "title": "Filtrage par pare-feu entre domaines de sécurité",
+    "assess_note": "Services exposés et état du pare-feu des hôtes pour le périmètre testé"
+  },
+  "NZISM-20.1": {
+    "title": "Mesures encadrant le transfert de données entre systèmes et domaines de sécurité",
+    "assess_note": "Services de transfert non chiffrés ou non restreints relevés dans le périmètre uniquement ; les approbations de transfert doivent être prouvées par l'organisation"
+  },
+  "NZISM-20.4": {
+    "title": "Sécurité des bases de données",
+    "assess_note": "Vérifications de l'exposition et de la configuration des bases de données pour le périmètre testé uniquement"
+  },
+  "NZISM-21.1": {
+    "title": "Sécurité des appareils mobiles appartenant à l'organisme",
+    "assess_note": "État de la gestion des appareils et du chiffrement observé dans le périmètre uniquement"
+  },
+  "NZISM-22.1": {
+    "title": "Gestion des risques des services d'informatique en nuage",
+    "assess_note": "Constats sur la posture cloud uniquement ; l'évaluation des risques des services doit être prouvée par l'organisation"
+  },
+  "NZISM-22.2": {
+    "title": "Sécurité de la virtualisation",
+    "assess_note": "Constats sur les hyperviseurs et les conteneurs uniquement"
+  },
+  "NZISM-22.3": {
+    "title": "Séparation par réseaux locaux virtuels",
+    "assess_note": "Vérifications de l'accessibilité entre VLAN pour le périmètre testé"
+  },
+  "NZISM-23.3": {
+    "title": "Gestion des identités et contrôle d'accès dans le cloud public",
+    "assess_note": "Vérifications de la posture des identités cloud pour le périmètre testé"
+  },
+  "NZISM-23.4": {
+    "title": "Protection des données dans le cloud public",
+    "assess_note": "Paramètres d'exposition et de chiffrement du stockage uniquement"
+  },
+  "NZISM-23.5": {
+    "title": "Journalisation et alertes dans le cloud public",
+    "assess_note": "Vérifications de la configuration des journaux d'audit cloud pour le périmètre testé"
+  },
+  "NZPA-IPP-5": {
+    "title": "Protéger les informations personnelles détenues par des mesures de sécurité raisonnables (obsolète ici)",
+    "assess_note": "Obsolète : utilisez NZ-Privacy-Act-2020 NZPA-IPP-5"
+  },
+  "NZPA-IPP-10": {
+    "title": "N'utiliser les informations personnelles que pour la finalité de leur collecte (obsolète ici)",
+    "assess_note": "Obsolète : utilisez NZ-Privacy-Act-2020 NZPA-IPP-10"
+  }
+}

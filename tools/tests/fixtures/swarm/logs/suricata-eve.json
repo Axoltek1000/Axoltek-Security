@@ -1,0 +1,3 @@
+{"timestamp": "2026-11-20T09:00:00Z", "event_type": "flow", "src_ip": "192.168.1.30", "src_port": 40000, "dest_ip": "203.0.113.9", "dest_port": 80, "proto": "TCP", "app_proto": "http", "flow": {"bytes_toserver": 300, "bytes_toclient": 900, "state": "closed"}}
+{"timestamp": "2026-11-20T09:00:01Z", "event_type": "flow", "src_ip": "192.168.1.30", "src_port": 40001, "dest_ip": "203.0.113.9", "dest_port": 80, "proto": "TCP", "app_proto": "http", "flow": {"bytes_toserver": 300, "bytes_toclient": 900, "state": "closed"}}
+{"timestamp": "2026-11-20T09:00:02Z", "event_type": "flow", "src_ip": "192.168.1.30", "src_port": 40002, "dest_ip": "203.0.113.9", "dest_port": 80, "proto": "TCP", "app_proto": "http", "flow": {"bytes_toserver": 300, "bytes_toclient": 900, "state": "closed"}}

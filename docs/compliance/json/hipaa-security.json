@@ -1,0 +1,805 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "HIPAA-Security",
+  "display": "HIPAA Security Rule (45 CFR Part 164 Subpart C)",
+  "catalogue_file": "data/controls/hipaa-security.json",
+  "catalogue_version": "45-CFR-164",
+  "version_note": "The rule as codified today (administrative 164.308, physical 164.310, technical 164.312, organisational 164.314, documentation 164.316). HHS published a proposed update (notice of proposed rulemaking, 90 FR 898, 6 January 2025) that would, among other things, remove the required / addressable distinction and add explicit asset inventory, MFA, encryption, vulnerability scanning and restore-time duties. This mapping has not been updated for any final rule: check the Federal Register for its status before relying on it.",
+  "status_note": "HHS does not certify products. Axoltek is not a covered entity or business associate service; whether a business associate agreement is needed depends on how it is deployed (it stores data locally and sends nothing to Axoltek).",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "HIPAA Security Rule, 45 CFR Part 164 Subpart C (U.S. federal regulation, public domain). Section numbers referenced; titles are Axoltek's own paraphrases. HIPAA has no product certification.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 63,
+    "operate": 4,
+    "assess": 16,
+    "evidence": 9,
+    "out_of_scope": 34
+  },
+  "controls": [
+    {
+      "id": "164.308(a)(1)",
+      "title": "Ongoing process to find, rank and reduce risks to ePHI",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT",
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(1)(ii)(A)",
+      "title": "Risk analysis covering threats and weaknesses to ePHI",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-VULN",
+        "F-REPORT",
+        "F-THREATINTEL"
+      ],
+      "reason": null,
+      "note": "Technical threats and weaknesses for the risk analysis; the analysis document is the entity's.",
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(1)(ii)(B)",
+      "title": "Measures that bring ePHI risks down to a reasonable level",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REMEDIATE"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(1)(ii)(C)",
+      "title": "Sanctions applied to staff who breach security policy",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(1)(ii)(D)",
+      "title": "Regular review of system activity records such as logs and access reports",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-DETECT-COV"
+      ],
+      "reason": null,
+      "note": "Reviews imported activity records with the nine detectors.",
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "164.308(a)(2)",
+      "title": "A named person is responsible for security",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(3)",
+      "title": "Staff get only the ePHI access their role needs",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(3)(ii)(A)",
+      "title": "Staff working with ePHI are authorised or supervised",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(3)(ii)(B)",
+      "title": "Checks that a person's ePHI access is appropriate before granting it",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(3)(ii)(C)",
+      "title": "Access removed when employment or the role ends",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": "Finds accounts still active after people leave.",
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(4)",
+      "title": "Approving and limiting who can reach ePHI",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(4)(ii)(A)",
+      "title": "Clearinghouse functions kept separate from the wider organisation",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(4)(ii)(B)",
+      "title": "Process for granting access to ePHI systems",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON"
+      ]
+    },
+    {
+      "id": "164.308(a)(4)(ii)(C)",
+      "title": "Process for setting up, reviewing and changing user access",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(5)",
+      "title": "Security awareness and training programme for all staff",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PHISH"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(5)(ii)(A)",
+      "title": "Periodic security reminders to staff",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(5)(ii)(B)",
+      "title": "Guarding against, detecting and reporting malicious software",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(5)(ii)(C)",
+      "title": "Watching log-in attempts and reporting odd patterns",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT"
+      ],
+      "reason": null,
+      "note": "Identity detectors watch imported sign-in records.",
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(5)(ii)(D)",
+      "title": "Rules for creating, changing and protecting passwords",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PASSWORD"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(6)",
+      "title": "Security incident procedures are in place",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IR-READY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(6)(ii)",
+      "title": "Incidents identified, responded to, contained and recorded",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-STOP",
+        "T-OWN-ASSETS"
+      ]
+    },
+    {
+      "id": "164.308(a)(7)",
+      "title": "Contingency plan for emergencies that harm ePHI systems",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(7)(ii)(A)",
+      "title": "Retrievable exact copies of ePHI are made and kept",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(7)(ii)(B)",
+      "title": "Plan to restore lost data after a disaster",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(7)(ii)(C)",
+      "title": "Keeping critical security running while in emergency mode",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(7)(ii)(D)",
+      "title": "Contingency plans tested and revised from time to time",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(7)(ii)(E)",
+      "title": "How critical each application and data set is to contingency work",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(a)(8)",
+      "title": "Periodic technical and non-technical evaluation of security",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-REPORT",
+        "F-VULN",
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": "Technical evaluation only; the non-technical evaluation is the entity's.",
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(b)(1)",
+      "title": "Business associates give written assurances that they protect ePHI",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.308(b)(3)",
+      "title": "Those assurances recorded in a written contract or arrangement",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(a)(1)",
+      "title": "Facility access limited to authorised people",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(a)(2)(i)",
+      "title": "Facility access arrangements that support recovery in an emergency",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(a)(2)(ii)",
+      "title": "Plan protecting the facility and equipment from unauthorised access",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(a)(2)(iii)",
+      "title": "Checking people's facility access against their role, visitors included",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(a)(2)(iv)",
+      "title": "Records of repairs and changes to physical security components",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(b)",
+      "title": "Rules on how and where workstations with ePHI access are used",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(c)",
+      "title": "Workstations with ePHI access physically protected",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(d)(1)",
+      "title": "Control of hardware and media holding ePHI as it moves or leaves",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(d)(2)(i)",
+      "title": "Safe final disposal of ePHI and the media it sits on",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(d)(2)(ii)",
+      "title": "ePHI wiped from media before it is reused",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(d)(2)(iii)",
+      "title": "Record of hardware and media movements and who is responsible",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.310(d)(2)(iv)",
+      "title": "Exact ePHI copy made before equipment is moved",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.312(a)(1)",
+      "title": "Technical access control so only authorised users and software reach ePHI",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-FAIL-CLOSED"
+      ]
+    },
+    {
+      "id": "164.312(a)(2)(i)",
+      "title": "Each user has a unique name or number for tracking",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": "Finds shared and generic accounts.",
+      "tool_controls": []
+    },
+    {
+      "id": "164.312(a)(2)(ii)",
+      "title": "Way to reach needed ePHI during an emergency",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.312(a)(2)(iii)",
+      "title": "Idle sessions ended or locked automatically",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.312(a)(2)(iv)",
+      "title": "ePHI encrypted and decrypted with a suitable mechanism",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO",
+        "F-CRED",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-VAULT"
+      ]
+    },
+    {
+      "id": "164.312(b)",
+      "title": "Audit mechanisms record and allow review of activity on ePHI systems",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DETECT-COV"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "164.312(c)(1)",
+      "title": "ePHI protected from improper change or destruction",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DATA",
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.312(c)(2)",
+      "title": "Electronic means to confirm ePHI has not been altered or destroyed",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.312(d)",
+      "title": "Identity of people or systems confirmed before ePHI access",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-DEVICE-BIND"
+      ]
+    },
+    {
+      "id": "164.312(e)(1)",
+      "title": "ePHI protected while it travels over networks",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO",
+        "F-EMAIL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SSRF",
+        "T-NO-TELEMETRY"
+      ]
+    },
+    {
+      "id": "164.312(e)(2)(i)",
+      "title": "Changes to ePHI in transit detectable until it is disposed of",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.312(e)(2)(ii)",
+      "title": "ePHI encrypted in transit where appropriate",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.314(a)(1)",
+      "title": "Business associate contracts or arrangements meet the rule's terms",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.314(a)(2)",
+      "title": "Contract terms for business associates, other arrangements and subcontractors",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.314(b)(1)",
+      "title": "Group health plan documents protect ePHI handled by the plan sponsor",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.314(b)(2)",
+      "title": "Plan document terms on safeguards, separation, agents and incident reporting",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.316(a)",
+      "title": "Reasonable written security policies and procedures adopted",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.316(b)(1)",
+      "title": "Policies, actions and assessments kept in written or electronic form",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": "Reports and packs are written records of assessment activity; the policies are the entity's.",
+      "tool_controls": []
+    },
+    {
+      "id": "164.316(b)(2)(i)",
+      "title": "Documentation kept for six years from creation or last effective date",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": "Axoltek does not keep records for six years; archive the packs yourself.",
+      "tool_controls": []
+    },
+    {
+      "id": "164.316(b)(2)(ii)",
+      "title": "Documentation available to the people who apply it",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "164.316(b)(2)(iii)",
+      "title": "Documentation reviewed and updated when needed",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    }
+  ]
+}

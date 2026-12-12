@@ -1,0 +1,107 @@
+{
+  "schema": "axoltek.check-control-map/2",
+  "version": "test",
+  "$comment": "Synthetic check map for gap-view tests.",
+  "mappings": {
+    "chk-scan": {
+      "title": "Scan check",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": [
+          "ID.RA-01"
+        ],
+        "TEST-FW": [
+          "T.1",
+          "T.3"
+        ],
+        "PCI-DSS-4.0.1": [
+          "P.1",
+          "P.2"
+        ]
+      },
+      "supporting": {
+        "TEST-FW": [
+          "T.4"
+        ]
+      }
+    },
+    "chk-scan-2": {
+      "title": "Second scan check",
+      "assurance": "direct",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": [
+          "ID.RA-01"
+        ],
+        "TEST-FW": [
+          "T.1",
+          "T.10"
+        ]
+      }
+    },
+    "chk-partial": {
+      "title": "Partial check",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": [
+          "ID.RA-01"
+        ],
+        "TEST-FW": [
+          "T.2",
+          "T.9"
+        ]
+      }
+    },
+    "chk-hub": {
+      "title": "Hub-only check",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    "AXH-*": {
+      "title": "Rule glob",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": [
+          "PR.PS-01"
+        ],
+        "TEST-FW": [
+          "T.6"
+        ]
+      }
+    },
+    "AXH-002": {
+      "title": "Rule override",
+      "assurance": "direct",
+      "evidence_kind": "config",
+      "controls": {
+        "NIST-CSF-2.0": [
+          "PR.PS-01"
+        ],
+        "TEST-FW": [
+          "T.7"
+        ]
+      }
+    },
+    "chk-supporting-only": {
+      "title": "Supporting only",
+      "assurance": "supporting",
+      "evidence_kind": "scan",
+      "controls": {
+        "NIST-CSF-2.0": [
+          "ID.RA-01"
+        ],
+        "TEST-FW": [
+          "T.1"
+        ]
+      }
+    }
+  }
+}

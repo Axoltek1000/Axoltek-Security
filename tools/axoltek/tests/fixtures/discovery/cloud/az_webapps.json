@@ -1,0 +1,5 @@
+{"count": 3, "data": [
+  {"id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-web/providers/Microsoft.Web/sites/shop-prod", "name": "shop-prod", "type": "microsoft.web/sites", "properties": {"publicNetworkAccess": "Enabled"}},
+  {"id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-web/providers/Microsoft.Web/sites/intranet", "name": "intranet", "type": "microsoft.web/sites", "properties": {"publicNetworkAccess": "Disabled"}},
+  {"id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-web/providers/Microsoft.Web/sites/locked", "name": "locked", "type": "microsoft.web/sites", "properties": {}}
+]}

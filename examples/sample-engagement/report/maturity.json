@@ -1,0 +1,51 @@
+{
+  "schema": "axoltek.maturity/1",
+  "generatedUtc": "2026-10-31T10:56:22Z",
+  "overall": 2.5,
+  "assessedDomains": 8,
+  "totalDomains": 8,
+  "demo": false,
+  "sectionFailures": 0,
+  "domains": [
+    {
+      "name": "Identity & Least Privilege",
+      "assessed": true,
+      "score": 1.0
+    },
+    {
+      "name": "Network & Segmentation",
+      "assessed": true,
+      "score": 4.0
+    },
+    {
+      "name": "Endpoint & Host Hardening",
+      "assessed": true,
+      "score": 2.2
+    },
+    {
+      "name": "Vulnerability & Patch Mgmt",
+      "assessed": true,
+      "score": 1.0
+    },
+    {
+      "name": "Wireless & Physical Access",
+      "assessed": true,
+      "score": 4.0
+    },
+    {
+      "name": "Detection & Purple-Team Ready",
+      "assessed": true,
+      "score": 4.0
+    },
+    {
+      "name": "Data, DB & Crypto (PQC)",
+      "assessed": true,
+      "score": 1.0
+    },
+    {
+      "name": "Frontier AI & Agentic",
+      "assessed": true,
+      "score": 2.9
+    }
+  ]
+}

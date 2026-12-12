@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axoltek.net/schemas/swarm-replay-scenario-1.json",
+  "title": "Adaptive defence replay scenario (data/swarm/replay/*.json)",
+  "description": "SPDX-License-Identifier: Apache-2.0. One harmless sample scenario read by axoltek.swarm.replay: synthetic events replayed in memory through the detection rules. The code also checks that the id, phase and rule names are ones it knows; an invalid file is reported, never run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scenario_id", "techniques", "phase", "expected", "events"],
+  "properties": {
+    "$comment": {"type": "string"},
+    "schema": {"const": "axoltek.swarm.replay-scenario/1"},
+    "scenario_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,40}$"},
+    "techniques": {"type": "array", "minItems": 1, "maxItems": 10,
+                   "items": {"type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"}},
+    "phase": {"enum": ["recon", "foothold", "privilege_escalation", "internal_recon", "lateral_movement",
+                       "persistence", "objectives"]},
+    "expected": {"type": "array", "minItems": 1, "maxItems": 10,
+                 "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,80}$"}},
+    "events": {"type": "array", "minItems": 1, "maxItems": 200, "items": {"type": "object"}}
+  }
+}

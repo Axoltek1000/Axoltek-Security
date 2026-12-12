@@ -1,0 +1,449 @@
+﻿{
+    "updatedAt":  "2026-10-30T17:51:07+00:00",
+    "tasks":  [
+                  {
+                      "taskId":  "T2-VLAN-ISOLATION-01",
+                      "tier":  2,
+                      "title":  "Verify Guest/IoT VLAN client isolation against main LAN",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-VLAN-ISOLATION-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 cross-VLAN reachability check from Guest/IoT segment to verify firewall blocks lateral sessions."
+                  },
+                  {
+                      "taskId":  "T2-CRED-AUDIT-01",
+                      "tier":  2,
+                      "title":  "Offline password-hash strength audit (John the Ripper / Hashcat on isolated extract)",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-CRED-AUDIT-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 offline credential audit using John the Ripper against an authorized hash extract. Produces aggregate weak-password metrics per scope.reporting.credentialDisclosure."
+                  },
+                  {
+                      "taskId":  "T2-NHI-OAUTH-01",
+                      "tier":  2,
+                      "title":  "Non-Human Identity (NHI) \u0026 OAuth: Service Principal, OAuth consent grant \u0026 long-lived secret audit",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-NHI-OAUTH-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 inspection of Entra/cloud OAuth grants, static credentials, and workload identity federation."
+                  },
+                  {
+                      "taskId":  "T2-DB-HANDSHAKE-01",
+                      "tier":  2,
+                      "title":  "Databases \u0026 DSPM: Unauthenticated bind, TLS handshake \u0026 network-bound listener validation",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-DB-HANDSHAKE-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 protocol handshake validation across SQL, PostgreSQL, MySQL, MongoDB, Redis, and Elasticsearch."
+                  },
+                  {
+                      "taskId":  "T2-CLOUD-CSPM-01",
+                      "tier":  2,
+                      "title":  "Multi-Cloud (AWS/Azure/GCP): Deep CIS benchmark \u0026 IAM privilege-escalation graph validation",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-CLOUD-CSPM-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 multi-cloud posture validation (Prowler / ScoutSuite / Steampipe / CLI)."
+                  },
+                  {
+                      "taskId":  "T2-EMAIL-SPOOFCHECK-01",
+                      "tier":  2,
+                      "title":  "Email, DNS \u0026 Brand Protection: Authorized SMTP relay, STARTTLS \u0026 DMARC alignment check",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-EMAIL-SPOOFCHECK-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 mail gateway open-relay and strict SPF/DKIM/DMARC/MTA-STS enforcement verification."
+                  },
+                  {
+                      "taskId":  "T2-APPSEC-SCAN-01",
+                      "tier":  2,
+                      "title":  "Web, API, SAST/SCA \u0026 Supply Chain: OWASP API Top 10, Semgrep SAST \u0026 Trivy SBOM validation",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-APPSEC-SCAN-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 application \u0026 supply-chain security validation (Semgrep / Trivy / Nuclei / OSV-Scanner)."
+                  },
+                  {
+                      "taskId":  "T2-K8S-BENCH-01",
+                      "tier":  2,
+                      "title":  "Containers, Kubernetes \u0026 IaC: CIS Kubernetes Benchmark, Pod Security \u0026 Checkov IaC scan",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-K8S-BENCH-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 container \u0026 IaC posture validation (Kubescape / Checkov / Kube-bench)."
+                  },
+                  {
+                      "taskId":  "T2-HOST-PRIVESC-01",
+                      "tier":  2,
+                      "title":  "Endpoint, OS \u0026 Wireless: Local privilege-escalation vector, LAPS, WDigest \u0026 WPA3 PMF audit",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-HOST-PRIVESC-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 endpoint hardening and privilege-escalation surface validation."
+                  },
+                  {
+                      "taskId":  "T2-OT-BOUNDARY-01",
+                      "tier":  2,
+                      "title":  "OT / ICS / IoT \u0026 Physical: IT/OT firewall boundary, Purdue Zone 3.5 DMZ \u0026 protocol isolation",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-OT-BOUNDARY-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 passive/boundary verification that industrial ports (Modbus/S7/BACnet/OPC-UA) are blocked from IT LAN."
+                  },
+                  {
+                      "taskId":  "T2-CRYPTO-CIPHERS-01",
+                      "tier":  2,
+                      "title":  "Cryptography, PKI (ADCS) \u0026 Post-Quantum (PQC): Active TLS cipher, ADCS ESC1-8 \u0026 FIPS 203 audit",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-CRYPTO-CIPHERS-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 cryptographic suite enumeration (Certipy / nmap ssl-enum-ciphers) and hybrid PQC readiness check."
+                  },
+                  {
+                      "taskId":  "T2-AI-REDTEAM-01",
+                      "tier":  2,
+                      "title":  "Frontier AI, LLM \u0026 Agentic Security: Controlled OWASP LLM prompt-injection \u0026 MCP agency red-team",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T2-AI-REDTEAM-01",
+                                   "-Tier",
+                                   "2"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "description":  "Controlled Tier-2 AI red-team validation (NVIDIA Garak / Promptfoo / PyRIT / native probes) against local/enterprise AI endpoints."
+                  },
+                  {
+                      "taskId":  "T3-HARDENING-FINAL-01",
+                      "tier":  3,
+                      "title":  "Final Hardening Review: Full 65k port sweep \u0026 cryptographic cipher/protocol enforcement audit",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-HARDENING-FINAL-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 final hardening verification across all 65,535 TCP ports and cryptographic suites. Requires scope.tier3Governance.enabled=true + SOC notification + change ticket + dual Admin/CISO sign-off."
+                  },
+                  {
+                      "taskId":  "T3-PURPLE-TELEMETRY-01",
+                      "tier":  3,
+                      "title":  "Final Hardening Review: Purple-Team SIEM/EDR detection \u0026 safe NSE discovery telemetry validation",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-PURPLE-TELEMETRY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 Purple-Team telemetry verification to confirm SIEM/EDR alerts fire accurately on final hardened baseline."
+                  },
+                  {
+                      "taskId":  "T3-IAM-CANARY-01",
+                      "tier":  3,
+                      "title":  "Identity (AD / Entra ID) Canary: Benign honey-SPN / Tier-0 lookup to verify ITDR \u0026 Event 4769/4662 alerts",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-IAM-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 benign identity canary query to verify Identity Threat Detection \u0026 Response (ITDR) alerting."
+                  },
+                  {
+                      "taskId":  "T3-NHI-CANARY-01",
+                      "tier":  3,
+                      "title":  "Non-Human Identity (NHI) Canary: Benign honey-token / canary service-principal telemetry check",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-NHI-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 verification of secret-scanning guardrails and decoy credential alerting."
+                  },
+                  {
+                      "taskId":  "T3-DB-CANARY-01",
+                      "tier":  3,
+                      "title":  "Databases \u0026 DSPM Canary: Benign canary honey-table probe \u0026 Database Activity Monitoring (DAM) check",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-DB-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 verification that database listeners reject unauthorized sessions and trigger DAM/SIEM alerts."
+                  },
+                  {
+                      "taskId":  "T3-CLOUD-CANARY-01",
+                      "tier":  3,
+                      "title":  "Multi-Cloud Canary: Benign caller-identity canary probe to verify GuardDuty/Defender/SCC alerting",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-CLOUD-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 cloud control-plane telemetry verification across AWS CloudTrail, Azure Activity, and GCP Audit Logs."
+                  },
+                  {
+                      "taskId":  "T3-EMAIL-CANARY-01",
+                      "tier":  3,
+                      "title":  "Email \u0026 Brand Canary: Benign spoofing-policy alignment \u0026 DMARC forensic/aggregate telemetry check",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-EMAIL-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 verification that domain spoofing is hard-rejected (SPF -all + DMARC p=reject) with RUA/RUF telemetry."
+                  },
+                  {
+                      "taskId":  "T3-APPSEC-CANARY-01",
+                      "tier":  3,
+                      "title":  "AppSec \u0026 Supply-Chain Canary: Benign WAF canary signature \u0026 CI/CD SLSA provenance enforcement check",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-APPSEC-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 verification of WAF detection rules and signed CI/CD artifact admission gates."
+                  },
+                  {
+                      "taskId":  "T3-K8S-CANARY-01",
+                      "tier":  3,
+                      "title":  "Containers \u0026 Kubernetes Canary: Benign runtime drift \u0026 Falco/eBPF/Admission-Controller check",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-K8S-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 verification of Kubernetes admission control and container runtime behavioral telemetry."
+                  },
+                  {
+                      "taskId":  "T3-OT-CANARY-01",
+                      "tier":  3,
+                      "title":  "OT / ICS / IoT Canary: Benign IT-to-OT boundary canary check to verify OT NDR \u0026 firewall block",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-OT-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 zero-payload boundary check confirming IT-to-OT industrial ports are blocked and logged."
+                  },
+                  {
+                      "taskId":  "T3-CRYPTO-CANARY-01",
+                      "tier":  3,
+                      "title":  "Crypto, PKI (ADCS) \u0026 PQC Canary: ADCS enrollment telemetry (Event 4886/4887) \u0026 FIPS 203 PQC check",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-CRYPTO-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 verification of PKI certificate issuance auditing and Post-Quantum Cryptography hybrid KEM readiness."
+                  },
+                  {
+                      "taskId":  "T3-AI-CANARY-01",
+                      "tier":  3,
+                      "title":  "Frontier AI \u0026 Agentic Canary: Benign indirect prompt-injection canary token to verify guardrail block",
+                      "tool":  "Invoke-Tier2And3Validation.ps1",
+                      "target":  "10.50.30.15",
+                      "args":  [
+                                   "-DomainTask",
+                                   "T3-AI-CANARY-01",
+                                   "-Tier",
+                                   "3"
+                               ],
+                      "status":  "APPROVED",
+                      "approvedBy":  "J. Operator (Lead Admin)",
+                      "cisoSignoffBy":  "M. Director (CISO)",
+                      "rollbackPlan":  "Halt active validation via engagement/STOP flag and revert temporary firewall test rules",
+                      "approvedAt":  "2026-10-30T17:51:07+00:00",
+                      "expiresAt":  "2026-10-30T21:51:07+00:00",
+                      "description":  "Heavily restricted Tier-3 benign MITRE ATLAS canary probe verifying AI guardrails and MCP human-in-the-loop controls."
+                  }
+              ]
+}

@@ -1,0 +1,5 @@
+{
+  "text": "{\"script\": \"$probe = Invoke-GuardedProbe -Target $AxoltekArgs.Target -Port 23 -ProbeType 'Banner'\\nWrite-ScriptEvidence -ArtifactName 'banner' -Content ($probe | ConvertTo-Json) -Format 'json'\\n\"}",
+  "prompt_eval_count": 90,
+  "eval_count": 40
+}

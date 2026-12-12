@@ -1,0 +1,143 @@
+{
+  "marketplace": "axoltek",
+  "version": "0.2.0",
+  "description": "Machine-readable catalog of the security-posture skills and the plugins that provide them.",
+  "tierModel": "tier = the tier where the skill's work starts; maxTier = the highest tier its own steps reach. Tier 1 autonomous read-only, Tier 2 single human approval, Tier 3 dual-approved (human-edited scope.json tier3Governance + per-task approvals.json). Prohibited actions (DoS, destructive, exfiltration, out of scope) have no tier and are never unlocked. A scope preset's tier is a ceiling for the engagement, not the skill's tier.",
+  "phases": ["scope", "recon", "assess", "validate", "synthesise", "report"],
+  "frameworks": ["NZISM", "NZ PSR", "CIS Controls v8", "ASD Essential Eight", "NIST CSF 2.0", "ISO/IEC 27001:2022", "CISA Zero Trust", "MITRE ATT&CK", "MITRE ATLAS", "OWASP LLM Top 10", "NIST AI RMF", "IEC 62443", "CVSS", "ISO/IEC 42001", "OWASP Agentic", "Google SAIF"],
+  "plugins": [
+    {
+      "name": "security-router",
+      "skills": [
+        { "name": "using-the-security-playbook", "role": "router", "phase": "scope" }
+      ]
+    },
+    {
+      "name": "assessment-orchestrator",
+      "skills": [
+        { "name": "scope-and-authorization", "role": "gate", "phase": "scope", "tier": "precondition" },
+        { "name": "safety-ruleset", "role": "policy", "phase": "scope", "tier": "precondition" },
+        { "name": "engagement-orchestrator", "role": "orchestrator", "phase": "recon" },
+        { "name": "autonomous-runner", "role": "runner", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "distributed-scanning", "role": "orchestrator", "phase": "recon" },
+        { "name": "ai-model-routing-and-budgets", "role": "policy", "phase": "scope" }
+      ]
+    },
+    {
+      "name": "network-assessment",
+      "skills": [
+        { "name": "asset-discovery", "phase": "recon", "tier": 1, "maxTier": 2 },
+        { "name": "vulnerability-scanning", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "internal-network-pentest", "phase": "assess", "tier": 2, "maxTier": 2 },
+        { "name": "wifi-assessment", "phase": "assess", "tier": 2, "maxTier": 2 },
+        { "name": "patch-and-eol-review", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "ot-ics-and-iot-security", "phase": "assess", "tier": 1, "maxTier": 3 },
+        { "name": "credentialed-host-collection", "phase": "assess", "tier": 2, "maxTier": 2 },
+        { "name": "vulnerability-content-and-correlation", "phase": "synthesise", "tier": 1, "maxTier": 1 },
+        { "name": "remote-patch-and-rollout-rings", "phase": "report", "tier": 1, "maxTier": 3 }
+      ]
+    },
+    {
+      "name": "identity-assessment",
+      "skills": [
+        { "name": "active-directory-review", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "entra-m365-review", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "non-human-identity-and-oauth-review", "phase": "assess", "tier": 1, "maxTier": 3 }
+      ]
+    },
+    {
+      "name": "cloud-assessment",
+      "skills": [
+        { "name": "cloud-posture-review", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "external-exposure-and-ddos-resilience", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "email-and-domain-security", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "cloud-control-plane-collection", "phase": "assess", "tier": 2, "maxTier": 2 }
+      ]
+    },
+    {
+      "name": "application-security",
+      "skills": [
+        { "name": "web-and-api-security-assessment", "phase": "assess", "tier": 2, "maxTier": 2 },
+        { "name": "secrets-and-exposure-scanning", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "software-supply-chain-review", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "container-and-kubernetes-security", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "cicd-and-iac-security-review", "phase": "assess", "tier": 1, "maxTier": 3 },
+        { "name": "database-and-data-posture", "phase": "assess", "tier": 1, "maxTier": 3 },
+        { "name": "ai-llm-and-agentic-posture", "phase": "assess", "tier": 1, "maxTier": 3 }
+      ]
+    },
+    {
+      "name": "purple-team",
+      "skills": [
+        { "name": "detection-and-logging-coverage", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "adversary-emulation-and-attack-mapping", "phase": "validate", "tier": 2, "maxTier": 2 },
+        { "name": "password-and-credential-audit", "phase": "validate", "tier": 2, "maxTier": 2 },
+        { "name": "phishing-and-social-engineering-readiness", "phase": "validate", "tier": 2, "maxTier": 2 },
+        { "name": "detection-as-code-and-sigma", "phase": "report", "tier": 1, "maxTier": 1 }
+      ]
+    },
+    {
+      "name": "security-architecture",
+      "skills": [
+        { "name": "host-hardening-benchmark", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "zero-trust-architecture-review", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "threat-intel-and-vuln-prioritisation", "phase": "synthesise", "tier": 1, "maxTier": 1 },
+        { "name": "third-party-and-saas-risk", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "cryptography-pki-and-pqc-readiness", "phase": "assess", "tier": 1, "maxTier": 3 },
+        { "name": "intel-feed-management", "phase": "synthesise", "tier": 1, "maxTier": 1 }
+      ]
+    },
+    {
+      "name": "resilience-and-response",
+      "skills": [
+        { "name": "incident-response-readiness", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "backup-and-ransomware-resilience", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "compromise-assessment", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "deception-and-canary-tokens", "phase": "assess", "tier": 1, "maxTier": 3 },
+        { "name": "containment-and-dfir", "phase": "report", "tier": 1, "maxTier": 3 },
+        { "name": "alerting-and-approved-auto-response", "phase": "assess", "tier": 1, "maxTier": 3 }
+      ]
+    },
+    {
+      "name": "assessment-tooling",
+      "skills": [
+        { "name": "tool-installer", "role": "setup", "phase": "scope" }
+      ]
+    },
+    {
+      "name": "reporting-and-benchmark",
+      "skills": [
+        { "name": "risk-scoring", "phase": "synthesise" },
+        { "name": "maturity-benchmark", "phase": "synthesise" },
+        { "name": "posture-report-generator", "phase": "report" },
+        { "name": "attack-graph-and-tempo", "phase": "synthesise" },
+        { "name": "posture-drift-monitoring", "phase": "report", "tier": 1, "maxTier": 1 },
+        { "name": "remediation-plans-and-change-tickets", "phase": "report", "tier": 1, "maxTier": 3 },
+        { "name": "report-cli-and-variants", "phase": "report" }
+      ]
+    },
+    {
+      "name": "ai-adversary-defense",
+      "skills": [
+        { "name": "agentic-threat-readiness", "phase": "assess", "tier": 1, "maxTier": 1 },
+        { "name": "ai-governance-admin-pack", "phase": "report", "tier": 1, "maxTier": 1 },
+        { "name": "defender-ai-hardening", "role": "policy", "phase": "scope", "tier": "precondition" }
+      ]
+    },
+    {
+      "name": "governance-and-compliance",
+      "skills": [
+        { "name": "compliance-framework-mapping", "phase": "synthesise", "tier": 1, "maxTier": 1 },
+        { "name": "auditor-evidence-pack", "phase": "report", "tier": 1, "maxTier": 1 },
+        { "name": "privacy-dsar-pii-retention", "phase": "report", "tier": 1, "maxTier": 2 }
+      ]
+    },
+    {
+      "name": "axoltek-device",
+      "skills": [
+        { "name": "axoltek-device-and-rf-assessment", "phase": "assess", "tier": 1, "maxTier": 2 },
+        { "name": "home-and-small-office-assessment", "phase": "assess", "tier": 1, "maxTier": 1 }
+      ]
+    }
+  ]
+}

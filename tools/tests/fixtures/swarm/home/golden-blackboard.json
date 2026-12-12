@@ -1,0 +1,2867 @@
+[
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 0,
+  "data": {
+   "ai": "off",
+   "mode": "per-run",
+   "no_network": false,
+   "tier": 1
+  },
+  "evidence": 0,
+  "human_action": null,
+  "kind": "run",
+  "msg": {
+   "key": "swarm.msg.run_started",
+   "params": {
+    "speed_key": "swarm.speed.gentle"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "conductor",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 1,
+  "data": {},
+  "evidence": 0,
+  "human_action": null,
+  "kind": "run",
+  "msg": {
+   "key": "swarm.msg.cycle_started",
+   "params": {
+    "cycle": "1"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "conductor",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.1",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.1|53",
+   "port": 53
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "53",
+    "service": "53/domain (dnsmasq 2.89)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.1",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.1|80",
+   "port": 80
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "80",
+    "service": "80/http (lighttpd 1.4.59)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.1",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.1|443",
+   "port": 443
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "443",
+    "service": "443/https (lighttpd 1.4.59)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.1",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.1|1900",
+   "port": 1900
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "1900",
+    "service": "1900/upnp (MiniUPnPd 2.2)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.20",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.20|135",
+   "port": 135
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "135",
+    "service": "135/msrpc (Microsoft Windows RPC)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.20",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.20|139",
+   "port": 139
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "139",
+    "service": "139/netbios-ssn (Microsoft Windows netbios-ssn)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.20",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.20|445",
+   "port": 445
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "445",
+    "service": "445/microsoft-ds"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.21",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.21|135",
+   "port": 135
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "135",
+    "service": "135/msrpc (Microsoft Windows RPC)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.21",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.21|445",
+   "port": 445
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "445",
+    "service": "445/microsoft-ds"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.21",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.21|3389",
+   "port": 3389
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "3389",
+    "service": "3389/ms-wbt-server (Microsoft Terminal Services)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.30",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.30|80",
+   "port": 80
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "80",
+    "service": "80/http (Example printer web admin)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.30",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.30|443",
+   "port": 443
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "443",
+    "service": "443/https"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.30",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.30|631",
+   "port": 631
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "631",
+    "service": "631/ipp (CUPS 2.4)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.30",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.30|9100",
+   "port": 9100
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "9100",
+    "service": "9100/jetdirect"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.40",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.40|21",
+   "port": 21
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "21",
+    "service": "21/ftp (vsftpd 3.0.5)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.40",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.40|22",
+   "port": 22
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "22",
+    "service": "22/ssh (OpenSSH 9.2p1 Debian)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.40",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.40|445",
+   "port": 445
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "445",
+    "service": "445/microsoft-ds (Samba smbd 4.17)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.40",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.40|5000",
+   "port": 5000
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "5000",
+    "service": "5000/http (nginx 1.24)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.50",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.50|8008",
+   "port": 8008
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8008",
+    "service": "8008/http"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.50",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.50|8009",
+   "port": 8009
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8009",
+    "service": "8009/ajp13"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.50",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.50|8443",
+   "port": 8443
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8443",
+    "service": "8443/https-alt"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.60",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.60|23",
+   "port": 23
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "23",
+    "service": "23/telnet (BusyBox telnetd)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.60",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.60|80",
+   "port": 80
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "80",
+    "service": "80/http (Boa 0.94)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.60",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.60|554",
+   "port": 554
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "554",
+    "service": "554/rtsp"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.70",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.70|22",
+   "port": 22
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.70",
+    "port": "22",
+    "service": "22/ssh (OpenSSH 9.2p1 Debian)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.70",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.70|80",
+   "port": 80
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.70",
+    "port": "80",
+    "service": "80/http (Apache httpd 2.4.57)"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": "172.16.10.70",
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "fact_key": "svc|172.16.10.70|8080",
+   "port": 8080
+  },
+  "evidence": 1,
+  "human_action": null,
+  "kind": "fact",
+  "msg": {
+   "key": "swarm.msg.fact_open_service",
+   "params": {
+    "asset": "172.16.10.70",
+    "port": "8080",
+    "service": "8080/http-proxy"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "sentinel",
+  "status": "OBSERVED",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "order": [
+    "KEV-FASTLANE",
+    "DRIFT-COMPARE",
+    "SAFESCAN-T1-PROFILE",
+    "SAFESCAN-T1-PROFILE",
+    "PROBE-BANNER"
+   ]
+  },
+  "evidence": 0,
+  "human_action": null,
+  "kind": "decision",
+  "msg": {
+   "key": "swarm.msg.triage_ranked",
+   "params": {
+    "count": "5"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "triage",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": "KEV-FASTLANE",
+  "asset": null,
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "subject": "engagement"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "sentinel",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": null
+ },
+ {
+  "action_id": "KEV-FASTLANE",
+  "asset": null,
+  "cites": 1,
+  "cycle": 1,
+  "data": {
+   "open_items": 0,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "",
+    "check_key": "swarm.check.kev_version",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "sentinel",
+  "status": "DONE",
+  "tier": 1,
+  "why": null
+ },
+ {
+  "action_id": "DRIFT-COMPARE",
+  "asset": null,
+  "cites": 0,
+  "cycle": 1,
+  "data": {
+   "subject": "engagement"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "sentinel",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": null
+ },
+ {
+  "action_id": "DRIFT-COMPARE",
+  "asset": null,
+  "cites": 1,
+  "cycle": 1,
+  "data": {
+   "first_run": true,
+   "new_hosts": 0,
+   "new_ports": 0,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "",
+    "check_key": "swarm.check.drift_compare",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "sentinel",
+  "status": "DONE",
+  "tier": 1,
+  "why": null
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.20",
+  "cites": 1,
+  "cycle": 1,
+  "data": {
+   "subject": "445"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "445"
+   }
+  }
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.20",
+  "cites": 2,
+  "cycle": 1,
+  "data": {
+   "exit_code": 0,
+   "port": 445,
+   "profile": "service-version",
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.20",
+    "check_key": "swarm.check.safescan_profile",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "445"
+   }
+  }
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.21",
+  "cites": 1,
+  "cycle": 1,
+  "data": {
+   "subject": "445"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "445"
+   }
+  }
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.21",
+  "cites": 2,
+  "cycle": 1,
+  "data": {
+   "exit_code": 0,
+   "port": 445,
+   "profile": "service-version",
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.21",
+    "check_key": "swarm.check.safescan_profile",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "445"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.21",
+  "cites": 1,
+  "cycle": 1,
+  "data": {
+   "subject": "3389"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "3389"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.21",
+  "cites": 2,
+  "cycle": 1,
+  "data": {
+   "port": 3389,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.21",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "3389"
+   }
+  }
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 2,
+  "data": {},
+  "evidence": 0,
+  "human_action": null,
+  "kind": "run",
+  "msg": {
+   "key": "swarm.msg.cycle_started",
+   "params": {
+    "cycle": "2"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "conductor",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 2,
+  "data": {
+   "order": [
+    "SAFESCAN-T1-PROFILE",
+    "PROBE-BANNER",
+    "PROBE-BANNER",
+    "PROBE-TLS-CERT",
+    "PROBE-TLS-CERT"
+   ]
+  },
+  "evidence": 0,
+  "human_action": null,
+  "kind": "decision",
+  "msg": {
+   "key": "swarm.msg.triage_ranked",
+   "params": {
+    "count": "5"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "triage",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.40",
+  "cites": 1,
+  "cycle": 2,
+  "data": {
+   "subject": "445"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "445"
+   }
+  }
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.40",
+  "cites": 2,
+  "cycle": 2,
+  "data": {
+   "exit_code": 0,
+   "port": 445,
+   "profile": "service-version",
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.40",
+    "check_key": "swarm.check.safescan_profile",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "445"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.40",
+  "cites": 1,
+  "cycle": 2,
+  "data": {
+   "subject": "21"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "21"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.40",
+  "cites": 2,
+  "cycle": 2,
+  "data": {
+   "detail": "cleartext",
+   "port": 21,
+   "result": "issue_found"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.40",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.issue_found"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "21"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.60",
+  "cites": 1,
+  "cycle": 2,
+  "data": {
+   "subject": "23"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "23"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.60",
+  "cites": 2,
+  "cycle": 2,
+  "data": {
+   "detail": "cleartext",
+   "port": 23,
+   "result": "issue_found"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.60",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.issue_found"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "23"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-TLS-CERT",
+  "asset": "172.16.10.1",
+  "cites": 1,
+  "cycle": 2,
+  "data": {
+   "subject": "443"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "443"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-TLS-CERT",
+  "asset": "172.16.10.1",
+  "cites": 2,
+  "cycle": 2,
+  "data": {
+   "port": 443,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.1",
+    "check_key": "swarm.check.tls_cert",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "443"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-TLS-CERT",
+  "asset": "172.16.10.30",
+  "cites": 1,
+  "cycle": 2,
+  "data": {
+   "subject": "443"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "443"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-TLS-CERT",
+  "asset": "172.16.10.30",
+  "cites": 2,
+  "cycle": 2,
+  "data": {
+   "port": 443,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.30",
+    "check_key": "swarm.check.tls_cert",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "443"
+   }
+  }
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 3,
+  "data": {},
+  "evidence": 0,
+  "human_action": null,
+  "kind": "run",
+  "msg": {
+   "key": "swarm.msg.cycle_started",
+   "params": {
+    "cycle": "3"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "conductor",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 3,
+  "data": {
+   "order": [
+    "HARDEN-PLAN-FILE",
+    "HARDEN-PLAN-FILE",
+    "SAFESCAN-T1-PROFILE",
+    "PROBE-BANNER",
+    "PROBE-HTTP-HEAD"
+   ]
+  },
+  "evidence": 0,
+  "human_action": null,
+  "kind": "decision",
+  "msg": {
+   "key": "swarm.msg.triage_ranked",
+   "params": {
+    "count": "5"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "triage",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": "HARDEN-PLAN-FILE",
+  "asset": "172.16.10.40",
+  "cites": 1,
+  "cycle": 3,
+  "data": {
+   "subject": "issue|PROBE-BANNER|21"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "hardener",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "21"
+   }
+  }
+ },
+ {
+  "action_id": "HARDEN-PLAN-FILE",
+  "asset": "172.16.10.40",
+  "cites": 2,
+  "cycle": 3,
+  "data": {
+   "entry_id": null,
+   "file": "swarm/plans/issue_PROBE-BANNER_21-172.16.10.40-0da1081c.md",
+   "result": "written",
+   "tier": 1
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.file_written",
+   "params": {
+    "asset": "172.16.10.40",
+    "file_key": "swarm.file.plan"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "hardener",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "21"
+   }
+  }
+ },
+ {
+  "action_id": "HARDEN-PLAN-FILE",
+  "asset": "172.16.10.60",
+  "cites": 1,
+  "cycle": 3,
+  "data": {
+   "subject": "issue|PROBE-BANNER|23"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "hardener",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "23"
+   }
+  }
+ },
+ {
+  "action_id": "HARDEN-PLAN-FILE",
+  "asset": "172.16.10.60",
+  "cites": 2,
+  "cycle": 3,
+  "data": {
+   "entry_id": null,
+   "file": "swarm/plans/issue_PROBE-BANNER_23-172.16.10.60-5a87e429.md",
+   "result": "written",
+   "tier": 1
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.file_written",
+   "params": {
+    "asset": "172.16.10.60",
+    "file_key": "swarm.file.plan"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "hardener",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "23"
+   }
+  }
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.1",
+  "cites": 1,
+  "cycle": 3,
+  "data": {
+   "subject": "443|tls-ciphers"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "443"
+   }
+  }
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.1",
+  "cites": 2,
+  "cycle": 3,
+  "data": {
+   "exit_code": 0,
+   "port": 443,
+   "profile": "tls-ciphers",
+   "result": "no_answer"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.1",
+    "check_key": "swarm.check.safescan_profile",
+    "result_key": "swarm.result.no_answer"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "FAILED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "443"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.1",
+  "cites": 1,
+  "cycle": 3,
+  "data": {
+   "subject": "53"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "53"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.1",
+  "cites": 2,
+  "cycle": 3,
+  "data": {
+   "port": 53,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.1",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "53"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-HTTP-HEAD",
+  "asset": "172.16.10.1",
+  "cites": 1,
+  "cycle": 3,
+  "data": {
+   "subject": "80"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "80"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-HTTP-HEAD",
+  "asset": "172.16.10.1",
+  "cites": 2,
+  "cycle": 3,
+  "data": {
+   "port": 80,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.1",
+    "check_key": "swarm.check.http_head",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "80"
+   }
+  }
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 4,
+  "data": {},
+  "evidence": 0,
+  "human_action": null,
+  "kind": "run",
+  "msg": {
+   "key": "swarm.msg.cycle_started",
+   "params": {
+    "cycle": "4"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "conductor",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 4,
+  "data": {
+   "order": [
+    "PROBE-BANNER",
+    "PROBE-BANNER",
+    "PROBE-BANNER",
+    "PROBE-BANNER",
+    "SAFESCAN-T1-PROFILE"
+   ]
+  },
+  "evidence": 0,
+  "human_action": null,
+  "kind": "decision",
+  "msg": {
+   "key": "swarm.msg.triage_ranked",
+   "params": {
+    "count": "5"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "triage",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.1",
+  "cites": 1,
+  "cycle": 4,
+  "data": {
+   "subject": "1900"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "1900"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.1",
+  "cites": 2,
+  "cycle": 4,
+  "data": {
+   "port": 1900,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.1",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.1",
+    "port": "1900"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.20",
+  "cites": 1,
+  "cycle": 4,
+  "data": {
+   "subject": "135"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "135"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.20",
+  "cites": 2,
+  "cycle": 4,
+  "data": {
+   "port": 135,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.20",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "135"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.20",
+  "cites": 1,
+  "cycle": 4,
+  "data": {
+   "subject": "139"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "139"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.20",
+  "cites": 2,
+  "cycle": 4,
+  "data": {
+   "port": 139,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.20",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.20",
+    "port": "139"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.21",
+  "cites": 1,
+  "cycle": 4,
+  "data": {
+   "subject": "135"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "135"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.21",
+  "cites": 2,
+  "cycle": 4,
+  "data": {
+   "port": 135,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.21",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.21",
+    "port": "135"
+   }
+  }
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.30",
+  "cites": 1,
+  "cycle": 4,
+  "data": {
+   "subject": "443|tls-ciphers"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "443"
+   }
+  }
+ },
+ {
+  "action_id": "SAFESCAN-T1-PROFILE",
+  "asset": "172.16.10.30",
+  "cites": 2,
+  "cycle": 4,
+  "data": {
+   "exit_code": 0,
+   "port": 443,
+   "profile": "tls-ciphers",
+   "result": "no_answer"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.30",
+    "check_key": "swarm.check.safescan_profile",
+    "result_key": "swarm.result.no_answer"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "FAILED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "443"
+   }
+  }
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 5,
+  "data": {},
+  "evidence": 0,
+  "human_action": null,
+  "kind": "run",
+  "msg": {
+   "key": "swarm.msg.cycle_started",
+   "params": {
+    "cycle": "5"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "conductor",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 5,
+  "data": {
+   "order": [
+    "PROBE-HTTP-HEAD",
+    "PROBE-BANNER",
+    "PROBE-BANNER",
+    "PROBE-BANNER",
+    "PROBE-BANNER"
+   ]
+  },
+  "evidence": 0,
+  "human_action": null,
+  "kind": "decision",
+  "msg": {
+   "key": "swarm.msg.triage_ranked",
+   "params": {
+    "count": "5"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "triage",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": "PROBE-HTTP-HEAD",
+  "asset": "172.16.10.30",
+  "cites": 1,
+  "cycle": 5,
+  "data": {
+   "subject": "80"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "80"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-HTTP-HEAD",
+  "asset": "172.16.10.30",
+  "cites": 2,
+  "cycle": 5,
+  "data": {
+   "port": 80,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.30",
+    "check_key": "swarm.check.http_head",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "80"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.30",
+  "cites": 1,
+  "cycle": 5,
+  "data": {
+   "subject": "631"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "631"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.30",
+  "cites": 2,
+  "cycle": 5,
+  "data": {
+   "port": 631,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.30",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "631"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.30",
+  "cites": 1,
+  "cycle": 5,
+  "data": {
+   "subject": "9100"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "9100"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.30",
+  "cites": 2,
+  "cycle": 5,
+  "data": {
+   "port": 9100,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.30",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.30",
+    "port": "9100"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.40",
+  "cites": 1,
+  "cycle": 5,
+  "data": {
+   "subject": "22"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "22"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.40",
+  "cites": 2,
+  "cycle": 5,
+  "data": {
+   "port": 22,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.40",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "22"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.40",
+  "cites": 1,
+  "cycle": 5,
+  "data": {
+   "subject": "5000"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "5000"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.40",
+  "cites": 2,
+  "cycle": 5,
+  "data": {
+   "port": 5000,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.40",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.40",
+    "port": "5000"
+   }
+  }
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 6,
+  "data": {},
+  "evidence": 0,
+  "human_action": null,
+  "kind": "run",
+  "msg": {
+   "key": "swarm.msg.cycle_started",
+   "params": {
+    "cycle": "6"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "conductor",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 6,
+  "data": {
+   "order": [
+    "PROBE-BANNER",
+    "PROBE-BANNER",
+    "PROBE-HTTP-HEAD",
+    "PROBE-HTTP-HEAD",
+    "PROBE-BANNER"
+   ]
+  },
+  "evidence": 0,
+  "human_action": null,
+  "kind": "decision",
+  "msg": {
+   "key": "swarm.msg.triage_ranked",
+   "params": {
+    "count": "5"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "triage",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.50",
+  "cites": 1,
+  "cycle": 6,
+  "data": {
+   "subject": "8008"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8008"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.50",
+  "cites": 2,
+  "cycle": 6,
+  "data": {
+   "port": 8008,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.50",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8008"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.50",
+  "cites": 1,
+  "cycle": 6,
+  "data": {
+   "subject": "8009"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8009"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.50",
+  "cites": 2,
+  "cycle": 6,
+  "data": {
+   "port": 8009,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.50",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8009"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-HTTP-HEAD",
+  "asset": "172.16.10.50",
+  "cites": 1,
+  "cycle": 6,
+  "data": {
+   "subject": "8443"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8443"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-HTTP-HEAD",
+  "asset": "172.16.10.50",
+  "cites": 2,
+  "cycle": 6,
+  "data": {
+   "port": 8443,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.50",
+    "check_key": "swarm.check.http_head",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.50",
+    "port": "8443"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-HTTP-HEAD",
+  "asset": "172.16.10.60",
+  "cites": 1,
+  "cycle": 6,
+  "data": {
+   "subject": "80"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "80"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-HTTP-HEAD",
+  "asset": "172.16.10.60",
+  "cites": 2,
+  "cycle": 6,
+  "data": {
+   "port": 80,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.60",
+    "check_key": "swarm.check.http_head",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "80"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.60",
+  "cites": 1,
+  "cycle": 6,
+  "data": {
+   "subject": "554"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "554"
+   }
+  }
+ },
+ {
+  "action_id": "PROBE-BANNER",
+  "asset": "172.16.10.60",
+  "cites": 2,
+  "cycle": 6,
+  "data": {
+   "port": 554,
+   "result": "ok"
+  },
+  "evidence": 2,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": {
+   "key": "swarm.msg.check_done",
+   "params": {
+    "asset": "172.16.10.60",
+    "check_key": "swarm.check.banner",
+    "result_key": "swarm.result.ok"
+   }
+  },
+  "producer": "deterministic",
+  "risk": "R1",
+  "role": "scout",
+  "status": "DONE",
+  "tier": 1,
+  "why": {
+   "key": "swarm.why.open_service",
+   "params": {
+    "asset": "172.16.10.60",
+    "port": "554"
+   }
+  }
+ },
+ {
+  "action_id": "REPORT-TIMELINE",
+  "asset": null,
+  "cites": 0,
+  "cycle": 6,
+  "data": {
+   "subject": "run"
+  },
+  "evidence": 0,
+  "human_action": "AUTO_TIER1",
+  "kind": "intent",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "scribe",
+  "status": "PLANNED",
+  "tier": 1,
+  "why": null
+ },
+ {
+  "action_id": "REPORT-TIMELINE",
+  "asset": null,
+  "cites": 1,
+  "cycle": 6,
+  "data": {
+   "items": 101,
+   "result": "written"
+  },
+  "evidence": 1,
+  "human_action": "AUTO_TIER1",
+  "kind": "outcome",
+  "msg": null,
+  "producer": "deterministic",
+  "risk": "R0",
+  "role": "scribe",
+  "status": "DONE",
+  "tier": 1,
+  "why": null
+ },
+ {
+  "action_id": null,
+  "asset": null,
+  "cites": 0,
+  "cycle": 0,
+  "data": {
+   "dispatched": 26,
+   "stop_reason": "cycle_cap"
+  },
+  "evidence": 0,
+  "human_action": null,
+  "kind": "run",
+  "msg": {
+   "key": "swarm.msg.run_finished",
+   "params": {
+    "cycles": "6",
+    "reason_key": "swarm.stop.cycle_cap"
+   }
+  },
+  "producer": "deterministic",
+  "risk": null,
+  "role": "conductor",
+  "status": "INFO",
+  "tier": null,
+  "why": null
+ }
+]

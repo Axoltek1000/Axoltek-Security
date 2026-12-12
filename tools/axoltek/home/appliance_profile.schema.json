@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axoltek.net/schemas/appliance-profile-1.json",
+  "title": "Axoltek Smart Home Assist appliance profile (schema 1)",
+  "description": "Shape of /profiles/<id>.json on homefs. Semantic rules (RFC1918, importer vs transport, G-HEAT) are in tools/axoltek/home/schema.py.",
+  "type": "object",
+  "required": ["schema", "id", "name", "class", "transport", "buttons", "provenance"],
+  "properties": {
+    "schema": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]{1,32}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 32},
+    "room": {"type": "string", "maxLength": 32},
+    "class": {"enum": ["climate", "heater", "gas_fire", "electric_blanket", "cooking", "kettle", "clothes_dryer", "iron",
+                       "water_heater", "ev_charger", "pump", "ventilation", "fan", "purifier", "dehumidifier", "tv", "av",
+                       "projector", "stb", "light", "blind", "socket", "vacuum", "camera", "toy", "doorbell", "sensor", "other"]},
+    "powers": {"type": "string"},
+    "easy_keys": {"type": "array", "maxItems": 7, "items": {"type": "string", "pattern": "^[a-z0-9_]{1,24}$"}},
+    "transport": {"enum": ["ir", "subghz", "nrf24", "lan", "ble"]},
+    "ir": {
+      "type": "object",
+      "properties": {
+        "carrier_hz": {"type": "integer", "minimum": 30000, "maximum": 60000},
+        "repeat": {"type": "integer", "minimum": 0, "maximum": 5},
+        "aim_variant": {"type": "integer", "minimum": 0, "maximum": 5}
+      }
+    },
+    "lan": {
+      "type": "object",
+      "properties": {"host": {"type": "string"}, "credential_ref": {"type": "string"}},
+      "not": {"anyOf": [{"required": ["password"]}, {"required": ["token"]}, {"required": ["secret"]}]}
+    },
+    "subghz": {"type": "object", "properties": {"freq_mhz": {"type": "number"}}},
+    "buttons": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["key", "code"],
+        "properties": {
+          "key": {"type": "string", "pattern": "^[a-z0-9_]{1,24}$"},
+          "label": {"type": "string", "maxLength": 32},
+          "label_i18n": {"type": "string"},
+          "code_kind": {"enum": ["discrete_on", "discrete_off", "toggle", "other"]},
+          "off_verified": {"type": "boolean"},
+          "code": {
+            "type": "object",
+            "properties": {
+              "proto": {"type": "string"},
+              "bits": {"type": "integer", "minimum": 0, "maximum": 64},
+              "data": {"type": "string"},
+              "raw_b64": {"type": "string", "pattern": "^[A-Za-z0-9+/=]*$"},
+              "raw_edges": {"type": "integer", "minimum": 0, "maximum": 1536},
+              "sections": {"type": "integer", "minimum": 1, "maximum": 4},
+              "gaps_us": {"type": "array", "maxItems": 3, "items": {"type": "integer", "minimum": 0}},
+              "carrier_hz": {"type": "integer", "minimum": 30000, "maximum": 60000},
+              "frames": {"type": "integer", "minimum": 1, "maximum": 6},
+              "period_ms": {"type": "integer", "minimum": 0, "maximum": 1000},
+              "engine": {"enum": ["climate"]}
+            }
+          }
+        }
+      }
+    },
+    "climate": {"type": "object"},
+    "safety": {
+      "type": "object",
+      "properties": {
+        "unattended_on": {"type": "boolean"},
+        "max_on_min": {"type": "integer", "minimum": 0},
+        "verified_on_owner_hw": {"type": "boolean"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": {"enum": ["learned", "flipper-irdb", "flipper-fw", "smartir", "builtin", "host-gen", "irdb-local", "user-import", "ha-irp", "axoltek-climate"]},
+        "licence": {"type": "string"},
+        "commit": {"type": "string"}
+      }
+    }
+  }
+}

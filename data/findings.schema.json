@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axoltek.net/schemas/findings-1.json",
+  "title": "Axoltek engagement finding record (findings/*.md front matter)",
+  "description": "Machine-readable schema for structured security findings produced by ConvertTo-Findings.ps1, runners, Phase 5 matchers, and parsed by axoltek.report.model.",
+  "type": "object",
+  "required": ["id", "title", "severity"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^F-[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "description": "Stable finding identifier (e.g., F-0001, F-VULN-CRED-001, F-EOL-001, F-HARDEN-001, F-RF-BLE-ble0-6cdf27)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low", "Info", "Informational", "critical", "high", "medium", "low", "info"]
+    },
+    "cvss": {
+      "type": ["string", "number"],
+      "description": "CVSS v3.1 score or score with vector string (e.g. '8.8 (AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)')."
+    },
+    "workstream": {
+      "type": "string",
+      "description": "Assessment domain or workstream (e.g., identity, network, cloud, appsec, hardening, vuln, wireless)."
+    },
+    "assets": {
+      "type": ["string", "array"],
+      "items": { "type": "string" }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["confirmed", "likely", "potential", "ruled_out", "unresolved", "open", "closed", "accepted", "informational", "candidate", "validated", "false-positive", "risk-accepted"],
+      "description": "Lower-case word; the report model compares it case-insensitively (tools/templates/finding.template.md: automation writes candidate or validated)."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["confirmed", "likely", "potential", "high", "medium", "low"],
+      "description": "Lower-case word; the report model reads only the word before an optional note in brackets, e.g. \"confirmed (credentialed)\"."
+    },
+    "description": { "type": "string" },
+    "evidence": { "type": ["string", "array"], "items": { "type": "string" } },
+    "attack_path": { "type": "string" },
+    "mitre_attack": { "type": ["string", "array"], "items": { "type": "string" } },
+    "business_impact": { "type": "string" },
+    "remediation": { "type": "string" },
+    "detection_engineering": { "type": "string" },
+    "verification_steps": { "type": "string" },
+    "owner": { "type": "string" },
+    "effort": { "type": "string" },
+    "framework_refs": { "type": ["string", "array"], "items": { "type": "string" } },
+    "cve": { "type": ["string", "array"], "items": { "type": "string" } },
+    "cwe": { "type": ["string", "array"], "items": { "type": "string" } },
+    "source": { "type": "string" },
+    "synthetic": { "type": "boolean" },
+    "superseded_by": { "type": "string" }
+  },
+  "additionalProperties": true
+}

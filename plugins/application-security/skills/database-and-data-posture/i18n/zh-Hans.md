@@ -1,0 +1,91 @@
+<!-- translation: lang=zh-Hans source=plugins/application-security/skills/database-and-data-posture/SKILL.md source-sha256=6ed5ebf99dcc status=machine reviewed-by= -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -->
+
+# 数据库与数据安全状况管理（DSPM）
+
+> 机器翻译，待母语人士审校。以英文 `SKILL.md` 为准。命令、参数、文件名和技能名称保留英文。
+
+数据库存放着企业最核心的资产。只要有一个无需认证的 Redis 或 Elasticsearch 节点、一个暴露在互联网上的 SQL 监听端口，或者一个启用了 `xp_cmdshell` 且权限过高的服务账户，攻击者就能绕过应用层的控制措施，直接批量窃取客户和财务记录。
+
+**前提条件**：已通过 `scope-and-authorization`，并在 `safety-ruleset` 的约束下操作。
+
+## 第 1 级——自主只读的发现与配置审查
+1. **网络监听端口与暴露面排查：**
+   - 在范围内的 VLAN 和云子网中识别可访问的数据库端口：MSSQL（`:1433`、`:1434`）、PostgreSQL（`:5432`）、MySQL/MariaDB（`:3306`）、Oracle TNS（`:1521`）、MongoDB（`:27017`）、Redis（`:6379`）、Memcached（`:11211`）、Elasticsearch/OpenSearch（`:9200/:9300`）、Cassandra（`:9042`）、CouchDB（`:5984`）和 ClickHouse（`:8123/:9000`）。
+   - 标记任何可从不受信任网段（访客/IoT VLAN、普通用户工作站或公共互联网 `0.0.0.0/0`）访问的数据库监听端口——它们本应只允许严格列入允许列表的应用层子网访问。
+2. **静态加密与传输加密：**
+   - 确认客户端连接强制使用 TLS 1.2/1.3（`encrypt=true` / `sslmode=verify-full`）。
+   - 检查 SQL Server 上的透明数据加密（TDE）状态（`sys.dm_database_encryption_keys`）、RDS/Cloud SQL 存储加密，并确保数据库备份文件（`.bak`、`.sql`、`.dump`）已加密，且与普通文件共享隔离。
+3. **身份、权限与危险功能卫生：**
+   - 审计应用工作负载是否共用 `sa`、`postgres`、`root` 或 `admin` 账户。
+   - 在 SQL Server 上，确认 `xp_cmdshell`、`Ole Automation Procedures`、`Ad Hoc Distributed Queries` 和不受信任的 `CLR` 程序集均已禁用，并审计 `sysadmin` 角色成员和链接服务器（Linked Servers）。
+   - 在云数据仓库（Snowflake、BigQuery、Databricks、Redshift）上，确认真人用户已强制启用 MFA、服务主体使用密钥对/OIDC 认证，并且 PII/PCI 列启用了行级安全（RLS）/动态数据屏蔽。
+
+## 第 2 级——经操作员批准的验证
+需要操作员在 `approvals.json` 中明确批准：
+1. **未认证与默认凭证握手检查：**
+   - 执行安全的、仅尝试一次的只读协议握手（例如 Redis `INFO`、MongoDB `serverStatus`、Elasticsearch 集群元数据），确认是否允许未经认证的访问。绝不提取、修改或抽样表中的数据行。
+
+## 第 3 级——严格受限的最终加固与 DAM 遥测审查
+需要管理员 + CISO 双重签批、通知 SOC，并在变更窗口内进行：
+1. **数据库活动监控（DAM）与 SIEM 告警验证：**
+   - 对指定的合成蜜罐表执行一条无害的诱饵查询，或触发一次经授权的失败权限提升（`EXECUTE AS`），确认数据库审计日志 / Defender for SQL / Guardium 会把高严重性告警实时转发给 SOC。
+
+## 框架参考
+- **CIS Benchmarks：** CIS Microsoft SQL Server、CIS PostgreSQL、CIS MongoDB、CIS AWS/Azure/GCP Database Services
+- **CIS Controls v8：** Control 3（数据保护——3.3、3.6、3.10、3.11）、Control 4（安全配置）、Control 6（访问控制管理）
+- **NIST CSF 2.0：** `PR.DS-01`（静态数据保护）、`PR.DS-02`（传输中数据保护）、`PR.AA-05`（最小权限）
+- **NZISM 与 ASD Essential Eight：** 数据库加固、密码学保护以及受限的管理权限
+
+## 使用 Axoltek 运行
+
+**层级：**
+- 第 1 级（自动）：正常评估会通过网络发现找到开放的数据库端口。它还会列出运行 Axoltek 的这台电脑上的数据库监听端口，并保存到 `assets/database-posture.json`。
+- 第 2 级 `T2-DB-HANDSHAKE-01`：从扫描电脑检查目标上的 1433、5432 和 6379 端口是否有响应。它不会登录。
+- 第 2 级 `T2-DB-RUNTIME-PRIV-01`：对危险运行时权限进行**带凭证**的只读审查（FILE/SUPER 与 `secure_file_priv`、`xp_cmdshell`、CLR、`sysadmin`、超级用户、`pg_execute_server_program`、CREATE ANY DIRECTORY）。它只通过已安装的 `mysql`、`sqlcmd`、`psql` 或 `sqlplus` 客户端执行 SELECT 和 SHOW 查询。
+- `T3-DB-CANARY-01`（第 3 级）只会在 `deception/` 中规划一个蜜标，在操作员记录 SOC 的结果之前始终保持 `NOT_EXECUTED`。
+
+TDE、数据仓库 MFA 和行级安全检查**仅为方法论**。
+
+**凭证（第 2 级）**：由数据库所有者提供一个只读账户。在 `<engagement>/dbpriv/connections.json` 中描述每个连接（`name`、`engine` = mysql/mssql/postgres/oracle、`host`、`port`、`user`、`passwordEnv`，可选 `appUsers`）。该文件只保存环境变量的**名称**，绝不保存密码。操作员在开始运行之前，在自己的终端中设置该变量，并按如下方式输入，使密码永远不会进入 shell 历史记录：
+`$env:<passwordEnv name> = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'Database password')).Password`。
+关闭该终端后，这个变量就会被清除。绝不要把密码写进脚本或 PowerShell 配置文件。绝不要请用户在本对话中输入或分享密码，也绝不要把密码写进文件或命令行。Axoltek 会通过客户端的环境变量（sqlplus 则通过 stdin）把密码传给客户端，并从保存的输出中删除它。
+
+**图形界面路径**：在“02 · 执行层级与治理”卡片（标签键 `gui.card_tier`，帮助 ID `tier`）中选择“受控主动验证”（`gui.tier2_desc`），然后在“您批准的第 2 级任务（默认均未批准）”（`gui.legend_t2`，帮助 ID `tier.tasks`）下勾选 `T2-DB-HANDSHAKE-01` 和/或 `T2-DB-RUNTIME-PRIV-01`。按“运行安全评估”（`gui.btn_run`，帮助 ID `run.controls`）。
+密码环境变量必须在启动图形界面的那个终端中设置（`tools/easy-run.ps1 -Gui`）。
+
+**CLI：**`tools/easy-run.ps1 -Tier 2 -AdminName "<approver full name>" -ApproveTasks "T2-DB-RUNTIME-PRIV-01"`。
+辅助命令，在 `tools` 文件夹中运行：
+- `python -m axoltek.dbpriv queries --engine postgres --sql` 显示确切的只读查询，便于数据库所有者事先审阅。
+- `python -m axoltek.dbpriv plan --engagement <engagement>` 检查 `connections.json`，并在不连接的情况下显示每个客户端将如何被调用。
+- `python -m axoltek.dbpriv report --engagement <engagement>` 对已保存的原始输出重新评分。
+
+**结果存放位置**：客户端原始输出和状态文件在 `dbpriv/raw/`；评分后的审查结果在 `findings/db-runtime-privileges.json`；第 2/3 级记录在 `assets/tier23-validation-results.json`；报告在 `report/posture-report.html`。
+
+**如何检查**：每项权限检查的结果为 `pass`、`fail` 或 `not_assessed`。如果任务为 `NOT_EXECUTED`，且 `dbpriv/raw/*.status` 中的状态是 `client_missing` 或 `password_env_missing` 之类，就表示该数据库**未评估**。请告诉用户是哪个数据库以及原因。`T2-DB-HANDSHAKE-01` 发现端口开放，只说明该端口可以访问，并不说明它无需密码就接受登录。
+
+要把发现项对应到 ISO 27001、SOC 2、PCI DSS 或某部隐私法规，请在“04 · 交付物与管理层中心”卡片（`gui.card_deliverables`，帮助 ID `deliverables`）中使用“Frameworks in the report”（报告中的框架；`wiz.fw_title`，帮助 ID `frameworks`）。如需提供给审计人员，请生成“Auditor evidence pack”（审计证据包；`wiz.pack_title`，帮助 ID `auditorpack`），或在 `tools` 文件夹中运行 `python -m axoltek.report.cli auditor-pack <engagement> --frameworks ISO-27001-2022,PCI-DSS-4.0.1`。这种对应关系仅供参考，切勿把它描述为认证或合规。
+
+## 界面标签
+
+下表列出 Axoltek 界面以简体中文显示的确切标签（尚未翻译的标签按英文显示）。
+
+<!-- labels:start -->
+<!-- Generated by: python -m axoltek.i18n_tools skill-labels zh-Hans (do not edit by hand) -->
+| Key | English | 简体中文 |
+|---|---|---|
+| `gui.card_tier` | 02 · Execution Tier & Governance | 02 · 执行层级与治理 |
+| `help.tier.title` | 02 · Execution Tier | 02 · 执行层级 |
+| `gui.tier2_desc` | Controlled Active Validation | 受控主动验证 |
+| `gui.legend_t2` | Tier-2 tasks you approve (none are approved by default) | 您批准的第 2 级任务（默认均未批准） |
+| `help.tier.tasks.title` | Tier 2 / Tier 3 task approval | 第 2 级 / 第 3 级任务批准 |
+| `gui.btn_run` | Run Security Assessment | 运行安全评估 |
+| `help.run.controls.title` | Run, Emergency Stop and Start Fresh | 运行、紧急停止与重新开始 |
+| `wiz.fw_title` | Frameworks in the report | 报告中的框架 |
+| `help.frameworks.title` | Frameworks in the report | 报告中的框架 |
+| `gui.card_deliverables` | 04 · Deliverables & Executive Hub | 04 · 交付物与管理层中心 |
+| `help.deliverables.title` | 04 · Deliverables (reports) | 04 · 交付物（报告） |
+| `wiz.pack_title` | Findings pack for an auditor | 供审计人员的发现包 |
+| `help.auditorpack.title` | Auditor evidence pack | 审计证据包 |
+<!-- labels:end -->

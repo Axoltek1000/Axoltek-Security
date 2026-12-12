@@ -1,0 +1,50 @@
+{
+ "ArtifactName": "registry.example.test/shop:1.4",
+ "Results": [
+  {
+   "Target": "registry.example.test/shop:1.4 (debian 12.5)",
+   "Vulnerabilities": [
+    {
+     "VulnerabilityID": "CVE-2024-6387",
+     "PkgName": "openssh-server",
+     "InstalledVersion": "1:9.2p1-2",
+     "FixedVersion": "1:9.2p1-2+deb12u3",
+     "Severity": "HIGH",
+     "Title": "openssh: regreSSHion"
+    },
+    {
+     "VulnerabilityID": "CVE-2023-0001",
+     "PkgName": "libfoo",
+     "InstalledVersion": "1.0",
+     "Severity": "LOW",
+     "Title": "minor"
+    }
+   ]
+  },
+  {
+   "Target": "Dockerfile",
+   "Misconfigurations": [
+    {
+     "ID": "DS002",
+     "Title": "Image user should not be root",
+     "Severity": "HIGH",
+     "Status": "FAIL",
+     "Resolution": "Add a non-root USER"
+    }
+   ]
+  },
+  {
+   "Target": "app/config.yaml",
+   "Secrets": [
+    {
+     "RuleID": "aws-access-key-id",
+     "Category": "AWS",
+     "Severity": "CRITICAL",
+     "Title": "AWS Access Key ID",
+     "StartLine": 2,
+     "Match": "AWS_ACCESS_KEY_ID=FAKE_TRIVY_MATCH_DO_NOT_STORE"
+    }
+   ]
+  }
+ ]
+}

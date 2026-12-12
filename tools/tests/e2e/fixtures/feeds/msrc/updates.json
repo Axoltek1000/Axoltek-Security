@@ -1,0 +1,23 @@
+{
+ "@odata.context": "https://api.msrc.microsoft.com/cvrf/v3.0/$metadata#updates",
+ "value": [
+  {
+   "ID": "2026-Oct",
+   "Alias": "2026-Oct",
+   "DocumentTitle": "SYNTHETIC 2026-Oct Security Updates (E2E fixture)",
+   "Severity": null,
+   "InitialReleaseDate": "2026-10-13T07:00:00Z",
+   "CurrentReleaseDate": "2026-10-13T07:00:00Z",
+   "CvrfUrl": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Oct"
+  },
+  {
+   "ID": "2026-Nov",
+   "Alias": "2026-Nov",
+   "DocumentTitle": "SYNTHETIC 2026-Nov Security Updates (E2E fixture)",
+   "Severity": null,
+   "InitialReleaseDate": "2026-11-10T08:00:00Z",
+   "CurrentReleaseDate": "2026-11-10T08:00:00Z",
+   "CvrfUrl": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Nov"
+  }
+ ]
+}

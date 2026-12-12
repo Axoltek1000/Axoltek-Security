@@ -1,0 +1,150 @@
+{
+  "_comment": "Simplified Chinese (zh-Hans) display text for hardening rules in windows.json. Commands, setting names and paths unchanged.",
+  "AXH-WIN-001": {
+    "title": "Microsoft Defender 实时保护已关闭",
+    "what": "内置的防病毒软件不会在文件被打开、下载或运行时对其进行扫描。",
+    "why": "没有实时扫描，勒索软件等恶意软件可能在任何人察觉之前就已启动并扩散，因为在文件被使用的那一刻没有任何检查。",
+    "fix": "在 Windows 安全中心（病毒和威胁防护设置）中或通过您的管理工具重新开启实时保护，并查明它被关闭的原因。如果计划由其他防病毒产品取代 Defender，请确认该产品已安装并正在运行。",
+    "verify": "在 PowerShell 中运行 Get-MpComputerStatus，确认 RealTimeProtectionEnabled 显示为 True，然后重新运行认证检查。"
+  },
+  "AXH-WIN-002": {
+    "title": "防病毒定义已超过一周未更新",
+    "what": "此计算机上的 Microsoft Defender 恶意软件定义最后一次更新是在 7 天以前。",
+    "why": "每天都有新的恶意软件出现。即使防病毒软件正在运行，过时的定义也会使计算机无法识别最近的威胁。",
+    "fix": "确认计算机能够访问 Windows Update 或您的更新服务器，然后更新定义（通过 Windows 安全中心，或在 PowerShell 中运行 Update-MpSignature）。同时解决根本原因，例如更新源被阻止或更新服务已停止。",
+    "verify": "运行 Get-MpComputerStatus，确认 AntivirusSignatureAge 为 1 或更小，然后重新运行认证检查。"
+  },
+  "AXH-WIN-003": {
+    "title": "Defender 防篡改保护已关闭",
+    "what": "防篡改保护未启用。该功能可阻止程序悄悄更改 Defender 的安全设置。",
+    "why": "攻击者通常会在运行勒索软件之前先关闭防病毒软件。防篡改保护可大大增加这样做的难度，即使对于以管理员权限运行的程序也是如此。",
+    "fix": "在 Windows 安全中心（病毒和威胁防护设置）中，或通过 Microsoft Intune 或 Defender for Endpoint 集中开启防篡改保护。",
+    "verify": "运行 Get-MpComputerStatus，确认 IsTamperProtected 显示为 True，然后重新运行认证检查。"
+  },
+  "AXH-WIN-004": {
+    "title": "旧式 SMBv1 文件共享已开启",
+    "what": "此计算机仍接受通过 SMB 第 1 版建立的连接。这是一种 20 世纪 80 年代的文件共享协议，Microsoft 已将其淘汰。",
+    "why": "SMBv1 没有任何现代保护措施，WannaCry 和 NotPetya 等蠕虫正是利用它在几分钟内传遍整个网络。",
+    "fix": "删除 SMB 1.0/CIFS 功能（通过 Windows 功能，或运行 Disable-WindowsOptionalFeature -FeatureName SMB1Protocol），或将 SMB1 服务器值设置为 0。请先确认没有旧的打印机、扫描仪或存储设备仍依赖它。",
+    "verify": "运行 Get-SmbServerConfiguration，确认 EnableSMB1Protocol 显示为 False，然后重新运行认证检查。"
+  },
+  "AXH-WIN-005": {
+    "title": "工作站的系统驱动器未使用 BitLocker 加密",
+    "what": "这台台式机或笔记本电脑上安装 Windows 的驱动器未受到 BitLocker 磁盘加密的保护。",
+    "why": "如果设备丢失或被盗，任何人都可以取出磁盘，读取其中的文件、已保存的密码和缓存的公司数据。",
+    "fix": "使用 TPM 保护器为系统驱动器开启 BitLocker，并在加密之前妥善保存恢复密钥（例如保存在 Entra ID 或 Active Directory 中）。",
+    "verify": "运行 manage-bde -status C:，确认 Protection Status 显示为 Protection On，然后重新运行认证检查。"
+  },
+  "AXH-WIN-006": {
+    "title": "LLMNR 名称查询仍处于启用状态",
+    "what": "此计算机使用 LLMNR。这是一种后备机制，当在 DNS 中找不到某个名称时，它会请求本地网络上的所有设备进行应答。",
+    "why": "同一网络上的任何设备都可以应答这些请求，诱骗计算机向其发送用户的密码哈希，这是内部攻击中常见的第一步。",
+    "fix": "在确认 DNS 能够解析所有内部名称之后，通过组策略（DNS 客户端设置）或将 EnableMulticast 策略值设置为 0 来关闭多播名称解析。",
+    "verify": "确认 DNSClient 策略项下的注册表值 EnableMulticast 为 0，然后重新运行认证检查。"
+  },
+  "AXH-WIN-007": {
+    "title": "至少有一种网络类型的 Windows 防火墙已关闭",
+    "what": "Windows 防火墙的一个或多个配置文件（域、专用或公用网络）已关闭。",
+    "why": "防火墙关闭后，该网络上的其他设备可以访问此计算机上的所有服务，攻击者或蠕虫入侵会容易得多。",
+    "fix": "为全部三个配置文件开启防火墙，尽可能通过组策略或 Intune 集中管理。如果由第三方防火墙替代，请确认该产品处于活动状态。",
+    "verify": "运行 Get-NetFirewallProfile，确认 Domain、Private 和 Public 的 Enabled 均显示为 True，然后重新运行认证检查。"
+  },
+  "AXH-WIN-008": {
+    "title": "Windows 防火墙默认允许未经请求的连接",
+    "what": "至少有一种网络类型的防火墙会允许没有任何规则要求的传入连接，而不是将其阻止。",
+    "why": "默认允许意味着任何新的或被遗忘的服务都会暴露在网络中，而没有人决定是否应该这样做。",
+    "fix": "将域、专用和公用配置文件的默认入站操作设置为阻止，只为此计算机确实需要提供的服务添加明确的允许规则。",
+    "verify": "运行 Get-NetFirewallProfile，确认每个配置文件的 DefaultInboundAction 均为 Block 或 NotConfigured，然后重新运行认证检查。"
+  },
+  "AXH-WIN-009": {
+    "title": "本地管理员密码未由 LAPS 管理",
+    "what": "此计算机上内置本地管理员的密码既未由 Windows LAPS 管理，也未由旧版 Microsoft LAPS 管理。",
+    "why": "没有 LAPS 时，许多计算机上的本地管理员密码往往相同，因此只要窃取一个密码或哈希，攻击者就能登录所有这些计算机。",
+    "fix": "通过策略启用 Windows LAPS，使每台计算机都拥有各自随机的管理员密码，该密码会自动轮换并存储在 Entra ID 或 Active Directory 中。",
+    "verify": "运行 Get-LapsDiagnostics，或确认 LAPS 策略已应用且已为此计算机存储密码，然后重新运行认证检查。"
+  },
+  "AXH-WIN-010": {
+    "title": "远程桌面已开启，但未启用网络级别身份验证",
+    "what": "远程桌面已启用，并且会在用户证明其身份之前就接受连接（网络级别身份验证已关闭）。",
+    "why": "没有这一提前登录步骤，任何能访问此计算机的人都能看到完整的登录界面，使其面临密码猜测和登录前安全漏洞的风险。",
+    "fix": "为远程桌面要求网络级别身份验证（在系统属性的“远程”选项卡中设置，或将 UserAuthentication 策略值设置为 1）。在不需要远程桌面的地方将其关闭。",
+    "verify": "确认 RDP-Tcp 项下的注册表值 UserAuthentication 为 1，然后重新运行认证检查。"
+  },
+  "AXH-WIN-011": {
+    "title": "PowerShell 脚本块日志记录已关闭",
+    "what": "Windows 未记录在此计算机上运行的 PowerShell 命令和脚本。",
+    "why": "攻击者大量使用 PowerShell。没有这些记录，事后很难弄清入侵者运行了什么，从而拖慢调查进度。",
+    "fix": "通过组策略（Windows PowerShell 设置）开启 PowerShell 脚本块日志记录，并确保您的监控系统会收集 PowerShell Operational 日志。",
+    "verify": "确认 ScriptBlockLogging 策略项下的 EnableScriptBlockLogging 为 1，然后重新运行认证检查。"
+  },
+  "AXH-WIN-012": {
+    "title": "旧版 PowerShell 2.0 引擎仍已安装",
+    "what": "此计算机上除当前版本外，仍存在过时的 PowerShell 2.0 引擎。",
+    "why": "攻击者会特意启动 PowerShell 2.0，以绕过新版本提供的日志记录和恶意软件扫描。",
+    "fix": "在确认没有旧脚本需要它之后，删除 Windows PowerShell 2.0 功能（通过 Windows 功能，或运行 Disable-WindowsOptionalFeature -FeatureName MicrosoftWindowsPowerShellV2Root）。",
+    "verify": "运行 Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root，确认 State 为 Disabled，然后重新运行认证检查。"
+  },
+  "AXH-WIN-013": {
+    "title": "拥有本地管理员权限的额外账户过多",
+    "what": "除内置管理员和 Domain Admins 外，本地 Administrators 组中还有两个以上的账户或组。",
+    "why": "每多一个管理员，攻击者就多一个可窃取并借此完全控制计算机的账户，而广泛的管理员权限也会助长恶意软件扩散。",
+    "fix": "审查本地 Administrators 组，删除不需要该权限的账户，并为相关人员提供仅用于管理工作的单独管理员账户。尽可能集中管理组成员。",
+    "verify": "运行 Get-LocalGroupMember -SID S-1-5-32-544，确认只保留了经批准的成员，然后重新运行认证检查。"
+  },
+  "AXH-WIN-014": {
+    "title": "WDigest 使登录密码在内存中可被读取",
+    "what": "WDigest 设置已开启，因此 Windows 会以可还原为明文的形式在内存中保存已登录用户的密码。",
+    "why": "常见的攻击工具可以直接从内存中读取这些密码，使一台被攻陷的计算机变成在此登录过的每个用户的密码泄露源。",
+    "fix": "通过组策略或注册表将 WDigest 项下的 UseLogonCredential 设置为 0，然后让受影响的用户注销或重启计算机，以清除已保存的密码。",
+    "verify": "确认 WDigest 项下的注册表值 UseLogonCredential 为 0 或不存在，然后重新运行认证检查。"
+  },
+  "AXH-WIN-015": {
+    "title": "保存登录机密的 LSA 保护已关闭",
+    "what": "保存登录机密的本地安全机构（LSA）进程未作为受保护进程运行。",
+    "why": "没有这项保护，具有管理员权限的恶意程序可以从内存中读取密码哈希和票据，并重复使用它们访问其他系统。",
+    "fix": "开启 LSA 保护（将 RunAsPPL 值设置为 1 或 2，或在 Windows 安全中心中开启“本地安全机构保护”设置），并在大范围推广之前测试驱动程序和安全工具。",
+    "verify": "确认 Lsa 项下的 RunAsPPL 为 1 或 2 且计算机已重启，然后重新运行认证检查。"
+  },
+  "AXH-WIN-016": {
+    "title": "仍接受旧式 LM 和 NTLMv1 登录方式",
+    "what": "LAN Manager 身份验证级别低于 5，因此此计算机可能仍会发送或接受过时的 LM 和 NTLMv1 登录方式。",
+    "why": "LM 和 NTLMv1 响应可以被快速破解，因此任何在网络上截获它们的人都能还原或重复使用密码。",
+    "fix": "在确认没有需要旧方式的非常老旧设备之后，通过组策略将 LAN Manager 身份验证级别设置为仅发送 NTLMv2 并拒绝 LM 和 NTLM（LmCompatibilityLevel 5）。",
+    "verify": "确认 Lsa 项下的 LmCompatibilityLevel 为 5，然后重新运行认证检查。"
+  },
+  "AXH-WIN-017": {
+    "title": "文件服务器未要求 SMB 签名",
+    "what": "这台 Windows 服务器接受文件共享（SMB）连接，但不要求对每条消息进行签名。",
+    "why": "没有签名，网络上的攻击者可以中继或篡改 SMB 流量，例如冒充他人登录服务器。",
+    "fix": "在确认连接的客户端支持之后，通过组策略在服务器上要求 SMB 签名（“Microsoft 网络服务器：对通信进行数字签名（始终）”，或 RequireSecuritySignature 1）。",
+    "verify": "运行 Get-SmbServerConfiguration，确认 RequireSecuritySignature 显示为 True，然后重新运行认证检查。"
+  },
+  "AXH-WIN-018": {
+    "title": "域控制器上正在运行 Print Spooler 服务",
+    "what": "这台域控制器上正在运行 Print Spooler 服务，而域控制器通常没有理由共享打印机。",
+    "why": "后台打印程序曾出现严重漏洞（例如 PrintNightmare），并可能被滥用来让域控制器向攻击者进行身份验证，进而导致整个域被接管。",
+    "fix": "在域控制器上停止 Print Spooler 服务并将其启动类型设置为禁用，通过组策略应用到所有域控制器。",
+    "verify": "运行 Get-Service Spooler，确认 Status 为 Stopped 且 StartType 为 Disabled，然后重新运行认证检查。"
+  },
+  "AXH-WIN-019": {
+    "title": "用户账户控制已关闭",
+    "what": "用户账户控制（UAC）已禁用，因此管理员启动的程序会在没有任何提示的情况下以完全权限运行。",
+    "why": "用户打开的任何恶意软件都会立即获得对计算机的完全控制，许多依赖 UAC 的 Windows 保护功能也会失效。",
+    "fix": "重新开启用户账户控制（通过组策略或注册表将 EnableLUA 值设置为 1），然后重启计算机。",
+    "verify": "重启后确认 Policies System 项下的 EnableLUA 为 1，然后重新运行认证检查。"
+  },
+  "AXH-WIN-020": {
+    "title": "Windows 正在等待重启以完成更新安装",
+    "what": "此 Windows 计算机已安装更新但尚未重启，因此部分修复尚未生效。",
+    "why": "在重启之前，即使计算机看起来已打补丁，它仍可能面临这些更新所修复漏洞的风险。",
+    "fix": "在下一个维护时段重启计算机，并在更新策略中设置自动重启截止时间，避免这种情况长期存在。",
+    "verify": "重启后确认 WindowsUpdate 的 RebootRequired 注册表项已不存在，然后重新运行认证检查。"
+  },
+  "AXH-WIN-021": {
+    "title": "安全事件日志太小，无法保存足够的历史记录",
+    "what": "Windows 安全事件日志的上限小于 192 MB，因此较早的登录和安全事件很快就会被覆盖。",
+    "why": "当事件在数天或数周后才被发现时，查明发生经过所需的记录可能已经消失。",
+    "fix": "通过组策略（事件日志设置）将安全日志的最大大小提高到至少 196608 KB，并将安全事件转发到集中式日志存储。",
+    "verify": "运行 wevtutil gl Security，确认 maxSize 至少为 201326592 字节，然后重新运行认证检查。"
+  }
+}

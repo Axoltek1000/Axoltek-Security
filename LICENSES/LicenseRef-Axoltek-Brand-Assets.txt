@@ -1,0 +1,30 @@
+Axoltek Brand Assets - All Rights Reserved
+
+Copyright 2026 Axoltek (axoltek.net). All rights reserved.
+
+This notice covers the Axoltek name, logo, mascot and the brand media files that the
+repository's REUSE.toml marks with "LicenseRef-Axoltek-Brand-Assets" (for example the
+files in docs/assets/brand/, the Axoltek logo files in docs/assets/ and the logo copy in
+tools/assets/ that the app and the report renderer embed).
+
+These files are NOT licensed under the Apache License, Version 2.0 or any other
+licence that covers the source code of this repository. No licence or other right in them
+is granted, except as follows:
+
+1. You may display these files unmodified as part of an unmodified copy, mirror or fork
+   of this repository (for example when you clone, browse or mirror it), and in news,
+   reviews, education or research that refers to the Axoltek project.
+2. You may show the Axoltek logo and mascot as unmodified Axoltek software renders them,
+   for example in its user interface, in the reports and evidence packs it generates and
+   in screenshots of it, and you may share those outputs with anyone, including clients
+   and for commercial purposes.
+3. Any other use, including use in a modified version, product, service, website,
+   advertisement, social-media account or merchandise, needs written permission from
+   Axoltek (brand@axoltek.net).
+
+If you distribute or publish a modified version of the source code, commercial or not,
+you must remove or replace these files and must not use the Axoltek name, logo or mascot
+as its name, logo or mascot. See TRADEMARKS.md and NOTICE.
+
+The Axoltek name, logo and mascot are unregistered trademarks of Axoltek. Nothing in this
+notice limits any right you have under applicable law, such as fair dealing or fair use.

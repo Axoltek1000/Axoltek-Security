@@ -1,0 +1,491 @@
+{
+  "_comment": "Italian display text for PCI-DSS-4.0.1 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "1": {
+    "title": "Controlli di filtraggio della rete e loro manutenzione",
+    "assess_note": "La scansione mostra i servizi esposti e gli effetti del filtraggio; le revisioni dei set di regole richiedono documenti."
+  },
+  "2": {
+    "title": "Configurazione sicura dei componenti di sistema",
+    "assess_note": "Scansione e controlli con credenziali mostrano la configurazione; gli standard richiedono documenti."
+  },
+  "3": {
+    "title": "Minimizzazione e protezione dei dati dell'account archiviati",
+    "assess_note": "Pertinente solo per gli host contrassegnati come ambiente dei dati dei titolari di carta."
+  },
+  "4": {
+    "title": "Cifratura dei dati delle carte che attraversano reti pubbliche",
+    "assess_note": "I controlli TLS forniscono evidenza solo per gli host contrassegnati che trattano dati delle carte."
+  },
+  "5": {
+    "title": "Difese contro il malware per sistemi e reti",
+    "assess_note": "I controlli con credenziali mostrano lo stato dell'anti-malware; le decisioni sulla copertura richiedono documenti."
+  },
+  "6": {
+    "title": "Sicurezza di sistemi e software lungo il loro ciclo di vita",
+    "assess_note": "Le scansioni di vulnerabilità e patch forniscono evidenza; le pratiche di sviluppo richiedono documenti."
+  },
+  "7": {
+    "title": "Limiti di accesso ai componenti e ai dati delle carte in base alla necessità di sapere",
+    "assess_note": "I dati su account e gruppi forniscono un'evidenza parziale; le approvazioni degli accessi richiedono documenti."
+  },
+  "8": {
+    "title": "Identificazione e autenticazione degli utenti",
+    "assess_note": "Le impostazioni di directory e autenticazione forniscono un'evidenza parziale."
+  },
+  "9": {
+    "title": "Controlli di accesso fisico per i dati delle carte",
+    "assess_note": "I controlli fisici sono fuori dall'ambito della scansione tecnica."
+  },
+  "10": {
+    "title": "Registrazione e monitoraggio degli accessi ai componenti e ai dati delle carte",
+    "assess_note": "La configurazione della registrazione è verificabile; la prassi di revisione richiede evidenza."
+  },
+  "11": {
+    "title": "Programma ricorrente di test di sicurezza",
+    "assess_note": "Questo incarico è un singolo test; il programma periodico richiede evidenza."
+  },
+  "12": {
+    "title": "Politiche e programmi di sicurezza dell'organizzazione",
+    "assess_note": "In gran parte fuori dall'ambito della scansione tecnica; i rilievi di rilevamento e fine del supporto aiutano solo a definire l'ambito e a rivedere i beni."
+  },
+  "1.1": {
+    "title": "Ruoli e procedure di governance per i controlli di sicurezza della rete",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "1.2": {
+    "title": "Definizione e manutenzione dei set di regole di filtraggio della rete",
+    "assess_note": "Le esportazioni dei set di regole possono essere esaminate; i registri delle modifiche richiedono documenti."
+  },
+  "1.3": {
+    "title": "Limitazione del traffico dell'ambiente dei dati delle carte",
+    "assess_note": "Le scansioni dall'esterno del segmento contrassegnato forniscono evidenza dei servizi raggiungibili."
+  },
+  "1.4": {
+    "title": "Filtraggio ai confini di fiducia tra reti",
+    "assess_note": "Le scansioni dell'esposizione esterna forniscono evidenza del filtraggio perimetrale."
+  },
+  "1.5": {
+    "title": "Rischio dei dispositivi connessi a due reti per l'ambiente dei dati delle carte",
+    "assess_note": "Le impostazioni del firewall degli endpoint sugli host contrassegnati forniscono un'evidenza parziale."
+  },
+  "2.1": {
+    "title": "Ruoli e procedure di governance per la configurazione sicura",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "2.2": {
+    "title": "Stato di hardening dei componenti di sistema",
+    "assess_note": "I controlli di hardening forniscono evidenza; gli standard di configurazione richiedono documenti."
+  },
+  "2.3": {
+    "title": "Impostazioni di sicurezza dell'ambiente wireless",
+    "assess_note": "La valutazione wireless fornisce un'evidenza parziale quando il wireless è nell'ambito."
+  },
+  "3.1": {
+    "title": "Ruoli e procedure di governance per la protezione dei dati dell'account archiviati",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "3.2": {
+    "title": "Minimizzazione dei dati dell'account archiviati",
+    "assess_note": "Il rilevamento dei dati può trovare dati archiviati; le regole di conservazione richiedono documenti."
+  },
+  "3.3": {
+    "title": "Conservazione dei dati sensibili di autenticazione dopo l'autorizzazione",
+    "assess_note": "Il rilevamento dei dati può trovare tali dati; la loro assenza non può essere dimostrata da una scansione."
+  },
+  "3.4": {
+    "title": "Mascheramento e limiti di copia per i numeri di carta completi",
+    "assess_note": "La revisione del comportamento delle applicazioni è fuori dall'ambito della scansione tecnica."
+  },
+  "3.5": {
+    "title": "Protezione dei numeri di carta archiviati",
+    "assess_note": "Le impostazioni di cifratura forniscono un'evidenza parziale sugli host contrassegnati."
+  },
+  "3.6": {
+    "title": "Custodia delle chiavi per i dati dell'account archiviati",
+    "assess_note": "La custodia delle chiavi è fuori dall'ambito della scansione tecnica."
+  },
+  "3.7": {
+    "title": "Gestione del ciclo di vita delle chiavi crittografiche",
+    "assess_note": "Le procedure di gestione delle chiavi sono fuori dall'ambito della scansione tecnica."
+  },
+  "4.1": {
+    "title": "Ruoli e procedure di governance per la cifratura della trasmissione dei dati delle carte",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "4.2": {
+    "title": "Cifratura del trasporto per i numeri di carta",
+    "assess_note": "I controlli TLS sugli host contrassegnati forniscono evidenza; i canali di messaggistica degli utenti finali richiedono documenti."
+  },
+  "5.1": {
+    "title": "Ruoli e procedure di governance per l'anti-malware",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "5.2": {
+    "title": "Prevenzione, rilevamento e risposta al malware",
+    "assess_note": "I controlli con credenziali mostrano la presenza dell'anti-malware."
+  },
+  "5.3": {
+    "title": "Stato operativo e aggiornamenti dell'anti-malware",
+    "assess_note": "I controlli con credenziali mostrano età e stato delle firme."
+  },
+  "5.4": {
+    "title": "Protezione delle persone dal phishing",
+    "assess_note": "I controlli sui domini di posta elettronica forniscono un'evidenza parziale delle misure anti-phishing."
+  },
+  "6.1": {
+    "title": "Ruoli e procedure di governance per sistemi e software sicuri",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "6.2": {
+    "title": "Sviluppo sicuro di software su misura e personalizzato",
+    "assess_note": "I controlli su pipeline e codice forniscono un'evidenza parziale quando i repository sono nell'ambito."
+  },
+  "6.3": {
+    "title": "Individuazione, classificazione e correzione delle vulnerabilità",
+    "assess_note": "Le scansioni di vulnerabilità e patch forniscono evidenza; inventario del software e processo di classificazione richiedono documenti."
+  },
+  "6.4": {
+    "title": "Protezione dagli attacchi per le applicazioni esposte sul web",
+    "assess_note": "Le scansioni web forniscono un'evidenza parziale; il progetto delle protezioni richiede documenti."
+  },
+  "6.5": {
+    "title": "Controllo delle modifiche ai componenti di sistema",
+    "assess_note": "I registri delle modifiche sono fuori dall'ambito della scansione tecnica."
+  },
+  "7.1": {
+    "title": "Ruoli e procedure di governance per la limitazione degli accessi",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "7.2": {
+    "title": "Definizione e concessione dei diritti di accesso",
+    "assess_note": "I dati sull'appartenenza ai gruppi forniscono un'evidenza parziale."
+  },
+  "7.3": {
+    "title": "Applicazione tramite sistemi di controllo degli accessi",
+    "assess_note": "Le impostazioni della directory forniscono un'evidenza parziale."
+  },
+  "8.1": {
+    "title": "Ruoli e procedure di governance per identificazione e autenticazione",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "8.2": {
+    "title": "Gestione delle identità degli utenti e del ciclo di vita degli account",
+    "assess_note": "I dati sugli account della directory forniscono un'evidenza parziale."
+  },
+  "8.3": {
+    "title": "Robustezza dell'autenticazione per utenti e amministratori",
+    "assess_note": "Le impostazioni dei criteri di password e blocco forniscono un'evidenza parziale."
+  },
+  "8.4": {
+    "title": "Copertura MFA per l'accesso all'ambiente dei dati delle carte",
+    "assess_note": "La configurazione MFA fornisce un'evidenza parziale per gli host contrassegnati."
+  },
+  "8.5": {
+    "title": "Resistenza dei sistemi MFA agli abusi",
+    "assess_note": "La configurazione MFA fornisce un'evidenza parziale."
+  },
+  "8.6": {
+    "title": "Controlli d'uso per gli account di sistema e delle applicazioni",
+    "assess_note": "Le scansioni dei segreti e i dati sugli account di servizio forniscono un'evidenza parziale."
+  },
+  "9.1": {
+    "title": "Ruoli e procedure di governance per la sicurezza fisica",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "9.2": {
+    "title": "Controlli di ingresso ai siti con dati delle carte",
+    "assess_note": "I controlli fisici sono fuori dall'ambito della scansione tecnica."
+  },
+  "9.3": {
+    "title": "Autorizzazione dell'accesso fisico per personale e visitatori",
+    "assess_note": "I controlli fisici sono fuori dall'ambito della scansione tecnica."
+  },
+  "9.4": {
+    "title": "Archiviazione, gestione e distruzione dei supporti con dati delle carte",
+    "assess_note": "La gestione dei supporti è fuori dall'ambito della scansione tecnica."
+  },
+  "9.5": {
+    "title": "Protezioni contro manomissione e sostituzione dei dispositivi di lettura delle carte",
+    "assess_note": "L'ispezione dei dispositivi è fuori dall'ambito della scansione tecnica."
+  },
+  "10.1": {
+    "title": "Ruoli e procedure di governance per registrazione e monitoraggio",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "10.2": {
+    "title": "Contenuto dei log di audit per attività degli utenti e anomalie",
+    "assess_note": "Le impostazioni dei criteri di audit forniscono un'evidenza parziale."
+  },
+  "10.3": {
+    "title": "Integrità dei log di audit e protezioni contro la loro perdita",
+    "assess_note": "Le impostazioni di permessi e inoltro dei log forniscono un'evidenza parziale."
+  },
+  "10.4": {
+    "title": "Revisione dei log di audit per individuare anomalie",
+    "assess_note": "Gli strumenti di gestione dei log possono essere visibili; la prassi di revisione richiede evidenza."
+  },
+  "10.5": {
+    "title": "Conservazione dei log di audit",
+    "assess_note": "Le impostazioni di conservazione forniscono un'evidenza parziale."
+  },
+  "10.6": {
+    "title": "Sincronizzazione dell'ora tra i sistemi",
+    "assess_note": "Le impostazioni di sincronizzazione dell'ora forniscono un'evidenza parziale."
+  },
+  "10.7": {
+    "title": "Rilevamento e gestione dei guasti dei controlli di sicurezza critici",
+    "assess_note": "La configurazione degli avvisi fornisce un'evidenza parziale."
+  },
+  "11.1": {
+    "title": "Ruoli e procedure di governance per i test di sicurezza",
+    "assess_note": "A cura dell'organizzazione: documenti e assegnazioni dei ruoli sono fuori dall'ambito della scansione tecnica."
+  },
+  "11.2": {
+    "title": "Inventario degli access point wireless e rilevamento di quelli non autorizzati",
+    "assess_note": "La valutazione wireless fornisce un'evidenza parziale."
+  },
+  "11.3": {
+    "title": "Frequenza delle scansioni di vulnerabilità interne ed esterne e correzione",
+    "assess_note": "Questo incarico è una singola scansione interna e non una scansione di un fornitore di scansione approvato; la frequenza richiede evidenza."
+  },
+  "11.4": {
+    "title": "Programma di penetration test e correzione",
+    "assess_note": "I risultati dell'incarico forniscono un'evidenza parziale; il programma periodico richiede documenti."
+  },
+  "11.5": {
+    "title": "Monitoraggio delle intrusioni e dell'integrità dei file",
+    "assess_note": "La configurazione degli strumenti di rilevamento fornisce un'evidenza parziale."
+  },
+  "11.6": {
+    "title": "Rilevamento di modifiche e manomissioni delle pagine di pagamento",
+    "assess_note": "Solo per gli host contrassegnati che ospitano pagine di pagamento; gli strumenti richiedono evidenza."
+  },
+  "12.1": {
+    "title": "Manutenzione e comunicazione della politica di sicurezza delle informazioni",
+    "assess_note": "I documenti di politica sono fuori dall'ambito della scansione tecnica."
+  },
+  "12.2": {
+    "title": "Regole di uso accettabile per le tecnologie degli utenti finali",
+    "assess_note": "I documenti di politica sono fuori dall'ambito della scansione tecnica."
+  },
+  "12.3": {
+    "title": "Individuazione e gestione dei rischi per l'ambiente dei dati delle carte",
+    "assess_note": "I rilievi sulla fine del supporto forniscono un'evidenza parziale; le analisi dei rischi richiedono documenti."
+  },
+  "12.4": {
+    "title": "Responsabilità della direzione per la sicurezza dei dati delle carte",
+    "assess_note": "La governance è fuori dall'ambito della scansione tecnica."
+  },
+  "12.5": {
+    "title": "Documentazione e conferma dell'ambito di sicurezza dei dati delle carte",
+    "assess_note": "Il rilevamento supporta la definizione dell'ambito; la conferma dell'ambito richiede documenti."
+  },
+  "12.6": {
+    "title": "Programma continuo di sensibilizzazione alla sicurezza",
+    "assess_note": "I registri della formazione sono fuori dall'ambito della scansione tecnica."
+  },
+  "12.7": {
+    "title": "Verifica del personale contro il rischio interno",
+    "assess_note": "I registri delle verifiche sono fuori dall'ambito della scansione tecnica."
+  },
+  "12.8": {
+    "title": "Gestione del rischio dei fornitori di servizi terzi",
+    "assess_note": "I registri dei fornitori sono fuori dall'ambito della scansione tecnica."
+  },
+  "12.9": {
+    "title": "Supporto dei fornitori di servizi alla sicurezza dei dati delle carte dei clienti",
+    "assess_note": "Gli accordi con i fornitori di servizi sono fuori dall'ambito della scansione tecnica."
+  },
+  "12.10": {
+    "title": "Preparazione alla risposta agli incidenti",
+    "assess_note": "Piani di risposta agli incidenti ed esercitazioni sono fuori dall'ambito della scansione tecnica."
+  },
+  "1.2.1": {
+    "title": "Standard di configurazione per i set di regole di filtraggio della rete",
+    "assess_note": "Le esportazioni dei set di regole possono essere confrontate; gli standard richiedono documenti."
+  },
+  "1.3.1": {
+    "title": "Limitazione del traffico in ingresso verso l'ambiente dei dati delle carte",
+    "assess_note": "Le scansioni di raggiungibilità verso gli host contrassegnati forniscono un'evidenza diretta."
+  },
+  "1.3.2": {
+    "title": "Limitazione del traffico in uscita dall'ambiente dei dati delle carte",
+    "assess_note": "I test sul traffico in uscita dagli host contrassegnati forniscono un'evidenza parziale."
+  },
+  "1.4.1": {
+    "title": "Controlli di filtraggio ai confini tra reti fidate e non fidate",
+    "assess_note": "Le scansioni esterne forniscono un'evidenza parziale di un perimetro."
+  },
+  "1.4.2": {
+    "title": "Limitazione del traffico in ingresso da reti non fidate",
+    "assess_note": "Le scansioni dell'esposizione esterna forniscono un'evidenza diretta."
+  },
+  "1.5.1": {
+    "title": "Impostazioni di sicurezza sui dispositivi connessi a due reti",
+    "assess_note": "Le impostazioni del firewall degli host forniscono un'evidenza parziale."
+  },
+  "2.2.1": {
+    "title": "Copertura dei componenti di sistema da parte degli standard di configurazione",
+    "assess_note": "I controlli di hardening mostrano le derive; gli standard richiedono documenti."
+  },
+  "2.2.2": {
+    "title": "Gestione degli account predefiniti del produttore",
+    "assess_note": "I controlli sulle credenziali predefinite forniscono un'evidenza diretta."
+  },
+  "2.2.4": {
+    "title": "Esposizione di servizi, protocolli e funzioni non necessari",
+    "assess_note": "Le scansioni di porte e servizi forniscono un'evidenza diretta."
+  },
+  "2.2.5": {
+    "title": "Giustificazione e protezioni aggiuntive per i servizi non sicuri",
+    "assess_note": "Le scansioni individuano i servizi non sicuri; la giustificazione richiede documenti."
+  },
+  "2.2.7": {
+    "title": "Cifratura dell'accesso amministrativo non da console",
+    "assess_note": "I controlli sui protocolli di amministrazione remota forniscono un'evidenza diretta."
+  },
+  "3.5.1": {
+    "title": "Illeggibilità dei numeri di carta archiviati (hash, troncamento, token, cifratura)",
+    "assess_note": "Il rilevamento dei dati e le impostazioni di cifratura forniscono un'evidenza parziale."
+  },
+  "4.2.1": {
+    "title": "Robustezza della crittografia del trasporto e affidabilità della chiave del server per i dati delle carte",
+    "assess_note": "I controlli su protocollo TLS, cifrari e affidabilità della chiave del server forniscono un'evidenza diretta."
+  },
+  "5.2.1": {
+    "title": "Copertura della distribuzione dell'anti-malware",
+    "assess_note": "I controlli con credenziali mostrano la distribuzione."
+  },
+  "5.3.1": {
+    "title": "Aggiornamento del motore e delle firme dell'anti-malware",
+    "assess_note": "I controlli con credenziali mostrano lo stato degli aggiornamenti."
+  },
+  "5.4.1": {
+    "title": "Meccanismi anti-phishing automatizzati",
+    "assess_note": "I record di autenticazione della posta elettronica forniscono un'evidenza parziale."
+  },
+  "6.3.1": {
+    "title": "Individuazione delle vulnerabilità e classificazione del rischio",
+    "assess_note": "Le scansioni di vulnerabilità forniscono un'evidenza diretta per gli host analizzati."
+  },
+  "6.3.3": {
+    "title": "Tempestività dell'installazione delle patch di sicurezza",
+    "assess_note": "I controlli su patch e aggiornamenti mancanti forniscono un'evidenza diretta."
+  },
+  "6.4.1": {
+    "title": "Valutazione o protezione delle applicazioni esposte sul web",
+    "assess_note": "Le scansioni web forniscono un'evidenza parziale."
+  },
+  "6.4.2": {
+    "title": "Blocco automatico degli attacchi per le applicazioni esposte sul web",
+    "assess_note": "Il rilevamento delle protezioni web fornisce un'evidenza parziale."
+  },
+  "7.2.1": {
+    "title": "Modello di controllo degli accessi con privilegio minimo",
+    "assess_note": "I dati sui gruppi privilegiati forniscono un'evidenza parziale."
+  },
+  "8.2.1": {
+    "title": "Assegnazione di un ID utente univoco",
+    "assess_note": "I dati della directory forniscono un'evidenza parziale."
+  },
+  "8.2.2": {
+    "title": "Uso di account condivisi e generici solo in via eccezionale",
+    "assess_note": "I dati su denominazione e uso degli account forniscono un'evidenza parziale."
+  },
+  "8.2.6": {
+    "title": "Pulizia degli account utente inattivi (finestra di 90 giorni)",
+    "assess_note": "I dati sull'ultimo accesso forniscono un'evidenza parziale."
+  },
+  "8.3.6": {
+    "title": "Impostazioni di lunghezza e complessità delle password per gli account utente",
+    "assess_note": "Le impostazioni dei criteri delle password forniscono un'evidenza parziale."
+  },
+  "8.4.1": {
+    "title": "MFA per l'accesso amministrativo non da console all'ambiente dei dati delle carte",
+    "assess_note": "Le impostazioni MFA per gli host contrassegnati forniscono un'evidenza parziale."
+  },
+  "8.4.2": {
+    "title": "MFA per tutti gli accessi all'ambiente dei dati delle carte",
+    "assess_note": "Le impostazioni MFA per gli host contrassegnati forniscono un'evidenza parziale."
+  },
+  "8.4.3": {
+    "title": "MFA per l'accesso remoto dall'esterno della rete",
+    "assess_note": "L'esposizione e le impostazioni dell'accesso remoto forniscono un'evidenza parziale."
+  },
+  "8.6.1": {
+    "title": "Limitazione dell'accesso interattivo per gli account di sistema e delle applicazioni",
+    "assess_note": "Le impostazioni degli account di servizio forniscono un'evidenza parziale."
+  },
+  "8.6.2": {
+    "title": "Password di account di sistema scritte nel codice di script e sorgenti",
+    "assess_note": "Le scansioni dei segreti forniscono un'evidenza diretta quando codice e file sono nell'ambito."
+  },
+  "8.6.3": {
+    "title": "Protezione e rotazione delle password degli account di sistema e delle applicazioni",
+    "assess_note": "I dati sull'età delle password forniscono un'evidenza parziale."
+  },
+  "10.2.1": {
+    "title": "Attivazione dei log di audit sui componenti di sistema",
+    "assess_note": "Le impostazioni dei criteri di audit forniscono un'evidenza parziale."
+  },
+  "10.4.1": {
+    "title": "Revisione quotidiana degli eventi di sicurezza e dei log principali",
+    "assess_note": "Gli strumenti di gestione dei log possono essere visibili; la revisione quotidiana richiede evidenza."
+  },
+  "10.5.1": {
+    "title": "Periodo di conservazione dei log di audit (un anno)",
+    "assess_note": "Le impostazioni di conservazione forniscono un'evidenza parziale."
+  },
+  "10.6.1": {
+    "title": "Tecnologia di sincronizzazione degli orologi",
+    "assess_note": "Le impostazioni di sincronizzazione dell'ora forniscono un'evidenza parziale."
+  },
+  "10.7.2": {
+    "title": "Avvisi sui guasti dei sistemi di controllo di sicurezza critici",
+    "assess_note": "La configurazione degli avvisi fornisce un'evidenza parziale."
+  },
+  "11.2.1": {
+    "title": "Gestione degli access point wireless autorizzati e non autorizzati",
+    "assess_note": "Le rilevazioni wireless forniscono un'evidenza diretta al momento della scansione."
+  },
+  "11.3.1": {
+    "title": "Scansione trimestrale delle vulnerabilità interne",
+    "assess_note": "Questo incarico è una singola scansione; la frequenza trimestrale richiede evidenza."
+  },
+  "11.3.2": {
+    "title": "Scansione esterna trimestrale da parte di un fornitore di scansione approvato",
+    "assess_note": "Non è una scansione ASV: i risultati della scansione esterna sono solo evidenza di supporto."
+  },
+  "11.4.1": {
+    "title": "Metodologia di penetration test",
+    "assess_note": "Il metodo dell'incarico fornisce un'evidenza parziale."
+  },
+  "11.4.5": {
+    "title": "Test dei controlli di segmentazione per l'isolamento dell'ambiente dei dati delle carte",
+    "assess_note": "I test di raggiungibilità verso gli host contrassegnati forniscono un'evidenza parziale."
+  },
+  "11.5.1": {
+    "title": "Copertura del rilevamento e della prevenzione delle intrusioni di rete",
+    "assess_note": "La configurazione dei sensori fornisce un'evidenza parziale."
+  },
+  "11.6.1": {
+    "title": "Avvisi su modifiche e manomissioni delle pagine di pagamento",
+    "assess_note": "I controlli sulle intestazioni delle pagine di pagamento forniscono un'evidenza parziale."
+  },
+  "12.3.4": {
+    "title": "Revisione di hardware e software in uso, inclusa la fine del supporto",
+    "assess_note": "I rilievi sulla fine del supporto forniscono un'evidenza parziale."
+  },
+  "12.5.1": {
+    "title": "Inventario dei componenti di sistema nell'ambito",
+    "assess_note": "Il rilevamento fornisce un'evidenza parziale."
+  },
+  "12.5.2": {
+    "title": "Conferma annuale dell'ambito di sicurezza dei dati delle carte",
+    "assess_note": "Il rilevamento supporta la definizione dell'ambito; la conferma richiede documenti."
+  },
+  "12.10.1": {
+    "title": "Preparazione del piano di risposta agli incidenti",
+    "assess_note": "Piani di risposta agli incidenti ed esercitazioni sono fuori dall'ambito della scansione tecnica."
+  }
+}

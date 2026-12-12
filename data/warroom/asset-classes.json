@@ -1,0 +1,34 @@
+{
+  "_license": "Apache-2.0",
+  "schema": "axoltek.warroom.asset-classes/1",
+  "version": 1,
+  "classes": [
+    "mailbox", "user_account", "admin_account", "cloud_key", "cloud_backup", "oauth_app", "service_principal",
+    "computer", "server", "domain_controller", "backup_server", "edge_device", "vpn", "alarm", "network_address",
+    "axoltek"
+  ],
+  "by_target_kind": {
+    "user": "user_account",
+    "mailbox": "mailbox",
+    "ip": "network_address",
+    "host": "computer",
+    "access_key": "cloud_key",
+    "grant": "oauth_app",
+    "service_principal": "service_principal",
+    "machine": "computer",
+    "vpn_user": "vpn",
+    "webhook_target": "computer"
+  },
+  "by_host_role": {
+    "domain_controller": "domain_controller",
+    "backup_server": "backup_server",
+    "hypervisor": "server",
+    "ot_ics": "server",
+    "server": "server",
+    "file_server": "server",
+    "edge": "edge_device",
+    "firewall": "edge_device",
+    "vpn": "vpn"
+  },
+  "plan_assets": ["axoltek"]
+}

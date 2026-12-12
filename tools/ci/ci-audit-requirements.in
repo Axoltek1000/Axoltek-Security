@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# CI-only tooling for the dependency audit step (.github/workflows/ci.yml). Hash-lock with:
+#   uv pip compile --universal --generate-hashes --python-version 3.11 tools/ci/ci-audit-requirements.in -o tools/ci/ci-audit-requirements.txt
+pip-audit==2.10.1

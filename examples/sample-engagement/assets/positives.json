@@ -1,0 +1,55 @@
+﻿[
+    {
+        "value":  [
+                      {
+                          "value":  [
+                                        {
+                                            "value":  " Firewall enabled across Domain, Private, and Public profiles Defender real-time protection enabled with current signatures SMBv1 disabled and SMB signing required Built-in local Administrator account disabled No Windows Autologon or plaintext Winlogon DefaultPassword Remote Desktop (RDP) service disabled Account lockout threshold enforced (10 attempts)",
+                                            "Count":  8
+                                        },
+                                        "Firewall enabled across Domain, Private, and Public profiles",
+                                        "Defender real-time protection enabled with current signatures",
+                                        "SMBv1 disabled and SMB signing required",
+                                        "Built-in local Administrator account disabled",
+                                        "No Windows Autologon or plaintext Winlogon DefaultPassword",
+                                        "Remote Desktop (RDP) service disabled",
+                                        "Account lockout threshold enforced (10 attempts)"
+                                    ],
+                          "Count":  8
+                      },
+                      "Firewall enabled across Domain, Private, and Public profiles",
+                      "Defender real-time protection enabled with current signatures",
+                      "SMBv1 disabled and SMB signing required",
+                      "Built-in local Administrator account disabled",
+                      "No Windows Autologon or plaintext Winlogon DefaultPassword",
+                      "Remote Desktop (RDP) service disabled",
+                      "Account lockout threshold enforced (10 attempts)"
+                  ],
+        "Count":  8
+    },
+    "Firewall enabled across Domain, Private, and Public profiles",
+    "Defender real-time protection enabled with current signatures",
+    "SMBv1 disabled and SMB signing required",
+    "Built-in local Administrator account disabled",
+    "No Windows Autologon or plaintext Winlogon DefaultPassword",
+    "Remote Desktop (RDP) service disabled",
+    "Account lockout threshold enforced (10 attempts)",
+    "[Tier-2 Control Verified] 1. Network \u0026 Perimeter: Cross-VLAN lateral reachability validation (SMB :445 / RDP :3389)",
+    "[Tier-2 Control Verified] 5. Multi-Cloud (AWS, Azure, GCP): Multi-cloud storage ACL \u0026 control-plane posture validation",
+    "[Tier-2 Control Verified] 7. AppSec, APIs, CI/CD \u0026 IaC: Web/API security headers, IaC \u0026 CI/CD workflow SHA-pinning validation",
+    "[Tier-2 Control Verified] 8. Containers \u0026 Kubernetes: Container privilege boundary \u0026 Cloud IMDSv2 hop-limit validation",
+    "[Tier-2 Control Verified] 10. Wireless, OT / ICS \u0026 IoT: Purdue Model IT-to-OT boundary firewall drop validation (Modbus :502 / S7 :102 / ENIP :44818)",
+    "[Tier-2 Control Verified] 12. Frontier AI, LLM \u0026 Agentic Security: OWASP LLM Top 10 \u0026 MITRE ATLAS authentication \u0026 prompt-boundary validation",
+    "[Tier-3 Canary Verified] 1. Network \u0026 Perimeter (Tier-3 Canary): Final Hardening Sweep \u0026 NDR/Firewall Port-Scan Canary Verification",
+    "[Tier-3 Canary Verified] 9. Endpoints \u0026 EDR (Tier-3 Atomic Canary): Purple-Team Atomic Canary \u0026 EDR/Sysmon Behavioral Telemetry Verification",
+    "[Tier-3 Canary Verified] 2. Identity / AD \u0026 Entra ITDR (Tier-3 Canary): Canary Kerberos TGS / LDAP RootDSE Query \u0026 ITDR Alert Verification",
+    "[Tier-3 Canary Verified] 3. Non-Human Identities \u0026 OAuth (Tier-3 Canary): Canary Service Principal / OAuth Token Header Telemetry Verification",
+    "[Tier-3 Canary Verified] 4. Databases \u0026 DAM (Tier-3 Canary): Database Activity Monitoring (DAM) \u0026 SIEM Canary Connection Verification",
+    "[Tier-3 Canary Verified] 5. Multi-Cloud Control Plane (Tier-3 Canary): Cloud Control-Plane Canary Identity Call \u0026 GuardDuty/Defender/SCC Telemetry Verification",
+    "[Tier-3 Canary Verified] 6. Email \u0026 BEC Defense (Tier-3 Canary): Canary Spoof/BEC Header \u0026 Mail Gateway Alert Pipeline Verification",
+    "[Tier-3 Canary Verified] 7. AppSec, WAF \u0026 CI/CD (Tier-3 Canary): Benign WAF Canary Signature \u0026 CI/CD Honeytoken Alert Verification",
+    "[Tier-3 Canary Verified] 8. Containers \u0026 Runtime eBPF (Tier-3 Canary): Container Runtime Syscall Canary \u0026 Falco/Tetragon Alert Verification",
+    "[Tier-3 Canary Verified] 10. Wireless, OT / ICS \u0026 IoT (Tier-3 Canary): Safe Zero-Payload OT Boundary Canary \u0026 Industrial NDR Alert Verification",
+    "[Tier-3 Canary Verified] 11. Cryptography, PKI \u0026 PQC (Tier-3 Canary): ADCS Certificate Enrollment Canary \u0026 Event ID 4886/4887 Telemetry Verification",
+    "[Tier-3 Canary Verified] 12. Frontier AI, LLM \u0026 Agentic (Tier-3 Canary): Canary Indirect Prompt Injection (MITRE ATLAS AML.T0051) \u0026 AI Guardrail Telemetry Verification"
+]

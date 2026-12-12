@@ -1,0 +1,65 @@
+{
+ "agentic_cloud_persistence_unusual_region": {
+  "positive": [
+   {
+    "eventName": "ImportKeyPair",
+    "eventSource": "ec2.amazonaws.com",
+    "awsRegion": "me-south-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "eventName": "RunInstances",
+    "eventSource": "ec2.amazonaws.com",
+    "awsRegion": "sa-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "requestParameters": {
+     "instanceType": "t3.micro"
+    },
+    "timestamp": "2026-11-17T10:00:01Z"
+   }
+  ],
+  "negative": [
+   {
+    "eventName": "ImportKeyPair",
+    "eventSource": "ec2.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "eventName": "RunInstances",
+    "eventSource": "ec2.amazonaws.com",
+    "awsRegion": "me-south-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "requestParameters": {
+     "instanceType": "m5.4xlarge"
+    },
+    "timestamp": "2026-11-17T10:00:01Z"
+   },
+   {
+    "eventName": "AllocateAddress",
+    "eventSource": "ec2.amazonaws.com",
+    "awsRegion": "me-south-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "Client.UnauthorizedOperation",
+    "timestamp": "2026-11-17T10:00:02Z"
+   }
+  ]
+ }
+}

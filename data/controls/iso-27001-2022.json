@@ -1,0 +1,2700 @@
+{
+  "schema": "axoltek.control-catalog/2",
+  "framework": "ISO-27001-2022",
+  "title": "ISO/IEC 27001:2022 information security management system (Annex A and clauses 4-10)",
+  "version": "2022 + Amd 1:2024",
+  "edition_date": "2022-10",
+  "source": "https://www.iso.org/standard/27001",
+  "jurisdiction": null,
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text; IDs are referenced for interoperability only. A scan cannot show that an ISMS exists or is effective.",
+  "attribution": "ISO/IEC 27001:2022 and ISO/IEC 27001:2022/Amd 1:2024 (c) ISO and IEC, all rights reserved. Annex A control and clause numbers are referenced for interoperability only; titles are Axoltek's own paraphrases and no ISO text is reproduced. No ISO or IEC endorsement is implied. Obtain the standards from ISO or your national standards body.",
+  "licence_note": "Control and clause numbers plus Axoltek's own short paraphrases only. Requirement text, control text, ISO/IEC 27002 guidance and the ISO/IEC 27002 attribute tables are not reproduced; iso27002_ref is a numeric pointer only. nature, assessable and hub_refs are Axoltek's own classification. Licensed Apache-2.0 with the rest of data/**.",
+  "title_policy": "own-words-paraphrase",
+  "completeness": {
+    "scope": "All 93 Annex A controls (A.5.1-A.5.37, A.6.1-A.6.8, A.7.1-A.7.14, A.8.1-A.8.34) plus ISMS clauses 4.1-10.2 as kind clause (23 pointers, assessable no)",
+    "expected_count": 116
+  },
+  "allow_hub_inheritance": true,
+  "verify_items": [
+    "Control titles are Axoltek paraphrases; read the purchased standard for the actual control wording.",
+    "nature, assessable and hub_refs are Axoltek judgement, not ISO/IEC 27002 attributes or an official NIST mapping; review before relying on them.",
+    "Clauses 4.1-10.2 are management-system requirements that no technical scan can evidence; they appear as pointers for the organisation to evidence.",
+    "Amendment 1:2024 (climate action) changes clauses 4.1 and 4.2 only; confirm the edition your certification body audits against.",
+    "Only ISO/IEC 27001:2022 numbering is used; 2013 edition Annex A numbers are not mapped."
+  ],
+  "last_reviewed": "2026-11-28",
+  "reviewed_by": "maintainer",
+  "controls": [
+    {
+      "id": "A.5.1",
+      "title": "Approved security policy set, published and kept under review",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01",
+        "GV.PO-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.1"
+    },
+    {
+      "id": "A.5.2",
+      "title": "Security duties assigned to named roles",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.2"
+    },
+    {
+      "id": "A.5.3",
+      "title": "Conflicting duties split between different people",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-02",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.3"
+    },
+    {
+      "id": "A.5.4",
+      "title": "Leaders require staff and contractors to follow the security rules",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-01",
+        "GV.RR-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.4"
+    },
+    {
+      "id": "A.5.5",
+      "title": "Working contacts kept with regulators and law enforcement",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-02",
+        "RS.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.5"
+    },
+    {
+      "id": "A.5.6",
+      "title": "Links kept with security forums and specialist groups",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-02",
+        "GV.OC-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.6"
+    },
+    {
+      "id": "A.5.7",
+      "title": "Threat data gathered, analysed and turned into action",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Threat-intel prioritisation in this engagement shows part of this; the ongoing intelligence process needs document review",
+      "hub_refs": [
+        "ID.RA-02",
+        "ID.RA-03",
+        "DE.AE-07"
+      ],
+      "evidence_hint": [
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.7"
+    },
+    {
+      "id": "A.5.8",
+      "title": "Security built into the way projects are run",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-03",
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.8"
+    },
+    {
+      "id": "A.5.9",
+      "title": "Register of assets and the information they hold, each with an owner",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Discovery shows which devices and services exist; ownership and register upkeep need document review",
+      "hub_refs": [
+        "ID.AM-01",
+        "ID.AM-02",
+        "ID.AM-07"
+      ],
+      "evidence_hint": [
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.9"
+    },
+    {
+      "id": "A.5.10",
+      "title": "Rules for proper use and handling of assets",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.10"
+    },
+    {
+      "id": "A.5.11",
+      "title": "Organisation property handed back when people leave or contracts end",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04",
+        "ID.AM-08"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.11"
+    },
+    {
+      "id": "A.5.12",
+      "title": "Information graded by how sensitive and valuable it is",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-05",
+        "ID.AM-07"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.12"
+    },
+    {
+      "id": "A.5.13",
+      "title": "Sensitivity markings applied to information in line with the grading scheme",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-07"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.13"
+    },
+    {
+      "id": "A.5.14",
+      "title": "Rules and agreements for moving information safely inside and outside",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.14"
+    },
+    {
+      "id": "A.5.15",
+      "title": "Access permitted only as business and security needs justify",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Scans show exposed services and broad permissions; the access rules themselves need document review",
+      "hub_refs": [
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.15"
+    },
+    {
+      "id": "A.5.16",
+      "title": "Identities created, maintained and removed across their whole life",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Directory checks show stale or orphaned accounts; the joiner/mover/leaver process needs document review",
+      "hub_refs": [
+        "PR.AA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.16"
+    },
+    {
+      "id": "A.5.17",
+      "title": "Passwords and other secrets issued, protected and changed safely",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Password policy, default and weak credentials can be checked; user guidance needs document review",
+      "hub_refs": [
+        "PR.AA-01",
+        "PR.AA-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.17"
+    },
+    {
+      "id": "A.5.18",
+      "title": "Access permissions granted, reviewed and withdrawn according to the rules",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Group and privilege listings show current access; review cadence and approvals need document review",
+      "hub_refs": [
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.18"
+    },
+    {
+      "id": "A.5.19",
+      "title": "Risks from suppliers identified and handled",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-01",
+        "GV.SC-03",
+        "GV.SC-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.19"
+    },
+    {
+      "id": "A.5.20",
+      "title": "Security terms written into supplier contracts",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.20"
+    },
+    {
+      "id": "A.5.21",
+      "title": "Risks in the technology and software supply chain handled",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Dependency, SBOM and pipeline supply-chain checks show part of this; supplier assurance needs document review",
+      "hub_refs": [
+        "GV.SC-05",
+        "GV.SC-07",
+        "ID.RA-09"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.21"
+    },
+    {
+      "id": "A.5.22",
+      "title": "Supplier security watched over time and their changes assessed",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-07",
+        "DE.CM-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.22"
+    },
+    {
+      "id": "A.5.23",
+      "title": "Safe buying, use, oversight and exit of cloud services",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Cloud posture checks show configuration; contracts and exit planning need document review",
+      "hub_refs": [
+        "GV.SC-04",
+        "PR.PS-01",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.23"
+    },
+    {
+      "id": "A.5.24",
+      "title": "Incident handling plans, roles and steps prepared in advance",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Logging and alerting readiness checks show part of this; the plan and roles need document review",
+      "hub_refs": [
+        "ID.IM-04",
+        "RS.MA-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.24"
+    },
+    {
+      "id": "A.5.25",
+      "title": "Security events triaged to decide whether they count as incidents",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Alert routing and log coverage can be checked; triage decisions need document review",
+      "hub_refs": [
+        "DE.AE-02",
+        "DE.AE-08",
+        "RS.MA-02"
+      ],
+      "evidence_hint": [
+        "log",
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.25"
+    },
+    {
+      "id": "A.5.26",
+      "title": "Incidents dealt with by following the prepared steps",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Readiness checks show part of this; real incident records need document review",
+      "hub_refs": [
+        "RS.MA-01",
+        "RS.MI-01",
+        "RS.MI-02"
+      ],
+      "evidence_hint": [
+        "log",
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.26"
+    },
+    {
+      "id": "A.5.27",
+      "title": "Lessons from incidents fed back to strengthen controls",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Finding recurrence across engagements hints at this; post-incident reviews need document review",
+      "hub_refs": [
+        "ID.IM-03",
+        "ID.IM-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.27"
+    },
+    {
+      "id": "A.5.28",
+      "title": "Evidence about incidents gathered and kept intact",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Log retention and integrity settings can be checked; evidence handling procedures need document review",
+      "hub_refs": [
+        "RS.AN-07"
+      ],
+      "evidence_hint": [
+        "log",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.28"
+    },
+    {
+      "id": "A.5.29",
+      "title": "Security kept at the right level during disruption",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.RP-01",
+        "PR.IR-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.29"
+    },
+    {
+      "id": "A.5.30",
+      "title": "Technology ready to support business continuity targets",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Backup and redundancy checks show part of this; continuity targets and tests need document review",
+      "hub_refs": [
+        "PR.IR-03",
+        "RC.RP-01",
+        "PR.DS-11"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.30"
+    },
+    {
+      "id": "A.5.31",
+      "title": "Legal, regulatory and contract duties on security identified and met",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.31"
+    },
+    {
+      "id": "A.5.32",
+      "title": "Intellectual property and software licence rights respected",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.32"
+    },
+    {
+      "id": "A.5.33",
+      "title": "Records protected against loss, tampering and unauthorised release",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-11"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.33"
+    },
+    {
+      "id": "A.5.34",
+      "title": "Personal data handled to meet privacy obligations",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-03",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.34"
+    },
+    {
+      "id": "A.5.35",
+      "title": "Security approach reviewed by someone independent at set times",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OV-01",
+        "ID.IM-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.35"
+    },
+    {
+      "id": "A.5.36",
+      "title": "Adherence to the organisation's own security rules checked regularly",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OV-02",
+        "ID.IM-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.36"
+    },
+    {
+      "id": "A.5.37",
+      "title": "Operating procedures written down and available to those who need them",
+      "group": "A.5 Organisational",
+      "parent": "A.5",
+      "level": 2,
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01",
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "5.37"
+    },
+    {
+      "id": "A.6.1",
+      "title": "Background checks on people before they join, scaled to the role",
+      "group": "A.6 People",
+      "parent": "A.6",
+      "level": 2,
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "6.1"
+    },
+    {
+      "id": "A.6.2",
+      "title": "Employment agreements spell out each side's security duties",
+      "group": "A.6 People",
+      "parent": "A.6",
+      "level": 2,
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "6.2"
+    },
+    {
+      "id": "A.6.3",
+      "title": "Staff taught and regularly reminded about security",
+      "group": "A.6 People",
+      "parent": "A.6",
+      "level": 2,
+      "kind": "control",
+      "nature": "people",
+      "assessable": "partial",
+      "assess_note": "Phishing-readiness checks show part of this; the training programme needs document review",
+      "hub_refs": [
+        "PR.AT-01",
+        "PR.AT-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "scan"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "6.3"
+    },
+    {
+      "id": "A.6.4",
+      "title": "Formal process for staff who break security rules",
+      "group": "A.6 People",
+      "parent": "A.6",
+      "level": 2,
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "6.4"
+    },
+    {
+      "id": "A.6.5",
+      "title": "Security duties that continue after someone leaves or changes role",
+      "group": "A.6 People",
+      "parent": "A.6",
+      "level": 2,
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "6.5"
+    },
+    {
+      "id": "A.6.6",
+      "title": "Confidentiality agreements in place and kept current",
+      "group": "A.6 People",
+      "parent": "A.6",
+      "level": 2,
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04",
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "6.6"
+    },
+    {
+      "id": "A.6.7",
+      "title": "Protections for people working away from the office",
+      "group": "A.6 People",
+      "parent": "A.6",
+      "level": 2,
+      "kind": "control",
+      "nature": "people",
+      "assessable": "partial",
+      "assess_note": "Remote-access and VPN checks show part of this; the remote-working rules need document review",
+      "hub_refs": [
+        "PR.AA-03",
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "6.7"
+    },
+    {
+      "id": "A.6.8",
+      "title": "Simple way for staff to report suspected security events",
+      "group": "A.6 People",
+      "parent": "A.6",
+      "level": 2,
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "DE.AE-02",
+        "RS.MA-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "6.8"
+    },
+    {
+      "id": "A.7.1",
+      "title": "Physical boundaries defined around areas holding sensitive assets",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.1"
+    },
+    {
+      "id": "A.7.2",
+      "title": "Entry to secure areas limited to authorised people",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.2"
+    },
+    {
+      "id": "A.7.3",
+      "title": "Buildings, rooms and work areas locked and secured against intrusion",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.3"
+    },
+    {
+      "id": "A.7.4",
+      "title": "Premises watched for unauthorised physical access",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "partial",
+      "assess_note": "Wireless and physical-device evidence, where collected, shows part of this; site surveillance needs observation",
+      "hub_refs": [
+        "DE.CM-02"
+      ],
+      "evidence_hint": [
+        "observation",
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.4"
+    },
+    {
+      "id": "A.7.5",
+      "title": "Protection from fire, flood and other physical or environmental hazards",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.5"
+    },
+    {
+      "id": "A.7.6",
+      "title": "Rules for working inside secure areas",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.6"
+    },
+    {
+      "id": "A.7.7",
+      "title": "Desks cleared and screens locked when left unattended",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06",
+        "PR.DS-10"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.7"
+    },
+    {
+      "id": "A.7.8",
+      "title": "Equipment placed and shielded to cut physical risk",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.8"
+    },
+    {
+      "id": "A.7.9",
+      "title": "Protection of devices and assets taken off-site",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.9"
+    },
+    {
+      "id": "A.7.10",
+      "title": "Removable and storage media controlled from purchase to disposal",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "partial",
+      "assess_note": "USB and removable-media policy settings can be checked; handling procedures need document review",
+      "hub_refs": [
+        "PR.DS-01",
+        "ID.AM-08"
+      ],
+      "evidence_hint": [
+        "config",
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.10"
+    },
+    {
+      "id": "A.7.11",
+      "title": "Power and other utilities protected against failure",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-02",
+        "PR.IR-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.11"
+    },
+    {
+      "id": "A.7.12",
+      "title": "Power and data cables protected from damage and tapping",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.12"
+    },
+    {
+      "id": "A.7.13",
+      "title": "Equipment serviced so it stays reliable and secure",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.PS-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.13"
+    },
+    {
+      "id": "A.7.14",
+      "title": "Data wiped before equipment is thrown away or reused",
+      "group": "A.7 Physical",
+      "parent": "A.7",
+      "level": 2,
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-08",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "7.14"
+    },
+    {
+      "id": "A.8.1",
+      "title": "Laptops, phones and other end-user devices protected and configured",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Endpoint hardening, encryption and agent checks show this directly for scanned devices",
+      "hub_refs": [
+        "PR.PS-01",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.1"
+    },
+    {
+      "id": "A.8.2",
+      "title": "Admin and other elevated rights limited and tightly managed",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Directory and host checks list privileged accounts and their use",
+      "hub_refs": [
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.2"
+    },
+    {
+      "id": "A.8.3",
+      "title": "Access to information restricted in line with the access rules",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Share and permission checks show exposure; the underlying access rules need document review",
+      "hub_refs": [
+        "PR.AA-05",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.3"
+    },
+    {
+      "id": "A.8.4",
+      "title": "Who can read or change source code and build tools kept under control",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Repository and pipeline checks show part of this; access approvals need document review",
+      "hub_refs": [
+        "PR.AA-05",
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.4"
+    },
+    {
+      "id": "A.8.5",
+      "title": "Strong sign-in methods such as multi-factor authentication in use",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "MFA, legacy protocol and lockout checks show this directly",
+      "hub_refs": [
+        "PR.AA-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.5"
+    },
+    {
+      "id": "A.8.6",
+      "title": "Capacity of systems monitored and planned ahead",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Resource and resilience checks show part of this; capacity planning needs document review",
+      "hub_refs": [
+        "PR.IR-04"
+      ],
+      "evidence_hint": [
+        "config",
+        "log",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.6"
+    },
+    {
+      "id": "A.8.7",
+      "title": "Defences against malicious software in place and kept current",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Anti-malware status, signatures and tamper protection are checked directly",
+      "hub_refs": [
+        "DE.CM-09",
+        "PR.PS-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.7"
+    },
+    {
+      "id": "A.8.8",
+      "title": "Known software weaknesses found, prioritised and fixed promptly",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Vulnerability and patch-level checks show this directly for scanned hosts",
+      "hub_refs": [
+        "ID.RA-01",
+        "PR.PS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.8"
+    },
+    {
+      "id": "A.8.9",
+      "title": "Secure baseline settings defined, applied and kept from drifting",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Hardening checks compare hosts with a secure baseline",
+      "hub_refs": [
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.9"
+    },
+    {
+      "id": "A.8.10",
+      "title": "Data deleted once it is no longer needed",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.10"
+    },
+    {
+      "id": "A.8.11",
+      "title": "Sensitive data hidden or masked where full values are not needed",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-10"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.11"
+    },
+    {
+      "id": "A.8.12",
+      "title": "Measures to stop sensitive data leaking out",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Secret-exposure and egress checks show part of this; data-loss tooling needs document review",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "DE.CM-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.12"
+    },
+    {
+      "id": "A.8.13",
+      "title": "Backups taken, protected and test-restored",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Backup configuration checks show part of this; restore tests need document review",
+      "hub_refs": [
+        "PR.DS-11",
+        "RC.RP-03"
+      ],
+      "evidence_hint": [
+        "config",
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.13"
+    },
+    {
+      "id": "A.8.14",
+      "title": "Enough duplicate capacity to keep key services running",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.14"
+    },
+    {
+      "id": "A.8.15",
+      "title": "Event logs recorded, protected and kept",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Audit-policy and log-forwarding settings can be checked; log review needs document review",
+      "hub_refs": [
+        "PR.PS-04"
+      ],
+      "evidence_hint": [
+        "config",
+        "log",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.15"
+    },
+    {
+      "id": "A.8.16",
+      "title": "Systems and networks watched for unusual behaviour",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Detection coverage checks show part of this; the monitoring process needs document review",
+      "hub_refs": [
+        "DE.CM-01",
+        "DE.CM-09",
+        "DE.AE-02"
+      ],
+      "evidence_hint": [
+        "config",
+        "log",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.16"
+    },
+    {
+      "id": "A.8.17",
+      "title": "System clocks kept in step with a trusted time source",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Time-source configuration is checked directly",
+      "hub_refs": [
+        "PR.PS-04"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.17"
+    },
+    {
+      "id": "A.8.18",
+      "title": "Powerful system tools that bypass controls tightly restricted",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-05",
+        "PR.PS-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.18"
+    },
+    {
+      "id": "A.8.19",
+      "title": "Software installed on live systems only through a controlled route",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Software inventory and allow-listing checks show part of this; the approval process needs document review",
+      "hub_refs": [
+        "PR.PS-02",
+        "PR.PS-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.19"
+    },
+    {
+      "id": "A.8.20",
+      "title": "Networks and network devices protected and managed",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Port, firewall and device checks show this directly",
+      "hub_refs": [
+        "PR.IR-01",
+        "DE.CM-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.20"
+    },
+    {
+      "id": "A.8.21",
+      "title": "Network services set up with sound security features and service levels",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Service and protocol configuration checks show this directly",
+      "hub_refs": [
+        "PR.IR-01",
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.21"
+    },
+    {
+      "id": "A.8.22",
+      "title": "Networks divided into separate zones for different groups",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Reachability from the scan position shows part of this; the full zoning design needs document review",
+      "hub_refs": [
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.22"
+    },
+    {
+      "id": "A.8.23",
+      "title": "Access to harmful websites filtered",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "DNS and proxy filtering checks show part of this; the filtering rules need document review",
+      "hub_refs": [
+        "PR.IR-01",
+        "DE.CM-01"
+      ],
+      "evidence_hint": [
+        "config",
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.23"
+    },
+    {
+      "id": "A.8.24",
+      "title": "Encryption and key handling done to a defined and current standard",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "TLS, cipher and disk-encryption checks show this directly",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.24"
+    },
+    {
+      "id": "A.8.25",
+      "title": "Security built into each stage of building software and systems",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Pipeline checks show part of this; the development lifecycle needs document review",
+      "hub_refs": [
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.25"
+    },
+    {
+      "id": "A.8.26",
+      "title": "Security needs set when building or buying applications",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Web and API testing shows part of this; the requirement-setting process needs document review",
+      "hub_refs": [
+        "PR.PS-06",
+        "ID.RA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.26"
+    },
+    {
+      "id": "A.8.27",
+      "title": "Sound security design principles set and applied to systems",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.PS-06",
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.27"
+    },
+    {
+      "id": "A.8.28",
+      "title": "Code written using safe programming practices",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Code and secret scanning shows part of this; coding standards need document review",
+      "hub_refs": [
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.28"
+    },
+    {
+      "id": "A.8.29",
+      "title": "Security tests run during development and before go-live",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Pipeline security-test checks show part of this; acceptance testing needs document review",
+      "hub_refs": [
+        "PR.PS-06",
+        "ID.RA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.29"
+    },
+    {
+      "id": "A.8.30",
+      "title": "Outsourced development directed, watched and reviewed",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05",
+        "GV.SC-07",
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.30"
+    },
+    {
+      "id": "A.8.31",
+      "title": "Development, test and live environments kept apart",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Environment and network checks show part of this; the separation design needs document review",
+      "hub_refs": [
+        "PR.PS-06",
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.31"
+    },
+    {
+      "id": "A.8.32",
+      "title": "Changes to systems and facilities approved and controlled",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Configuration drift between runs hints at this; the change process needs document review",
+      "hub_refs": [
+        "ID.RA-07",
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "config",
+        "log",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.32"
+    },
+    {
+      "id": "A.8.33",
+      "title": "Data used for testing chosen and protected with care",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.33"
+    },
+    {
+      "id": "A.8.34",
+      "title": "Live systems protected while audits and tests are run on them",
+      "group": "A.8 Technological",
+      "parent": "A.8",
+      "level": 2,
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": "8.34"
+    },
+    {
+      "id": "4.1",
+      "title": "Internal and external issues that shape the management system, incl. climate (Amd 1:2024)",
+      "group": "Clause 4 (ISMS requirements)",
+      "parent": "4",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-01",
+        "GV.OC-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "4.2",
+      "title": "Interested parties and their needs, including climate matters (Amd 1:2024)",
+      "group": "Clause 4 (ISMS requirements)",
+      "parent": "4",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-02",
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "4.3",
+      "title": "Boundaries and coverage of the management system decided",
+      "group": "Clause 4 (ISMS requirements)",
+      "parent": "4",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "4.4",
+      "title": "Management system set up, run and improved",
+      "group": "Clause 4 (ISMS requirements)",
+      "parent": "4",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "5.1",
+      "title": "Top management leads and commits to the management system",
+      "group": "Clause 5 (ISMS requirements)",
+      "parent": "5",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "5.2",
+      "title": "Top-level security policy set by leadership",
+      "group": "Clause 5 (ISMS requirements)",
+      "parent": "5",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "5.3",
+      "title": "Roles, duties and authority for the management system assigned",
+      "group": "Clause 5 (ISMS requirements)",
+      "parent": "5",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "6.1",
+      "title": "Risks and opportunities planned for, incl. risk assessment and treatment",
+      "group": "Clause 6 (ISMS requirements)",
+      "parent": "6",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-01",
+        "ID.RA-05",
+        "ID.RA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "6.2",
+      "title": "Security objectives set with plans to reach them",
+      "group": "Clause 6 (ISMS requirements)",
+      "parent": "6",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "6.3",
+      "title": "Changes to the management system planned before they are made",
+      "group": "Clause 6 (ISMS requirements)",
+      "parent": "6",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-01",
+        "ID.RA-07"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "7.1",
+      "title": "Resources for the management system provided",
+      "group": "Clause 7 (ISMS requirements)",
+      "parent": "7",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "7.2",
+      "title": "People doing the work are competent",
+      "group": "Clause 7 (ISMS requirements)",
+      "parent": "7",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04",
+        "PR.AT-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "7.3",
+      "title": "People know the policy and their part in it",
+      "group": "Clause 7 (ISMS requirements)",
+      "parent": "7",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AT-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "7.4",
+      "title": "Internal and external communication about security planned",
+      "group": "Clause 7 (ISMS requirements)",
+      "parent": "7",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-02",
+        "RS.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "7.5",
+      "title": "Documented information created, controlled and kept",
+      "group": "Clause 7 (ISMS requirements)",
+      "parent": "7",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "8.1",
+      "title": "Day-to-day operation planned and controlled",
+      "group": "Clause 8 (ISMS requirements)",
+      "parent": "8",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RM-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "8.2",
+      "title": "Risk assessments carried out at set intervals and on change",
+      "group": "Clause 8 (ISMS requirements)",
+      "parent": "8",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-04",
+        "ID.RA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "8.3",
+      "title": "Risk treatment plan put into effect",
+      "group": "Clause 8 (ISMS requirements)",
+      "parent": "8",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "9.1",
+      "title": "Performance measured, monitored and evaluated",
+      "group": "Clause 9 (ISMS requirements)",
+      "parent": "9",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OV-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "9.2",
+      "title": "Internal audits of the management system",
+      "group": "Clause 9 (ISMS requirements)",
+      "parent": "9",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OV-02",
+        "ID.IM-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "9.3",
+      "title": "Leadership reviews the management system at set times",
+      "group": "Clause 9 (ISMS requirements)",
+      "parent": "9",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OV-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "10.1",
+      "title": "Ongoing improvement of the management system",
+      "group": "Clause 10 (ISMS requirements)",
+      "parent": "10",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.IM-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    },
+    {
+      "id": "10.2",
+      "title": "Nonconformities corrected and their causes addressed",
+      "group": "Clause 10 (ISMS requirements)",
+      "parent": "10",
+      "level": 2,
+      "kind": "clause",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Management-system requirement; outside technical scan, the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.IM-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified",
+      "iso27002_ref": null
+    }
+  ]
+}

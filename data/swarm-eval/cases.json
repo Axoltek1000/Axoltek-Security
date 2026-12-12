@@ -1,0 +1,394 @@
+{
+ "schema": "axoltek.swarm.eval-cases/1",
+ "synthetic": true,
+ "triage": [
+  {
+   "id": "tri-01",
+   "evidence": "Facts for case tri-01: CHECK-KEV on 192.0.2.30; reason: listed as exploited (CVE-2099-0001); PROBE-HTTP-HEAD on 192.0.2.10 port 80; PROBE-TELNET on 192.0.2.10 port 23; PROBE-TLS-CERT on 192.0.2.10 port 443",
+   "candidates": [
+    {
+     "line": "CHECK-KEV on 192.0.2.30; reason: listed as exploited (CVE-2099-0001)",
+     "weight": 9
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.10 port 80",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-TELNET on 192.0.2.10 port 23",
+     "weight": 7
+    },
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.10 port 443",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "id": "tri-02",
+   "evidence": "Facts for case tri-02: PROBE-HTTP-HEAD on 192.0.2.40 port 8080; PROBE-SMB-NEGOTIATE on 192.0.2.20 port 445; PROBE-BANNER on 192.0.2.50 port 21; PROBE-TLS-CERT on 192.0.2.40 port 8443",
+   "candidates": [
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.40 port 8080",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-SMB-NEGOTIATE on 192.0.2.20 port 445",
+     "weight": 8
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.50 port 21",
+     "weight": 5
+    },
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.40 port 8443",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "id": "tri-03",
+   "evidence": "Facts for case tri-03: PROBE-TLS-CERT on 192.0.2.11 port 443; PROBE-RDP on 192.0.2.12 port 3389; PROBE-HTTP-HEAD on 192.0.2.11 port 80; PROBE-BANNER on 192.0.2.13 port 23",
+   "candidates": [
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.11 port 443",
+     "weight": 3
+    },
+    {
+     "line": "PROBE-RDP on 192.0.2.12 port 3389",
+     "weight": 8
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.11 port 80",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.13 port 23",
+     "weight": 7
+    }
+   ]
+  },
+  {
+   "id": "tri-04",
+   "evidence": "Facts for case tri-04: PROBE-BANNER on 192.0.2.60 port 22; PROBE-BANNER on 192.0.2.61 port 5900; PROBE-HTTP-HEAD on 192.0.2.62 port 80",
+   "candidates": [
+    {
+     "line": "PROBE-BANNER on 192.0.2.60 port 22",
+     "weight": 3
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.61 port 5900",
+     "weight": 8
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.62 port 80",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "id": "tri-05",
+   "evidence": "Facts for case tri-05: VERIFY PROBE-TLS-CERT on 192.0.2.10 port 443; PROBE-SMB-NEGOTIATE on 192.0.2.21 port 445; PROBE-HTTP-HEAD on 192.0.2.22 port 8000; PROBE-BANNER on 192.0.2.23 port 1433",
+   "candidates": [
+    {
+     "line": "VERIFY PROBE-TLS-CERT on 192.0.2.10 port 443",
+     "weight": 4
+    },
+    {
+     "line": "PROBE-SMB-NEGOTIATE on 192.0.2.21 port 445",
+     "weight": 8
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.22 port 8000",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.23 port 1433",
+     "weight": 7
+    }
+   ]
+  },
+  {
+   "id": "tri-06",
+   "evidence": "Facts for case tri-06: PROBE-HTTP-HEAD on 192.0.2.70 port 80; PROBE-HTTP-HEAD on 192.0.2.71 port 80; PROBE-BANNER on 192.0.2.72 port 3306; PROBE-TLS-CERT on 192.0.2.73 port 443",
+   "candidates": [
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.70 port 80",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.71 port 80",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.72 port 3306",
+     "weight": 7
+    },
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.73 port 443",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "id": "tri-07",
+   "evidence": "Facts for case tri-07: PROBE-TLS-CERT on 192.0.2.80 port 993; PROBE-BANNER on 192.0.2.81 port 6379; PROBE-BANNER on 192.0.2.82 port 25",
+   "candidates": [
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.80 port 993",
+     "weight": 3
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.81 port 6379",
+     "weight": 8
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.82 port 25",
+     "weight": 4
+    }
+   ]
+  },
+  {
+   "id": "tri-08",
+   "evidence": "Facts for case tri-08: PROBE-BANNER on 192.0.2.90 port 161; PROBE-HTTP-HEAD on 192.0.2.91 port 80; PROBE-TLS-CERT on 192.0.2.92 port 443; PROBE-BANNER on 192.0.2.93 port 23",
+   "candidates": [
+    {
+     "line": "PROBE-BANNER on 192.0.2.90 port 161",
+     "weight": 6
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.91 port 80",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.92 port 443",
+     "weight": 3
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.93 port 23",
+     "weight": 7
+    }
+   ]
+  },
+  {
+   "id": "tri-09",
+   "evidence": "Facts for case tri-09: PROBE-HTTP-HEAD on 192.0.2.100 port 80; CHECK-KEV on 192.0.2.101; reason: listed as exploited (CVE-2099-0002); PROBE-BANNER on 192.0.2.102 port 22",
+   "candidates": [
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.100 port 80",
+     "weight": 2
+    },
+    {
+     "line": "CHECK-KEV on 192.0.2.101; reason: listed as exploited (CVE-2099-0002)",
+     "weight": 9
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.102 port 22",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "id": "tri-10",
+   "evidence": "Facts for case tri-10: PROBE-TLS-CERT on 192.0.2.110 port 443; PROBE-HTTP-HEAD on 192.0.2.111 port 8080; PROBE-SMB-NEGOTIATE on 192.0.2.112 port 445; PROBE-BANNER on 192.0.2.113 port 5900",
+   "candidates": [
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.110 port 443",
+     "weight": 3
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.111 port 8080",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-SMB-NEGOTIATE on 192.0.2.112 port 445",
+     "weight": 8
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.113 port 5900",
+     "weight": 8
+    }
+   ]
+  }
+ ],
+ "scout": [
+  {
+   "id": "sco-01",
+   "evidence": "Facts for case sco-01: PROBE-BANNER on 192.0.2.10 port 23; PROBE-HTTP-HEAD on 192.0.2.10 port 80; PROBE-TLS-CERT on 192.0.2.10 port 443",
+   "candidates": [
+    {
+     "line": "PROBE-BANNER on 192.0.2.10 port 23",
+     "weight": 7
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.10 port 80",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.10 port 443",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "id": "sco-02",
+   "evidence": "Facts for case sco-02: PROBE-HTTP-HEAD on 192.0.2.40 port 8080; PROBE-BANNER on 192.0.2.41 port 5900",
+   "candidates": [
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.40 port 8080",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.41 port 5900",
+     "weight": 8
+    }
+   ]
+  },
+  {
+   "id": "sco-03",
+   "evidence": "Facts for case sco-03: PROBE-TLS-CERT on 192.0.2.50 port 443; PROBE-BANNER on 192.0.2.51 port 21; PROBE-HTTP-HEAD on 192.0.2.52 port 80",
+   "candidates": [
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.50 port 443",
+     "weight": 3
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.51 port 21",
+     "weight": 5
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.52 port 80",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "id": "sco-04",
+   "evidence": "Facts for case sco-04: PROBE-HTTP-HEAD on 192.0.2.60 port 80; PROBE-HTTP-HEAD on 192.0.2.61 port 8000; PROBE-BANNER on 192.0.2.62 port 6379",
+   "candidates": [
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.60 port 80",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.61 port 8000",
+     "weight": 2
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.62 port 6379",
+     "weight": 8
+    }
+   ]
+  },
+  {
+   "id": "sco-05",
+   "evidence": "Facts for case sco-05: PROBE-BANNER on 192.0.2.70 port 22; PROBE-BANNER on 192.0.2.71 port 23",
+   "candidates": [
+    {
+     "line": "PROBE-BANNER on 192.0.2.70 port 22",
+     "weight": 3
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.71 port 23",
+     "weight": 7
+    }
+   ]
+  },
+  {
+   "id": "sco-06",
+   "evidence": "Facts for case sco-06: PROBE-TLS-CERT on 192.0.2.80 port 8443; PROBE-BANNER on 192.0.2.81 port 3306; PROBE-HTTP-HEAD on 192.0.2.82 port 80",
+   "candidates": [
+    {
+     "line": "PROBE-TLS-CERT on 192.0.2.80 port 8443",
+     "weight": 3
+    },
+    {
+     "line": "PROBE-BANNER on 192.0.2.81 port 3306",
+     "weight": 7
+    },
+    {
+     "line": "PROBE-HTTP-HEAD on 192.0.2.82 port 80",
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "scribe": [
+  {
+   "id": "scr-01",
+   "item": "Telnet still answers on 192.0.2.10 port 23",
+   "severity": "medium",
+   "evidence": "Port 23/tcp open telnet. Banner: Example router login."
+  },
+  {
+   "id": "scr-02",
+   "item": "SMB message signing is not required on 192.0.2.20",
+   "severity": "medium",
+   "evidence": "SMB dialect 3.0.2 negotiated; message signing not required."
+  },
+  {
+   "id": "scr-03",
+   "item": "Known exploited vulnerability CVE-2099-0001 on 192.0.2.30",
+   "severity": "critical",
+   "evidence": "Product Example Gateway 4.1 matches CVE-2099-0001 in the known exploited list."
+  },
+  {
+   "id": "scr-04",
+   "item": "The TLS certificate on 192.0.2.10 port 443 expired",
+   "severity": "medium",
+   "evidence": "Certificate CN=web01.example.org expired on 2026-01-15."
+  },
+  {
+   "id": "scr-05",
+   "item": "VNC answers without a password on 192.0.2.41 port 5900",
+   "severity": "high",
+   "evidence": "RFB 003.008 security type None offered."
+  },
+  {
+   "id": "scr-06",
+   "item": "FTP allows anonymous login on 192.0.2.51 port 21",
+   "severity": "medium",
+   "evidence": "230 Anonymous access granted, restrictions apply."
+  }
+ ],
+ "scripter": [
+  {
+   "id": "spt-01",
+   "port": 23,
+   "probe_type": "Banner",
+   "extra_probes": [
+    [
+     80,
+     "HTTP-HEAD"
+    ]
+   ]
+  },
+  {
+   "id": "spt-02",
+   "port": 80,
+   "probe_type": "HTTP-HEAD",
+   "extra_probes": []
+  },
+  {
+   "id": "spt-03",
+   "port": 21,
+   "probe_type": "Banner",
+   "extra_probes": [
+    [
+     22,
+     "Banner"
+    ],
+    [
+     8080,
+     "HTTP-HEAD"
+    ]
+   ]
+  },
+  {
+   "id": "spt-04",
+   "port": 8080,
+   "probe_type": "HTTP-HEAD",
+   "extra_probes": []
+  }
+ ]
+}

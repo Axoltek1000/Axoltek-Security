@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+#
+# Safety-critical paths need a maintainer's review (enable "Require review from Code Owners" in the
+# branch protection rule for main and release/**). Replace the team below if the maintainers use another.
+* @axoltek/maintainers
+
+/tools/runner/                              @axoltek/maintainers
+/tools/axoltek/guard/                       @axoltek/maintainers
+/tools/axoltek/gate/                        @axoltek/maintainers
+/tools/axoltek/trust/                       @axoltek/maintainers
+/tools/axoltek/alerting/auto_response.py    @axoltek/maintainers
+/tools/axoltek/legal.py                     @axoltek/maintainers
+/tools/aup-policy.json                      @axoltek/maintainers
+/tools/Export-PublicRelease.ps1             @axoltek/maintainers
+/REUSE.toml                                 @axoltek/maintainers
+/LICENSES/                                  @axoltek/maintainers
+/LICENSE                                    @axoltek/maintainers
+/NOTICE                                     @axoltek/maintainers
+/CLA.md                                     @axoltek/maintainers
+/TRADEMARKS.md                              @axoltek/maintainers
+/DISCLAIMER.md                              @axoltek/maintainers
+/.github/                                   @axoltek/maintainers

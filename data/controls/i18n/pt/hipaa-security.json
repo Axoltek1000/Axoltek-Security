@@ -1,0 +1,255 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for hipaa-security.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "164.308(a)(1)": {
+    "title": "Processo contínuo para encontrar, classificar e reduzir os riscos para as ePHI",
+    "assess_note": "Os achados da análise alimentam a parte técnica do trabalho de risco; o processo global precisa de revisão documental"
+  },
+  "164.308(a)(1)(ii)(A)": {
+    "title": "Análise de risco que abrange as ameaças e fraquezas que afetam as ePHI",
+    "assess_note": "A análise fornece dados sobre vulnerabilidades; a análise de risco escrita, para toda a organização, precisa de revisão documental"
+  },
+  "164.308(a)(1)(ii)(B)": {
+    "title": "Medidas que reduzem os riscos para as ePHI a um nível razoável",
+    "assess_note": "A análise mostra lacunas de correções e de configuração por resolver; o plano de tratamento do risco precisa de revisão documental"
+  },
+  "164.308(a)(1)(ii)(C)": {
+    "title": "Sanções aplicadas ao pessoal que viole a política de segurança",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(1)(ii)(D)": {
+    "title": "Revisão regular dos registros de atividade dos sistemas, como logs de eventos e relatórios de acesso",
+    "assess_note": "A análise mostra se os registros estão ativos; saber se alguém revê esses registros precisa de revisão documental"
+  },
+  "164.308(a)(2)": {
+    "title": "Uma pessoa designada é responsável pela segurança",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(3)": {
+    "title": "O pessoal recebe apenas o acesso às ePHI de que a sua função precisa",
+    "assess_note": "As verificações com credenciais podem mostrar contas obsoletas ou excessivas; os processos de RH precisam de revisão documental"
+  },
+  "164.308(a)(3)(ii)(A)": {
+    "title": "O pessoal que trabalha com ePHI está autorizado ou é supervisionado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(3)(ii)(B)": {
+    "title": "Verificação de que o acesso de uma pessoa às ePHI é adequado antes de o conceder",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(3)(ii)(C)": {
+    "title": "Acesso retirado quando o vínculo laboral ou a função terminam",
+    "assess_note": "As verificações com credenciais podem mostrar contas inativas mas ainda ativadas; o processo de saída de pessoas precisa de revisão documental"
+  },
+  "164.308(a)(4)": {
+    "title": "Aprovar e limitar quem pode chegar às ePHI",
+    "assess_note": "As verificações com credenciais mostram as configurações de grupos e privilégios; a política de acesso precisa de revisão documental"
+  },
+  "164.308(a)(4)(ii)(A)": {
+    "title": "Funções de câmara de compensação mantidas separadas do resto da organização",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(4)(ii)(B)": {
+    "title": "Processo para conceder acesso aos sistemas com ePHI",
+    "assess_note": "A análise mostra quem tem acesso; o processo de aprovação precisa de revisão documental"
+  },
+  "164.308(a)(4)(ii)(C)": {
+    "title": "Processo para criar, rever e alterar o acesso dos usuários",
+    "assess_note": "A análise mostra o estado atual das contas; os registros de revisão e de alterações precisam de revisão documental"
+  },
+  "164.308(a)(5)": {
+    "title": "Programa de sensibilização e formação em segurança para todo o pessoal",
+    "assess_note": "A análise cobre os pontos técnicos (malware, login, senhas); a formação precisa de revisão documental"
+  },
+  "164.308(a)(5)(ii)(A)": {
+    "title": "Lembretes periódicos de segurança para o pessoal",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(5)(ii)(B)": {
+    "title": "Proteção contra software malicioso, sua detecção e comunicação",
+    "assess_note": "A análise mostra se o antimalware está presente, em execução e atualizado; o procedimento para comunicar malware precisa de revisão documental"
+  },
+  "164.308(a)(5)(ii)(C)": {
+    "title": "Vigiar as tentativas de login e comunicar padrões estranhos",
+    "assess_note": "A análise mostra se os eventos de login são registrados; a monitorização e a comunicação precisam de revisão documental"
+  },
+  "164.308(a)(5)(ii)(D)": {
+    "title": "Regras para criar, alterar e proteger senhas",
+    "assess_note": "A análise mostra as configurações da política de senhas; as orientações para os usuários precisam de revisão documental"
+  },
+  "164.308(a)(6)": {
+    "title": "Existem procedimentos para incidentes de segurança",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(6)(ii)": {
+    "title": "Incidentes identificados, tratados, contidos e registrados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(7)": {
+    "title": "Plano de contingência para emergências que afetem os sistemas com ePHI",
+    "assess_note": "A análise pode mostrar a configuração das cópias de segurança; o plano de contingência precisa de revisão documental"
+  },
+  "164.308(a)(7)(ii)(A)": {
+    "title": "São feitas e armazenadas cópias exatas e recuperáveis das ePHI",
+    "assess_note": "A análise pode mostrar que existem tarefas de cópia de segurança; a capacidade de restauro precisa de registros de testes"
+  },
+  "164.308(a)(7)(ii)(B)": {
+    "title": "Plano para restaurar os dados perdidos após um desastre",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(7)(ii)(C)": {
+    "title": "Manter a segurança crítica em funcionamento durante o modo de emergência",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(7)(ii)(D)": {
+    "title": "Planos de contingência testados e revistos periodicamente",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(7)(ii)(E)": {
+    "title": "Grau de importância de cada aplicação e conjunto de dados para o trabalho de contingência",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(a)(8)": {
+    "title": "Avaliação periódica, técnica e não técnica, da segurança",
+    "assess_note": "Uma execução da análise acrescenta evidências de avaliação técnica; o programa periódico precisa de revisão documental"
+  },
+  "164.308(b)(1)": {
+    "title": "Os parceiros de negócio dão garantias escritas de que protegem as ePHI",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.308(b)(3)": {
+    "title": "Essas garantias ficam registradas em um contrato ou acordo escrito",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(a)(1)": {
+    "title": "Acesso às instalações limitado a pessoas autorizadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(a)(2)(i)": {
+    "title": "Regras de acesso às instalações que apoiam a recuperação em uma emergência",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(a)(2)(ii)": {
+    "title": "Plano que protege as instalações e o equipamento contra acesso não autorizado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(a)(2)(iii)": {
+    "title": "Verificar o acesso das pessoas às instalações face à sua função, incluindo visitantes",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(a)(2)(iv)": {
+    "title": "Registros de reparações e alterações dos componentes de segurança física",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(b)": {
+    "title": "Regras sobre como e onde se usam os postos de trabalho com acesso a ePHI",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(c)": {
+    "title": "Postos de trabalho com acesso a ePHI protegidos fisicamente",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(d)(1)": {
+    "title": "Controle do hardware e das mídias com ePHI quando são deslocados ou saem",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(d)(2)(i)": {
+    "title": "Descarte final seguro das ePHI e das mídias onde estão",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(d)(2)(ii)": {
+    "title": "ePHI apagadas das mídias antes de serem reutilizadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(d)(2)(iii)": {
+    "title": "Registro das movimentações de hardware e mídias e de quem é responsável",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.310(d)(2)(iv)": {
+    "title": "Cópia exata das ePHI feita antes de o equipamento ser deslocado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.312(a)(1)": {
+    "title": "Controle de acesso técnico para que só usuários e software autorizados cheguem às ePHI",
+    "assess_note": "A análise mostra as configurações de contas, privilégios e exposição; a política de acesso precisa de revisão documental"
+  },
+  "164.312(a)(2)(i)": {
+    "title": "Cada usuário tem um nome ou número único para efeitos de rastreio",
+    "assess_note": "As verificações com credenciais podem mostrar contas compartilhadas ou padrão; os registros completos de identidades precisam de revisão"
+  },
+  "164.312(a)(2)(ii)": {
+    "title": "Forma de chegar às ePHI necessárias durante uma emergência",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.312(a)(2)(iii)": {
+    "title": "Sessões inativas terminadas ou bloqueadas automaticamente",
+    "assess_note": "As verificações com credenciais mostram as configurações de bloqueio de tela e de tempo limite de inatividade"
+  },
+  "164.312(a)(2)(iv)": {
+    "title": "ePHI criptografadas e desencriptadas com um mecanismo adequado",
+    "assess_note": "As verificações com credenciais mostram se a criptografia de disco está ativa nos terminais analisados; a criptografia de ePHI em bases de dados, aplicações e cópias de segurança precisa de revisão documental"
+  },
+  "164.312(b)": {
+    "title": "Mecanismos de auditoria registram a atividade nos sistemas com ePHI e permitem revê-la",
+    "assess_note": "As verificações com credenciais mostram a política de auditoria, o auditd e as configurações de tamanho dos registros; a prática de rever os registros precisa de revisão documental"
+  },
+  "164.312(c)(1)": {
+    "title": "ePHI protegidas contra alteração ou destruição indevida",
+    "assess_note": "A análise mostra algumas configurações de integridade; os controles de tratamento de dados precisam de revisão documental"
+  },
+  "164.312(c)(2)": {
+    "title": "Meios eletrónicos para confirmar que as ePHI não foram alteradas nem destruídas",
+    "assess_note": "A análise mostra ferramentas de integridade quando existem; as verificações ao nível das aplicações precisam de revisão"
+  },
+  "164.312(d)": {
+    "title": "Identidade das pessoas ou sistemas confirmada antes do acesso às ePHI",
+    "assess_note": "A análise mostra autenticação fraca ou antiga; a cobertura completa, como a MFA, precisa de revisão"
+  },
+  "164.312(e)(1)": {
+    "title": "ePHI protegidas enquanto circulam pelas redes",
+    "assess_note": "A análise mostra as versões de TLS, os serviços em texto simples e as configurações de assinatura"
+  },
+  "164.312(e)(2)(i)": {
+    "title": "Alterações às ePHI em trânsito detetáveis até a sua eliminação",
+    "assess_note": "A análise mostra a assinatura de mensagens e a proteção de integridade nos protocolos de rede"
+  },
+  "164.312(e)(2)(ii)": {
+    "title": "ePHI criptografadas em trânsito quando for adequado",
+    "assess_note": "A análise mostra se os serviços usam TLS atual ou outra criptografia"
+  },
+  "164.314(a)(1)": {
+    "title": "Os contratos ou acordos com parceiros de negócio cumprem os termos da regra",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.314(a)(2)": {
+    "title": "Termos contratuais para parceiros de negócio, outros acordos e subcontratados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.314(b)(1)": {
+    "title": "Os documentos do plano de saúde de grupo protegem as ePHI tratadas pelo patrocinador do plano",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.314(b)(2)": {
+    "title": "Termos do documento do plano sobre salvaguardas, separação, agentes e comunicação de incidentes",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.316(a)": {
+    "title": "Políticas e procedimentos de segurança escritos e razoáveis adotados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.316(b)(1)": {
+    "title": "Políticas, ações e avaliações armazenadas em formato escrito ou eletrónico",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.316(b)(2)(i)": {
+    "title": "Documentação armazenada durante seis anos a partir da criação ou da última data de vigência",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.316(b)(2)(ii)": {
+    "title": "Documentação disponível para as pessoas que a aplicam",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "164.316(b)(2)(iii)": {
+    "title": "Documentação revista e atualizada quando necessário",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  }
+}

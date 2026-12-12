@@ -1,0 +1,28 @@
+title: Detect Endpoint privilege & credential hygiene (daily admin context and min password length) (F-0006)
+id: 04ebddaa-b8d5-59b8-8741-e578e6dd27f4
+status: test
+description: >-
+  Monitor Windows Event ID 4688 (Process Creation with TokenElevationType = 2/Full) and alert on unexpected administrative tools spawned from browsers or office applications.
+references:
+  - Axoltek Finding F-0006
+  - https://attack.mitre.org/techniques/T1078/003/
+  - https://attack.mitre.org/techniques/T1548/002/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.credential_access
+  - attack.detection_gap
+  - attack.privilege_escalation
+  - attack.t1078.003
+  - attack.t1548.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4688
+  condition: selection
+falsepositives:
+  - Authorized penetration testing activity
+  - Approved administrative maintenance scripts
+level: low

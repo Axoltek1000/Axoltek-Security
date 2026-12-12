@@ -1,0 +1,81 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{#- Auditor variant (C5-report-frameworks, design-C 3.3 / 4): an HTML front page for the auditor evidence pack.
+    Context: model, t, lang, auditor (renderer.build_auditor_front), framework_attributions. No script. -#}
+{% extends "variant_base.html.j2" %}
+{% block doc_title %}{{ t("report.aud_title", "Auditor evidence pack: front page") }}{% endblock %}
+{% block heading %}{{ t("report.aud_title", "Auditor evidence pack: front page") }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ t("report.aud_what_title", "What this pack is") }}</h2>
+  <p>{{ t("report.aud_what_text", "Technical evidence from a security assessment, linked to framework controls, to help an auditor or assessor plan their own review.") }}</p>
+  <h2>{{ t("report.aud_isnot_title", "What this pack is not") }}</h2>
+  <p class="notice-legal">{{ t("report.aud_isnot_text", "It is not a certification, an attestation, an audit opinion or a Statement of Applicability. Applicability, justification and implementation status are for your organisation to decide.") }}</p>
+  <p class="muted">{{ t("gap.caveat_not_audit", "This view shows what the technical checks observed in the tested scope. It is not an audit, a formal assessment or legal advice.") }}</p>
+</div>
+
+<div class="card">
+  <h2>{{ t("report.aud_pack_title", "Evidence pack file") }}</h2>
+  {% if auditor.pack %}
+  <p>{{ t("report.aud_pack_file", "File") }}: <a href="{{ auditor.pack.name }}">{{ auditor.pack.name }}</a></p>
+  {% if auditor.pack.sha256 %}<p>{{ t("report.aud_pack_sha", "SHA-256 of the pack file") }}: <span class="code">{{ auditor.pack.sha256 }}</span></p>{% endif %}
+  {% if auditor.pack.modified_utc %}<p class="muted">{{ t("report.aud_pack_modified", "Pack file last modified (UTC)") }}: <span class="code">{{ auditor.pack.modified_utc }}</span></p>{% endif %}
+  {% if auditor.pack.stale %}<p class="notice-legal" role="alert">{{ t("report.aud_pack_stale", "This pack was built before the current report; rebuild it before sharing.") }}</p>{% endif %}
+  {% else %}
+  <p class="muted">{{ t("report.aud_pack_missing", "The evidence pack has not been built yet.") }}</p>
+  {% endif %}
+  <h2>{{ t("report.aud_contents_title", "What the pack contains") }}</h2>
+  <ul>{% for k in auditor.contents_keys %}<li>{{ t(k, k) }}</li>{% endfor %}</ul>
+</div>
+
+<div class="card">
+  <h2>{{ t("reg.scope", "Scope and coverage") }}</h2>
+  <p>{{ t("reg.assessed", "Domains assessed") }}: <strong>{{ auditor.coverage.assessed_domain_count or 0 }}</strong> / {{ auditor.coverage.total_domain_count or 0 }}</p>
+  {% if auditor.coverage.domains_unassessed %}<p class="muted">{{ t("reg.not_assessed", "Not assessed (never scored)") }}: {{ auditor.coverage.domains_unassessed|join(", ") }}</p>{% endif %}
+  <h2>{{ t("reg.evidence", "Evidence integrity") }}</h2>
+  <p>{{ t("eve.total", "Total Evidence Artifacts") }}: <strong>{{ auditor.evidence.total_evidence_entries or 0 }}</strong></p>
+  <p>{{ t("eve.head", "Chain Head Hash") }}: <span class="code">{{ auditor.evidence.chain_head_hash or "—" }}</span></p>
+  <p class="muted">{{ t("report.aud_integrity_note", "The evidence log is hash-chained, so later changes to it can be detected (tamper-evident).") }}</p>
+</div>
+
+<div class="card">
+  <h2>{{ t("report.aud_fw_title", "Framework summaries") }}</h2>
+  {% if auditor.views %}
+  <div class="tbl-wrap" role="region" tabindex="0" aria-label="{{ t("report.aud_fw_title", "Framework summaries") }}">
+  <table>
+    <thead><tr>
+      <th>{{ t("report.aud_col_framework", "Framework") }}</th>
+      <th>{{ t("gap.status_gap_observed", "Gap observed") }}</th>
+      <th>{{ t("gap.status_partial_evidence", "Technical evidence only") }}</th>
+      <th>{{ t("gap.status_no_gap_observed", "No gap observed in tested scope") }}</th>
+      <th>{{ t("gap.status_coverage_unknown", "No finding recorded (coverage unknown)") }}</th>
+      <th>{{ t("gap.status_not_assessed", "Not assessed") }}</th>
+      <th>{{ t("gap.status_not_assessable", "Outside technical scan - organisation to evidence") }}</th>
+      <th>{{ t("gap.coverage_label", "Share of technically assessable controls tested") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for gv in auditor.views %}{% set s = gv.summary or {} %}
+      <tr>
+        <td><strong>{{ gv.title }}</strong><div class="muted code">{{ gv.framework }}</div></td>
+        <td>{{ s.get("gap_observed", 0) }}</td><td>{{ s.get("partial_evidence", 0) }}</td><td>{{ s.get("no_gap_observed", 0) }}</td>
+        <td>{{ s.get("coverage_unknown", 0) }}</td><td>{{ s.get("not_assessed", 0) }}</td><td>{{ s.get("not_assessable", 0) }}</td>
+        <td>{% if s.get("technical_coverage_pct") is not none %}{{ s.get("technical_coverage_pct") }}%{% else %}—{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">{{ t("gap.alignment_label", "Alignment indicator, not certification") }}</p>
+  {% else %}
+  <p class="muted">{{ t("report.aud_fw_none", "No frameworks were chosen for this report.") }}</p>
+  {% endif %}
+</div>
+{% if maturity_radar_svg or maturity_heatmap_svg %}
+<div class="card" id="auditor-maturity">
+  <h2>{{ t("viz.maturity_heading", "Maturity at a glance") }}</h2>
+  <p class="muted">{{ t("comp.note", "Alignment indicator to guide remediation — not a certification or attestation of compliance.") }}</p>
+  {% if maturity_radar_svg %}<div class="diagram-wrap" style="display:flex;justify-content:center;">{{ maturity_radar_svg | safe }}</div>{% endif %}
+  {% if maturity_heatmap_svg %}<div class="diagram-wrap">{{ maturity_heatmap_svg | safe }}</div>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

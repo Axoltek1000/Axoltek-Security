@@ -1,0 +1,150 @@
+{
+  "_comment": "Korean (ko) display text for hardening rules in windows.json. Commands, setting names and paths unchanged.",
+  "AXH-WIN-001": {
+    "title": "Microsoft Defender 실시간 보호가 꺼져 있음",
+    "what": "이 컴퓨터에서 기본 제공 바이러스 백신이 파일을 열거나, 다운로드하거나, 실행할 때 검사하지 않습니다.",
+    "why": "실시간 검사가 없으면 파일이 사용되는 순간에 아무것도 검사하지 않으므로, 랜섬웨어 같은 악성코드가 누구도 알아차리기 전에 실행되고 퍼질 수 있습니다.",
+    "fix": "Windows 보안(바이러스 및 위협 방지 설정) 또는 관리 도구에서 실시간 보호를 다시 켜고, 꺼진 이유를 확인하십시오. 다른 바이러스 백신 제품이 Defender를 대신하도록 되어 있다면 해당 제품이 설치되어 실행 중인지 확인하십시오.",
+    "verify": "PowerShell에서 Get-MpComputerStatus를 실행하여 RealTimeProtectionEnabled가 True로 표시되는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-002": {
+    "title": "바이러스 백신 정의가 일주일 이상 오래됨",
+    "what": "이 컴퓨터의 Microsoft Defender 악성코드 정의가 마지막으로 업데이트된 지 7일이 넘었습니다.",
+    "why": "새로운 악성코드는 매일 나타납니다. 정의가 오래되면 바이러스 백신이 실행 중이더라도 컴퓨터가 최근 위협을 알아보지 못합니다.",
+    "fix": "컴퓨터가 Windows Update 또는 업데이트 서버에 연결할 수 있는지 확인한 다음 정의를 업데이트하십시오(Windows 보안 또는 PowerShell의 Update-MpSignature). 업데이트 원본 차단이나 업데이트 서비스 중지 등 원인도 해결하십시오.",
+    "verify": "Get-MpComputerStatus를 실행하여 AntivirusSignatureAge가 1 이하인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-003": {
+    "title": "Defender 변조 방지가 꺼져 있음",
+    "what": "프로그램이 Defender 보안 설정을 몰래 변경하지 못하게 막는 변조 방지 기능이 활성화되어 있지 않습니다.",
+    "why": "공격자는 랜섬웨어를 실행하기 전에 바이러스 백신을 끄는 경우가 많습니다. 변조 방지 기능은 관리자 권한으로 실행되는 프로그램에 대해서도 이를 훨씬 어렵게 만듭니다.",
+    "fix": "Windows 보안(바이러스 및 위협 방지 설정)에서, 또는 Microsoft Intune이나 Defender for Endpoint를 통해 중앙에서 변조 방지를 켜십시오.",
+    "verify": "Get-MpComputerStatus를 실행하여 IsTamperProtected가 True로 표시되는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-004": {
+    "title": "구형 SMBv1 파일 공유가 켜져 있음",
+    "what": "이 컴퓨터는 여전히 SMB 버전 1을 통한 연결을 허용합니다. SMBv1은 1980년대의 파일 공유 프로토콜로, Microsoft가 이미 사용을 중단했습니다.",
+    "why": "SMBv1에는 최신 보호 기능이 없으며, WannaCry와 NotPetya 같은 웜이 몇 분 만에 전체 네트워크로 퍼지는 데 사용한 경로였습니다.",
+    "fix": "SMB 1.0/CIFS 기능을 제거하거나(Windows 기능 또는 Disable-WindowsOptionalFeature -FeatureName SMB1Protocol) SMB1 서버 값을 0으로 설정하십시오. 먼저 오래된 프린터, 스캐너 또는 저장 장치가 이 기능에 의존하지 않는지 확인하십시오.",
+    "verify": "Get-SmbServerConfiguration을 실행하여 EnableSMB1Protocol이 False로 표시되는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-005": {
+    "title": "워크스테이션의 시스템 드라이브가 BitLocker로 암호화되어 있지 않음",
+    "what": "이 데스크톱 또는 노트북에서 Windows가 설치된 드라이브가 BitLocker 디스크 암호화로 보호되지 않습니다.",
+    "why": "장치를 분실하거나 도난당하면 누구나 디스크를 꺼내 그 안의 파일, 저장된 비밀번호 및 캐시된 회사 데이터를 읽을 수 있습니다.",
+    "fix": "TPM 보호기를 사용하여 시스템 드라이브에 BitLocker를 켜고, 암호화하기 전에 복구 키를 안전한 곳(예: Entra ID 또는 Active Directory)에 보관하십시오.",
+    "verify": "manage-bde -status C:를 실행하여 Protection Status가 Protection On으로 표시되는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-006": {
+    "title": "LLMNR 이름 조회가 여전히 활성화되어 있음",
+    "what": "이 컴퓨터는 DNS에서 이름을 찾지 못할 때 로컬 네트워크의 모든 장치에 응답을 요청하는 대체 방식인 LLMNR을 사용합니다.",
+    "why": "같은 네트워크의 어떤 장치든 이 요청에 응답하여 컴퓨터가 사용자 비밀번호 해시를 보내도록 속일 수 있으며, 이는 내부 공격의 흔한 첫 단계입니다.",
+    "fix": "모든 내부 이름에 대해 DNS가 정상 작동하는지 확인한 후, 그룹 정책(DNS 클라이언트 설정)으로 또는 EnableMulticast 정책 값을 0으로 설정하여 멀티캐스트 이름 확인을 끄십시오.",
+    "verify": "DNSClient 정책 키 아래의 레지스트리 값 EnableMulticast가 0인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-007": {
+    "title": "하나 이상의 네트워크 유형에서 Windows 방화벽이 꺼져 있음",
+    "what": "Windows 방화벽 프로필(도메인, 개인 또는 공용 네트워크) 중 하나 이상이 꺼져 있습니다.",
+    "why": "방화벽이 꺼져 있으면 해당 네트워크의 다른 장치가 컴퓨터의 모든 서비스에 접근할 수 있으므로, 공격자나 웜이 침입하기가 훨씬 쉬워집니다.",
+    "fix": "세 가지 프로필 모두에서 방화벽을 켜십시오. 가능하면 그룹 정책이나 Intune으로 중앙에서 설정하십시오. 타사 방화벽이 이를 대신하는 경우 해당 제품이 활성 상태인지 확인하십시오.",
+    "verify": "Get-NetFirewallProfile을 실행하여 Domain, Private 및 Public에서 Enabled가 True로 표시되는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-008": {
+    "title": "Windows 방화벽이 기본적으로 요청하지 않은 연결을 허용함",
+    "what": "하나 이상의 네트워크 유형에서 방화벽이 어떤 규칙도 요구하지 않은 들어오는 연결을 차단하지 않고 허용합니다.",
+    "why": "기본적으로 허용하면 새로 생겼거나 잊힌 서비스가 누구의 결정도 없이 네트워크에 노출됩니다.",
+    "fix": "도메인, 개인 및 공용 프로필의 기본 인바운드 동작을 차단(Block)으로 설정하고, 이 컴퓨터가 실제로 제공해야 하는 서비스에 대해서만 명시적인 허용 규칙을 추가하십시오.",
+    "verify": "Get-NetFirewallProfile을 실행하여 모든 프로필에서 DefaultInboundAction이 Block 또는 NotConfigured인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-009": {
+    "title": "로컬 관리자 비밀번호가 LAPS로 관리되지 않음",
+    "what": "이 컴퓨터의 기본 제공 로컬 관리자 비밀번호를 Windows LAPS도, 이전 버전인 Microsoft LAPS도 관리하지 않습니다.",
+    "why": "LAPS가 없으면 여러 컴퓨터의 로컬 관리자 비밀번호가 같은 경우가 많아, 비밀번호나 해시 하나만 탈취해도 공격자가 모든 컴퓨터에 로그인할 수 있습니다.",
+    "fix": "정책으로 Windows LAPS를 활성화하여 각 컴퓨터가 고유한 임의의 관리자 비밀번호를 갖고, 이 비밀번호가 자동으로 교체되어 Entra ID 또는 Active Directory에 저장되도록 하십시오.",
+    "verify": "Get-LapsDiagnostics를 실행하거나 LAPS 정책이 적용되어 이 컴퓨터의 비밀번호가 저장되어 있는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-010": {
+    "title": "네트워크 수준 인증 없이 원격 데스크톱이 켜져 있음",
+    "what": "원격 데스크톱이 활성화되어 있고, 사용자가 신원을 증명하기 전에 연결을 허용합니다(네트워크 수준 인증이 꺼져 있음).",
+    "why": "이 사전 로그인 단계가 없으면 컴퓨터에 접근할 수 있는 누구나 전체 로그온 화면을 볼 수 있어, 비밀번호 추측 공격과 로그인 전 단계의 보안 결함에 노출됩니다.",
+    "fix": "원격 데스크톱에 네트워크 수준 인증을 요구하도록 설정하십시오(시스템 속성의 원격 탭 또는 UserAuthentication 정책 값 1). 필요하지 않은 곳에서는 원격 데스크톱을 끄십시오.",
+    "verify": "RDP-Tcp 키 아래의 레지스트리 값 UserAuthentication이 1인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-011": {
+    "title": "PowerShell 스크립트 블록 로깅이 꺼져 있음",
+    "what": "Windows가 이 컴퓨터에서 실행되는 PowerShell 명령과 스크립트를 기록하지 않습니다.",
+    "why": "공격자는 PowerShell을 많이 사용합니다. 이 기록이 없으면 나중에 침입자가 무엇을 실행했는지 파악하기가 매우 어려워 조사가 늦어집니다.",
+    "fix": "그룹 정책(Windows PowerShell 설정)으로 PowerShell 스크립트 블록 로깅을 켜고, 모니터링 시스템이 PowerShell Operational 로그를 수집하는지 확인하십시오.",
+    "verify": "ScriptBlockLogging 정책 키 아래의 EnableScriptBlockLogging이 1인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-012": {
+    "title": "오래된 PowerShell 버전 2 엔진이 아직 설치되어 있음",
+    "what": "구버전 PowerShell 2.0 엔진이 현재 버전과 함께 이 컴퓨터에 아직 남아 있습니다.",
+    "why": "공격자는 최신 버전이 제공하는 로깅과 악성코드 검사를 우회하기 위해 일부러 PowerShell 2.0을 실행합니다.",
+    "fix": "이 엔진이 필요한 오래된 스크립트가 없는지 확인한 후 Windows PowerShell 2.0 기능을 제거하십시오(Windows 기능 또는 Disable-WindowsOptionalFeature -FeatureName MicrosoftWindowsPowerShellV2Root).",
+    "verify": "Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root를 실행하여 State가 Disabled인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-013": {
+    "title": "로컬 관리자 권한을 가진 추가 계정이 너무 많음",
+    "what": "기본 제공 관리자와 Domain Admins 외에 두 개를 넘는 계정이나 그룹이 로컬 Administrators 그룹의 구성원입니다.",
+    "why": "관리자가 하나 늘 때마다 공격자가 탈취하여 컴퓨터를 완전히 장악할 수 있는 계정도 하나 늘어나며, 광범위한 관리자 권한은 악성코드 확산을 돕습니다.",
+    "fix": "로컬 Administrators 그룹을 검토하여 필요 없는 계정을 제거하고, 관리 작업에만 쓰는 별도의 관리자 계정을 사용자에게 제공하십시오. 가능하면 구성원을 중앙에서 관리하십시오.",
+    "verify": "Get-LocalGroupMember -SID S-1-5-32-544를 실행하여 승인된 구성원만 남아 있는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-014": {
+    "title": "WDigest가 로그인 비밀번호를 메모리에 읽을 수 있는 상태로 보관함",
+    "what": "WDigest 설정이 켜져 있어 Windows가 로그인한 사용자의 비밀번호를 평문으로 다시 읽어 낼 수 있는 형태로 메모리에 보관합니다.",
+    "why": "흔한 공격 도구는 이 비밀번호를 메모리에서 바로 읽어 내므로, 컴퓨터 한 대가 침해되면 그 컴퓨터에 로그인한 모든 사용자의 비밀번호가 탈취됩니다.",
+    "fix": "WDigest 키 아래의 UseLogonCredential을 0으로 설정한 다음(그룹 정책 또는 레지스트리), 영향을 받는 사용자를 로그아웃시키거나 컴퓨터를 다시 시작하여 저장된 비밀번호를 지우십시오.",
+    "verify": "WDigest 키 아래의 레지스트리 값 UseLogonCredential이 0이거나 없는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-015": {
+    "title": "저장된 로그인 비밀 정보에 대한 LSA 보호가 꺼져 있음",
+    "what": "로그인 비밀 정보를 보관하는 로컬 보안 기관(LSA) 프로세스가 보호된 프로세스로 실행되고 있지 않습니다.",
+    "why": "이 보호가 없으면 관리자 권한을 가진 악성 프로그램이 메모리에서 비밀번호 해시와 티켓을 읽어 다른 시스템에 접근하는 데 재사용할 수 있습니다.",
+    "fix": "LSA 보호를 켜고(RunAsPPL 값 1 또는 2, 또는 Windows 보안의 로컬 보안 기관 보호 설정), 널리 배포하기 전에 드라이버와 보안 도구를 테스트하십시오.",
+    "verify": "Lsa 키 아래의 RunAsPPL이 1 또는 2이고 컴퓨터가 다시 시작되었는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-016": {
+    "title": "오래된 LM 및 NTLMv1 로그인 방식이 여전히 허용됨",
+    "what": "LAN Manager 인증 수준이 5 미만이므로, 이 컴퓨터가 여전히 구식 LM 및 NTLMv1 로그인 방식을 보내거나 받을 수 있습니다.",
+    "why": "LM 및 NTLMv1 응답은 빠르게 해독될 수 있으므로, 네트워크에서 이를 가로챈 사람은 누구나 비밀번호를 알아내거나 재사용할 수 있습니다.",
+    "fix": "아주 오래된 장치 중 이전 방식이 필요한 것이 있는지 확인한 후, 그룹 정책으로 LAN Manager 인증 수준을 NTLMv2만 보내고 LM 및 NTLM은 거부하도록(LmCompatibilityLevel 5) 설정하십시오.",
+    "verify": "Lsa 키 아래의 LmCompatibilityLevel이 5인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-017": {
+    "title": "파일 서버가 SMB 서명을 요구하지 않음",
+    "what": "이 Windows 서버는 각 메시지의 서명을 요구하지 않고 파일 공유(SMB) 연결을 허용합니다.",
+    "why": "서명이 없으면 네트워크상의 공격자가 SMB 트래픽을 중계하거나 변조하여, 예를 들어 다른 사람인 것처럼 서버에 로그인할 수 있습니다.",
+    "fix": "연결하는 클라이언트가 지원하는지 확인한 후, 그룹 정책으로 서버에서 SMB 서명을 요구하도록 설정하십시오(Microsoft 네트워크 서버: 항상 디지털 서명 또는 RequireSecuritySignature 1).",
+    "verify": "Get-SmbServerConfiguration을 실행하여 RequireSecuritySignature가 True로 표시되는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-018": {
+    "title": "도메인 컨트롤러에서 Print Spooler 서비스가 실행 중임",
+    "what": "일반적으로 프린터를 공유할 이유가 없는 이 도메인 컨트롤러에서 Print Spooler 서비스가 실행 중입니다.",
+    "why": "스풀러에는 심각한 결함(예: PrintNightmare)이 있었으며, 도메인 컨트롤러가 공격자에게 로그인하도록 악용될 수 있어 도메인 전체 장악으로 이어질 수 있습니다.",
+    "fix": "모든 도메인 컨트롤러에 대해 그룹 정책으로 Print Spooler 서비스를 중지하고 시작 유형을 사용 안 함(Disabled)으로 설정하십시오.",
+    "verify": "Get-Service Spooler를 실행하여 Status가 Stopped이고 StartType이 Disabled인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-019": {
+    "title": "사용자 계정 컨트롤이 꺼져 있음",
+    "what": "사용자 계정 컨트롤(UAC)이 비활성화되어 있어, 관리자가 시작한 프로그램이 아무런 확인 요청 없이 전체 권한으로 실행됩니다.",
+    "why": "사용자가 연 악성코드가 즉시 컴퓨터를 완전히 장악하게 되며, UAC에 의존하는 여러 Windows 보호 기능이 작동하지 않습니다.",
+    "fix": "사용자 계정 컨트롤을 다시 켜고(그룹 정책 또는 레지스트리에서 EnableLUA 값 1) 컴퓨터를 다시 시작하십시오.",
+    "verify": "다시 시작한 후 Policies System 키 아래의 EnableLUA가 1인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-020": {
+    "title": "업데이트 설치를 마치기 위해 Windows가 다시 시작을 기다리는 중임",
+    "what": "이 Windows 컴퓨터에 업데이트가 설치되었지만 다시 시작하지 않아 일부 수정 사항이 아직 적용되지 않았습니다.",
+    "why": "다시 시작하기 전까지는 패치된 것처럼 보여도 해당 업데이트가 수정하는 결함에 여전히 노출되어 있을 수 있습니다.",
+    "fix": "다음 유지 관리 시간에 컴퓨터를 다시 시작하고, 이런 상태가 오래 지속되지 않도록 업데이트 정책에 자동 다시 시작 기한을 설정하십시오.",
+    "verify": "다시 시작한 후 WindowsUpdate RebootRequired 레지스트리 키가 더 이상 존재하지 않는지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  },
+  "AXH-WIN-021": {
+    "title": "보안 이벤트 로그가 너무 작아 충분한 기록을 보관하지 못함",
+    "what": "Windows 보안 이벤트 로그가 192MB 미만으로 제한되어 있어, 이전의 로그인 및 보안 이벤트가 빠르게 덮어쓰기됩니다.",
+    "why": "며칠 또는 몇 주 뒤에 사고가 발견되면, 무슨 일이 있었는지 파악하는 데 필요한 기록이 이미 사라졌을 수 있습니다.",
+    "fix": "그룹 정책(이벤트 로그 설정)으로 보안 로그의 최대 크기를 196608 KB 이상으로 늘리고, 보안 이벤트를 중앙 로그 저장소로 전달하십시오.",
+    "verify": "wevtutil gl Security를 실행하여 maxSize가 201326592바이트 이상인지 확인한 다음, 자격 증명 기반 점검을 다시 실행하십시오."
+  }
+}

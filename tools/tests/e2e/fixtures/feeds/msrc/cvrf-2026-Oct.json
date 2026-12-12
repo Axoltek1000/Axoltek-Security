@@ -1,0 +1,100 @@
+{
+ "DocumentTitle": {
+  "Value": "SYNTHETIC 2026-Oct Security Updates (E2E fixture, not Microsoft data)"
+ },
+ "DocumentType": {
+  "Value": "Security Update"
+ },
+ "DocumentTracking": {
+  "Identification": {
+   "ID": {
+    "Value": "2026-Oct"
+   },
+   "Alias": {
+    "Value": "2026-Oct"
+   }
+  },
+  "Status": 2,
+  "Version": "1.0",
+  "InitialReleaseDate": "2026-10-13T07:00:00",
+  "CurrentReleaseDate": "2026-10-13T07:00:00"
+ },
+ "ProductTree": {
+  "Branch": [],
+  "FullProductName": [
+   {
+    "ProductID": "91001",
+    "Value": "Windows 11 Version 23H2 for x64-based Systems"
+   },
+   {
+    "ProductID": "91002",
+    "Value": "Windows Server 2022"
+   },
+   {
+    "ProductID": "91003",
+    "Value": "Windows 10 Version 22H2 for x64-based Systems"
+   }
+  ]
+ },
+ "Vulnerability": [
+  {
+   "Title": {
+    "Value": "Synthetic Example Print Component Elevation of Privilege Vulnerability"
+   },
+   "CVE": "CVE-2099-91101",
+   "Threats": [
+    {
+     "Description": {
+      "Value": "Important"
+     },
+     "ProductID": [
+      "91001",
+      "91002",
+      "91003"
+     ],
+     "Type": 3
+    },
+    {
+     "Description": {
+      "Value": "Publicly Disclosed:No;Exploited:No;Latest Software Release:Exploitation More Likely"
+     },
+     "Type": 1
+    }
+   ],
+   "CVSSScoreSets": [
+    {
+     "BaseScore": 7.8,
+     "ProductID": [
+      "91001",
+      "91002",
+      "91003"
+     ]
+    }
+   ],
+   "Remediations": [
+    {
+     "Description": {
+      "Value": "5991101"
+     },
+     "ProductID": [
+      "91001"
+     ],
+     "Type": 2,
+     "SubType": "Security Update",
+     "FixedBuild": "10.0.22631.4317"
+    },
+    {
+     "Description": {
+      "Value": "5991102"
+     },
+     "ProductID": [
+      "91002"
+     ],
+     "Type": 2,
+     "SubType": "Security Update",
+     "FixedBuild": "10.0.20348.2762"
+    }
+   ]
+  }
+ ]
+}

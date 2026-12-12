@@ -1,0 +1,150 @@
+{
+  "_comment": "German (de) display text for hardening rules in windows.json. Commands, setting names and paths unchanged.",
+  "AXH-WIN-001": {
+    "title": "Echtzeitschutz von Microsoft Defender ist ausgeschaltet",
+    "what": "Der integrierte Virenschutz prüft Dateien auf diesem Computer nicht, wenn sie geöffnet, heruntergeladen oder ausgeführt werden.",
+    "why": "Ohne Echtzeitprüfung kann Schadsoftware wie Ransomware starten und sich ausbreiten, bevor es jemand bemerkt, weil nichts die Dateien im Moment ihrer Nutzung prüft.",
+    "fix": "Schalten Sie den Echtzeitschutz in der Windows-Sicherheit (Einstellungen für Viren- & Bedrohungsschutz) oder über Ihr Verwaltungswerkzeug wieder ein und klären Sie, warum er ausgeschaltet wurde. Soll ein anderes Virenschutzprodukt Defender ersetzen, prüfen Sie, ob dieses Produkt installiert ist und läuft.",
+    "verify": "Führen Sie Get-MpComputerStatus in PowerShell aus und prüfen Sie, ob RealTimeProtectionEnabled den Wert True zeigt; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-002": {
+    "title": "Virendefinitionen sind älter als eine Woche",
+    "what": "Die Schadsoftware-Definitionen von Microsoft Defender auf diesem Computer wurden zuletzt vor mehr als 7 Tagen aktualisiert.",
+    "why": "Jeden Tag taucht neue Schadsoftware auf. Mit alten Definitionen erkennt der Computer aktuelle Bedrohungen nicht, obwohl der Virenschutz läuft.",
+    "fix": "Prüfen Sie, ob der Computer Windows Update oder Ihren Update-Server erreicht, und aktualisieren Sie dann die Definitionen (Windows-Sicherheit oder Update-MpSignature in PowerShell). Beheben Sie die Ursache, zum Beispiel eine blockierte Update-Quelle oder einen angehaltenen Update-Dienst.",
+    "verify": "Führen Sie Get-MpComputerStatus aus und prüfen Sie, ob AntivirusSignatureAge 1 oder kleiner ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-003": {
+    "title": "Manipulationsschutz von Defender ist ausgeschaltet",
+    "what": "Der Manipulationsschutz, der verhindert, dass Programme die Sicherheitseinstellungen von Defender unbemerkt ändern, ist nicht aktiviert.",
+    "why": "Angreifer schalten den Virenschutz häufig aus, bevor sie Ransomware starten. Der Manipulationsschutz erschwert das erheblich, selbst für Programme mit Administratorrechten.",
+    "fix": "Schalten Sie den Manipulationsschutz in der Windows-Sicherheit (Einstellungen für Viren- & Bedrohungsschutz) oder zentral über Microsoft Intune oder Defender for Endpoint ein.",
+    "verify": "Führen Sie Get-MpComputerStatus aus und prüfen Sie, ob IsTamperProtected den Wert True zeigt; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-004": {
+    "title": "Veraltete SMBv1-Dateifreigabe ist eingeschaltet",
+    "what": "Der Computer nimmt noch Verbindungen über SMB Version 1 an, ein Dateifreigabeprotokoll aus den 1980er-Jahren, das Microsoft eingestellt hat.",
+    "why": "SMBv1 hat keine modernen Schutzmechanismen und war der Weg, über den sich Würmer wie WannaCry und NotPetya innerhalb von Minuten in ganzen Netzwerken ausbreiteten.",
+    "fix": "Entfernen Sie das Feature SMB 1.0/CIFS (Windows-Features oder Disable-WindowsOptionalFeature -FeatureName SMB1Protocol) oder setzen Sie den SMB1-Serverwert auf 0. Prüfen Sie vorher, dass kein alter Drucker, Scanner oder Speicher mehr darauf angewiesen ist.",
+    "verify": "Führen Sie Get-SmbServerConfiguration aus und prüfen Sie, ob EnableSMB1Protocol den Wert False zeigt; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-005": {
+    "title": "Systemlaufwerk eines Arbeitsplatzrechners ist nicht mit BitLocker verschlüsselt",
+    "what": "Das Laufwerk, auf dem Windows installiert ist, ist auf diesem Desktop oder Laptop nicht durch BitLocker-Laufwerkverschlüsselung geschützt.",
+    "why": "Geht das Gerät verloren oder wird es gestohlen, kann jeder die Festplatte ausbauen und die Dateien, gespeicherten Passwörter und zwischengespeicherten Firmendaten lesen.",
+    "fix": "Schalten Sie BitLocker für das Systemlaufwerk mit einer TPM-Schutzvorrichtung ein und bewahren Sie den Wiederherstellungsschlüssel vor dem Verschlüsseln sicher auf (zum Beispiel in Entra ID oder Active Directory).",
+    "verify": "Führen Sie manage-bde -status C: aus und prüfen Sie, ob Protection Status den Wert Protection On zeigt; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-006": {
+    "title": "LLMNR-Namensauflösung ist noch aktiviert",
+    "what": "Der Computer nutzt LLMNR, ein Ausweichverfahren, das alle Geräte im lokalen Netzwerk um Antwort bittet, wenn ein Name nicht per DNS gefunden wird.",
+    "why": "Jedes Gerät im selben Netzwerk kann auf diese Anfragen antworten und den Computer dazu bringen, ihm einen Passwort-Hash eines Benutzers zu senden – ein häufiger erster Schritt bei internen Angriffen.",
+    "fix": "Schalten Sie die Multicast-Namensauflösung per Gruppenrichtlinie (Einstellungen des DNS-Clients) oder durch Setzen des Richtlinienwerts EnableMulticast auf 0 aus, nachdem Sie sichergestellt haben, dass DNS für alle internen Namen funktioniert.",
+    "verify": "Prüfen Sie, ob der Registrierungswert EnableMulticast unter dem Richtlinienschlüssel DNSClient 0 ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-007": {
+    "title": "Windows-Firewall ist für mindestens einen Netzwerktyp ausgeschaltet",
+    "what": "Mindestens eines der Windows-Firewall-Profile (Domänen-, privates oder öffentliches Netzwerk) ist ausgeschaltet.",
+    "why": "Bei ausgeschalteter Firewall ist jeder Dienst auf dem Computer für andere Geräte in diesem Netzwerk erreichbar, was Angreifern oder Würmern das Eindringen deutlich erleichtert.",
+    "fix": "Schalten Sie die Firewall für alle drei Profile ein, nach Möglichkeit zentral per Gruppenrichtlinie oder Intune. Ersetzt eine Firewall eines Drittanbieters sie, prüfen Sie, ob dieses Produkt aktiv ist.",
+    "verify": "Führen Sie Get-NetFirewallProfile aus und prüfen Sie, ob Enabled für Domain, Private und Public den Wert True zeigt; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-008": {
+    "title": "Windows-Firewall lässt unaufgeforderte Verbindungen standardmäßig zu",
+    "what": "Für mindestens einen Netzwerktyp lässt die Firewall eingehende Verbindungen zu, die keine Regel erlaubt, statt sie zu blockieren.",
+    "why": "Standardmäßiges Zulassen bedeutet, dass jeder neue oder vergessene Dienst im Netzwerk erreichbar ist, ohne dass jemand das bewusst entschieden hat.",
+    "fix": "Setzen Sie die Standardaktion für eingehende Verbindungen für das Domänen-, private und öffentliche Profil auf Blockieren und fügen Sie ausdrückliche Zulassungsregeln nur für die Dienste hinzu, die dieser Computer wirklich anbieten muss.",
+    "verify": "Führen Sie Get-NetFirewallProfile aus und prüfen Sie, ob DefaultInboundAction für jedes Profil Block oder NotConfigured ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-009": {
+    "title": "Lokales Administratorpasswort wird nicht durch LAPS verwaltet",
+    "what": "Weder Windows LAPS noch das ältere Microsoft LAPS verwaltet das Passwort des integrierten lokalen Administrators auf diesem Computer.",
+    "why": "Ohne LAPS ist das lokale Administratorpasswort oft auf vielen Computern gleich, sodass ein gestohlenes Passwort oder ein Hash einem Angreifer die Anmeldung an allen ermöglicht.",
+    "fix": "Aktivieren Sie Windows LAPS per Richtlinie, damit jeder Computer ein eigenes, zufälliges Administratorpasswort erhält, das automatisch gewechselt und in Entra ID oder Active Directory gespeichert wird.",
+    "verify": "Führen Sie Get-LapsDiagnostics aus oder prüfen Sie, ob die LAPS-Richtlinie angewendet ist und ein Passwort für diesen Computer gespeichert ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-010": {
+    "title": "Remotedesktop ist ohne Authentifizierung auf Netzwerkebene aktiv",
+    "what": "Remotedesktop ist aktiviert und nimmt Verbindungen an, bevor der Benutzer seine Identität nachgewiesen hat (Network Level Authentication ist aus).",
+    "why": "Ohne diesen frühen Anmeldeschritt erhält jeder, der den Computer erreicht, den vollständigen Anmeldebildschirm – das öffnet die Tür für Passwortraten und für Sicherheitslücken vor der Anmeldung.",
+    "fix": "Verlangen Sie Network Level Authentication für Remotedesktop (Systemeigenschaften, Registerkarte Remote, oder Richtlinienwert UserAuthentication 1). Schalten Sie Remotedesktop aus, wo er nicht benötigt wird.",
+    "verify": "Prüfen Sie, ob der Registrierungswert UserAuthentication unter dem Schlüssel RDP-Tcp 1 ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-011": {
+    "title": "PowerShell-Skriptblockprotokollierung ist ausgeschaltet",
+    "what": "Windows zeichnet die PowerShell-Befehle und -Skripte, die auf diesem Computer laufen, nicht auf.",
+    "why": "Angreifer nutzen PowerShell intensiv. Ohne diese Aufzeichnungen lässt sich im Nachhinein kaum feststellen, was ein Eindringling ausgeführt hat, was jede Untersuchung verlangsamt.",
+    "fix": "Schalten Sie die PowerShell-Skriptblockprotokollierung per Gruppenrichtlinie (Einstellungen für Windows PowerShell) ein und stellen Sie sicher, dass das PowerShell-Betriebsprotokoll (Operational) von Ihrem Überwachungssystem erfasst wird.",
+    "verify": "Prüfen Sie, ob EnableScriptBlockLogging unter dem Richtlinienschlüssel ScriptBlockLogging 1 ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-012": {
+    "title": "Alte PowerShell-2.0-Engine ist noch installiert",
+    "what": "Die veraltete PowerShell-2.0-Engine ist auf diesem Computer neben der aktuellen Version noch vorhanden.",
+    "why": "Angreifer starten PowerShell 2.0 gezielt, um die Protokollierung und Schadsoftware-Prüfung neuerer Versionen zu umgehen.",
+    "fix": "Entfernen Sie das Feature Windows PowerShell 2.0 (Windows-Features oder Disable-WindowsOptionalFeature -FeatureName MicrosoftWindowsPowerShellV2Root), nachdem Sie geprüft haben, dass kein altes Skript es benötigt.",
+    "verify": "Führen Sie Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root aus und prüfen Sie, ob State den Wert Disabled hat; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-013": {
+    "title": "Zu viele zusätzliche Konten haben lokale Administratorrechte",
+    "what": "Mehr als zwei Konten oder Gruppen sind neben dem integrierten Administrator und den Domänen-Admins Mitglied der lokalen Gruppe Administratoren.",
+    "why": "Jeder zusätzliche Administrator ist ein weiteres Konto, das ein Angreifer stehlen kann, um die volle Kontrolle über den Computer zu erlangen, und weitreichende Administratorrechte helfen Schadsoftware bei der Ausbreitung.",
+    "fix": "Überprüfen Sie die lokale Gruppe Administratoren, entfernen Sie Konten, die diese Rechte nicht brauchen, und geben Sie Personen getrennte Administratorkonten, die nur für Verwaltungsaufgaben genutzt werden. Verwalten Sie die Mitgliedschaft nach Möglichkeit zentral.",
+    "verify": "Führen Sie Get-LocalGroupMember -SID S-1-5-32-544 aus und prüfen Sie, dass nur genehmigte Mitglieder übrig sind; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-014": {
+    "title": "WDigest hält Anmeldepasswörter lesbar im Arbeitsspeicher",
+    "what": "Die Einstellung WDigest ist aktiv, sodass Windows die Passwörter angemeldeter Benutzer so im Arbeitsspeicher hält, dass sie als Klartext ausgelesen werden können.",
+    "why": "Verbreitete Angriffswerkzeuge lesen diese Passwörter direkt aus dem Arbeitsspeicher, sodass ein kompromittierter Computer die Passwörter aller Benutzer preisgibt, die sich dort angemeldet haben.",
+    "fix": "Setzen Sie UseLogonCredential unter dem Schlüssel WDigest auf 0 (Gruppenrichtlinie oder Registrierung) und melden Sie betroffene Benutzer ab oder starten Sie neu, damit die gespeicherten Passwörter gelöscht werden.",
+    "verify": "Prüfen Sie, ob der Registrierungswert UseLogonCredential unter dem Schlüssel WDigest 0 ist oder fehlt; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-015": {
+    "title": "LSA-Schutz für gespeicherte Anmeldegeheimnisse ist ausgeschaltet",
+    "what": "Der Prozess der lokalen Sicherheitsautorität (LSA), der die Anmeldegeheimnisse verwaltet, läuft nicht als geschützter Prozess.",
+    "why": "Ohne diesen Schutz können Schadprogramme mit Administratorrechten Passwort-Hashes und Tickets aus dem Arbeitsspeicher lesen und damit andere Systeme erreichen.",
+    "fix": "Schalten Sie den LSA-Schutz ein (Wert RunAsPPL 1 oder 2 oder die Einstellung zum Schutz der lokalen Sicherheitsautorität in der Windows-Sicherheit) und testen Sie Treiber und Sicherheitswerkzeuge, bevor Sie ihn breit ausrollen.",
+    "verify": "Prüfen Sie, ob RunAsPPL unter dem Schlüssel Lsa 1 oder 2 ist und der Computer neu gestartet wurde; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-016": {
+    "title": "Alte Anmeldeverfahren LM und NTLMv1 werden noch akzeptiert",
+    "what": "Die LAN-Manager-Authentifizierungsebene liegt unter 5, sodass der Computer die veralteten Anmeldeverfahren LM und NTLMv1 eventuell noch sendet oder annimmt.",
+    "why": "LM- und NTLMv1-Antworten lassen sich schnell knacken, sodass jeder, der sie im Netzwerk abfängt, das Passwort ermitteln oder wiederverwenden kann.",
+    "fix": "Stellen Sie die LAN-Manager-Authentifizierungsebene per Gruppenrichtlinie auf „Nur NTLMv2 senden, LM und NTLM verweigern“ (LmCompatibilityLevel 5), nachdem Sie nach sehr alten Geräten gesucht haben, die die älteren Verfahren benötigen.",
+    "verify": "Prüfen Sie, ob LmCompatibilityLevel unter dem Schlüssel Lsa 5 ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-017": {
+    "title": "Dateiserver verlangt keine SMB-Signierung",
+    "what": "Dieser Windows-Server nimmt Dateifreigabeverbindungen (SMB) an, ohne zu verlangen, dass jede Nachricht signiert ist.",
+    "why": "Ohne Signierung kann ein Angreifer im Netzwerk SMB-Datenverkehr weiterleiten oder verändern, zum Beispiel um sich unter fremdem Namen am Server anzumelden.",
+    "fix": "Verlangen Sie die SMB-Signierung auf dem Server per Gruppenrichtlinie (Microsoft network server: always digitally sign oder RequireSecuritySignature 1), nachdem Sie bestätigt haben, dass die verbindenden Clients sie unterstützen.",
+    "verify": "Führen Sie Get-SmbServerConfiguration aus und prüfen Sie, ob RequireSecuritySignature den Wert True zeigt; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-018": {
+    "title": "Druckwarteschlangendienst läuft auf einem Domänencontroller",
+    "what": "Der Dienst Druckwarteschlange (Print Spooler) läuft auf diesem Domänencontroller, der normalerweise keinen Grund hat, Drucker freizugeben.",
+    "why": "Die Druckwarteschlange hatte schwere Sicherheitslücken (etwa PrintNightmare) und kann missbraucht werden, um einen Domänencontroller zur Anmeldung bei einem Angreifer zu bringen, was bis zur Übernahme der gesamten Domäne führen kann.",
+    "fix": "Beenden Sie den Dienst Druckwarteschlange auf Domänencontrollern und setzen Sie seinen Starttyp per Gruppenrichtlinie für alle Domänencontroller auf Deaktiviert.",
+    "verify": "Führen Sie Get-Service Spooler aus und prüfen Sie, ob Status Stopped und StartType Disabled ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-019": {
+    "title": "Benutzerkontensteuerung ist ausgeschaltet",
+    "what": "Die Benutzerkontensteuerung (UAC) ist deaktiviert, sodass von Administratoren gestartete Programme ohne Rückfrage mit vollen Rechten laufen.",
+    "why": "Jede Schadsoftware, die ein Benutzer öffnet, erhält sofort die volle Kontrolle über den Computer, und viele Windows-Schutzfunktionen, die auf UAC beruhen, funktionieren nicht mehr.",
+    "fix": "Schalten Sie die Benutzerkontensteuerung wieder ein (Wert EnableLUA 1, per Gruppenrichtlinie oder Registrierung) und starten Sie den Computer neu.",
+    "verify": "Prüfen Sie nach einem Neustart, ob EnableLUA unter dem Schlüssel Policies System 1 ist; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-020": {
+    "title": "Windows wartet auf einen Neustart, um Updates fertig zu installieren",
+    "what": "Auf diesem Windows-Computer wurden Updates installiert, er wurde aber nicht neu gestartet, sodass einige Korrekturen noch nicht aktiv sind.",
+    "why": "Bis zum Neustart kann der Computer für die Schwachstellen, die diese Updates beheben, noch anfällig sein, obwohl er aktuell aussieht.",
+    "fix": "Starten Sie den Computer im nächsten Wartungsfenster neu und legen Sie in Ihrer Update-Richtlinie eine Frist für den automatischen Neustart fest, damit dieser Zustand nicht bestehen bleibt.",
+    "verify": "Prüfen Sie nach dem Neustart, dass der Registrierungsschlüssel WindowsUpdate RebootRequired nicht mehr existiert; führen Sie dann die authentifizierte Prüfung erneut aus."
+  },
+  "AXH-WIN-021": {
+    "title": "Sicherheitsereignisprotokoll ist zu klein für ausreichenden Verlauf",
+    "what": "Das Windows-Sicherheitsprotokoll ist auf weniger als 192 MB begrenzt, sodass ältere Anmelde- und Sicherheitsereignisse schnell überschrieben werden.",
+    "why": "Wird ein Vorfall erst Tage oder Wochen später entdeckt, sind die Aufzeichnungen, die zeigen, was passiert ist, möglicherweise schon verloren.",
+    "fix": "Erhöhen Sie die maximale Größe des Sicherheitsprotokolls per Gruppenrichtlinie (Ereignisprotokoll-Einstellungen) auf mindestens 196608 KB und leiten Sie Sicherheitsereignisse an einen zentralen Protokollspeicher weiter.",
+    "verify": "Führen Sie wevtutil gl Security aus und prüfen Sie, ob maxSize mindestens 201326592 Bytes beträgt; führen Sie dann die authentifizierte Prüfung erneut aus."
+  }
+}

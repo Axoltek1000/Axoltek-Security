@@ -1,0 +1,491 @@
+{
+  "_comment": "Spanish (es) display text for pci-dss-4.0.1.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "1": {
+    "title": "Controles de filtrado de red y su mantenimiento",
+    "assess_note": "El escaneo muestra los servicios expuestos y el efecto del filtrado; las revisiones de las reglas requieren documentos."
+  },
+  "2": {
+    "title": "Configuración segura de los componentes del sistema",
+    "assess_note": "El escaneo y las comprobaciones con credenciales muestran la configuración; las normas requieren documentos."
+  },
+  "3": {
+    "title": "Minimización y protección de los datos de cuenta almacenados",
+    "assess_note": "Solo aplicable a los hosts etiquetados como entorno de datos de titulares de tarjeta."
+  },
+  "4": {
+    "title": "Cifrado de los datos de tarjeta que cruzan redes públicas",
+    "assess_note": "Las comprobaciones de TLS aportan evidencias solo para los hosts etiquetados con datos de tarjeta."
+  },
+  "5": {
+    "title": "Defensas contra malware para sistemas y redes",
+    "assess_note": "Las comprobaciones con credenciales muestran el estado del antimalware; las decisiones de cobertura requieren documentos."
+  },
+  "6": {
+    "title": "Seguridad de los sistemas y el software durante todo su ciclo de vida",
+    "assess_note": "Los escaneos de vulnerabilidades y parches aportan evidencias; la práctica de desarrollo requiere documentos."
+  },
+  "7": {
+    "title": "Acceso a componentes y datos de tarjeta limitado a quien lo necesita",
+    "assess_note": "Los datos de cuentas y grupos aportan evidencias parciales; las aprobaciones de acceso requieren documentos."
+  },
+  "8": {
+    "title": "Identificación y autenticación de usuarios",
+    "assess_note": "La configuración del directorio y de la autenticación aporta evidencias parciales."
+  },
+  "9": {
+    "title": "Controles de acceso físico a los datos de tarjeta",
+    "assess_note": "Los controles físicos quedan fuera de un escaneo técnico."
+  },
+  "10": {
+    "title": "Registro y supervisión del acceso a componentes y datos de tarjeta",
+    "assess_note": "Se puede comprobar la configuración del registro; la práctica de revisión requiere evidencias."
+  },
+  "11": {
+    "title": "Programa periódico de pruebas de seguridad",
+    "assess_note": "Esta intervención es una única prueba; el programa periódico requiere evidencias."
+  },
+  "12": {
+    "title": "Políticas y programas de seguridad de la organización",
+    "assess_note": "En su mayor parte fuera de un escaneo técnico; los hallazgos de descubrimiento y fin de vida solo ayudan a definir el alcance y revisar los activos."
+  },
+  "1.1": {
+    "title": "Funciones de gobierno y procedimientos para los controles de seguridad de red",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "1.2": {
+    "title": "Definición y mantenimiento de las reglas de filtrado de red",
+    "assess_note": "Se pueden revisar las exportaciones de reglas; los registros de cambios requieren documentos."
+  },
+  "1.3": {
+    "title": "Restricción del tráfico del entorno de datos de tarjeta",
+    "assess_note": "Los escaneos desde fuera del segmento etiquetado aportan evidencias de los servicios alcanzables."
+  },
+  "1.4": {
+    "title": "Filtrado en los límites de confianza entre redes",
+    "assess_note": "Los escaneos de exposición externa aportan evidencias del filtrado perimetral."
+  },
+  "1.5": {
+    "title": "Riesgo de los dispositivos con doble conexión para el entorno de datos de tarjeta",
+    "assess_note": "La configuración del cortafuegos de los equipos en los hosts etiquetados aporta evidencias parciales."
+  },
+  "2.1": {
+    "title": "Funciones de gobierno y procedimientos para la configuración segura",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "2.2": {
+    "title": "Estado de bastionado de los componentes del sistema",
+    "assess_note": "Las comprobaciones de bastionado aportan evidencias; las normas de configuración requieren documentos."
+  },
+  "2.3": {
+    "title": "Configuración de seguridad del entorno inalámbrico",
+    "assess_note": "La evaluación inalámbrica aporta evidencias parciales cuando la red inalámbrica está en el alcance."
+  },
+  "3.1": {
+    "title": "Funciones de gobierno y procedimientos para proteger los datos de cuenta almacenados",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "3.2": {
+    "title": "Minimización de los datos de cuenta almacenados",
+    "assess_note": "El descubrimiento de datos puede encontrar datos almacenados; las normas de conservación requieren documentos."
+  },
+  "3.3": {
+    "title": "Conservación de datos de autenticación sensibles tras la autorización",
+    "assess_note": "El descubrimiento de datos puede encontrar esos datos; un escaneo no puede demostrar su ausencia."
+  },
+  "3.4": {
+    "title": "Enmascaramiento y límites de copia de los números de tarjeta completos",
+    "assess_note": "La revisión del comportamiento de las aplicaciones queda fuera de un escaneo técnico."
+  },
+  "3.5": {
+    "title": "Protección de los números de tarjeta almacenados",
+    "assess_note": "La configuración del cifrado aporta evidencias parciales en los hosts etiquetados."
+  },
+  "3.6": {
+    "title": "Custodia de las claves de los datos de cuenta almacenados",
+    "assess_note": "La custodia de claves queda fuera de un escaneo técnico."
+  },
+  "3.7": {
+    "title": "Gestión del ciclo de vida de las claves criptográficas",
+    "assess_note": "Los procedimientos de gestión de claves quedan fuera de un escaneo técnico."
+  },
+  "4.1": {
+    "title": "Funciones de gobierno y procedimientos para cifrar la transmisión de datos de tarjeta",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "4.2": {
+    "title": "Cifrado en tránsito de los números de tarjeta",
+    "assess_note": "Las comprobaciones de TLS en los hosts etiquetados aportan evidencias; los canales de mensajería de usuario final requieren documentos."
+  },
+  "5.1": {
+    "title": "Funciones de gobierno y procedimientos para la protección antimalware",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "5.2": {
+    "title": "Prevención, detección y respuesta frente al malware",
+    "assess_note": "Las comprobaciones con credenciales muestran la presencia de antimalware."
+  },
+  "5.3": {
+    "title": "Estado de funcionamiento y actualizaciones del antimalware",
+    "assess_note": "Las comprobaciones con credenciales muestran la antigüedad y el estado de las firmas."
+  },
+  "5.4": {
+    "title": "Protección de las personas frente al phishing",
+    "assess_note": "Las comprobaciones de los dominios de correo aportan evidencias parciales de las medidas contra el phishing."
+  },
+  "6.1": {
+    "title": "Funciones de gobierno y procedimientos para sistemas y software seguros",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "6.2": {
+    "title": "Desarrollo seguro de software a medida y personalizado",
+    "assess_note": "Las comprobaciones de pipelines y código aportan evidencias parciales cuando los repositorios están en el alcance."
+  },
+  "6.3": {
+    "title": "Identificación, priorización y corrección de vulnerabilidades",
+    "assess_note": "Los escaneos de vulnerabilidades y parches aportan evidencias; el inventario de software y el proceso de priorización requieren documentos."
+  },
+  "6.4": {
+    "title": "Protección frente a ataques de las aplicaciones expuestas a la web",
+    "assess_note": "Los escaneos web aportan evidencias parciales; el diseño de la protección requiere documentos."
+  },
+  "6.5": {
+    "title": "Control de cambios de los componentes del sistema",
+    "assess_note": "Los registros de cambios quedan fuera de un escaneo técnico."
+  },
+  "7.1": {
+    "title": "Funciones de gobierno y procedimientos para restringir el acceso",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "7.2": {
+    "title": "Definición y concesión de los derechos de acceso",
+    "assess_note": "Los datos de pertenencia a grupos aportan evidencias parciales."
+  },
+  "7.3": {
+    "title": "Aplicación mediante sistemas de control de acceso",
+    "assess_note": "La configuración del directorio aporta evidencias parciales."
+  },
+  "8.1": {
+    "title": "Funciones de gobierno y procedimientos para la identificación y la autenticación",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "8.2": {
+    "title": "Gestión de la identidad del usuario y del ciclo de vida de las cuentas",
+    "assess_note": "Los datos de cuentas del directorio aportan evidencias parciales."
+  },
+  "8.3": {
+    "title": "Robustez de la autenticación de usuarios y administradores",
+    "assess_note": "La configuración de las políticas de contraseñas y bloqueo aporta evidencias parciales."
+  },
+  "8.4": {
+    "title": "Cobertura de MFA para el acceso al entorno de datos de tarjeta",
+    "assess_note": "La configuración de MFA aporta evidencias parciales para los hosts etiquetados."
+  },
+  "8.5": {
+    "title": "Resistencia del sistema de MFA frente al uso indebido",
+    "assess_note": "La configuración de MFA aporta evidencias parciales."
+  },
+  "8.6": {
+    "title": "Controles de uso de las cuentas de sistema y de aplicación",
+    "assess_note": "Los escaneos de secretos y los datos de cuentas de servicio aportan evidencias parciales."
+  },
+  "9.1": {
+    "title": "Funciones de gobierno y procedimientos para la seguridad física",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "9.2": {
+    "title": "Controles de entrada a los lugares con datos de tarjeta",
+    "assess_note": "Los controles físicos quedan fuera de un escaneo técnico."
+  },
+  "9.3": {
+    "title": "Autorización del acceso físico de personal y visitantes",
+    "assess_note": "Los controles físicos quedan fuera de un escaneo técnico."
+  },
+  "9.4": {
+    "title": "Almacenamiento, manejo y destrucción de soportes con datos de tarjeta",
+    "assess_note": "El manejo de soportes queda fuera de un escaneo técnico."
+  },
+  "9.5": {
+    "title": "Salvaguardas contra la manipulación y la sustitución de los lectores de tarjetas",
+    "assess_note": "La inspección de dispositivos queda fuera de un escaneo técnico."
+  },
+  "10.1": {
+    "title": "Funciones de gobierno y procedimientos para el registro y la supervisión",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "10.2": {
+    "title": "Contenido de los registros de auditoría sobre actividad de usuarios y anomalías",
+    "assess_note": "La configuración de la política de auditoría aporta evidencias parciales."
+  },
+  "10.3": {
+    "title": "Salvaguardas de integridad y contra la pérdida de los registros de auditoría",
+    "assess_note": "Los permisos y la configuración de reenvío de los registros aportan evidencias parciales."
+  },
+  "10.4": {
+    "title": "Revisión de los registros de auditoría en busca de anomalías",
+    "assess_note": "Las herramientas de registro pueden ser visibles; la práctica de revisión requiere evidencias."
+  },
+  "10.5": {
+    "title": "Conservación de los registros de auditoría",
+    "assess_note": "La configuración de conservación aporta evidencias parciales."
+  },
+  "10.6": {
+    "title": "Sincronización horaria entre sistemas",
+    "assess_note": "La configuración de sincronización horaria aporta evidencias parciales."
+  },
+  "10.7": {
+    "title": "Detección y gestión de fallos en controles de seguridad críticos",
+    "assess_note": "La configuración de alertas aporta evidencias parciales."
+  },
+  "11.1": {
+    "title": "Funciones de gobierno y procedimientos para las pruebas de seguridad",
+    "assess_note": "La organización debe aportar evidencias: los documentos y la asignación de funciones quedan fuera de un escaneo técnico."
+  },
+  "11.2": {
+    "title": "Inventario de puntos de acceso inalámbricos y detección de puntos no autorizados",
+    "assess_note": "La evaluación inalámbrica aporta evidencias parciales."
+  },
+  "11.3": {
+    "title": "Frecuencia y corrección del escaneo de vulnerabilidades interno y externo",
+    "assess_note": "Esta intervención es un único escaneo interno y no es un escaneo de un proveedor de escaneo aprobado; la frecuencia requiere evidencias."
+  },
+  "11.4": {
+    "title": "Programa de pruebas de penetración y corrección",
+    "assess_note": "Los resultados de la intervención aportan evidencias parciales; el programa periódico requiere documentos."
+  },
+  "11.5": {
+    "title": "Supervisión de intrusiones y de la integridad de archivos",
+    "assess_note": "La configuración de las herramientas de detección aporta evidencias parciales."
+  },
+  "11.6": {
+    "title": "Detección de cambios y manipulaciones en las páginas de pago",
+    "assess_note": "Solo para los hosts etiquetados con páginas de pago; las herramientas requieren evidencias."
+  },
+  "12.1": {
+    "title": "Mantenimiento y comunicación de la política de seguridad de la información",
+    "assess_note": "Los documentos de políticas quedan fuera de un escaneo técnico."
+  },
+  "12.2": {
+    "title": "Normas de uso aceptable de las tecnologías de usuario final",
+    "assess_note": "Los documentos de políticas quedan fuera de un escaneo técnico."
+  },
+  "12.3": {
+    "title": "Identificación y gestión de riesgos del entorno de datos de tarjeta",
+    "assess_note": "Los hallazgos de fin de vida aportan evidencias parciales; los análisis de riesgos requieren documentos."
+  },
+  "12.4": {
+    "title": "Responsabilidad de la dirección sobre la seguridad de los datos de tarjeta",
+    "assess_note": "El gobierno queda fuera de un escaneo técnico."
+  },
+  "12.5": {
+    "title": "Documentación y confirmación del alcance de la seguridad de los datos de tarjeta",
+    "assess_note": "El descubrimiento ayuda a definir el alcance; la confirmación del alcance requiere documentos."
+  },
+  "12.6": {
+    "title": "Programa continuo de concienciación en seguridad",
+    "assess_note": "Los registros de formación quedan fuera de un escaneo técnico."
+  },
+  "12.7": {
+    "title": "Verificación del personal frente al riesgo interno",
+    "assess_note": "Los registros de verificación de antecedentes quedan fuera de un escaneo técnico."
+  },
+  "12.8": {
+    "title": "Gestión del riesgo de los proveedores de servicios externos",
+    "assess_note": "Los registros de proveedores quedan fuera de un escaneo técnico."
+  },
+  "12.9": {
+    "title": "Apoyo de los proveedores de servicios a la seguridad de los datos de tarjeta de sus clientes",
+    "assess_note": "Los acuerdos con proveedores de servicios quedan fuera de un escaneo técnico."
+  },
+  "12.10": {
+    "title": "Preparación para la respuesta a incidentes",
+    "assess_note": "Los planes y ejercicios de respuesta a incidentes quedan fuera de un escaneo técnico."
+  },
+  "1.2.1": {
+    "title": "Normas de configuración para las reglas de filtrado de red",
+    "assess_note": "Se pueden comparar las exportaciones de reglas; las normas requieren documentos."
+  },
+  "1.3.1": {
+    "title": "Restricción del tráfico entrante hacia el entorno de datos de tarjeta",
+    "assess_note": "Los escaneos de alcanzabilidad hacia los hosts etiquetados aportan evidencias directas."
+  },
+  "1.3.2": {
+    "title": "Restricción del tráfico saliente desde el entorno de datos de tarjeta",
+    "assess_note": "Las pruebas de salida desde los hosts etiquetados aportan evidencias parciales."
+  },
+  "1.4.1": {
+    "title": "Controles de filtrado en los límites entre redes de confianza y no confiables",
+    "assess_note": "Los escaneos externos aportan evidencias parciales de un perímetro."
+  },
+  "1.4.2": {
+    "title": "Restricción del tráfico entrante desde redes no confiables",
+    "assess_note": "Los escaneos de exposición externa aportan evidencias directas."
+  },
+  "1.5.1": {
+    "title": "Configuración de seguridad de los dispositivos con doble conexión",
+    "assess_note": "La configuración del cortafuegos de los hosts aporta evidencias parciales."
+  },
+  "2.2.1": {
+    "title": "Cobertura de los componentes del sistema por las normas de configuración",
+    "assess_note": "Las comprobaciones de bastionado muestran desviaciones; las normas requieren documentos."
+  },
+  "2.2.2": {
+    "title": "Gestión de las cuentas predeterminadas del fabricante",
+    "assess_note": "Las comprobaciones de credenciales predeterminadas aportan evidencias directas."
+  },
+  "2.2.4": {
+    "title": "Exposición de servicios, protocolos y funciones innecesarios",
+    "assess_note": "Los escaneos de puertos y servicios aportan evidencias directas."
+  },
+  "2.2.5": {
+    "title": "Justificación y salvaguardas adicionales para servicios inseguros",
+    "assess_note": "Los escaneos encuentran servicios inseguros; la justificación requiere documentos."
+  },
+  "2.2.7": {
+    "title": "Cifrado del acceso administrativo que no es de consola",
+    "assess_note": "Las comprobaciones de protocolos de administración remota aportan evidencias directas."
+  },
+  "3.5.1": {
+    "title": "Números de tarjeta almacenados ilegibles (hash, truncamiento, token, cifrado)",
+    "assess_note": "El descubrimiento de datos y la configuración del cifrado aportan evidencias parciales."
+  },
+  "4.2.1": {
+    "title": "Robustez de la criptografía en tránsito y confianza en la clave del servidor para los datos de tarjeta",
+    "assess_note": "Las comprobaciones de protocolo TLS, cifrados y confianza en la clave del servidor aportan evidencias directas."
+  },
+  "5.2.1": {
+    "title": "Cobertura de la implantación del antimalware",
+    "assess_note": "Las comprobaciones con credenciales muestran la implantación."
+  },
+  "5.3.1": {
+    "title": "Motor y firmas del antimalware actualizados",
+    "assess_note": "Las comprobaciones con credenciales muestran el estado de las actualizaciones."
+  },
+  "5.4.1": {
+    "title": "Mecanismos automáticos contra el phishing",
+    "assess_note": "Los registros de autenticación del correo aportan evidencias parciales."
+  },
+  "6.3.1": {
+    "title": "Identificación de vulnerabilidades y clasificación de su riesgo",
+    "assess_note": "Los escaneos de vulnerabilidades aportan evidencias directas para los hosts escaneados."
+  },
+  "6.3.3": {
+    "title": "Instalación a tiempo de los parches de seguridad",
+    "assess_note": "Las comprobaciones de parches y actualizaciones pendientes aportan evidencias directas."
+  },
+  "6.4.1": {
+    "title": "Evaluación o protección de las aplicaciones expuestas a la web",
+    "assess_note": "Los escaneos web aportan evidencias parciales."
+  },
+  "6.4.2": {
+    "title": "Bloqueo automático de ataques para las aplicaciones expuestas a la web",
+    "assess_note": "La detección de protecciones web aporta evidencias parciales."
+  },
+  "7.2.1": {
+    "title": "Modelo de control de acceso de mínimo privilegio",
+    "assess_note": "Los datos de grupos privilegiados aportan evidencias parciales."
+  },
+  "8.2.1": {
+    "title": "Asignación de un ID de usuario único",
+    "assess_note": "Los datos del directorio aportan evidencias parciales."
+  },
+  "8.2.2": {
+    "title": "Uso de cuentas compartidas y genéricas solo como excepción",
+    "assess_note": "Los datos de nombres y uso de las cuentas aportan evidencias parciales."
+  },
+  "8.2.6": {
+    "title": "Limpieza de cuentas de usuario inactivas (plazo de 90 días)",
+    "assess_note": "Los datos del último inicio de sesión aportan evidencias parciales."
+  },
+  "8.3.6": {
+    "title": "Longitud y complejidad de las contraseñas de las cuentas de usuario",
+    "assess_note": "La configuración de la política de contraseñas aporta evidencias parciales."
+  },
+  "8.4.1": {
+    "title": "MFA en el acceso administrativo que no es de consola al entorno de datos de tarjeta",
+    "assess_note": "La configuración de MFA de los hosts etiquetados aporta evidencias parciales."
+  },
+  "8.4.2": {
+    "title": "MFA en todo acceso al entorno de datos de tarjeta",
+    "assess_note": "La configuración de MFA de los hosts etiquetados aporta evidencias parciales."
+  },
+  "8.4.3": {
+    "title": "MFA en el acceso remoto desde fuera de la red",
+    "assess_note": "La exposición y la configuración del acceso remoto aportan evidencias parciales."
+  },
+  "8.6.1": {
+    "title": "Restricción del inicio de sesión interactivo para cuentas de sistema y de aplicación",
+    "assess_note": "La configuración de las cuentas de servicio aporta evidencias parciales."
+  },
+  "8.6.2": {
+    "title": "Contraseñas de cuentas de sistema escritas en scripts y código fuente",
+    "assess_note": "Los escaneos de secretos aportan evidencias directas cuando el código y los archivos están en el alcance."
+  },
+  "8.6.3": {
+    "title": "Protección y rotación de las contraseñas de cuentas de sistema y de aplicación",
+    "assess_note": "Los datos de antigüedad de las contraseñas aportan evidencias parciales."
+  },
+  "10.2.1": {
+    "title": "Activación del registro de auditoría en los componentes del sistema",
+    "assess_note": "La configuración de la política de auditoría aporta evidencias parciales."
+  },
+  "10.4.1": {
+    "title": "Revisión diaria de los eventos de seguridad y los registros clave",
+    "assess_note": "Las herramientas de registro pueden ser visibles; la revisión diaria requiere evidencias."
+  },
+  "10.5.1": {
+    "title": "Período de conservación de los registros de auditoría (un año)",
+    "assess_note": "La configuración de conservación aporta evidencias parciales."
+  },
+  "10.6.1": {
+    "title": "Tecnología de sincronización de relojes",
+    "assess_note": "La configuración de sincronización horaria aporta evidencias parciales."
+  },
+  "10.7.2": {
+    "title": "Alertas ante fallos de sistemas de control de seguridad críticos",
+    "assess_note": "La configuración de alertas aporta evidencias parciales."
+  },
+  "11.2.1": {
+    "title": "Gestión de puntos de acceso inalámbricos autorizados y no autorizados",
+    "assess_note": "Los estudios inalámbricos aportan evidencias directas en el momento del escaneo."
+  },
+  "11.3.1": {
+    "title": "Escaneo trimestral de vulnerabilidades interno",
+    "assess_note": "Esta intervención es un único escaneo; la frecuencia trimestral requiere evidencias."
+  },
+  "11.3.2": {
+    "title": "Escaneo externo trimestral por un proveedor de escaneo aprobado",
+    "assess_note": "No es un escaneo ASV: los resultados del escaneo externo son solo evidencias de apoyo."
+  },
+  "11.4.1": {
+    "title": "Metodología de las pruebas de penetración",
+    "assess_note": "El método de la intervención aporta evidencias parciales."
+  },
+  "11.4.5": {
+    "title": "Pruebas de los controles de segmentación que aíslan el entorno de datos de tarjeta",
+    "assess_note": "Las pruebas de alcanzabilidad hacia los hosts etiquetados aportan evidencias parciales."
+  },
+  "11.5.1": {
+    "title": "Cobertura de la detección y prevención de intrusiones en la red",
+    "assess_note": "La configuración de los sensores aporta evidencias parciales."
+  },
+  "11.6.1": {
+    "title": "Alertas de cambios y manipulaciones en las páginas de pago",
+    "assess_note": "Las comprobaciones de cabeceras de las páginas de pago aportan evidencias parciales."
+  },
+  "12.3.4": {
+    "title": "Revisión del hardware y el software en uso, incluido el fin del soporte",
+    "assess_note": "Los hallazgos de fin de vida aportan evidencias parciales."
+  },
+  "12.5.1": {
+    "title": "Inventario de los componentes del sistema dentro del alcance",
+    "assess_note": "El descubrimiento aporta evidencias parciales."
+  },
+  "12.5.2": {
+    "title": "Confirmación anual del alcance de la seguridad de los datos de tarjeta",
+    "assess_note": "El descubrimiento ayuda a definir el alcance; la confirmación requiere documentos."
+  },
+  "12.10.1": {
+    "title": "Preparación del plan de respuesta a incidentes",
+    "assess_note": "Los planes y ejercicios de respuesta a incidentes quedan fuera de un escaneo técnico."
+  }
+}

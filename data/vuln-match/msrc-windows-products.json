@@ -1,0 +1,39 @@
+{
+  "_comment": "Windows build/edition/architecture -> MSRC CVRF product name. Own work (Apache-2.0, REUSE.toml data/**). Read by tools/axoltek/intel/msrc.py. Names are matched case-insensitively with whitespace collapsed. A host that matches no row, or a name the downloaded MSRC data does not list, is reported as no_data and nothing is ruled out. Rows may set version_prefix (default 10.0): the kernel version MSRC uses in FixedBuild for that build. Keep this as data: Microsoft renames editions over time (design risk 4).",
+  "schema": "axoltek.msrc-windows-products/1",
+  "win11_min_build": 22000,
+  "arch_aliases": {
+    "x64": "x64", "amd64": "x64", "x86_64": "x64", "64-bit": "x64", "x64-based": "x64",
+    "arm64": "arm64", "aarch64": "arm64", "arm64-based": "arm64",
+    "x86": "x86", "i386": "x86", "i686": "x86", "32-bit": "x86", "ia32": "x86"
+  },
+  "arch_suffix": {
+    "x64": "for x64-based Systems",
+    "arm64": "for ARM64-based Systems",
+    "x86": "for 32-bit Systems"
+  },
+  "client": [
+    {"build": 10240, "names": ["Windows 10 {arch}"], "arches": ["x64", "x86"]},
+    {"build": 14393, "names": ["Windows 10 Version 1607 {arch}"], "arches": ["x64", "x86"]},
+    {"build": 17763, "names": ["Windows 10 Version 1809 {arch}"], "arches": ["x64", "x86", "arm64"]},
+    {"build": 19044, "names": ["Windows 10 Version 21H2 {arch}"], "arches": ["x64", "x86", "arm64"]},
+    {"build": 19045, "names": ["Windows 10 Version 22H2 {arch}"], "arches": ["x64", "x86", "arm64"]},
+    {"build": 22000, "names": ["Windows 11 version 21H2 {arch}", "Windows 11 Version 21H2 {arch}"], "arches": ["x64", "arm64"]},
+    {"build": 22621, "names": ["Windows 11 Version 22H2 {arch}"], "arches": ["x64", "arm64"]},
+    {"build": 22631, "names": ["Windows 11 Version 23H2 {arch}"], "arches": ["x64", "arm64"]},
+    {"build": 26100, "names": ["Windows 11 Version 24H2 {arch}"], "arches": ["x64", "arm64"]},
+    {"build": 26200, "names": ["Windows 11 Version 25H2 {arch}"], "arches": ["x64", "arm64"]},
+    {"build": 26300, "names": ["Windows 11 Version 26H2 {arch}"], "arches": ["x64", "arm64"]},
+    {"build": 28000, "names": ["Windows 11 Version 26H1 {arch}"], "arches": ["x64", "arm64"]}
+  ],
+  "server": [
+    {"build": 9200, "version_prefix": "6.2", "name": "Windows Server 2012", "core": "Windows Server 2012 (Server Core installation)"},
+    {"build": 9600, "version_prefix": "6.3", "name": "Windows Server 2012 R2", "core": "Windows Server 2012 R2 (Server Core installation)"},
+    {"build": 14393, "name": "Windows Server 2016", "core": "Windows Server 2016 (Server Core installation)"},
+    {"build": 17763, "name": "Windows Server 2019", "core": "Windows Server 2019 (Server Core installation)"},
+    {"build": 20348, "name": "Windows Server 2022", "core": "Windows Server 2022 (Server Core installation)"},
+    {"build": 25398, "name": null, "core": "Windows Server 2022, 23H2 Edition (Server Core installation)"},
+    {"build": 26100, "name": "Windows Server 2025", "core": "Windows Server 2025 (Server Core installation)"}
+  ],
+  "server_arches": ["x64"]
+}

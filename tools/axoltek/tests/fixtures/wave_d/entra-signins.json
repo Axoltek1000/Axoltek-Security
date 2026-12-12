@@ -1,0 +1,16 @@
+{
+  "_comment": "Synthetic Microsoft Graph sign-in rows for the Wave D importer tests. Made up by hand: example.com accounts, documentation-range addresses, private-use AS numbers.",
+  "_license": "SPDX-License-Identifier: Apache-2.0; SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors",
+  "records": [
+    {"id": "row-1", "createdDateTime": "2026-11-02T09:00:00Z", "userPrincipalName": "user.one@example.com",
+     "ipAddress": "203.0.113.50", "status": {"errorCode": 0}, "appDisplayName": "Office",
+     "authenticationProtocol": "deviceCode", "originalTransferMethod": "deviceCodeFlow",
+     "riskLevelDuringSignIn": "high", "riskState": "atRisk", "sessionId": "sess-1",
+     "correlationId": "corr-1", "uniqueTokenIdentifier": "tok-1", "incomingTokenType": "none",
+     "autonomousSystemNumber": 64511, "deviceDetail": {"deviceId": "dev-new"}, "isInteractive": true,
+     "authenticationRequirement": "multiFactorAuthentication",
+     "riskEventTypes_v2": ["unfamiliarFeatures", "anonymizedIPAddress"]},
+    {"id": "row-2", "createdDateTime": "2026-11-02T08:00:00Z", "userPrincipalName": "user.one@example.com",
+     "ipAddress": "198.51.100.10", "status": {"errorCode": 500121, "failureReason": "MFA denied"}}
+  ]
+}

@@ -1,0 +1,6 @@
+[
+ {"cycle": "24.04", "releaseDate": "2024-04-25", "eol": "2029-05-31", "support": "2029-05-31", "extendedSupport": "2034-04-25", "lts": true, "latest": "24.04.9"},
+ {"cycle": "20.04", "releaseDate": "2020-04-23", "eol": "2025-05-31", "support": "2025-05-31", "extendedSupport": "2030-04-02", "lts": true, "latest": "20.04.6"},
+ {"cycle": "13", "eol": false, "support": true, "lts": false, "latest": "13.9"},
+ {"cycle": "not a cycle!", "eol": "soon", "latest": 7}
+]

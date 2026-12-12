@@ -1,0 +1,587 @@
+{
+  "schema": "axoltek.control-catalog/2",
+  "framework": "GDPR",
+  "title": "General Data Protection Regulation (EU) 2016/679 - security, accountability, breach and transfer articles",
+  "version": "2016/679",
+  "edition_date": "2016-04-27",
+  "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+  "jurisdiction": "EU",
+  "alignment_note": "Alignment indicator only, not certification or attestation, and not legal advice. Titles are short own-words paraphrases, not the legislation's or standard's text; IDs are referenced for interoperability only.",
+  "attribution": "Regulation (EU) 2016/679 (GDPR), source: EUR-Lex, (c) European Union. Article numbers referenced; titles are Axoltek's own paraphrases. Not a legal interpretation.",
+  "licence_note": "Article numbers and own-words titles only; regulation text and recitals are not reproduced.",
+  "title_policy": "own-words-paraphrase",
+  "completeness": {
+    "scope": "Security-relevant articles: 5(1)(f), 5(2), 24(1), 25(1)-(2), 28(1), 28(3)(c), 29, 30, 32(1)(a)-(d), 32(2), 32(4), 33(1), 33(3), 33(5), 34(1), 35(1), 35(7), 37, 44, 46",
+    "expected_count": 24
+  },
+  "allow_hub_inheritance": true,
+  "verify_items": [
+    "Selected articles only; this is not a full GDPR assessment.",
+    "Old id Art.25 resolves as an alias of Art.25(2) (data protection by default, the scan-relevant part; it was mapped from an exposed-endpoint check) and Art.33 as an alias of Art.33(1)."
+  ],
+  "last_reviewed": "2026-11-28",
+  "reviewed_by": "maintainer",
+  "controls": [
+    {
+      "id": "Art.5(1)(f)",
+      "title": "Keep personal data secure against unauthorised use, loss or damage",
+      "group": "Principles",
+      "kind": "article",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Technical safeguards only; organisational measures need evidence",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 5(1)(f)",
+      "legacy_refs": [],
+      "category": "Principles"
+    },
+    {
+      "id": "Art.5(2)",
+      "title": "Controller is accountable for, and able to demonstrate, meeting the principles",
+      "group": "Principles",
+      "kind": "article",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01",
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 5(2)",
+      "legacy_refs": [],
+      "category": "Principles"
+    },
+    {
+      "id": "Art.24(1)",
+      "title": "Controller puts appropriate measures in place and can show they work",
+      "group": "Accountability",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-01",
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 24(1)",
+      "legacy_refs": [],
+      "category": "Accountability"
+    },
+    {
+      "id": "Art.25(1)",
+      "title": "Build data protection into the design of processing and systems",
+      "group": "Design",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01",
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 25(1)",
+      "legacy_refs": [],
+      "category": "Design"
+    },
+    {
+      "id": "Art.25(2)",
+      "title": "By default, process only the data needed and do not expose it to everyone",
+      "group": "Design",
+      "kind": "article",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Publicly exposed data stores and over-broad default access found in scope are indicative only",
+      "hub_refs": [
+        "PR.AA-05",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [
+        "Art.25"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 25(2)",
+      "legacy_refs": [],
+      "category": "Design"
+    },
+    {
+      "id": "Art.28(1)",
+      "title": "Use only processors that give sufficient security guarantees",
+      "group": "Processors",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05",
+        "GV.SC-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 28(1)",
+      "legacy_refs": [],
+      "category": "Processors"
+    },
+    {
+      "id": "Art.28(3)(c)",
+      "title": "Processor contract requires the processor to apply Art.32 security measures",
+      "group": "Processors",
+      "kind": "article",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 28(3)(c)",
+      "legacy_refs": [],
+      "category": "Processors"
+    },
+    {
+      "id": "Art.29",
+      "title": "People acting for a controller or processor handle data only on instruction",
+      "group": "Processors",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 29",
+      "legacy_refs": [],
+      "category": "Processors"
+    },
+    {
+      "id": "Art.30",
+      "title": "Maintain a record of processing activities",
+      "group": "Records",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-07"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 30",
+      "legacy_refs": [],
+      "category": "Records"
+    },
+    {
+      "id": "Art.32(1)(a)",
+      "title": "Pseudonymise and encrypt personal data where appropriate",
+      "group": "Security",
+      "kind": "article",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Encryption at rest and in transit observed on scanned hosts; pseudonymisation needs organisational evidence",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 32(1)(a)",
+      "legacy_refs": [],
+      "category": "Security"
+    },
+    {
+      "id": "Art.32(1)(b)",
+      "title": "Keep processing systems confidential, intact, available and resilient over time",
+      "group": "Security",
+      "kind": "article",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Technical evidence for the tested scope only",
+      "hub_refs": [
+        "PR.PS-01",
+        "PR.PS-02",
+        "PR.AA-05",
+        "ID.RA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 32(1)(b)",
+      "legacy_refs": [],
+      "category": "Security"
+    },
+    {
+      "id": "Art.32(1)(c)",
+      "title": "Be able to restore availability of and access to personal data promptly",
+      "group": "Security",
+      "kind": "article",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Backup configuration evidence only; restore testing needs organisational evidence",
+      "hub_refs": [
+        "PR.DS-11",
+        "RC.RP-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 32(1)(c)",
+      "legacy_refs": [],
+      "category": "Security"
+    },
+    {
+      "id": "Art.32(1)(d)",
+      "title": "Regularly test, assess and evaluate how effective security measures are",
+      "group": "Security",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "This engagement is one test instance; the regular process must be evidenced by the organisation",
+      "hub_refs": [
+        "ID.RA-01",
+        "ID.IM-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 32(1)(d)",
+      "legacy_refs": [],
+      "category": "Security"
+    },
+    {
+      "id": "Art.32(2)",
+      "title": "Set the level of security by weighing the risks the processing presents",
+      "group": "Security",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-05",
+        "GV.RM-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 32(2)",
+      "legacy_refs": [],
+      "category": "Security"
+    },
+    {
+      "id": "Art.32(4)",
+      "title": "People with access to personal data process it only on the controller's instruction",
+      "group": "Security",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04",
+        "PR.AT-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 32(4)",
+      "legacy_refs": [],
+      "category": "Security"
+    },
+    {
+      "id": "Art.33(1)",
+      "title": "Notify the supervisory authority of a personal data breach without undue delay",
+      "group": "Breach",
+      "kind": "article",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.CO-02",
+        "RS.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [
+        "Art.33"
+      ],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 33(1)",
+      "legacy_refs": [],
+      "category": "Breach"
+    },
+    {
+      "id": "Art.33(3)",
+      "title": "Include the required details in a breach notification to the authority",
+      "group": "Breach",
+      "kind": "article",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.CO-03",
+        "RS.AN-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 33(3)",
+      "legacy_refs": [],
+      "category": "Breach"
+    },
+    {
+      "id": "Art.33(5)",
+      "title": "Document every personal data breach, its effects and the remedial action",
+      "group": "Breach",
+      "kind": "article",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MA-02",
+        "RS.AN-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 33(5)",
+      "legacy_refs": [],
+      "category": "Breach"
+    },
+    {
+      "id": "Art.34(1)",
+      "title": "Tell affected people about a breach that is likely to put them at high risk",
+      "group": "Breach",
+      "kind": "article",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.CO-02",
+        "RS.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 34(1)",
+      "legacy_refs": [],
+      "category": "Breach"
+    },
+    {
+      "id": "Art.35(1)",
+      "title": "Carry out a data protection impact assessment for high-risk processing",
+      "group": "Impact assessment",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-04",
+        "ID.RA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 35(1)",
+      "legacy_refs": [],
+      "category": "Impact assessment"
+    },
+    {
+      "id": "Art.35(7)",
+      "title": "Cover the minimum content required in an impact assessment",
+      "group": "Impact assessment",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.RA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 35(7)",
+      "legacy_refs": [],
+      "category": "Impact assessment"
+    },
+    {
+      "id": "Art.37",
+      "title": "Designate a data protection officer where required",
+      "group": "Governance",
+      "kind": "article",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 37",
+      "legacy_refs": [],
+      "category": "Governance"
+    },
+    {
+      "id": "Art.44",
+      "title": "Transfer personal data outside the EEA only under Chapter V conditions",
+      "group": "Transfers",
+      "kind": "article",
+      "nature": "legal-process",
+      "assessable": "partial",
+      "assess_note": "Observed AI or cloud egress and hosting regions are indicative only; the transfer basis needs organisational evidence",
+      "hub_refs": [
+        "ID.AM-03",
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 44",
+      "legacy_refs": [],
+      "category": "Transfers"
+    },
+    {
+      "id": "Art.46",
+      "title": "Use appropriate safeguards for transfers without an adequacy decision",
+      "group": "Transfers",
+      "kind": "article",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "Article 46",
+      "legacy_refs": [],
+      "category": "Transfers"
+    }
+  ]
+}

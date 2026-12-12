@@ -1,0 +1,208 @@
+{
+  "_license": "Apache-2.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axoltek.net/schemas/warroom-event-1.json",
+  "title": "Axoltek war-room thread event (one line of swarm/incidents/<INC>/thread.jsonl)",
+  "description": "Every kind lists every data field; nothing else is allowed. Strings are cleaned and masked before they are written. Targets never appear in thread events.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "incident_id", "seq", "event_id", "at", "kind", "actor", "data", "source_ref", "prev_sha256", "sha256"],
+  "properties": {
+    "schema": {"const": "axoltek.swarm.warroom-event/1"},
+    "incident_id": {"$ref": "#/$defs/incident_id"},
+    "seq": {"type": "integer", "minimum": 1, "maximum": 20000},
+    "event_id": {"type": "string", "pattern": "^INC-[0-9]{8}-[0-9A-F]{8}/[1-9][0-9]{0,4}$"},
+    "at": {"$ref": "#/$defs/time"},
+    "kind": {"enum": ["incident_opened", "detection", "detection_update", "plan_proposed", "plan_refused", "card",
+                      "card_enriched", "approval_recorded", "decline_recorded", "seal", "escalation", "run",
+                      "watch_alert", "note", "question", "answer", "injection_suspected", "incident_closed"]},
+    "actor": {"$ref": "#/$defs/actor"},
+    "data": {"type": "object"},
+    "source_ref": {"anyOf": [{"type": "null"},
+                             {"type": "string", "pattern": "^(lr|da|df|dec|seal|esc|ww|q|ans|inj|card|plan|enr|det|ref):[A-Za-z0-9:._-]{1,160}$"}]},
+    "prev_sha256": {"$ref": "#/$defs/hex64"},
+    "sha256": {"$ref": "#/$defs/hex64"}
+  },
+  "oneOf": [
+    {"properties": {"kind": {"const": "incident_opened"}, "data": {"$ref": "#/$defs/incident_opened"}}},
+    {"properties": {"kind": {"const": "detection"}, "data": {"$ref": "#/$defs/detection"}}},
+    {"properties": {"kind": {"const": "detection_update"}, "data": {"$ref": "#/$defs/detection_update"}}},
+    {"properties": {"kind": {"const": "plan_proposed"}, "data": {"$ref": "#/$defs/plan_proposed"}}},
+    {"properties": {"kind": {"const": "plan_refused"}, "data": {"$ref": "#/$defs/plan_refused"}}},
+    {"properties": {"kind": {"const": "card"}, "data": {"$ref": "#/$defs/card"}}},
+    {"properties": {"kind": {"const": "card_enriched"}, "data": {"$ref": "#/$defs/card_enriched"}}},
+    {"properties": {"kind": {"const": "approval_recorded"}, "data": {"$ref": "#/$defs/approval_recorded"}}},
+    {"properties": {"kind": {"const": "decline_recorded"}, "data": {"$ref": "#/$defs/decline_recorded"}}},
+    {"properties": {"kind": {"const": "seal"}, "data": {"$ref": "#/$defs/seal"}}},
+    {"properties": {"kind": {"const": "escalation"}, "data": {"$ref": "#/$defs/escalation"}}},
+    {"properties": {"kind": {"const": "run"}, "data": {"$ref": "#/$defs/run"}}},
+    {"properties": {"kind": {"const": "watch_alert"}, "data": {"$ref": "#/$defs/watch_alert"}}},
+    {"properties": {"kind": {"const": "note"}, "data": {"$ref": "#/$defs/note"}}},
+    {"properties": {"kind": {"const": "question"}, "data": {"$ref": "#/$defs/question"}}},
+    {"properties": {"kind": {"const": "answer"}, "data": {"$ref": "#/$defs/answer"}}},
+    {"properties": {"kind": {"const": "injection_suspected"}, "data": {"$ref": "#/$defs/injection_suspected"}}},
+    {"properties": {"kind": {"const": "incident_closed"}, "data": {"$ref": "#/$defs/incident_closed"}}}
+  ],
+  "$defs": {
+    "hex64": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "time": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "incident_id": {"type": "string", "pattern": "^INC-[0-9]{8}-[0-9A-F]{8}$"},
+    "finding_id": {"type": "string", "pattern": "^DF-[0-9a-f]{8}$"},
+    "plan_id": {"type": "string", "pattern": "^LP-[0-9a-f]{8}$"},
+    "card_id": {"type": "string", "pattern": "^WC-[0-9a-f]{8}$"},
+    "run_id": {"type": "string", "pattern": "^LR-[0-9a-f]{8}$"},
+    "detection_class": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,39}$"},
+    "detector": {"type": "string", "pattern": "^D[1-9]$"},
+    "count": {"type": "integer", "minimum": 0, "maximum": 1000000},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "surface": {"enum": ["desktop-gui", "phone"]},
+    "lang": {"enum": ["en", "es", "fr", "de", "it", "pt", "ja", "ko", "zh-Hans", "zh-Hant"]},
+    "verb": {"type": "string", "pattern": "^[a-z][a-z_]{0,30}\\.[a-z][a-z_]{0,40}$"},
+    "msg_key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,8}$", "maxLength": 120},
+    "safe_id": {"type": "string", "pattern": "^[A-Za-z0-9._:@/-]{1,80}$"},
+    "actor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "name", "approver_id", "device_id", "surface", "model", "detector"],
+      "properties": {
+        "type": {"enum": ["person", "system", "detector", "ai"]},
+        "name": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/name"}]},
+        "approver_id": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"}]},
+        "device_id": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^DEV-[0-9A-Fa-f]{8}$"}]},
+        "surface": {"enum": ["desktop-gui", "phone", "system"]},
+        "model": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,119}$"}]},
+        "detector": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/detector"}]}
+      }
+    },
+    "facts": {
+      "type": "object", "maxProperties": 16,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]{0,31}$"},
+      "additionalProperties": {"anyOf": [{"type": "integer"}, {"type": "number"}, {"type": "boolean"},
+                                         {"type": "string", "pattern": "^[A-Za-z0-9._:@-]{1,64}$"}]}
+    },
+    "incident_opened": {
+      "type": "object", "additionalProperties": false, "required": ["detection_class", "opened_by_kind"],
+      "properties": {"detection_class": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/detection_class"}]},
+                     "opened_by_kind": {"enum": ["detector", "person", "alert", "plan"]}}
+    },
+    "detection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["finding_id", "detector", "detection_class", "severity", "attack", "signals", "independent_sources",
+                   "facts", "advice_only"],
+      "properties": {
+        "finding_id": {"$ref": "#/$defs/finding_id"}, "detector": {"$ref": "#/$defs/detector"},
+        "detection_class": {"$ref": "#/$defs/detection_class"}, "severity": {"enum": ["medium", "high", "critical"]},
+        "attack": {"type": "array", "maxItems": 20, "items": {"type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"}},
+        "signals": {"$ref": "#/$defs/count"}, "independent_sources": {"$ref": "#/$defs/count"},
+        "facts": {"$ref": "#/$defs/facts"}, "advice_only": {"type": "boolean"}}
+    },
+    "detection_update": {
+      "type": "object", "additionalProperties": false,
+      "required": ["finding_id", "signals", "independent_sources", "last_seen"],
+      "properties": {"finding_id": {"$ref": "#/$defs/finding_id"}, "signals": {"$ref": "#/$defs/count"},
+                     "independent_sources": {"$ref": "#/$defs/count"}, "last_seen": {"$ref": "#/$defs/time"}}
+    },
+    "plan_proposed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan_id", "card_id", "playbook_id", "verbs", "needs_override"],
+      "properties": {"plan_id": {"$ref": "#/$defs/plan_id"},
+                     "card_id": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/card_id"}]},
+                     "playbook_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,39}$"},
+                     "verbs": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/verb"}},
+                     "needs_override": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z_]{1,40}$"}]}}
+    },
+    "plan_refused": {
+      "type": "object", "additionalProperties": false, "required": ["detection_class", "error", "field"],
+      "properties": {"detection_class": {"$ref": "#/$defs/detection_class"},
+                     "error": {"enum": ["unknown_playbook", "bad_target", "permission_missing", "connector_missing",
+                                        "scope_not_ready", "queue_full", "io_error"]},
+                     "field": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z_]{1,40}$"}]}}
+    },
+    "card": {
+      "type": "object", "additionalProperties": false,
+      "required": ["card_id", "version", "card_sha256", "plan_id", "kind", "state"],
+      "properties": {"card_id": {"$ref": "#/$defs/card_id"}, "version": {"type": "integer", "minimum": 1, "maximum": 10000},
+                     "card_sha256": {"$ref": "#/$defs/hex64"},
+                     "plan_id": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/plan_id"}]},
+                     "kind": {"enum": ["containment", "rollback", "advice"]},
+                     "state": {"enum": ["waiting", "waiting_second", "approved", "running", "done", "refused", "expired",
+                                        "advice", "watching"]}}
+    },
+    "card_enriched": {
+      "type": "object", "additionalProperties": false, "required": ["card_id", "version", "lang", "model", "fields"],
+      "properties": {"card_id": {"$ref": "#/$defs/card_id"}, "version": {"type": "integer", "minimum": 1},
+                     "lang": {"$ref": "#/$defs/lang"},
+                     "model": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,119}$"},
+                     "fields": {"type": "object", "minProperties": 1, "maxProperties": 6,
+                                "propertyNames": {"enum": ["what_happening", "analogy", "what_go_does", "risk_go",
+                                                           "risk_wait", "why_recommended"]},
+                                "additionalProperties": {"type": "string", "minLength": 1, "maxLength": 400}}}
+    },
+    "approval_recorded": {
+      "type": "object", "additionalProperties": false, "required": ["plan_id", "role", "name", "surface"],
+      "properties": {"plan_id": {"$ref": "#/$defs/plan_id"}, "role": {"enum": ["first", "second"]},
+                     "name": {"$ref": "#/$defs/name"}, "surface": {"$ref": "#/$defs/surface"}}
+    },
+    "decline_recorded": {
+      "type": "object", "additionalProperties": false, "required": ["plan_id", "name", "surface"],
+      "properties": {"plan_id": {"$ref": "#/$defs/plan_id"}, "name": {"$ref": "#/$defs/name"},
+                     "surface": {"$ref": "#/$defs/surface"}}
+    },
+    "seal": {
+      "type": "object", "additionalProperties": false, "required": ["stage", "seal_id", "names", "mode", "reason"],
+      "properties": {"stage": {"enum": ["handshake_opened", "joined", "minted", "expired", "revoked"]},
+                     "seal_id": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^SEAL-[0-9A-F]{8}$"}]},
+                     "names": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/name"}},
+                     "mode": {"enum": ["dry_run", "live"]},
+                     "reason": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z_]{1,40}$"}]}}
+    },
+    "escalation": {
+      "type": "object", "additionalProperties": false, "required": ["card_id", "stage", "elapsed_s"],
+      "properties": {"card_id": {"$ref": "#/$defs/card_id"},
+                     "stage": {"enum": ["reminded", "backups_paged", "expired"]},
+                     "elapsed_s": {"type": "integer", "minimum": 0}}
+    },
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["run_id", "plan_id", "phase", "step", "verb", "status", "detail_key", "outcome"],
+      "properties": {"run_id": {"$ref": "#/$defs/run_id"}, "plan_id": {"$ref": "#/$defs/plan_id"},
+                     "phase": {"enum": ["started", "step", "finished"]},
+                     "step": {"anyOf": [{"type": "null"}, {"type": "integer", "minimum": 0, "maximum": 100}]},
+                     "verb": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/verb"}]},
+                     "status": {"type": "string", "pattern": "^[a-z_]{1,20}$"},
+                     "detail_key": {"$ref": "#/$defs/msg_key"},
+                     "outcome": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z_]{1,40}$"}]}}
+    },
+    "watch_alert": {
+      "type": "object", "additionalProperties": false, "required": ["watch_kind", "plan_id"],
+      "properties": {"watch_kind": {"type": "string", "pattern": "^[a-z_]{1,40}$"}, "plan_id": {"$ref": "#/$defs/plan_id"}}
+    },
+    "note": {
+      "type": "object", "additionalProperties": false, "required": ["text"],
+      "properties": {"text": {"type": "string", "minLength": 1, "maxLength": 1000}}
+    },
+    "question": {
+      "type": "object", "additionalProperties": false, "required": ["text", "lang"],
+      "properties": {"text": {"type": "string", "minLength": 1, "maxLength": 500}, "lang": {"$ref": "#/$defs/lang"}}
+    },
+    "answer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["question_seq", "text", "cites", "confidence", "producer", "model", "reason_key"],
+      "properties": {"question_seq": {"type": "integer", "minimum": 1},
+                     "text": {"type": "string", "minLength": 1, "maxLength": 1200},
+                     "cites": {"type": "array", "maxItems": 10, "items": {"$ref": "#/$defs/safe_id"}},
+                     "confidence": {"enum": ["low", "medium", "high"]},
+                     "producer": {"enum": ["model", "fallback"]},
+                     "model": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,119}$"}]},
+                     "reason_key": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/msg_key"}]}}
+    },
+    "injection_suspected": {
+      "type": "object", "additionalProperties": false, "required": ["source_id", "category"],
+      "properties": {"source_id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,80}$"},
+                     "category": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,39}$"}}
+    },
+    "incident_closed": {
+      "type": "object", "additionalProperties": false, "required": ["by"],
+      "properties": {"by": {"$ref": "#/$defs/name"}}
+    }
+  }
+}

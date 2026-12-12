@@ -1,0 +1,4 @@
+{"_comment": "SYNTHETIC test fixture.", "hosts": [
+ {"ip": "10.0.30.5", "hostname": "web01", "exposure": "internet", "ports": [443], "services": []},
+ {"ip": "10.0.10.5", "hostname": "ws05", "exposure": "internal", "ports": [445], "services": []}
+]}

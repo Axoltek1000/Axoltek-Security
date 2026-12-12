@@ -1,0 +1,35 @@
+title: Detect Local administrator password reused across servers enables domain compromise (F-0001)
+id: a94d0be3-86b2-5d32-b466-bcced3ab1066
+status: test
+description: >-
+  Alert on Windows Security Event ID 4624 (LogonType=3, NTLM) using the built-in Administrator RID (-500) across multiple hosts within 10 minutes; monitor Event ID 4648 (explicit credentials) and LAPS operational logs (Event ID 10003/10004).
+references:
+  - Axoltek Finding F-0001
+  - https://attack.mitre.org/techniques/T1078/003/
+  - https://attack.mitre.org/techniques/T1550/002/
+  - https://attack.mitre.org/techniques/T1021/002/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.detection_gap
+  - attack.privilege_escalation
+  - attack.t1021.002
+  - attack.t1078.003
+  - attack.t1550.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4624
+      - 4648
+      - 10003
+    LogonType: 3
+    AuthenticationPackageName: NTLM
+    TargetUserName|endswith: -500
+  condition: selection
+falsepositives:
+  - Authorized penetration testing activity
+  - Approved administrative maintenance scripts
+level: critical

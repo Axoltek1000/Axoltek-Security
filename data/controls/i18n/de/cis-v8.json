@@ -1,0 +1,16 @@
+{
+  "_comment": "German (de) display text for cis-v8.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CIS-1": { "title": "Hardware-Geräte im gesamten Bestand erfassen und verwalten" },
+  "CIS-2": { "title": "Installierte Software und Anwendungen erfassen und verwalten" },
+  "CIS-3": { "title": "Sensible Daten klassifizieren, schützen und kontrollieren", "axoltek_scope": "Klassifizierung sowie Verschlüsselung ruhender und übertragener Daten" },
+  "CIS-4": { "title": "Gehärtete Konfigurationen auf Geräten und Software anwenden und pflegen" },
+  "CIS-5": { "title": "Benutzer- und Dienstkonten über ihren Lebenszyklus verwalten", "axoltek_scope": "Eindeutige Zugangsdaten und Entzug nicht mehr benötigter Konten" },
+  "CIS-6": { "title": "Zugriff nach Minimalprinzip und starke Authentifizierung durchsetzen", "axoltek_scope": "Minimale Rechte und Mehr-Faktor-Authentifizierung (MFA)" },
+  "CIS-7": { "title": "Sicherheitslücken laufend erkennen und beheben" },
+  "CIS-8": { "title": "Sicherheits-Auditprotokolle sammeln, aufbewahren und prüfen", "axoltek_scope": "Zentrale Sammlung und regelmäßige Auswertung" },
+  "CIS-9": { "title": "E-Mail-Schutz und Webbrowser-Sicherheit härten", "axoltek_scope": "DMARC, SPF und Filterung" },
+  "CIS-10": { "title": "Schadsoftware-Abwehr und Endpunktschutz betreiben und pflegen", "axoltek_scope": "Erkennung und Reaktion auf Endgeräten (EDR)" },
+  "CIS-11": { "title": "Getestete Sicherungen und Datenwiederherstellungsverfahren pflegen" },
+  "CIS-12": { "title": "Netzwerkinfrastruktur härten, segmentieren und verwalten", "axoltek_scope": "Segmentierung und Firewalls" },
+  "CIS-13": { "title": "Netzwerkverkehr überwachen und Abwehr-Alarmierung betreiben" }
+}

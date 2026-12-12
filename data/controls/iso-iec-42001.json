@@ -1,0 +1,27 @@
+{
+  "schema": "axoltek.control-catalog/1",
+  "framework": "ISO-IEC-42001-2023",
+  "title": "ISO/IEC 42001:2023 Artificial intelligence management system (AIMS)",
+  "version": "2023",
+  "attribution": "ISO/IEC 42001:2023 (c) ISO and IEC, all rights reserved. Clause and control IDs referenced for interoperability; titles are Axoltek's own paraphrases; no ISO text is reproduced.",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text. 'confidence' marks how sure the maintainers are that the ID and scope are exact; verify 'medium' or 'unverified' entries against the published standard before relying on them.",
+  "source": "https://www.iso.org/standard/81230.html",
+  "controls": [
+    {"id": "Cl.4", "part": "Clause", "title": "Context of the organisation, interested parties and AIMS scope", "confidence": "high"},
+    {"id": "Cl.5", "part": "Clause", "title": "Leadership, AI policy and organisational roles", "confidence": "high"},
+    {"id": "Cl.6", "part": "Clause", "title": "Planning: AI risk assessment, risk treatment and AI system impact assessment", "confidence": "high"},
+    {"id": "Cl.7", "part": "Clause", "title": "Support: resources, competence, awareness, communication, documented information", "confidence": "high"},
+    {"id": "Cl.8", "part": "Clause", "title": "Operation: operational planning, AI risk assessment and treatment, impact assessment", "confidence": "high"},
+    {"id": "Cl.9", "part": "Clause", "title": "Performance evaluation: monitoring, internal audit, management review", "confidence": "high"},
+    {"id": "Cl.10", "part": "Clause", "title": "Improvement: nonconformity, corrective action, continual improvement", "confidence": "high"},
+    {"id": "A.2", "part": "Annex A", "title": "Policies related to AI", "confidence": "high"},
+    {"id": "A.3", "part": "Annex A", "title": "Internal organisation (roles, responsibilities, reporting of concerns)", "confidence": "high"},
+    {"id": "A.4", "part": "Annex A", "title": "Resources for AI systems (data, tooling, compute, people)", "confidence": "high"},
+    {"id": "A.5", "part": "Annex A", "title": "Assessing impacts of AI systems", "confidence": "high"},
+    {"id": "A.6", "part": "Annex A", "title": "AI system life cycle (design, verification, deployment, operation, event logs)", "confidence": "high"},
+    {"id": "A.7", "part": "Annex A", "title": "Data for AI systems (quality, provenance, preparation)", "confidence": "high"},
+    {"id": "A.8", "part": "Annex A", "title": "Information for interested parties of AI systems", "confidence": "high"},
+    {"id": "A.9", "part": "Annex A", "title": "Use of AI systems (responsible use, intended use)", "confidence": "high"},
+    {"id": "A.10", "part": "Annex A", "title": "Third-party and customer relationships", "confidence": "high"}
+  ]
+}

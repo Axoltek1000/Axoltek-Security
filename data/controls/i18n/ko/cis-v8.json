@@ -1,0 +1,16 @@
+{
+  "_comment": "Korean (ko) display text for cis-v8.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CIS-1": { "title": "환경 전반의 하드웨어 장치를 파악하고 관리" },
+  "CIS-2": { "title": "설치된 소프트웨어와 애플리케이션을 파악하고 관리" },
+  "CIS-3": { "title": "민감 데이터를 분류하고 보호하며 접근을 통제", "axoltek_scope": "데이터 분류와 저장 및 전송 중 암호화" },
+  "CIS-4": { "title": "장치와 소프트웨어의 보안 강화 설정을 적용하고 유지" },
+  "CIS-5": { "title": "사용자 및 서비스 계정의 전체 수명 주기 관리", "axoltek_scope": "고유한 자격 증명과 불필요한 계정 해지" },
+  "CIS-6": { "title": "최소 권한 접근과 강력한 인증을 적용", "axoltek_scope": "최소 권한과 다중 인증(MFA)" },
+  "CIS-7": { "title": "보안 취약점을 지속적으로 식별하고 조치" },
+  "CIS-8": { "title": "보안 감사 로그를 수집, 보관 및 검토", "axoltek_scope": "로그 중앙 수집과 정기 검토" },
+  "CIS-9": { "title": "이메일 처리와 웹 브라우저 보안 보호 강화", "axoltek_scope": "DMARC, SPF 및 필터링" },
+  "CIS-10": { "title": "악성코드 대응 및 엔드포인트 방어 체계 구축과 유지", "axoltek_scope": "엔드포인트 탐지 및 대응(EDR)" },
+  "CIS-11": { "title": "검증된 백업과 데이터 복구 절차를 유지" },
+  "CIS-12": { "title": "네트워크 인프라를 강화, 분리 및 관리", "axoltek_scope": "네트워크 분할과 방화벽" },
+  "CIS-13": { "title": "네트워크 트래픽을 감시하고 방어 경보를 운영" }
+}

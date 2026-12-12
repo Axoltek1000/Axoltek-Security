@@ -1,0 +1,1 @@
+{"value": [{"name": "to-law", "properties": {"workspaceId": "/subscriptions/x/workspaces/law", "logs": [{"category": "Administrative", "enabled": true}, {"category": "Security", "enabled": true}]}}]}

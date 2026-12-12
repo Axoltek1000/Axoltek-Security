@@ -1,0 +1,16 @@
+{
+  "_comment": "French (fr) display text for cis-v8.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CIS-1": { "title": "Recenser et gouverner les équipements matériels du parc" },
+  "CIS-2": { "title": "Recenser et gouverner les logiciels et applications installés" },
+  "CIS-3": { "title": "Classifier, protéger et contrôler les données sensibles", "axoltek_scope": "Classification et chiffrement des données au repos et en transit" },
+  "CIS-4": { "title": "Appliquer et maintenir des configurations durcies sur les équipements et logiciels" },
+  "CIS-5": { "title": "Gérer les comptes utilisateurs et de service sur tout leur cycle de vie", "axoltek_scope": "Identifiants uniques et désactivation des comptes inutilisés" },
+  "CIS-6": { "title": "Appliquer le moindre privilège et une authentification forte", "axoltek_scope": "Moindre privilège et authentification multifacteur (MFA)" },
+  "CIS-7": { "title": "Identifier et corriger en continu les vulnérabilités de sécurité" },
+  "CIS-8": { "title": "Collecter, conserver et examiner les journaux d'audit de sécurité", "axoltek_scope": "Centralisation et revue régulière" },
+  "CIS-9": { "title": "Durcir la sécurité de la messagerie et des navigateurs web", "axoltek_scope": "DMARC, SPF et filtrage" },
+  "CIS-10": { "title": "Déployer et maintenir les défenses antimalware et des postes", "axoltek_scope": "Détection et réponse sur les postes et serveurs (EDR)" },
+  "CIS-11": { "title": "Maintenir des sauvegardes testées et des procédures de reprise" },
+  "CIS-12": { "title": "Durcir, segmenter et gérer l'infrastructure réseau", "axoltek_scope": "Segmentation et pare-feu" },
+  "CIS-13": { "title": "Surveiller le trafic réseau et opérer des alertes défensives" }
+}

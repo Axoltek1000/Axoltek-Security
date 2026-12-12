@@ -1,0 +1,255 @@
+{
+  "_comment": "Italian display text for HIPAA-Security control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "164.308(a)(1)": {
+    "title": "Processo continuo per individuare, classificare e ridurre i rischi per le ePHI",
+    "assess_note": "I rilievi della scansione alimentano la parte tecnica della gestione del rischio; il processo complessivo richiede una revisione documentale"
+  },
+  "164.308(a)(1)(ii)(A)": {
+    "title": "Analisi dei rischi che copre minacce e punti deboli per le ePHI",
+    "assess_note": "La scansione fornisce dati sulle vulnerabilità; l'analisi dei rischi scritta e a livello di organizzazione richiede una revisione documentale"
+  },
+  "164.308(a)(1)(ii)(B)": {
+    "title": "Misure che riducono i rischi per le ePHI a un livello ragionevole",
+    "assess_note": "La scansione mostra le lacune aperte di patch e configurazione; il piano di trattamento dei rischi richiede una revisione documentale"
+  },
+  "164.308(a)(1)(ii)(C)": {
+    "title": "Sanzioni applicate al personale che viola la politica di sicurezza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(1)(ii)(D)": {
+    "title": "Revisione regolare dei registri di attività dei sistemi, come log e report sugli accessi",
+    "assess_note": "La scansione mostra se la registrazione è attiva; se qualcuno esamina i registri richiede una revisione documentale"
+  },
+  "164.308(a)(2)": {
+    "title": "Una persona designata è responsabile della sicurezza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(3)": {
+    "title": "Il personale ha solo l'accesso alle ePHI necessario per il proprio ruolo",
+    "assess_note": "I controlli con credenziali possono mostrare account obsoleti o eccessivi; i processi HR richiedono una revisione documentale"
+  },
+  "164.308(a)(3)(ii)(A)": {
+    "title": "Il personale che lavora con le ePHI è autorizzato o supervisionato",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(3)(ii)(B)": {
+    "title": "Verificare che l'accesso di una persona alle ePHI sia appropriato prima di concederlo",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(3)(ii)(C)": {
+    "title": "Accesso revocato alla fine del rapporto di lavoro o del ruolo",
+    "assess_note": "I controlli con credenziali possono mostrare account inattivi ma abilitati; il processo per chi lascia l'organizzazione richiede una revisione documentale"
+  },
+  "164.308(a)(4)": {
+    "title": "Approvare e limitare chi può accedere alle ePHI",
+    "assess_note": "I controlli con credenziali mostrano le impostazioni di gruppi e privilegi; la politica di accesso richiede una revisione documentale"
+  },
+  "164.308(a)(4)(ii)(A)": {
+    "title": "Funzioni di clearinghouse tenute separate dal resto dell'organizzazione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(4)(ii)(B)": {
+    "title": "Processo per concedere l'accesso ai sistemi con ePHI",
+    "assess_note": "La scansione mostra chi ha accesso; il processo di approvazione richiede una revisione documentale"
+  },
+  "164.308(a)(4)(ii)(C)": {
+    "title": "Processo per attivare, rivedere e modificare gli accessi degli utenti",
+    "assess_note": "La scansione mostra lo stato attuale degli account; i registri di revisione e modifica richiedono una revisione documentale"
+  },
+  "164.308(a)(5)": {
+    "title": "Programma di sensibilizzazione e formazione sulla sicurezza per tutto il personale",
+    "assess_note": "La scansione copre gli aspetti tecnici (malware, accesso, password); la formazione richiede una revisione documentale"
+  },
+  "164.308(a)(5)(ii)(A)": {
+    "title": "Promemoria periodici sulla sicurezza per il personale",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(5)(ii)(B)": {
+    "title": "Protezione dal software dannoso, sua individuazione e segnalazione",
+    "assess_note": "La scansione mostra se l'anti-malware è presente, attivo e aggiornato; la procedura di segnalazione del malware richiede una revisione documentale"
+  },
+  "164.308(a)(5)(ii)(C)": {
+    "title": "Monitorare i tentativi di accesso e segnalare schemi anomali",
+    "assess_note": "La scansione mostra se gli eventi di accesso vengono registrati; monitoraggio e segnalazione richiedono una revisione documentale"
+  },
+  "164.308(a)(5)(ii)(D)": {
+    "title": "Regole per creare, cambiare e proteggere le password",
+    "assess_note": "La scansione mostra le impostazioni dei criteri delle password; le indicazioni agli utenti richiedono una revisione documentale"
+  },
+  "164.308(a)(6)": {
+    "title": "Sono in vigore procedure per gli incidenti di sicurezza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(6)(ii)": {
+    "title": "Incidenti individuati, gestiti, contenuti e registrati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(7)": {
+    "title": "Piano di emergenza per eventi che danneggiano i sistemi con ePHI",
+    "assess_note": "La scansione può mostrare la configurazione dei backup; il piano di emergenza richiede una revisione documentale"
+  },
+  "164.308(a)(7)(ii)(A)": {
+    "title": "Copie esatte e recuperabili delle ePHI vengono create e conservate",
+    "assess_note": "La scansione può mostrare l'esistenza dei processi di backup; la capacità di ripristino richiede registri di test"
+  },
+  "164.308(a)(7)(ii)(B)": {
+    "title": "Piano per ripristinare i dati persi dopo un disastro",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(7)(ii)(C)": {
+    "title": "Mantenere attiva la sicurezza critica durante la modalità di emergenza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(7)(ii)(D)": {
+    "title": "Piani di emergenza testati e aggiornati periodicamente",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(7)(ii)(E)": {
+    "title": "Criticità di ciascuna applicazione e insieme di dati per le attività di emergenza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(a)(8)": {
+    "title": "Valutazione periodica, tecnica e non tecnica, della sicurezza",
+    "assess_note": "Una scansione aggiunge evidenza di valutazione tecnica; il programma periodico richiede una revisione documentale"
+  },
+  "164.308(b)(1)": {
+    "title": "I business associate garantiscono per iscritto di proteggere le ePHI",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.308(b)(3)": {
+    "title": "Tali garanzie sono registrate in un contratto o accordo scritto",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(a)(1)": {
+    "title": "Accesso alle strutture limitato alle persone autorizzate",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(a)(2)(i)": {
+    "title": "Disposizioni di accesso alle strutture che supportano il ripristino in caso di emergenza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(a)(2)(ii)": {
+    "title": "Piano per proteggere strutture e apparecchiature da accessi non autorizzati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(a)(2)(iii)": {
+    "title": "Verificare l'accesso delle persone alle strutture in base al ruolo, visitatori compresi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(a)(2)(iv)": {
+    "title": "Registri delle riparazioni e modifiche ai componenti di sicurezza fisica",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(b)": {
+    "title": "Regole su come e dove usare le postazioni di lavoro con accesso alle ePHI",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(c)": {
+    "title": "Postazioni di lavoro con accesso alle ePHI protette fisicamente",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(d)(1)": {
+    "title": "Controllo di hardware e supporti contenenti ePHI quando vengono spostati o escono",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(d)(2)(i)": {
+    "title": "Smaltimento finale sicuro delle ePHI e dei supporti che le contengono",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(d)(2)(ii)": {
+    "title": "ePHI cancellate dai supporti prima del loro riutilizzo",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(d)(2)(iii)": {
+    "title": "Registro degli spostamenti di hardware e supporti e dei relativi responsabili",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.310(d)(2)(iv)": {
+    "title": "Copia esatta delle ePHI creata prima di spostare le apparecchiature",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.312(a)(1)": {
+    "title": "Controllo tecnico degli accessi affinché solo utenti e software autorizzati raggiungano le ePHI",
+    "assess_note": "La scansione mostra le impostazioni di account, privilegi ed esposizione; la politica di accesso richiede una revisione documentale"
+  },
+  "164.312(a)(2)(i)": {
+    "title": "Ogni utente ha un nome o numero univoco per il tracciamento",
+    "assess_note": "I controlli con credenziali possono mostrare account condivisi o predefiniti; i registri completi delle identità richiedono una revisione"
+  },
+  "164.312(a)(2)(ii)": {
+    "title": "Modalità per accedere alle ePHI necessarie durante un'emergenza",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.312(a)(2)(iii)": {
+    "title": "Sessioni inattive chiuse o bloccate automaticamente",
+    "assess_note": "I controlli con credenziali mostrano le impostazioni di blocco schermo e timeout di inattività"
+  },
+  "164.312(a)(2)(iv)": {
+    "title": "ePHI cifrate e decifrate con un meccanismo adeguato",
+    "assess_note": "I controlli con credenziali mostrano se la cifratura del disco è attiva sugli endpoint analizzati; la cifratura delle ePHI in database, applicazioni e backup richiede una revisione documentale"
+  },
+  "164.312(b)": {
+    "title": "Meccanismi di audit registrano l'attività sui sistemi con ePHI e ne consentono la revisione",
+    "assess_note": "I controlli con credenziali mostrano criteri di audit, auditd e dimensioni dei log; la prassi di revisione dei registri richiede una revisione documentale"
+  },
+  "164.312(c)(1)": {
+    "title": "ePHI protette da modifiche o distruzioni improprie",
+    "assess_note": "La scansione mostra alcune impostazioni di integrità; i controlli sul trattamento dei dati richiedono una revisione documentale"
+  },
+  "164.312(c)(2)": {
+    "title": "Mezzi elettronici per confermare che le ePHI non siano state alterate o distrutte",
+    "assess_note": "La scansione mostra gli strumenti di integrità, se presenti; i controlli a livello applicativo richiedono una revisione"
+  },
+  "164.312(d)": {
+    "title": "Identità di persone o sistemi confermata prima dell'accesso alle ePHI",
+    "assess_note": "La scansione mostra autenticazioni deboli o obsolete; la copertura completa, ad esempio con MFA, richiede una revisione"
+  },
+  "164.312(e)(1)": {
+    "title": "ePHI protette durante la trasmissione in rete",
+    "assess_note": "La scansione mostra versioni TLS, servizi in chiaro e impostazioni di firma"
+  },
+  "164.312(e)(2)(i)": {
+    "title": "Modifiche alle ePHI in transito rilevabili fino al loro smaltimento",
+    "assess_note": "La scansione mostra la firma dei messaggi e la protezione dell'integrità nei protocolli di rete"
+  },
+  "164.312(e)(2)(ii)": {
+    "title": "ePHI cifrate in transito ove opportuno",
+    "assess_note": "La scansione mostra se i servizi usano TLS aggiornato o altra cifratura"
+  },
+  "164.314(a)(1)": {
+    "title": "Contratti o accordi con i business associate che rispettano i requisiti della norma",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.314(a)(2)": {
+    "title": "Clausole contrattuali per business associate, altri accordi e subappaltatori",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.314(b)(1)": {
+    "title": "I documenti del piano sanitario di gruppo proteggono le ePHI gestite dallo sponsor del piano",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.314(b)(2)": {
+    "title": "Clausole del piano su misure di sicurezza, separazione, agenti e segnalazione degli incidenti",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.316(a)": {
+    "title": "Adottate politiche e procedure di sicurezza scritte e ragionevoli",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.316(b)(1)": {
+    "title": "Politiche, azioni e valutazioni conservate in forma scritta o elettronica",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.316(b)(2)(i)": {
+    "title": "Documentazione conservata per sei anni dalla creazione o dall'ultima data di validità",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.316(b)(2)(ii)": {
+    "title": "Documentazione disponibile per le persone che la applicano",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "164.316(b)(2)(iii)": {
+    "title": "Documentazione rivista e aggiornata quando necessario",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "security-router",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Always-on router for the Enterprise Security Posture Playbook. Routes each assessment task to the correct specialist skill and enforces the authorization gate before any active testing.",
+  "keywords": ["router", "security", "assessment", "posture", "orchestration"]
+}

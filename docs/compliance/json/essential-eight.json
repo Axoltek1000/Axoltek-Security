@@ -1,0 +1,146 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "ASD-Essential-Eight",
+  "display": "ACSC / ASD Essential Eight",
+  "catalogue_file": "data/controls/essential-eight.json",
+  "catalogue_version": "2023",
+  "version_note": "Essential Eight Maturity Model (November 2023 edition, as recorded in data/controls/essential-eight.json). ASD updates the model from time to time: check cyber.gov.au for the current edition.",
+  "status_note": "Maturity levels are assessed over time against ASD's assessment process guide. A single Axoltek run shows point-in-time technical evidence only.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "Essential Eight (c) Commonwealth of Australia (Australian Signals Directorate), licensed under CC BY 4.0. Strategy names paraphrased by Axoltek; Axoltek checks indicate likely gaps and are not an ASD Essential Eight maturity assessment. No endorsement is implied.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 8,
+    "operate": 0,
+    "assess": 8,
+    "evidence": 0,
+    "out_of_scope": 0
+  },
+  "controls": [
+    {
+      "id": "E8-APP-CONTROL",
+      "title": "Application control to prevent execution of unapproved software",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "E8-PATCH-APPS",
+      "title": "Patch applications (addressing vulnerabilities promptly)",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PATCH",
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "E8-MACRO-SETTINGS",
+      "title": "Configure Microsoft Office macro settings to block untrusted macros",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "E8-USER-HARDENING",
+      "title": "User application hardening (browser protections and ad-blocking)",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "E8-RESTRICT-ADMIN",
+      "title": "Restrict administrative privileges (no domain admin on workstations; LAPS)",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON"
+      ]
+    },
+    {
+      "id": "E8-PATCH-OS",
+      "title": "Patch operating systems for network devices, servers, and workstations",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PATCH",
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "E8-MFA",
+      "title": "Multi-factor authentication (MFA) for remote access and sensitive portals",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-DEVICE-BIND"
+      ]
+    },
+    {
+      "id": "E8-REGULAR-BACKUP",
+      "title": "Regular backups with isolated, immutable retention",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    }
+  ]
+}

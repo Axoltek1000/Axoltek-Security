@@ -1,0 +1,70 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date.",
+ "currentBuild": "22631",
+ "ubr": 4317,
+ "installationType": "Client",
+ "domainRole": 1,
+ "mpRealtime": false,
+ "mpSigAge": 21,
+ "mpTamper": false,
+ "mpService": true,
+ "asrBlockCount": 0,
+ "blProtection": 0,
+ "smb1Server": 1,
+ "smbSignRequired": 0,
+ "mrxsmb10Present": true,
+ "mrxsmb10Start": 2,
+ "llmnrMulticast": null,
+ "fw": [
+  {
+   "name": "Domain",
+   "enabled": "True",
+   "inbound": "Block"
+  },
+  {
+   "name": "Private",
+   "enabled": "False",
+   "inbound": "Allow"
+  },
+  {
+   "name": "Public",
+   "enabled": "False",
+   "inbound": "Allow"
+  }
+ ],
+ "lapsBackup": null,
+ "lapsLegacy": null,
+ "rdpDeny": 0,
+ "rdpNla": 0,
+ "psSbl": null,
+ "psMod": null,
+ "psTrans": null,
+ "psV2Version": "2.0",
+ "laCount": 3,
+ "laMembers": [
+  {
+   "n": "SIM-WS01\\Administrator",
+   "rid500": true,
+   "da": false
+  },
+  {
+   "n": "SIMCORP\\Domain Admins",
+   "rid500": false,
+   "da": true
+  },
+  {
+   "n": "SIM-WS01\\sim-localadmin",
+   "rid500": false,
+   "da": false
+  }
+ ],
+ "runAsPPL": null,
+ "lmCompat": 3,
+ "wdigest": 1,
+ "enableLua": 1,
+ "spooler": "Running",
+ "w32time": "Running",
+ "secLogMax": 20971520,
+ "rebootRequired": true,
+ "noAutoUpdate": 1
+}

@@ -1,0 +1,28 @@
+{
+  "_comment": "NVD CPE vendor:product (as used by the unauthenticated banner matcher, intel/cpe_match.PRODUCT_ALIASES) -> Linux SOURCE package names per package format (dpkg = Debian/Ubuntu, rpm = RHEL family/SUSE, apk = Alpine). Own work (Apache-2.0, REUSE.toml data/**). Read by tools/axoltek/intel/host_vuln_match.py ONLY to explain an earlier banner-based 'potential' CVE on a Linux host that OSV does not list: when none of the mapped packages is installed the CVE is recorded as not_installed, otherwise as no_data. Both are non-authoritative and never rule anything out. Linux packages are never matched against NVD (distribution backports would give false positives).",
+  "schema": "axoltek.cpe-to-distro-packages/1",
+  "products": {
+    "openbsd:openssh": {"dpkg": ["openssh"], "rpm": ["openssh"], "apk": ["openssh"]},
+    "apache:http_server": {"dpkg": ["apache2"], "rpm": ["httpd", "apache2"], "apk": ["apache2"]},
+    "nginx:nginx": {"dpkg": ["nginx"], "rpm": ["nginx"], "apk": ["nginx"]},
+    "lighttpd:lighttpd": {"dpkg": ["lighttpd"], "rpm": ["lighttpd"], "apk": ["lighttpd"]},
+    "beasts:vsftpd": {"dpkg": ["vsftpd"], "rpm": ["vsftpd"], "apk": ["vsftpd"]},
+    "proftpd:proftpd": {"dpkg": ["proftpd-dfsg"], "rpm": ["proftpd"], "apk": ["proftpd"]},
+    "pureftpd:pure-ftpd": {"dpkg": ["pure-ftpd"], "rpm": ["pure-ftpd"], "apk": ["pure-ftpd"]},
+    "oracle:mysql": {"dpkg": ["mysql-8.0", "mysql-8.4", "mysql-5.7"], "rpm": ["mysql", "mysql8.0", "mysql8.4", "mysql-community"], "apk": ["mysql"]},
+    "mariadb:mariadb": {"dpkg": ["mariadb", "mariadb-10.6", "mariadb-10.11"], "rpm": ["mariadb", "mariadb105", "mariadb1011"], "apk": ["mariadb"]},
+    "postgresql:postgresql": {"dpkg": ["postgresql-13", "postgresql-14", "postgresql-15", "postgresql-16", "postgresql-17"], "rpm": ["postgresql", "postgresql13", "postgresql15", "postgresql16"], "apk": ["postgresql15", "postgresql16", "postgresql17"]},
+    "redis:redis": {"dpkg": ["redis"], "rpm": ["redis"], "apk": ["redis"]},
+    "mongodb:mongodb": {"dpkg": ["mongodb"], "rpm": ["mongodb", "mongodb-org"], "apk": ["mongodb"]},
+    "elastic:elasticsearch": {"dpkg": ["elasticsearch"], "rpm": ["elasticsearch"], "apk": ["elasticsearch"]},
+    "memcached:memcached": {"dpkg": ["memcached"], "rpm": ["memcached"], "apk": ["memcached"]},
+    "openssl:openssl": {"dpkg": ["openssl", "openssl3"], "rpm": ["openssl", "openssl3"], "apk": ["openssl", "openssl3"]},
+    "samba:samba": {"dpkg": ["samba"], "rpm": ["samba"], "apk": ["samba"]},
+    "thekelleys:dnsmasq": {"dpkg": ["dnsmasq"], "rpm": ["dnsmasq"], "apk": ["dnsmasq"]},
+    "dropbear_ssh_project:dropbear_ssh": {"dpkg": ["dropbear"], "rpm": ["dropbear"], "apk": ["dropbear"]},
+    "exim:exim": {"dpkg": ["exim4"], "rpm": ["exim"], "apk": ["exim"]},
+    "postfix:postfix": {"dpkg": ["postfix"], "rpm": ["postfix"], "apk": ["postfix"]},
+    "php:php": {"dpkg": ["php7.4", "php8.1", "php8.2", "php8.3", "php8.4"], "rpm": ["php", "php8.1", "php8.2", "php8.3"], "apk": ["php81", "php82", "php83", "php84"]},
+    "isc:bind": {"dpkg": ["bind9"], "rpm": ["bind", "bind9.18"], "apk": ["bind"]}
+  }
+}

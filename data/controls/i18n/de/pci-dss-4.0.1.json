@@ -1,0 +1,491 @@
+{
+  "_comment": "German (de) display text for pci-dss-4.0.1.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "1": {
+    "title": "Netzwerkfilterkontrollen und ihre Pflege",
+    "assess_note": "Der Scan zeigt erreichbare Dienste und Filterwirkungen; Überprüfungen der Regelsätze erfordern Dokumente."
+  },
+  "2": {
+    "title": "Sichere Konfiguration von Systemkomponenten",
+    "assess_note": "Scan und authentifizierte Prüfungen zeigen die Konfiguration; Standards erfordern Dokumente."
+  },
+  "3": {
+    "title": "Minimierung und Schutz gespeicherter Kontodaten",
+    "assess_note": "Nur relevant für Hosts, die als Karteninhaberdaten-Umgebung markiert sind."
+  },
+  "4": {
+    "title": "Verschlüsselung von Kartendaten in öffentlichen Netzen",
+    "assess_note": "TLS-Prüfungen liefern Nachweise nur für markierte Hosts mit Kartendaten."
+  },
+  "5": {
+    "title": "Schutz vor Schadsoftware für Systeme und Netzwerke",
+    "assess_note": "Authentifizierte Prüfungen zeigen den Virenschutzstatus; Entscheidungen zur Abdeckung erfordern Dokumente."
+  },
+  "6": {
+    "title": "Sicherheit von Systemen und Software über ihren Lebenszyklus",
+    "assess_note": "Schwachstellen- und Patch-Scans liefern Nachweise; die Entwicklungspraxis erfordert Dokumente."
+  },
+  "7": {
+    "title": "Zugriffsbeschränkung auf Komponenten und Kartendaten nach Kenntnisbedarf",
+    "assess_note": "Konto- und Gruppendaten liefern einen Teilnachweis; Zugriffsgenehmigungen erfordern Dokumente."
+  },
+  "8": {
+    "title": "Identifizierung und Authentifizierung von Benutzern",
+    "assess_note": "Verzeichnis- und Authentifizierungseinstellungen liefern einen Teilnachweis."
+  },
+  "9": {
+    "title": "Physische Zugangskontrollen für Kartendaten",
+    "assess_note": "Physische Maßnahmen liegen außerhalb eines technischen Scans."
+  },
+  "10": {
+    "title": "Protokollierung und Überwachung des Zugriffs auf Komponenten und Kartendaten",
+    "assess_note": "Die Protokollierungskonfiguration kann geprüft werden; die Auswertungspraxis muss nachgewiesen werden."
+  },
+  "11": {
+    "title": "Wiederkehrendes Sicherheitstestprogramm",
+    "assess_note": "Dieser Auftrag ist ein einzelner Testdurchlauf; das regelmäßige Programm muss nachgewiesen werden."
+  },
+  "12": {
+    "title": "Sicherheitsrichtlinien und -programme der Organisation",
+    "assess_note": "Größtenteils außerhalb eines technischen Scans; Erkennungs- und End-of-Life-Befunde unterstützen nur die Festlegung des Prüfumfangs und die Asset-Überprüfung."
+  },
+  "1.1": {
+    "title": "Governance-Rollen und Verfahren für Netzwerksicherheitskontrollen",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "1.2": {
+    "title": "Festlegung und Pflege der Regelsätze für die Netzwerkfilterung",
+    "assess_note": "Exporte der Regelsätze können geprüft werden; Änderungsaufzeichnungen erfordern Dokumente."
+  },
+  "1.3": {
+    "title": "Einschränkung des Datenverkehrs der Karteninhaberdaten-Umgebung",
+    "assess_note": "Scans von außerhalb des markierten Segments liefern Nachweise für erreichbare Dienste."
+  },
+  "1.4": {
+    "title": "Filterung an Vertrauensgrenzen zwischen Netzwerken",
+    "assess_note": "Scans der externen Erreichbarkeit liefern Nachweise für die Filterung an der Netzgrenze."
+  },
+  "1.5": {
+    "title": "Risiko durch Geräte mit Verbindung zu mehreren Netzen für die Karteninhaberdaten-Umgebung",
+    "assess_note": "Firewall-Einstellungen von Endgeräten auf markierten Hosts liefern einen Teilnachweis."
+  },
+  "2.1": {
+    "title": "Governance-Rollen und Verfahren für sichere Konfiguration",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "2.2": {
+    "title": "Härtungszustand von Systemkomponenten",
+    "assess_note": "Härtungsprüfungen liefern Nachweise; Konfigurationsstandards erfordern Dokumente."
+  },
+  "2.3": {
+    "title": "Sicherheitseinstellungen der Funknetzumgebung",
+    "assess_note": "Die Funknetzprüfung liefert einen Teilnachweis, sofern Funknetze im Prüfumfang liegen."
+  },
+  "3.1": {
+    "title": "Governance-Rollen und Verfahren für den Schutz gespeicherter Kontodaten",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "3.2": {
+    "title": "Minimierung gespeicherter Kontodaten",
+    "assess_note": "Die Datenerkennung kann gespeicherte Daten finden; Aufbewahrungsregeln erfordern Dokumente."
+  },
+  "3.3": {
+    "title": "Aufbewahrung sensibler Authentifizierungsdaten nach der Autorisierung",
+    "assess_note": "Die Datenerkennung kann solche Daten finden; deren Fehlen lässt sich durch einen Scan nicht beweisen."
+  },
+  "3.4": {
+    "title": "Maskierung und Kopierbeschränkungen für vollständige Kartennummern",
+    "assess_note": "Die Prüfung des Anwendungsverhaltens liegt außerhalb eines technischen Scans."
+  },
+  "3.5": {
+    "title": "Schutz gespeicherter Kartennummern",
+    "assess_note": "Verschlüsselungseinstellungen liefern auf markierten Hosts einen Teilnachweis."
+  },
+  "3.6": {
+    "title": "Verwahrung der Schlüssel für gespeicherte Kontodaten",
+    "assess_note": "Die Verwahrung von Schlüsseln liegt außerhalb eines technischen Scans."
+  },
+  "3.7": {
+    "title": "Lebenszyklusverwaltung kryptografischer Schlüssel",
+    "assess_note": "Verfahren zur Schlüsselverwaltung liegen außerhalb eines technischen Scans."
+  },
+  "4.1": {
+    "title": "Governance-Rollen und Verfahren für die Verschlüsselung bei der Übertragung von Kartendaten",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "4.2": {
+    "title": "Transportverschlüsselung für Kartennummern",
+    "assess_note": "TLS-Prüfungen auf markierten Hosts liefern Nachweise; Messaging-Kanäle für Endbenutzer erfordern Dokumente."
+  },
+  "5.1": {
+    "title": "Governance-Rollen und Verfahren für den Schutz vor Schadsoftware",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "5.2": {
+    "title": "Verhinderung, Erkennung und Abwehr von Schadsoftware",
+    "assess_note": "Authentifizierte Prüfungen zeigen das Vorhandensein eines Virenschutzes."
+  },
+  "5.3": {
+    "title": "Betriebsstatus und Aktualisierung des Virenschutzes",
+    "assess_note": "Authentifizierte Prüfungen zeigen Alter und Status der Signaturen."
+  },
+  "5.4": {
+    "title": "Schutz von Personen vor Phishing",
+    "assess_note": "Prüfungen der E-Mail-Domains liefern einen Teilnachweis für Anti-Phishing-Maßnahmen."
+  },
+  "6.1": {
+    "title": "Governance-Rollen und Verfahren für sichere Systeme und Software",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "6.2": {
+    "title": "Sichere Entwicklung individueller und angepasster Software",
+    "assess_note": "Pipeline- und Code-Prüfungen liefern einen Teilnachweis, sofern Repositorys im Prüfumfang liegen."
+  },
+  "6.3": {
+    "title": "Erkennung, Priorisierung und Behebung von Schwachstellen",
+    "assess_note": "Schwachstellen- und Patch-Scans liefern Nachweise; Software-Inventar und Priorisierungsprozess erfordern Dokumente."
+  },
+  "6.4": {
+    "title": "Schutz von Webanwendungen mit Internetzugang vor Angriffen",
+    "assess_note": "Web-Scans liefern einen Teilnachweis; das Schutzkonzept erfordert Dokumente."
+  },
+  "6.5": {
+    "title": "Änderungskontrolle für Systemkomponenten",
+    "assess_note": "Änderungsaufzeichnungen liegen außerhalb eines technischen Scans."
+  },
+  "7.1": {
+    "title": "Governance-Rollen und Verfahren für die Zugriffsbeschränkung",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "7.2": {
+    "title": "Festlegung und Vergabe von Zugriffsrechten",
+    "assess_note": "Daten zu Gruppenmitgliedschaften liefern einen Teilnachweis."
+  },
+  "7.3": {
+    "title": "Durchsetzung über Zugriffskontrollsysteme",
+    "assess_note": "Verzeichniseinstellungen liefern einen Teilnachweis."
+  },
+  "8.1": {
+    "title": "Governance-Rollen und Verfahren für Identifizierung und Authentifizierung",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "8.2": {
+    "title": "Verwaltung von Benutzeridentitäten und Kontolebenszyklus",
+    "assess_note": "Kontodaten aus dem Verzeichnis liefern einen Teilnachweis."
+  },
+  "8.3": {
+    "title": "Authentifizierungsstärke für Benutzer und Administratoren",
+    "assess_note": "Einstellungen der Passwort- und Sperrrichtlinie liefern einen Teilnachweis."
+  },
+  "8.4": {
+    "title": "MFA-Abdeckung für den Zugriff auf die Karteninhaberdaten-Umgebung",
+    "assess_note": "Die MFA-Konfiguration liefert einen Teilnachweis für markierte Hosts."
+  },
+  "8.5": {
+    "title": "Missbrauchsresistenz des MFA-Systems",
+    "assess_note": "Die MFA-Konfiguration liefert einen Teilnachweis."
+  },
+  "8.6": {
+    "title": "Nutzungskontrollen für System- und Anwendungskonten",
+    "assess_note": "Geheimnis-Scans und Daten zu Dienstkonten liefern einen Teilnachweis."
+  },
+  "9.1": {
+    "title": "Governance-Rollen und Verfahren für physische Sicherheit",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "9.2": {
+    "title": "Zutrittskontrollen für Standorte mit Kartendaten",
+    "assess_note": "Physische Maßnahmen liegen außerhalb eines technischen Scans."
+  },
+  "9.3": {
+    "title": "Physische Zutrittsberechtigung für Mitarbeitende und Besucher",
+    "assess_note": "Physische Maßnahmen liegen außerhalb eines technischen Scans."
+  },
+  "9.4": {
+    "title": "Aufbewahrung, Handhabung und Vernichtung von Datenträgern mit Kartendaten",
+    "assess_note": "Der Umgang mit Datenträgern liegt außerhalb eines technischen Scans."
+  },
+  "9.5": {
+    "title": "Schutz von Kartenlesegeräten vor Manipulation und Austausch",
+    "assess_note": "Die Inspektion von Geräten liegt außerhalb eines technischen Scans."
+  },
+  "10.1": {
+    "title": "Governance-Rollen und Verfahren für Protokollierung und Überwachung",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "10.2": {
+    "title": "Inhalt der Audit-Protokolle zu Benutzeraktivitäten und Auffälligkeiten",
+    "assess_note": "Einstellungen der Überwachungsrichtlinie liefern einen Teilnachweis."
+  },
+  "10.3": {
+    "title": "Schutz der Audit-Protokolle vor Manipulation und Verlust",
+    "assess_note": "Berechtigungen und Weiterleitungseinstellungen von Protokollen liefern einen Teilnachweis."
+  },
+  "10.4": {
+    "title": "Prüfung der Audit-Protokolle auf Auffälligkeiten",
+    "assess_note": "Protokollwerkzeuge können sichtbar sein; die Auswertungspraxis muss nachgewiesen werden."
+  },
+  "10.5": {
+    "title": "Aufbewahrung der Audit-Protokolle",
+    "assess_note": "Aufbewahrungseinstellungen liefern einen Teilnachweis."
+  },
+  "10.6": {
+    "title": "Zeitsynchronisierung über alle Systeme",
+    "assess_note": "Einstellungen zur Zeitsynchronisierung liefern einen Teilnachweis."
+  },
+  "10.7": {
+    "title": "Erkennung und Behandlung von Ausfällen kritischer Sicherheitskontrollen",
+    "assess_note": "Die Alarmierungskonfiguration liefert einen Teilnachweis."
+  },
+  "11.1": {
+    "title": "Governance-Rollen und Verfahren für Sicherheitstests",
+    "assess_note": "Nachweis durch die Organisation: Dokumente und Rollenzuweisungen liegen außerhalb eines technischen Scans."
+  },
+  "11.2": {
+    "title": "Inventar der Funkzugangspunkte und Erkennung nicht autorisierter Zugangspunkte",
+    "assess_note": "Die Funknetzprüfung liefert einen Teilnachweis."
+  },
+  "11.3": {
+    "title": "Rhythmus interner und externer Schwachstellenscans und Behebung",
+    "assess_note": "Dieser Auftrag ist ein einzelner interner Scan und kein Scan eines zugelassenen Scan-Anbieters; der Rhythmus muss nachgewiesen werden."
+  },
+  "11.4": {
+    "title": "Penetrationstestprogramm und Behebung",
+    "assess_note": "Auftragsergebnisse liefern einen Teilnachweis; das regelmäßige Programm erfordert Dokumente."
+  },
+  "11.5": {
+    "title": "Überwachung auf Angriffe und Dateiintegrität",
+    "assess_note": "Die Konfiguration der Erkennungswerkzeuge liefert einen Teilnachweis."
+  },
+  "11.6": {
+    "title": "Erkennung von Änderungen und Manipulationen an Zahlungsseiten",
+    "assess_note": "Nur für markierte Hosts mit Zahlungsseiten; die Werkzeuge müssen nachgewiesen werden."
+  },
+  "12.1": {
+    "title": "Pflege und Kommunikation der Informationssicherheitsrichtlinie",
+    "assess_note": "Richtliniendokumente liegen außerhalb eines technischen Scans."
+  },
+  "12.2": {
+    "title": "Regeln zur zulässigen Nutzung von Endbenutzertechnologien",
+    "assess_note": "Richtliniendokumente liegen außerhalb eines technischen Scans."
+  },
+  "12.3": {
+    "title": "Erkennung und Behandlung von Risiken für die Karteninhaberdaten-Umgebung",
+    "assess_note": "End-of-Life-Befunde liefern einen Teilnachweis; Risikoanalysen erfordern Dokumente."
+  },
+  "12.4": {
+    "title": "Verantwortung der Geschäftsleitung für die Sicherheit von Kartendaten",
+    "assess_note": "Governance liegt außerhalb eines technischen Scans."
+  },
+  "12.5": {
+    "title": "Dokumentation und Bestätigung des Geltungsbereichs der Kartendatensicherheit",
+    "assess_note": "Die Erkennung unterstützt die Festlegung des Prüfumfangs; dessen Bestätigung erfordert Dokumente."
+  },
+  "12.6": {
+    "title": "Laufendes Programm zur Sicherheitssensibilisierung",
+    "assess_note": "Schulungsnachweise liegen außerhalb eines technischen Scans."
+  },
+  "12.7": {
+    "title": "Personalüberprüfung gegen Insider-Risiken",
+    "assess_note": "Aufzeichnungen zur Personalüberprüfung liegen außerhalb eines technischen Scans."
+  },
+  "12.8": {
+    "title": "Risikomanagement für externe Dienstleister",
+    "assess_note": "Lieferantenaufzeichnungen liegen außerhalb eines technischen Scans."
+  },
+  "12.9": {
+    "title": "Unterstützung der Kunden durch Dienstleister bei der Kartendatensicherheit",
+    "assess_note": "Vereinbarungen mit Dienstleistern liegen außerhalb eines technischen Scans."
+  },
+  "12.10": {
+    "title": "Bereitschaft zur Reaktion auf Vorfälle",
+    "assess_note": "Pläne und Übungen zur Reaktion auf Sicherheitsvorfälle liegen außerhalb eines technischen Scans."
+  },
+  "1.2.1": {
+    "title": "Konfigurationsstandards für Regelsätze der Netzwerkfilterung",
+    "assess_note": "Exporte der Regelsätze können verglichen werden; Standards erfordern Dokumente."
+  },
+  "1.3.1": {
+    "title": "Einschränkung eingehenden Datenverkehrs zur Karteninhaberdaten-Umgebung",
+    "assess_note": "Erreichbarkeitsscans in Richtung markierter Hosts liefern einen direkten Nachweis."
+  },
+  "1.3.2": {
+    "title": "Einschränkung ausgehenden Datenverkehrs aus der Karteninhaberdaten-Umgebung",
+    "assess_note": "Tests des ausgehenden Datenverkehrs von markierten Hosts liefern einen Teilnachweis."
+  },
+  "1.4.1": {
+    "title": "Filterkontrollen an Grenzen zwischen vertrauenswürdigen und nicht vertrauenswürdigen Netzen",
+    "assess_note": "Externe Scans liefern einen Teilnachweis für eine Netzgrenze."
+  },
+  "1.4.2": {
+    "title": "Einschränkung eingehenden Datenverkehrs aus nicht vertrauenswürdigen Netzen",
+    "assess_note": "Scans der externen Erreichbarkeit liefern einen direkten Nachweis."
+  },
+  "1.5.1": {
+    "title": "Sicherheitseinstellungen auf Geräten mit Verbindung zu mehreren Netzen",
+    "assess_note": "Einstellungen der Host-Firewall liefern einen Teilnachweis."
+  },
+  "2.2.1": {
+    "title": "Abdeckung der Systemkomponenten durch Konfigurationsstandards",
+    "assess_note": "Härtungsprüfungen zeigen Abweichungen; Standards erfordern Dokumente."
+  },
+  "2.2.2": {
+    "title": "Umgang mit Standardkonten der Hersteller",
+    "assess_note": "Prüfungen auf Standard-Zugangsdaten liefern einen direkten Nachweis."
+  },
+  "2.2.4": {
+    "title": "Erreichbarkeit nicht benötigter Dienste, Protokolle und Funktionen",
+    "assess_note": "Port- und Dienst-Scans liefern einen direkten Nachweis."
+  },
+  "2.2.5": {
+    "title": "Begründung und zusätzliche Schutzmaßnahmen für unsichere Dienste",
+    "assess_note": "Scans finden unsichere Dienste; deren Begründung erfordert Dokumente."
+  },
+  "2.2.7": {
+    "title": "Verschlüsselung des administrativen Zugriffs außerhalb der Konsole",
+    "assess_note": "Prüfungen der Protokolle für die Fernverwaltung liefern einen direkten Nachweis."
+  },
+  "3.5.1": {
+    "title": "Unlesbarkeit gespeicherter Kartennummern (Hash, Kürzung, Token, Verschlüsselung)",
+    "assess_note": "Datenerkennung und Verschlüsselungseinstellungen liefern einen Teilnachweis."
+  },
+  "4.2.1": {
+    "title": "Stärke der Transportkryptografie und Vertrauenswürdigkeit des Serverschlüssels für Kartendaten",
+    "assess_note": "Prüfungen von TLS-Protokoll, Cipher und Vertrauenswürdigkeit des Serverschlüssels liefern einen direkten Nachweis."
+  },
+  "5.2.1": {
+    "title": "Verteilungsabdeckung des Virenschutzes",
+    "assess_note": "Authentifizierte Prüfungen zeigen die Verteilung."
+  },
+  "5.3.1": {
+    "title": "Aktualität von Virenschutz-Engine und Signaturen",
+    "assess_note": "Authentifizierte Prüfungen zeigen den Aktualisierungsstatus."
+  },
+  "5.4.1": {
+    "title": "Automatisierte Anti-Phishing-Mechanismen",
+    "assess_note": "E-Mail-Authentifizierungseinträge liefern einen Teilnachweis."
+  },
+  "6.3.1": {
+    "title": "Erkennung von Schwachstellen und Risikoeinstufung",
+    "assess_note": "Schwachstellenscans liefern einen direkten Nachweis für gescannte Hosts."
+  },
+  "6.3.3": {
+    "title": "Zeitnahe Installation von Sicherheitspatches",
+    "assess_note": "Prüfungen von Patches und fehlenden Updates liefern einen direkten Nachweis."
+  },
+  "6.4.1": {
+    "title": "Bewertung oder Abschirmung von Webanwendungen mit Internetzugang",
+    "assess_note": "Web-Scans liefern einen Teilnachweis."
+  },
+  "6.4.2": {
+    "title": "Automatisierte Abwehr von Angriffen auf Webanwendungen mit Internetzugang",
+    "assess_note": "Die Erkennung von Webschutz liefert einen Teilnachweis."
+  },
+  "7.2.1": {
+    "title": "Zugriffskontrollmodell nach dem Prinzip der minimalen Rechte",
+    "assess_note": "Daten zu privilegierten Gruppen liefern einen Teilnachweis."
+  },
+  "8.2.1": {
+    "title": "Vergabe eindeutiger Benutzerkennungen",
+    "assess_note": "Verzeichnisdaten liefern einen Teilnachweis."
+  },
+  "8.2.2": {
+    "title": "Nutzung gemeinsamer und generischer Konten nur in Ausnahmefällen",
+    "assess_note": "Daten zu Kontobenennung und -nutzung liefern einen Teilnachweis."
+  },
+  "8.2.6": {
+    "title": "Bereinigung veralteter Benutzerkonten (90-Tage-Frist)",
+    "assess_note": "Daten zur letzten Anmeldung liefern einen Teilnachweis."
+  },
+  "8.3.6": {
+    "title": "Einstellungen zu Passwortlänge und -komplexität für Benutzerkonten",
+    "assess_note": "Einstellungen der Passwortrichtlinie liefern einen Teilnachweis."
+  },
+  "8.4.1": {
+    "title": "MFA für administrativen Zugriff außerhalb der Konsole auf die Karteninhaberdaten-Umgebung",
+    "assess_note": "MFA-Einstellungen für markierte Hosts liefern einen Teilnachweis."
+  },
+  "8.4.2": {
+    "title": "MFA für jeden Zugriff auf die Karteninhaberdaten-Umgebung",
+    "assess_note": "MFA-Einstellungen für markierte Hosts liefern einen Teilnachweis."
+  },
+  "8.4.3": {
+    "title": "MFA für Fernzugriff von außerhalb des Netzwerks",
+    "assess_note": "Erreichbarkeit und Einstellungen des Fernzugriffs liefern einen Teilnachweis."
+  },
+  "8.6.1": {
+    "title": "Einschränkung interaktiver Anmeldungen für System- und Anwendungskonten",
+    "assess_note": "Einstellungen von Dienstkonten liefern einen Teilnachweis."
+  },
+  "8.6.2": {
+    "title": "Fest codierte Passwörter von Systemkonten in Skripten und Quellcode",
+    "assess_note": "Geheimnis-Scans liefern einen direkten Nachweis, sofern Code und Dateien im Prüfumfang liegen."
+  },
+  "8.6.3": {
+    "title": "Schutz und Wechsel der Passwörter von System- und Anwendungskonten",
+    "assess_note": "Daten zum Passwortalter liefern einen Teilnachweis."
+  },
+  "10.2.1": {
+    "title": "Aktivierung der Audit-Protokollierung auf Systemkomponenten",
+    "assess_note": "Einstellungen der Überwachungsrichtlinie liefern einen Teilnachweis."
+  },
+  "10.4.1": {
+    "title": "Tägliche Prüfung von Sicherheitsereignissen und wichtigen Protokollen",
+    "assess_note": "Protokollwerkzeuge können sichtbar sein; die tägliche Auswertung muss nachgewiesen werden."
+  },
+  "10.5.1": {
+    "title": "Aufbewahrungsdauer der Audit-Protokolle (ein Jahr)",
+    "assess_note": "Aufbewahrungseinstellungen liefern einen Teilnachweis."
+  },
+  "10.6.1": {
+    "title": "Technik zur Uhrzeitsynchronisierung",
+    "assess_note": "Einstellungen zur Zeitsynchronisierung liefern einen Teilnachweis."
+  },
+  "10.7.2": {
+    "title": "Alarmierung bei Ausfällen kritischer Sicherheitskontrollsysteme",
+    "assess_note": "Die Alarmierungskonfiguration liefert einen Teilnachweis."
+  },
+  "11.2.1": {
+    "title": "Verwaltung autorisierter und nicht autorisierter Funkzugangspunkte",
+    "assess_note": "Funknetzerhebungen liefern einen direkten Nachweis zum Zeitpunkt des Scans."
+  },
+  "11.3.1": {
+    "title": "Vierteljährliche interne Schwachstellenscans",
+    "assess_note": "Dieser Auftrag ist ein einzelner Scan; der vierteljährliche Rhythmus muss nachgewiesen werden."
+  },
+  "11.3.2": {
+    "title": "Vierteljährliche externe Scans durch einen zugelassenen Scan-Anbieter",
+    "assess_note": "Kein ASV-Scan: Ergebnisse externer Scans sind nur ergänzende Nachweise."
+  },
+  "11.4.1": {
+    "title": "Methodik für Penetrationstests",
+    "assess_note": "Die Auftragsmethodik liefert einen Teilnachweis."
+  },
+  "11.4.5": {
+    "title": "Test der Segmentierungskontrollen zur Isolierung der Karteninhaberdaten-Umgebung",
+    "assess_note": "Erreichbarkeitstests in Richtung markierter Hosts liefern einen Teilnachweis."
+  },
+  "11.5.1": {
+    "title": "Abdeckung durch Netzwerk-Angriffserkennung und -abwehr",
+    "assess_note": "Die Sensorkonfiguration liefert einen Teilnachweis."
+  },
+  "11.6.1": {
+    "title": "Alarmierung bei Änderungen und Manipulationen an Zahlungsseiten",
+    "assess_note": "Header-Prüfungen der Zahlungsseite liefern einen Teilnachweis."
+  },
+  "12.3.4": {
+    "title": "Prüfung der eingesetzten Hard- und Software, einschließlich Supportende",
+    "assess_note": "End-of-Life-Befunde liefern einen Teilnachweis."
+  },
+  "12.5.1": {
+    "title": "Inventar der Systemkomponenten im Geltungsbereich",
+    "assess_note": "Die Erkennung liefert einen Teilnachweis."
+  },
+  "12.5.2": {
+    "title": "Jährliche Bestätigung des Geltungsbereichs der Kartendatensicherheit",
+    "assess_note": "Die Erkennung unterstützt die Festlegung des Prüfumfangs; die Bestätigung erfordert Dokumente."
+  },
+  "12.10.1": {
+    "title": "Bereitschaft des Plans zur Reaktion auf Vorfälle",
+    "assess_note": "Pläne und Übungen zur Reaktion auf Sicherheitsvorfälle liegen außerhalb eines technischen Scans."
+  }
+}

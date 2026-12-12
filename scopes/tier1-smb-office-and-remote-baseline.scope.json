@@ -1,0 +1,49 @@
+{
+  "$comment": "AXOLTEK SCOPE PRESET 01 — TIER 1 (Autonomous Read-Only) | Small Business, Branch Office & Remote Workforce (<100 Staff). BEFORE USE: inScopeDomains match exactly, so hosts inside a zone need an explicit '*.<domain>' entry and every address a name resolves to must lie inside inScopeCidrs/inScopeHosts; an outOfScope hostname that does not resolve blocks EVERY scan until it resolves or is replaced by its IPv4 address(es) (the example names below do not resolve).",
+  "presetId": "tier1-smb-office-and-remote-baseline",
+  "recommendedTier": 1,
+  "organizationProfile": "Small Business / Branch Office (<100 Staff)",
+  "engagement": "SMB Security Baseline & Email/Wi-Fi Hygiene Assessment",
+  "authorizedBy": "",
+  "window": {
+    "start": "",
+    "end": ""
+  },
+  "stopFlagPath": "./engagement/STOP",
+  "maxRatePps": 400,
+  "inScopeCidrs": [
+    "192.168.1.0/24"
+  ],
+  "inScopeHosts": [
+    "192.168.1.1"
+  ],
+  "inScopeDomains": [],
+  "outOfScope": [
+    "192.168.1.250"
+  ],
+  "prohibitedPatterns": [
+    "nse-brute",
+    "--fuzz"
+  ],
+  "tier3Governance": {
+    "$comment": "Keep LOCKED (enabled=false) for SMB Tier-1 read-only baseline assessments.",
+    "enabled": false,
+    "socNotified": false,
+    "changeWindowTicket": "",
+    "isolatedOrHardenedTargetConfirmed": false,
+    "maxDurationMinutes": 30
+  },
+  "reporting": {
+    "credentialDisclosure": "masked",
+    "classification": "IN CONFIDENCE",
+    "disclosureApprovedBy": "",
+    "requireResetBeforeDisclosure": true,
+    "aiProcessing": {
+      "allowed": "local",
+      "providers": [],
+      "approvedBy": "",
+      "notes": "local = loopback Ollama only; set allowed=cloud, list providers and approvedBy to permit redacted cloud synthesis"
+    }
+  },
+  "notes": "Designed for Small Businesses (<100 staff). Performs gentle (400 pps) Tier-1 read-only LAN discovery, router UPnP/WAN-admin exposure check, Wi-Fi WPA2/WPA3 transition audit, endpoint BitLocker/Defender/NetBIOS checks, local unauthenticated AI port (:11434) check, and public email anti-spoofing (SPF, DKIM, DMARC) validation. VoIP desk-phone gateway (.250) excluded."
+}

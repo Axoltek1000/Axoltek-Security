@@ -1,0 +1,6 @@
+{
+  "items": [
+    {"cve": "CVE-2026-11111", "asset": "10.50.20.40", "product": "Example Gateway", "kev_date_added": "2026-11-10T00:00:00Z", "sla_hours": 72, "due_by": "2026-11-13T00:00:00Z", "state": "open", "ticket_ref": null},
+    {"cve": "CVE-2026-44444", "asset": "10.50.20.41", "product": "Example VPN", "kev_date_added": "2026-11-01T00:00:00Z", "sla_hours": 72, "due_by": "2026-11-04T00:00:00Z", "state": "verified", "ticket_ref": "CHG-1"}
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "axoltek.alerting-config/1",
+  "_comment": "SPDX-License-Identifier: Apache-2.0. Copy to <engagement>/alerting.json (gitignored). Secrets go in environment variables named by *Env keys. Execution is dry-run and decoy auto-response is OFF until a named person opts in.",
+  "engagementShortId": "ENG-0001",
+  "service": {
+    "bind": "127.0.0.1",
+    "port": 8711,
+    "allowNonLoopbackBind": false,
+    "publicBaseUrl": "http://127.0.0.1:8711",
+    "trustedProxies": [],
+    "maxBodyBytes": 65536,
+    "replayWindowSeconds": 300,
+    "rateLimit": { "perSourcePerMinute": 60, "globalPerMinute": 600 },
+    "queueSize": 256,
+    "workerCap": 32
+  },
+  "sources": {
+    "sentinel": { "auth": "hmac", "secretEnv": "AXO_ALERT_SENTINEL_SECRET", "detector": "sentinel" },
+    "canary": { "auth": "hmac", "secretEnv": "AXO_ALERT_CANARY_SECRET", "detector": "canary" }
+  },
+  "devices": [],
+  "approvers": [
+    { "id": "approver-1", "name": "REPLACE with first approver full name", "channels": ["ntfy-approver-1"] },
+    { "id": "approver-2", "name": "REPLACE with second approver full name", "channels": ["ntfy-approver-2"] }
+  ],
+  "channels": {
+    "ntfy-approver-1": { "type": "ntfy", "url": "https://ntfy.sh", "topic": "REPLACE_with_a_long_random_topic_1", "tokenEnv": "AXO_NTFY_TOKEN" },
+    "ntfy-approver-2": { "type": "ntfy", "url": "https://ntfy.sh", "topic": "REPLACE_with_a_long_random_topic_2", "tokenEnv": "AXO_NTFY_TOKEN" }
+  },
+  "protected": {
+    "gateways": [],
+    "dnsServers": [],
+    "domainControllers": [],
+    "neverTouchHosts": [],
+    "allowList": [],
+    "approverNetworks": [],
+    "ownAddresses": []
+  },
+  "deception": {
+    "autoResponse": {
+      "enabled": false,
+      "approvedBy": "",
+      "approvedAt": "",
+      "blockAdapter": "windows_firewall",
+      "maxConcurrentBlocks": 20,
+      "maxBlocksPerHour": 30
+    }
+  },
+  "adapters": {
+    "entra": { "tokenEnv": "AXOLTEK_GRAPH_TOKEN" },
+    "opnsense": { "baseUrl": "https://opnsense.invalid", "alias": "axoltek_autoblock", "keyEnv": "AXOLTEK_OPNSENSE_KEY", "secretEnv": "AXOLTEK_OPNSENSE_SECRET" },
+    "webhook": { "urlEnv": "AXOLTEK_BLOCK_WEBHOOK_URL", "tokenEnv": "AXOLTEK_BLOCK_WEBHOOK_TOKEN" }
+  },
+  "execution": { "live": false },
+  "packages": { "ttlHours": 4, "linkTtlMinutes": 120, "maxOpen": 50 }
+}

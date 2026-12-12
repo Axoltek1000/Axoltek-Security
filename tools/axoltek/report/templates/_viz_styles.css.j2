@@ -1,0 +1,35 @@
+{#- SPDX-License-Identifier: Apache-2.0
+    SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+    Shared CSS for the rich report visuals (KPI tiles, charts, diagrams, exposure map). Included INSIDE the <style>
+    element of posture_report, remediation_report and variant_base, so every deliverable prints the same way. -#}
+/* Rich visuals: KPI tiles, donut, heatmap, bars, roadmap, attack paths, defence flow, exposure map */
+.diagram-wrap svg { max-width:100%; height:auto; }
+.viz-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; align-items:center; margin-top:12px; }
+.kpi-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:12px 0 16px; }
+.kpi-tiles .stat-card { background:var(--surface-2, var(--surface)); border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center; }
+.kpi-tiles .stat-num { font-size:30px; font-weight:800; line-height:1.15; }
+.kpi-tiles .stat-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; }
+.kpi-tiles .crit-color { color:var(--crit); } .kpi-tiles .high-color { color:var(--high); }
+.kpi-tiles .med-color { color:var(--med, var(--high)); } .kpi-tiles .low-color { color:var(--low, var(--ok)); }
+.viz-caption { font-size:12.5px; color:var(--muted); margin:8px 0 0; }
+.exposure-country-table { margin-top:14px; }
+.exposure-country-table caption { text-align:left; font-weight:700; color:var(--text-bright); padding:4px 0 6px; }
+.viz-defs { position:absolute; width:0; height:0; overflow:hidden; }
+/* Phones: wide diagrams keep a legible minimum width and scroll sideways inside their frame instead of shrinking. */
+@media screen and (max-width: 700px) {
+  .diagram-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .diagram-wrap svg.axd-diagram { min-width:720px; }
+  .diagram-wrap svg.axc-wide { min-width:600px; }
+}
+@media print {
+  .diagram-wrap, .kpi-tiles, .viz-grid, .stat-card, .exposure-country-table { break-inside:avoid; page-break-inside:avoid; }
+  h2, h3, .section-title, .eyebrow { break-after:avoid; page-break-after:avoid; }
+  .diagram-wrap { overflow:visible !important; }
+  .diagram-wrap svg { max-height:24cm; }
+  /* Black-and-white safe: severity / risk fills get a pattern as well as a colour (defs in _viz_defs.html.j2). */
+  svg [data-sev="critical"], svg [data-risk="critical"] { fill:url(#axv-pat-critical) !important; fill-opacity:1 !important; }
+  svg [data-sev="high"], svg [data-risk="high"] { fill:url(#axv-pat-high) !important; fill-opacity:1 !important; }
+  svg [data-sev="medium"], svg [data-risk="medium"] { fill:url(#axv-pat-medium) !important; fill-opacity:1 !important; }
+  svg [data-sev="low"], svg [data-risk="low"] { fill:url(#axv-pat-low) !important; fill-opacity:1 !important; }
+  svg [data-sev="info"], svg [data-risk="info"] { fill:url(#axv-pat-info) !important; fill-opacity:1 !important; }
+}

@@ -1,0 +1,2 @@
+{"SourceMetadata": {"Data": {"Filesystem": {"file": "app/settings.py", "line": 40}}}, "DetectorName": "OpenAI", "Verified": false, "Raw": "FAKE_TRUFFLEHOG_RAW_DO_NOT_STORE", "Redacted": "sk-...xyz"}
+{"SourceMetadata": {"Data": {"Git": {"file": "ci/deploy.sh", "line": 7, "commit": "def456"}}}, "DetectorName": "AWS", "Verified": true, "Raw": "FAKE_TRUFFLEHOG_RAW_2_DO_NOT_STORE"}

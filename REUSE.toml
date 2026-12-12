@@ -1,0 +1,192 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+#
+# REUSE 3.x annotations for files that cannot carry a comment header
+# (JSON, CSV, text data, images) and for generated sample/fixture files.
+# Run `reuse lint` on the exported release set (tools/Export-PublicRelease.ps1 -Destination ...).
+# The licence texts are in LICENSES/ (file name = SPDX id). Third-party data keeps its own licence below.
+version = 1
+
+[[annotations]]
+path = [
+  "data/**", "scopes/**", "examples/**", "tools/**/*.json", "tools/**/*.txt",
+  "tools/axoltek/tests/fixtures/**", "plugins/**/*.json", ".claude-plugin/**",
+  "docs/**", "*.md", "NOTICE", "VERSION", ".github/**",
+  # DISCLAIMER.md, CLA.md, TRADEMARKS.md and the other root *.md files carry their own SPDX header too.
+  # Files without a comment syntax (or generated) that are original Axoltek work.
+  "**/*.md", "tools/**/*.tmpl", "tools/**/*.png", "tools/**/*.in", ".gitignore", "*.bat",
+  "release-manifest.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Axoltek (axoltek.net) and contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Brand media (logo, mascot, README banner, feature grid, war-room story, teaser video). These are
+# Axoltek trademarks and marketing media, NOT covered by the code licence: all rights reserved,
+# see LICENSES/LicenseRef-Axoltek-Brand-Assets.txt and TRADEMARKS.md.
+# tools/assets/axoltek-logo-b64.txt is the logo copy (base64 WebP) that the app and the report renderer embed.
+[[annotations]]
+path = ["docs/assets/brand/**", "docs/assets/axoltek-logo.*", "docs/assets/axoltek-hero-banner.*",
+        "tools/assets/axoltek-logo-b64.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Axoltek (axoltek.net)"
+SPDX-License-Identifier = "LicenseRef-Axoltek-Brand-Assets"
+
+# Files that show or embed the logo or mascot as unmodified Axoltek software renders them: the GUI
+# screenshots of the guided tour and the sample reports (which embed the logo copy above). The
+# screenshots and the report text are Apache-2.0; the Axoltek logo and mascot shown in them stay brand
+# assets (Apache-2.0 section 6 grants no trademark rights). LicenseRef-Axoltek-Brand-Assets item 2
+# allows showing and sharing them as unmodified Axoltek software renders them.
+# docs/samples/** is the public sample report (HTML, PDF and WebP previews) built by
+# tools/Build-SampleReport.ps1 from the made-up examples/sample-engagement data only.
+[[annotations]]
+path = ["tools/axoltek/tutorial/img/**", "docs/samples/**",
+        "examples/sample-engagement/report/posture-report.html",
+        "examples/sample-engagement/report/remediation-report.html",
+        "examples/sample-engagement/report/tier3-authorization-record.html"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Axoltek (axoltek.net) and contributors"
+SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-Axoltek-Brand-Assets"
+
+# tools/gui_server.py embeds about 14 Feather icon SVG paths (Copyright (c) 2013-2017 Cole Bemis, MIT) in its
+# HTML. The file's own header says Apache-2.0; this aggregate adds the MIT snippets (MIT permission notice:
+# THIRD-PARTY-NOTICES.md section 9.1).
+[[annotations]]
+path = "tools/gui_server.py"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2013-2017 Cole Bemis (Feather icons)"
+SPDX-License-Identifier = "MIT"
+
+# Code of Conduct: adapted from the Contributor Covenant 2.1, which is licensed under CC BY 4.0. The file
+# carries the same SPDX header; this override keeps the "*.md" default above from claiming it.
+[[annotations]]
+path = ["CODE_OF_CONDUCT.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "Contributor Covenant contributors; adaptations 2026 Axoltek (axoltek.net)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# JSON files whose "description" / "$comment" string begins with the SPDX tag as prose. JSON has no
+# comments, so the in-file tag is not a valid REUSE header; this annotation is authoritative instead.
+[[annotations]]
+path = ["data/alerting/alerting.schema.json", "data/alerting/alerting.template.json",
+        "data/remediation-commands.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Axoltek (axoltek.net) and contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Credentialed-depth data (docs/CREDENTIALED-DEPTH-DESIGN.md, design-C 6.8). Covered by the defaults above;
+# listed explicitly so the provenance is on record:
+#  - data/hardening/*.json: Axoltek's own check logic and wording. CIS / Microsoft Security Baseline
+#    cross-references are IDs only (verified:false); no benchmark text.
+#  - data/vuln-match/*.json: Axoltek's own matching maps (product-name patterns, CPE / package / EOL
+#    slugs, MSRC product names used as identifiers). No feed data is bundled.
+#  - data/controls/*.json (control-catalog/1 & /2): own-words catalogues (IDs plus Axoltek paraphrases).
+#  - tools/axoltek/tests/fixtures/**: SYNTHETIC test fixtures written for the tests (documentation-range
+#    addresses, made-up hosts and packages); no real feed records and no personal data.
+# Runtime feed caches (data/intel-cache/msrc/, osv/, eol/, nvd/) are downloaded by the operator, are
+# gitignored and are excluded from export and installers, so they need no annotation here; their
+# licences and attribution strings are in THIRD-PARTY-NOTICES.md sections 3 and 8.
+[[annotations]]
+path = ["data/hardening/**", "data/vuln-match/**", "tools/axoltek/tests/fixtures/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Axoltek (axoltek.net) and contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Translated display text (P4 sidecars): data/controls/i18n/<lang>/<catalogue>.json and
+# data/hardening/i18n/<lang>/<platform>.json. Translations of Axoltek's own-words control titles and
+# rule wording only, so they keep the Apache-2.0 licence of their English source. Any catalogue whose
+# title_policy is not own-words-paraphrase is never translated: crosswalk.validate_control_sidecars
+# rejects a sidecar for any catalogue whose title_policy is not own-words-paraphrase.
+[[annotations]]
+path = ["data/controls/i18n/**", "data/hardening/i18n/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Axoltek (axoltek.net) and contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Intel-cache seeds. Per-source licence and attribution: data/intel-cache/manifest.json and
+# THIRD-PARTY-NOTICES.md section 1.
+# geoip_db.json is a hand-made SYNTHETIC seed (documentation ranges, illustrative coordinates); it is
+# not DB-IP data. DB-IP attribution applies to the DB-IP Lite data an operator downloads at runtime.
+# The Tor exit and abuse.ch (Feodo Tracker / ThreatFox) seeds are likewise SYNTHETIC: documentation-range
+# addresses (RFC 5737), private-use AS numbers and "-sample" host names. They are not upstream data; the
+# live feeds an operator downloads keep their own terms (THIRD-PARTY-NOTICES.md section 3).
+[[annotations]]
+path = ["data/intel-cache/geoip_db.json", "data/intel-cache/tor_exit_nodes.txt",
+        "data/intel-cache/feodo_tracker.json", "data/intel-cache/threatfox.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Axoltek (axoltek.net) and contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# CISA KEV rows (real catalogue entries): U.S. Government work, public domain in the U.S.; CC0-1.0 is
+# used as the closest SPDX expression of a public-domain dedication. No CISA endorsement is implied.
+[[annotations]]
+path = "data/intel-cache/cisa_kev.json"
+precedence = "override"
+SPDX-FileCopyrightText = "U.S. Cybersecurity and Infrastructure Security Agency (CISA)"
+SPDX-License-Identifier = "CC0-1.0"
+
+# FIRST EPSS rows (real scores): free use with citation; terms in LICENSES/LicenseRef-FIRST-EPSS.txt.
+[[annotations]]
+path = "data/intel-cache/epss.csv"
+precedence = "override"
+SPDX-FileCopyrightText = "FIRST.org, Inc."
+SPDX-License-Identifier = "LicenseRef-FIRST-EPSS"
+
+# Cloud IP-range seed: a few prefixes copied from the providers' published IP-range files (facts);
+# the providers publish them for anyone to use. Terms in LICENSES/LicenseRef-Vendor-Published-Data.txt.
+[[annotations]]
+path = "data/intel-cache/cloud_ranges.json"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Axoltek (axoltek.net) and contributors",
+  "Amazon Web Services, Microsoft and Google (published IP-range data)",
+]
+SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-Vendor-Published-Data"
+
+# CIS Controls v8 catalogue (data/controls/cis-v8.json) uses control IDs plus Axoltek's own short
+# paraphrases (title_policy: "own-words-paraphrase"); no CIS text is reproduced, so it is covered
+# under data/** as Apache-2.0.
+
+# Universal-remote IR library pack. all.bin merges the shipped sets of every permissive/own source:
+# Flipper-IRDB (CC0-1.0), MIT community climate code tables and Home Assistant infrared-protocols
+# (MIT), and Axoltek's own builtin sets (Apache-2.0, tools/axoltek/home/codelib.py).
+# GPL-3.0-only sets are excluded from public builds. Per-set source and licence: PROVENANCE.csv.
+[[annotations]]
+path = "tools/axoltek/home/data/universal/all.bin"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Flipper-IRDB contributors",
+  "2026 Home Assistant Team",
+  "2019 Vassilis Panos",
+  "2026 Axoltek (axoltek.net) and contributors",
+]
+SPDX-License-Identifier = "CC0-1.0 AND MIT AND Apache-2.0"
+
+# Per-source licence texts of the IR library (kept next to the data so they travel with it; the MIT
+# texts carry the upstream copyright lines).
+[[annotations]]
+path = "tools/axoltek/home/data/universal/LICENSES/flipper-irdb.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Creative Commons Corporation (CC0 1.0 legal code)"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "tools/axoltek/home/data/universal/LICENSES/ha-irp.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Home Assistant Team"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "tools/axoltek/home/data/universal/LICENSES/mit-community.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2019 Vassilis Panos"
+SPDX-License-Identifier = "MIT"
+
+# Generated library metadata (notices, provenance table, build statistics) written by
+# tools/axoltek/home/libbuild.py: Axoltek work that describes the third-party data above.
+[[annotations]]
+path = ["tools/axoltek/home/data/universal/NOTICE.txt", "tools/axoltek/home/data/universal/PROVENANCE.csv",
+        "tools/axoltek/home/data/universal/stats.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Axoltek (axoltek.net) and contributors"
+SPDX-License-Identifier = "Apache-2.0"

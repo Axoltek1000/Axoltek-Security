@@ -1,0 +1,32 @@
+{
+ "agentic_hunt_artexprobe_accounts": {
+  "positive": [
+   {
+    "EventID": 4720,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "TargetUserName": "ArtexProbe",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "EventID": 4720,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "svc-web",
+    "TargetUserName": "artex-probe-07",
+    "timestamp": "2026-11-17T10:00:01Z"
+   }
+  ],
+  "negative": [
+   {
+    "EventID": 4720,
+    "Channel": "Security",
+    "Computer": "dc01.example.test",
+    "SubjectUserName": "hr-sync",
+    "TargetUserName": "jsmith",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ]
+ }
+}

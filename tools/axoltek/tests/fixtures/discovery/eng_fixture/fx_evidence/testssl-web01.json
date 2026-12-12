@@ -1,0 +1,24 @@
+[
+ {
+  "id": "TLS1",
+  "ip": "web01.example.test/198.51.100.20",
+  "port": "443",
+  "severity": "LOW",
+  "finding": "offered (deprecated)"
+ },
+ {
+  "id": "SSLv3",
+  "ip": "web01.example.test/198.51.100.20",
+  "port": "443",
+  "severity": "OK",
+  "finding": "not offered"
+ },
+ {
+  "id": "BREACH",
+  "ip": "web01.example.test/198.51.100.20",
+  "port": "443",
+  "severity": "MEDIUM",
+  "cve": "CVE-2013-3587",
+  "finding": "potentially vulnerable, uses gzip HTTP compression"
+ }
+]

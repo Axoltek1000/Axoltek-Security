@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Server Egress To Webhook, OAST Or Tunnel Service
+id: 1f1c6eea-2950-5d7f-ac7e-ef0f5b72ed22
+name: agentic_egress_webhook_oast_tunnel
+status: experimental
+description: >-
+  Detects DNS resolution of, or connections to, webhook capture, out-of-band
+  (OAST) interaction and reverse-tunnel services. Agentic intrusions used hundreds of
+  rotating webhook.site URLs for C2 and exfiltration. Servers should not reach these.
+references:
+  - https://attack.mitre.org/techniques/T1567/
+  - https://attack.mitre.org/techniques/T1572/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.exfiltration
+  - attack.command_and_control
+  - attack.t1567
+  - attack.t1572
+  - attack.t1102
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_dns:
+    QueryName|endswith:
+      - webhook.site
+      - requestbin.net
+      - pipedream.net
+      - beeceptor.com
+      - interact.sh
+      - oast.fun
+      - oast.pro
+      - oast.live
+      - oast.site
+      - oast.online
+      - oast.me
+      - oastify.com
+      - burpcollaborator.net
+      - dnslog.cn
+      - ngrok.io
+      - ngrok-free.app
+      - ngrok.app
+      - trycloudflare.com
+      - loca.lt
+      - serveo.net
+      - localhost.run
+  selection_net:
+    DestinationHostname|endswith:
+      - webhook.site
+      - requestbin.net
+      - pipedream.net
+      - beeceptor.com
+      - interact.sh
+      - oast.fun
+      - oast.pro
+      - oast.live
+      - oast.site
+      - oast.online
+      - oast.me
+      - oastify.com
+      - burpcollaborator.net
+      - dnslog.cn
+      - ngrok.io
+      - ngrok-free.app
+      - ngrok.app
+      - trycloudflare.com
+      - loca.lt
+      - serveo.net
+      - localhost.run
+  filter_browsers:
+    Image|endswith:
+      - \chrome.exe
+      - \msedge.exe
+      - \firefox.exe
+  condition: 1 of selection_* and not filter_browsers
+falsepositives:
+  - Developers testing webhooks from workstations (scope the rule to server groups)
+  - Self-hosted OAST used by an authorised assessment (use your own domain instead)
+level: high
+axoltek:
+  tier: behaviour
+  category: egress
+  egress_categories: [webhook, oast, tunnel]
+  counter_ids: [C10, C01]
+  mandiant_layer: 5
+  verification: V

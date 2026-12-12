@@ -1,0 +1,155 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{#- Wave 1 "Adaptive defence" timeline (design section 14). `adaptive` comes from
+    renderer.adaptive_report_context: every text is already translated, every value is autoescaped here.
+    Built from the swarm blackboard only. Wave 2: when a checked local model helped, `adaptive.ai` carries a
+    translated summary and rows may carry a model-written English note (shown lang="en"). Public audience versions get
+    state "public" (no blackboard detail); runs without the adaptive defence get state "not_run". Wave 4 adds
+    `adaptive.w4` (likely next attacker moves as predictions, attack-stage coverage, defender tempo, Watcher counts);
+    in public versions the routes are attack-stage words only (no devices, hosts or ports). Wave 5 adds
+    `adaptive.w5` (closed loop, response packages, decoys, detections proven on sample attacks, safeguards): counts
+    and attack-stage words only in every version. -#}
+{% if adaptive is defined and adaptive %}
+<div class="section-card card adaptive-defence" id="adaptive-defence">
+  <h2 class="section-title">{{ adaptive.title }}</h2>
+  {% if adaptive.state == "full" %}
+  <p>{{ adaptive.intro }}</p>
+  {% if adaptive.when %}<p class="muted" style="font-size:12.5px;">{{ adaptive.when }}</p>{% endif %}
+  {% if adaptive.earlier %}<p class="note-unreadable" style="font-size:12.5px;">{{ adaptive.earlier }}</p>{% endif %}
+  {% if adaptive.chain %}<p class="{{ 'muted' if adaptive.chain_ok else 'note-unreadable' }}" style="font-size:12.5px;">{{ adaptive.chain }}</p>{% endif %}
+  {% if adaptive.stop %}<p style="font-size:12.5px;">{{ adaptive.stop }}</p>{% endif %}
+  {% if adaptive.ai %}<div class="adaptive-ai"><h3>{{ adaptive.ai.title }}</h3><p style="font-size:12.5px;">{{ adaptive.ai.summary }}</p></div>{% endif %}
+  {% if adaptive.approvals %}<p class="adaptive-approvals" style="font-size:12.5px;">{{ adaptive.approvals }}</p>{% endif %}
+  {% for cyc in adaptive.cycles %}
+  <h3>{{ cyc.label }}</h3>
+  {% if cyc.rows %}
+  <div style="overflow-x:auto;">
+  <table class="adaptive-timeline">
+    <thead><tr>
+      <th scope="col">{{ t("adapt.col_time", "Time") }}</th>
+      <th scope="col">{{ t("adapt.col_trigger", "Trigger") }}</th>
+      <th scope="col">{{ t("adapt.col_observation", "What was seen") }}</th>
+      <th scope="col">{{ t("adapt.col_route", "Likely attacker route (hypothesis)") }}</th>
+      <th scope="col">{{ t("adapt.col_action", "Action") }}</th>
+      <th scope="col">{{ t("adapt.col_approved", "Approved by") }}</th>
+      <th scope="col">{{ t("adapt.col_verification", "Re-check") }}</th>
+      <th scope="col">{{ t("adapt.col_decided", "Decided by") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in cyc.rows %}
+      <tr><td><span class="code-mono code">{{ r.time }}</span></td><td>{{ r.trigger }}</td><td>{{ r.observation }}</td><td>{{ r.route }}</td><td>{{ r.action }}{% if r.ai_note %}<div class="adaptive-ai-note" style="font-size:12px;"><em>{{ t("adapt.ai_note", "AI-assisted note (English)") }}:</em> <span lang="en">{{ r.ai_note }}</span></div>{% endif %}</td><td>{{ r.approved }}</td><td>{{ r.verification }}</td><td>{{ r.decided }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">{{ t("adapt.no_items", "Nothing happened in this round.") }}</p>
+  {% endif %}
+  {% endfor %}
+  <h3>{{ t("adapt.totals", "Totals") }}</h3>
+  <ul>{% for x in adaptive.totals %}<li>{{ x.label }}: <strong>{{ x.value }}</strong></li>{% endfor %}</ul>
+  <h3>{{ t("adapt.tempo", "Speed") }}</h3>
+  <ul>{% for x in adaptive.tempo %}<li>{{ x }}</li>{% endfor %}</ul>
+  {% else %}
+  <p class="muted">{{ adaptive.note }}</p>
+  {% endif %}
+  {% if adaptive.w4 %}{% set w4 = adaptive.w4 %}
+  {% if w4.routes %}
+  <h3>{{ w4.routes.title }}</h3>
+  <p style="font-size:12.5px;">{{ w4.routes.intro }}{% if w4.routes.public %} {{ w4.routes.public }}{% endif %}</p>
+  {% if w4.routes.rows %}
+  <div style="overflow-x:auto;">
+  <table class="adaptive-routes">
+    <thead><tr>
+      <th scope="col">{{ t("adapt.col_route_title", "Predicted route") }}</th>
+      <th scope="col">{{ t("adapt.col_stages", "Stages") }}</th>
+      <th scope="col">{{ t("adapt.col_state", "State") }}</th>
+      <th scope="col">{{ t("adapt.col_score", "Likelihood (0-100)") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in w4.routes.rows %}
+      <tr class="route-{{ r.state_id }}"><td>{{ r.title }}</td><td>{{ r.stages }}</td><td>{{ r.state }}</td><td>{{ r.score }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}<p class="muted">{{ w4.routes.none }}</p>{% endif %}
+  <p class="muted" style="font-size:12.5px;">{{ w4.routes.totals }}{% if w4.routes.trend %} {{ w4.routes.trend }}{% endif %}</p>
+  {% endif %}
+  {% if w4.coverage %}
+  <h3>{{ w4.coverage.title }}</h3>
+  <p style="font-size:12.5px;">{{ w4.coverage.intro }}</p>
+  {% if w4.coverage.rows %}
+  <div style="overflow-x:auto;">
+  <table class="adaptive-coverage">
+    <thead><tr>
+      <th scope="col">{{ t("adapt.col_stage", "Attack stage") }}</th>
+      <th scope="col">{{ t("adapt.col_detections", "Detections") }}</th>
+      <th scope="col">{{ t("adapt.col_hardening", "Hardening") }}</th>
+      <th scope="col">{{ t("adapt.col_deception", "Decoys") }}</th>
+      <th scope="col">{{ t("adapt.col_coverage", "Coverage") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in w4.coverage.rows %}
+      <tr class="coverage-{{ r.state_id }}"><td>{{ r.phase }}</td><td>{{ r.detections }}</td><td>{{ r.hardening }}</td><td>{{ r.deception }}</td><td>{% if r.state_id == "gap" %}<strong>{{ r.state }}</strong>{% else %}{{ r.state }}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="font-size:12.5px;">{{ w4.coverage.gaps }}</p>
+  {% else %}<p class="muted">{{ w4.coverage.none }}</p>{% endif %}
+  {% endif %}
+  {% if w4.tempo %}
+  <h3>{{ w4.tempo.title }}</h3>
+  <p style="font-size:12.5px;">{{ w4.tempo.intro }}</p>
+  <ul>{% for x in w4.tempo.lines %}<li>{{ x }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if w4.watcher %}
+  <h3>{{ w4.watcher.title }}</h3>
+  <ul>{% for x in w4.watcher.rows %}<li>{{ x.label }}: <strong>{{ x.value }}</strong></li>{% endfor %}</ul>
+  {% endif %}
+  {% endif %}
+  {% if adaptive.w5 %}{% set w5 = adaptive.w5 %}
+  {% if w5.loop %}
+  <h3>{{ w5.loop.title }}</h3>
+  <p style="font-size:12.5px;">{{ w5.loop.intro }}</p>
+  <p class="adaptive-loop" style="font-size:12.5px;"><strong>{{ w5.loop.line }}</strong></p>
+  {% if w5.loop.none %}<p class="muted" style="font-size:12.5px;">{{ w5.loop.none }}</p>{% endif %}
+  {% endif %}
+  {% if w5.respond %}
+  <h3>{{ w5.respond.title }}</h3>
+  <p style="font-size:12.5px;">{{ w5.respond.line }}{% if w5.respond.speed %} {{ w5.respond.speed }}{% endif %}</p>
+  <p class="muted" style="font-size:12.5px;">{{ w5.respond.note }}</p>
+  {% endif %}
+  {% if w5.decoys %}
+  <h3>{{ w5.decoys.title }}</h3>
+  <p style="font-size:12.5px;">{{ w5.decoys.line }}</p>
+  {% endif %}
+  {% if w5.replay %}
+  <h3>{{ w5.replay.title }}</h3>
+  <p style="font-size:12.5px;">{{ w5.replay.intro }}</p>
+  {% if w5.replay.rows %}
+  <div style="overflow-x:auto;">
+  <table class="adaptive-replay">
+    <thead><tr>
+      <th scope="col">{{ t("adapt.col_stage", "Attack stage") }}</th>
+      <th scope="col">{{ t("adapt.col_fired", "Detections that fired") }}</th>
+      <th scope="col">{{ t("adapt.col_missed", "Missed") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in w5.replay.rows %}
+      <tr><td>{{ r.phase }}</td><td>{{ r.fired }}</td><td>{% if r.missed %}<strong>{{ r.missed }}</strong>{% else %}{{ r.missed }}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}<p class="muted">{{ w5.replay.none }}</p>{% endif %}
+  <p class="muted" style="font-size:12.5px;">{{ w5.replay.totals }}</p>
+  {% endif %}
+  {% if w5.trust %}
+  <h3>{{ w5.trust.title }}</h3>
+  <ul>{% for x in w5.trust.rows %}<li>{{ x }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% endif %}
+</div>
+{% endif %}

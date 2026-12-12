@@ -1,0 +1,15 @@
+{
+  "$comment": "SAMPLE / FAKE DATA - illustrative only. Outbound connections seen from the sample network. Internal hosts use 10.50.x.x; every outside address is from the RFC 5737 documentation ranges, so none of them is a real server. Not stamped synthetic on purpose: like the sample findings, it is the sample's own data and must appear in the sample report.",
+  "collected_at": "2026-11-02T09:00:00+00:00",
+  "connections": [
+    {"src_ip": "10.50.20.31", "src_port": 50112, "remote_ip": "198.51.100.23", "remote_port": 443, "proto": "tcp", "pid": 4412, "process_name": "updater_svc.exe"},
+    {"src_ip": "10.50.20.31", "src_port": 50113, "remote_ip": "198.51.100.23", "remote_port": 443, "proto": "tcp", "pid": 4412, "process_name": "updater_svc.exe"},
+    {"src_ip": "10.50.20.44", "src_port": 50201, "remote_ip": "203.0.113.40", "remote_port": 443, "proto": "tcp", "pid": 2210, "process_name": "backup-agent.exe"},
+    {"src_ip": "10.50.20.52", "src_port": 50310, "remote_ip": "192.0.2.80", "remote_port": 443, "proto": "tcp", "pid": 3120, "process_name": "sync-client.exe"}
+  ],
+  "processes": {
+    "4412": {"name": "updater_svc.exe", "path": "C:\\ProgramData\\ExampleVendor\\updater_svc.exe", "cmdline": "updater_svc.exe --check", "parent_pid": 1024, "parent_name": "cmd.exe", "sha256": "0000000000000000000000000000000000000000000000000000000000000001", "signed": false, "signer": "Unsigned"},
+    "2210": {"name": "backup-agent.exe", "path": "C:\\Program Files\\Example Backup\\backup-agent.exe", "cmdline": "backup-agent.exe --service", "parent_pid": 600, "parent_name": "services.exe", "sha256": "0000000000000000000000000000000000000000000000000000000000000002", "signed": true, "signer": "Example Backup Ltd (SAMPLE)"},
+    "3120": {"name": "sync-client.exe", "path": "C:\\Program Files\\Example Sync\\sync-client.exe", "cmdline": "sync-client.exe", "parent_pid": 600, "parent_name": "services.exe", "sha256": "0000000000000000000000000000000000000000000000000000000000000003", "signed": true, "signer": "Example Sync Inc (SAMPLE)"}
+  }
+}

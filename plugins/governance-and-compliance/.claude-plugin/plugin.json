@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "governance-and-compliance",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Map findings to framework controls (ISO/IEC 27001:2022, SOC 2 TSC, PCI DSS v4.0.1, NIST CSF 2.0, NZ Privacy Act 2020, GDPR, Mexico LFPDPPP 2025 and more), build and verify the tamper-evident auditor evidence pack v2, and handle privacy work on engagement data (PII inventory, data-subject requests, retention). Mapping and readiness evidence only: never a certification, attestation, audit opinion or compliance verdict.",
+  "keywords": ["compliance", "governance", "iso27001", "soc2", "pci-dss", "privacy", "gdpr", "evidence-pack", "retention", "dsar"]
+}

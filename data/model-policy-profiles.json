@@ -1,0 +1,81 @@
+{
+  "schema": "axoltek.model-policy-profiles/1",
+  "updatedAt": "2026-12-11T00:00:00Z",
+  "endpointTokens": {
+    "_doc": "Tokens allowed in a profile's allowedEndpoints list besides exact URLs. They only govern on-prem OpenAI-compatible clusters (vLLM / SGLang / llama.cpp); the SSRF guard still applies first. A cluster address class not covered by a token is refused (fail closed) unless its exact URL is listed.",
+    "onprem-loopback": "Allows an on-prem cluster on this computer, entered as a loopback literal (127.0.0.0/8, ::1 or 'localhost'). Hostnames that resolve to loopback are always refused.",
+    "onprem-private-lan": "Allows an on-prem cluster on a private LAN (RFC 1918 IPv4 or IPv6 ULA fc00::/7). Carrier-grade NAT / mesh VPN addresses (100.64.0.0/10) additionally need the operator to opt that cluster in from the GUI."
+  },
+  "licenceGateDoc": {
+    "_doc": "Licence gate applied with the origin and tag checks (data/model-catalog.json licenseFields). allowedCommercialUse lists the catalogue commercial_use values a profile accepts; a model without that field counts as 'unverified'. excludedLicenseClasses and excludedLicenseRestrictions refuse models by licence class or restriction. A profile file that omits allowedCommercialUse / excludedLicenseClasses gets the safe default (allowed + restricted; noncommercial, research_only and unverified excluded). Every built-in profile is meant for business or government use, so none admits a catalogue model that is non-commercial or research-only. Names are matched to catalogue entries under other spellings of the same weights (':latest', longer tags, registry/hub prefixes; the most restrictive size when ambiguous), and uncatalogued names from the catalogue's restrictedFamilies are judged by that family's licence. Only the Default profile admits other models that are not in the catalogue (unverified: named by the person, never recommended); every other built-in profile refuses them."
+  },
+  "profiles": {
+    "unrestricted": {
+      "name": "Default (business use; no origin limits)",
+      "description": "Permits every catalogue model whose licence allows business use, regardless of national origin or deployment tier. Catalogue models that are non-commercial or research-only are refused, under any spelling of their name, and so are well-known non-commercial model families that are not catalogued. Any other model you name yourself that is not in the catalogue is allowed, but its licence is not recorded: check the maker's licence before business use.",
+      "prohibitedOrigins": [],
+      "requiredTags": [],
+      "allowedCommercialUse": ["allowed", "restricted", "unverified"],
+      "excludedLicenseClasses": ["noncommercial", "research_only"],
+      "excludedLicenseRestrictions": [],
+      "allowedProviders": ["ollama", "openai_compat", "anthropic", "gemini", "openai"],
+      "allowedEndpoints": [
+        "http://127.0.0.1:11434",
+        "http://localhost:11434",
+        "https://api.anthropic.com",
+        "https://generativelanguage.googleapis.com",
+        "https://api.openai.com",
+        "onprem-loopback",
+        "onprem-private-lan"
+      ]
+    },
+    "five-eyes-gov": {
+      "name": "Five-Eyes government & defence aligned (self-assessed)",
+      "description": "Excludes models with PRC national origin (DeepSeek, Qwen) or relay proxies that obscure model weights, and models whose licence forbids commercial or operational use (non-commercial or research-only).",
+      "prohibitedOrigins": ["PRC", "RUS", "IRN", "PRK"],
+      "requiredTags": ["five-eyes-aligned"],
+      "allowedCommercialUse": ["allowed", "restricted"],
+      "excludedLicenseClasses": ["noncommercial", "research_only", "unverified"],
+      "excludedLicenseRestrictions": [],
+      "allowedProviders": ["ollama", "openai_compat", "anthropic", "gemini", "openai"],
+      "allowedEndpoints": [
+        "http://127.0.0.1:11434",
+        "https://api.anthropic.com",
+        "https://generativelanguage.googleapis.com",
+        "https://api.openai.com",
+        "onprem-loopback",
+        "onprem-private-lan"
+      ]
+    },
+    "eu-regulated": {
+      "name": "EU regulated / GDPR-aligned (self-assessed)",
+      "description": "Requires documented model governance, verified training disclosures, and GDPR compatibility; excludes models whose licence withholds rights from EU-based organisations (Llama 4 multimodal) or forbids commercial use.",
+      "prohibitedOrigins": [],
+      "requiredTags": ["eu-aligned"],
+      "allowedCommercialUse": ["allowed", "restricted"],
+      "excludedLicenseClasses": ["noncommercial", "research_only", "unverified"],
+      "excludedLicenseRestrictions": ["eu-domiciled-multimodal"],
+      "allowedProviders": ["ollama", "openai_compat", "anthropic", "gemini", "openai"],
+      "allowedEndpoints": [
+        "http://127.0.0.1:11434",
+        "https://api.anthropic.com",
+        "https://generativelanguage.googleapis.com",
+        "https://api.openai.com",
+        "onprem-loopback",
+        "onprem-private-lan"
+      ]
+    },
+    "air-gapped-local-only": {
+      "name": "Strict Air-Gapped / Zero-Egress Local Only",
+      "description": "Strictly forbids any external network connection or cloud API calls. Only loopback Ollama allowed. Non-commercial and research-only models are excluded.",
+      "prohibitedOrigins": [],
+      "requiredTags": ["open-weights"],
+      "allowedCommercialUse": ["allowed", "restricted"],
+      "excludedLicenseClasses": ["noncommercial", "research_only", "unverified"],
+      "excludedLicenseRestrictions": [],
+      "allowModelPull": false,
+      "allowedProviders": ["ollama"],
+      "allowedEndpoints": ["http://127.0.0.1:11434", "http://localhost:11434"]
+    }
+  }
+}

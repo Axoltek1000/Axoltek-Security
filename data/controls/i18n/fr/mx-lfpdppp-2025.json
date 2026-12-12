@@ -1,0 +1,39 @@
+{
+  "_comment": "French display text for MX-LFPDPPP-2025 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "MX-PRINCIPLES": {
+    "title": "Respecter les principes de protection des données lors du traitement de données personnelles",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "Fournir aux personnes un avis de confidentialité avant ou au moment du traitement de leurs données",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "Maintenir des mesures de sécurité administratives, techniques et physiques pour les données personnelles",
+    "assess_note": "Mesures techniques uniquement ; les mesures administratives et physiques doivent être prouvées par l'organisation"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "Informer rapidement les personnes concernées d'une violation qui les affecte de manière importante",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "Préserver la confidentialité des données personnelles, y compris après la fin de la relation",
+    "assess_note": "Preuves sur le contrôle d'accès et l'exposition uniquement ; les obligations de confidentialité du personnel doivent être prouvées par l'organisation"
+  },
+  "MX-PROCESSOR": {
+    "title": "Obliger les sous-traitants à suivre les instructions et les obligations de sécurité du responsable",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "MX-TRANSFERS": {
+    "title": "Ne transférer des données personnelles à des tiers que dans les conditions autorisées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "MX-ARCO": {
+    "title": "Traiter les demandes d'accès, de rectification, d'annulation et d'opposition",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "Bloquer puis supprimer les données personnelles dès qu'elles ne sont plus nécessaires",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  }
+}

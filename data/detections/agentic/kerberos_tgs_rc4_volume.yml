@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Kerberos Service Ticket Requested With RC4
+id: 4a8f77cc-44bc-51d5-8978-55abfe129cca
+name: agentic_tgs_rc4
+status: experimental
+description: >-
+  Base rule: Kerberos TGS request (Security EventID 4769) with RC4-HMAC encryption for a
+  user service account (not a machine account, not krbtgt).
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.credential_access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+  filter_machine:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: krbtgt
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Legacy applications that still require RC4
+level: low
+axoltek:
+  tier: behaviour
+  category: identity
+  counter_ids: [C08]
+  mandiant_layer: 3
+  verification: V
+---
+title: Kerberoasting Volume - RC4 Tickets For Many Services
+id: d6bdc90d-354f-51be-a6d7-5a6f0b530700
+name: agentic_tgs_rc4_volume
+status: experimental
+description: >-
+  RC4 service tickets for ten or more distinct services from one source within 10
+  minutes.
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.credential_access
+  - attack.t1558.003
+correlation:
+  type: value_count
+  rules:
+    - agentic_tgs_rc4
+  group-by:
+    - IpAddress
+  timespan: 10m
+  condition:
+    gte: 10
+    field: ServiceName
+falsepositives:
+  - Vulnerability scanners with domain credentials
+level: high
+axoltek:
+  tier: behaviour
+  category: identity
+  counter_ids: [C08, C16]
+  mandiant_layer: 3
+  verification: V

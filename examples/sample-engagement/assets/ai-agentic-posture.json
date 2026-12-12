@@ -1,0 +1,13 @@
+﻿{
+    "collectedAt":  "2026-10-30T17:51:06+00:00",
+    "activeAiEndpointsCount":  0,
+    "activeAiEndpoints":  [
+
+                          ],
+    "unauthenticatedModels":  [
+
+                              ],
+    "guardrailsEnforced":  false,
+    "vectorDbAclVerified":  false,
+    "mcpWildcardToolsDetected":  true
+}

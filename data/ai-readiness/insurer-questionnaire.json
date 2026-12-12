@@ -1,0 +1,19 @@
+{
+  "schema": "axoltek.insurer-questionnaire/1",
+  "version": "2026-11-18",
+  "licence": "Apache-2.0",
+  "notes": "Generic cyber-insurance proposal-form themes mapped to assessment evidence. This is a preparation aid, not an answer to any specific insurer's form: the policyholder answers the insurer, and every answer must be checked by a person. A question is 'gap evidenced' when an open finding maps to it, 'no gap observed' when its evidence areas were assessed with nothing open, and 'not assessed' otherwise.",
+  "questions": [
+    {"id": "INS-01", "question": "Is multi-factor authentication enforced for remote access, email and privileged accounts?", "counter_ids": ["C06", "C03"], "keywords": ["mfa", "multi-factor"], "domains": ["Identity & Access Management"]},
+    {"id": "INS-02", "question": "Are critical and actively exploited (KEV) vulnerabilities patched within a defined SLA?", "counter_ids": ["C02"], "keywords": ["patch", "unpatched", "end-of-life", "eol"], "domains": ["Perimeter & Exposure", "Endpoint & Workstation Security"], "uses_lifecycle_sla": true},
+    {"id": "INS-03", "question": "Are end-of-life operating systems and software removed or isolated?", "counter_ids": ["C02"], "keywords": ["end-of-life", "eol", "unsupported"], "domains": ["Endpoint & Workstation Security"]},
+    {"id": "INS-04", "question": "Are backups kept offline or immutable, with separate credentials, and are restores tested?", "counter_ids": ["C19"], "keywords": ["backup", "backups", "immutable"], "domains": []},
+    {"id": "INS-05", "question": "Is privileged access managed (tiering, no shared or reused admin passwords, protected service accounts)?", "counter_ids": ["C08", "C09"], "keywords": ["domain admin", "privileged", "kerberoast", "delegation"], "domains": ["Privileged Access & Tier-0", "Active Directory & Kerberos"]},
+    {"id": "INS-06", "question": "Is email protected against spoofing (SPF, DKIM, DMARC at enforcement) and phishing?", "counter_ids": ["C15"], "keywords": ["dmarc", "spf", "dkim", "phishing"], "domains": ["Email & Domain Anti-Spoofing"]},
+    {"id": "INS-07", "question": "Is endpoint detection and response deployed, and is security logging retained centrally?", "counter_ids": ["C18", "C10"], "keywords": ["edr", "logging", "sysmon", "log retention"], "domains": ["Purple-Team & Telemetry Visibility"], "uses_telemetry_prereqs": true},
+    {"id": "INS-08", "question": "Is there a tested incident response plan with pre-approved containment steps?", "counter_ids": ["C16"], "keywords": ["incident response", "containment", "playbook"], "domains": [], "uses_tempo": true},
+    {"id": "INS-09", "question": "Are internet-facing management interfaces and remote-access services restricted?", "counter_ids": ["C01", "C03", "C07"], "keywords": ["management interface", "internet-facing", "rdp", "vpn"], "domains": ["Perimeter & Exposure", "Cloud & Infrastructure"]},
+    {"id": "INS-10", "question": "Are AI tools, agents and model endpoints inventoried and access-controlled?", "counter_ids": ["C13", "C14", "C17"], "keywords": ["llm", "mcp", "ai"], "domains": []},
+    {"id": "INS-11", "question": "Are data stores encrypted and access to sensitive data restricted?", "counter_ids": ["C05", "C11"], "keywords": ["encryption", "bitlocker", "data store", "data stores"], "domains": ["Database & Data Storage"]}
+  ]
+}

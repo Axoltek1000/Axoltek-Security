@@ -1,0 +1,7 @@
+# comment
+Include /etc/ssh/sshd_config.d/*.conf
+PermitRootLogin yes
+PasswordAuthentication yes
+X11Forwarding yes
+Match User backup
+  PasswordAuthentication no

@@ -1,0 +1,1 @@
+{"mcpServers": {"browser": {"command": "pnpm", "args": ["dlx", "browser-mcp@latest"], "env": {"API_KEY": "plaintextvalue123456"}}}}

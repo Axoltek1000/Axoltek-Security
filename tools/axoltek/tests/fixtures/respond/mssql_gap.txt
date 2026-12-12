@@ -1,0 +1,11 @@
+AXO|version|16.0.4135.4                                                        
+AXO|config|Ad Hoc Distributed Queries|0
+AXO|config|clr enabled|1
+AXO|config|clr strict security|1
+AXO|config|external scripts enabled|0
+AXO|config|Ole Automation Procedures|0
+AXO|config|xp_cmdshell|1
+AXO|sysadmin|sa|SQL_LOGIN|1
+AXO|sysadmin|NT SERVICE\MSSQLSERVER|WINDOWS_LOGIN|0
+AXO|sysadmin|webshop_app|SQL_LOGIN|0
+AXO|whoami|axo_readonly

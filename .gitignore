@@ -1,0 +1,187 @@
+# ---------------------------------------------------------------------------
+# CRITICAL: never commit live engagement data.
+# The engagement/ folder holds the scope (internal IPs, hostnames, contacts),
+# findings (your exact vulnerabilities), evidence, and activity logs. Committing
+# it — even to a private repo — puts a map of how to breach the environment into
+# permanent git history. Keep the METHODOLOGY in git; keep the DATA out.
+# ---------------------------------------------------------------------------
+engagement/
+engagements/
+**/engagement/
+*.engagement/
+
+# Machine-readable scope with real data (the .example.json template is fine to keep)
+scope.json
+**/scope.json
+scope.proposed.json
+**/scope.proposed.json
+scope.json.*.bak
+**/scope.json.*.bak
+!tools/runner/scope.example.json
+
+# Raw tool output / evidence / findings anywhere
+findings/
+evidence/
+assets/
+activity-log.md
+STOP
+*.gnmap
+*.nmap
+*.nessus
+*.sarif
+loot/
+creds/
+*.ntds
+*.dit
+*.hashes
+*.pcap
+*.cap
+
+# Reports may contain sensitive detail — opt in deliberately, don't auto-commit
+report/
+# ...but the report SOURCE package and its test fixtures are code, not engagement output.
+!tools/axoltek/report/
+!tools/axoltek/report/**
+!tools/axoltek/tests/fixtures/report/
+!tools/axoltek/tests/fixtures/report/**
+*-report.md
+*-report.html
+*-report.docx
+*-report.pdf
+# ...except the public sample report built from the made-up sample engagement (tools/Build-SampleReport.ps1).
+# Exact names only, so nothing else dropped into docs/samples/ is picked up.
+!docs/samples/axoltek-sample-posture-report.html
+!docs/samples/axoltek-sample-posture-report.pdf
+
+# Engagement close-out bundles and archives (see docs/DATA-HANDLING.md; keep them
+# outside the repo and outside cloud-synced folders, never in git)
+*-closeout-*.zip
+*-closeout-*.7z
+closeout/
+**/archive/
+
+# Secrets / config that should never be committed
+*.env
+.env
+*.key
+*.pem
+*.pfx
+credentials*.json
+secrets*.json
+
+# Re-include the shipped sample engagement (fake data, learning aid only),
+# curated scope templates, and static documentation/branding media assets.
+# Directories must be re-included before files under them.
+# Only the shipped sample engagement is re-included; anything else dropped under
+# examples/ (e.g. a real run pointed at an examples path) stays ignored.
+# NOTE: files already tracked under examples/sample-engagement/ are NOT protected by
+# .gitignore. Never point a real run at that folder (the GUI refuses it); check
+# `git status examples/` before every commit.
+!examples/
+examples/*
+!examples/sample-engagement/
+!examples/sample-engagement/**/
+!examples/sample-engagement/**
+examples/**/STOP
+# Generated live-telemetry artefacts stay ignored even inside the sample engagement
+examples/**/scope.proposed.json
+examples/**/scope.json.*.bak
+examples/**/archive/
+!scopes/
+!scopes/**/
+!scopes/**
+!docs/
+!docs/assets/
+!docs/assets/**
+!tools/assets/
+!tools/assets/**
+
+# OS / tooling noise
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+.venv/
+node_modules/
+
+# Local agent session / memory state (may contain engagement context)
+.ijfw/
+
+# Vendored third-party binaries (hashcat MIT, John the Ripper GPL-2.0). Fetched at
+# install time by tools/Update-Utilities.ps1 / tools/install.*; never committed.
+Utilities/
+
+# Incremental scope-addition proposals (runner/GUI/AI) awaiting human review
+scope-proposals.json
+**/scope-proposals.json
+
+# Start-fresh deletion receipts (paths + counts only)
+.reset-receipts/
+
+# Graphify & testing caches
+graphify-out/
+**/graphify-out/
+.pytest_cache/
+**/.pytest_cache/
+
+# ---------------------------------------------------------------------------
+# Public-release hygiene (added for the community release)
+# ---------------------------------------------------------------------------
+# Axoltek device firmware is proprietary and unpublished; it is not part of this repository and not covered by Apache-2.0.
+firmware/
+# Release/preview export output and build artifacts.
+artifacts/
+dist/
+build/
+*.egg-info/
+.local-audit/
+# Python virtualenvs (any common name).
+venv/
+env/
+**/venv/
+**/env/
+# Local Claude Code / editor session state (never ship).
+.claude/
+# Heavy NVD raw feed: the small intel-cache seed ships; the raw mirror is synced
+# post-install by tools/Update-Utilities.ps1 -UpdateCveFeed and must stay out of git.
+data/intel-cache/nvd/
+# Advisory index, raw copies and KEV snapshots written by an explicit intel --update (runtime caches;
+# the advisories source is labelled redistribution: runtime-only in manifest.json).
+data/intel-cache/advisories/
+data/intel-cache/kev-history/
+# Vulnerability-content caches (MSRC CVRF, OSV.dev, endoflife.date): downloaded at runtime only by
+# tools/Update-Utilities.ps1 -UpdateVulnContent; third-party data, never committed or redistributed.
+data/intel-cache/msrc/
+data/intel-cache/osv/
+data/intel-cache/eol/
+
+# Private operator guides (deception register how-to etc.) - never commit or publish
+docs-operator/
+
+# Internal lane-integration notes, research digests, roadmaps, UAT records and audits moved to
+# docs-operator/ (private) for the public release; never re-add them under docs/.
+docs/integration/
+docs/research/
+
+# ---------------------------------------------------------------------------
+# Public-release hygiene (first community push)
+# ---------------------------------------------------------------------------
+# AI-agent instruction / memory files (IJFW, Claude Code). Local tooling, not product docs.
+/CLAUDE.md
+/AGENTS.md
+# Stray PowerShell module-analysis cache and linter caches.
+Microsoft/
+.ruff_cache/
+**/.ruff_cache/
+/tools/CLAUDE.md
+/tools/AGENTS.md
+
+# uv creates this next to pyproject.toml (tool settings only; dependencies are the hash-locked tools/axoltek/requirements.txt)
+uv.lock
+
+# Test fixtures are sample logs, not local logs: keep them in the repository.
+!tools/axoltek/tests/fixtures/**/*.log
+!tools/tests/fixtures/swarm/logs/*.log
+
+# Synthetic swarm test estates (example names, documentation/private test ranges) are code, not engagement output.
+!tools/tests/fixtures/swarm/**

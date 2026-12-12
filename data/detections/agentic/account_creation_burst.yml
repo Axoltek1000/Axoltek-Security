@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Account Creation Event
+id: 857a1f5e-56f2-5c69-97e5-5dc6323a46b1
+name: agentic_account_created
+status: experimental
+description: >-
+  Base rule for the account-creation burst correlation (Security EventID 4720).
+references:
+  - https://attack.mitre.org/techniques/T1136/002/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.persistence
+  - attack.t1136.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Bulk onboarding by HR provisioning
+level: informational
+axoltek:
+  tier: behaviour
+  category: identity
+  counter_ids: [C09]
+  mandiant_layer: 3
+  verification: V
+---
+title: Burst Of Account Creation By One Identity
+id: 0e7ca23f-0a31-5226-822e-2da39266ca34
+name: agentic_account_creation_burst
+status: experimental
+description: >-
+  Three or more accounts created by the same subject within 10 minutes. Agents create
+  persistence identities at machine speed.
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.persistence
+  - attack.t1136.002
+correlation:
+  type: event_count
+  rules:
+    - agentic_account_created
+  group-by:
+    - SubjectUserName
+  timespan: 10m
+  condition:
+    gte: 3
+falsepositives:
+  - Scheduled identity provisioning jobs (exclude the provisioning service account)
+level: high
+axoltek:
+  tier: behaviour
+  category: identity
+  counter_ids: [C09, C16]
+  mandiant_layer: 3
+  verification: V

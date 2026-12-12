@@ -1,0 +1,4 @@
+644 root root /etc/passwd
+644 root shadow /etc/shadow
+640 root shadow /etc/gshadow
+600 root root /etc/ssh/sshd_config

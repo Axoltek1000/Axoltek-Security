@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: New Server-Side Script Created In Web Root
+id: df43c087-d96b-51dd-9a48-00681ef98a3a
+name: agentic_webroot_new_script
+status: experimental
+description: >-
+  Detects creation of .jsp, .jspx, .php, .asp, .aspx, .ashx or .asmx files inside common
+  web roots (Sysmon EventID 11). Agents iterate on webshell names until one executes.
+references:
+  - https://attack.mitre.org/techniques/T1505/003/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.persistence
+  - attack.t1505.003
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_root:
+    TargetFilename|contains:
+      - \inetpub\wwwroot\
+      - \xampp\htdocs\
+      - \webapps\
+      - \htdocs\
+      - /var/www/
+      - /usr/share/nginx/html/
+  selection_ext:
+    TargetFilename|endswith:
+      - .jsp
+      - .jspx
+      - .php
+      - .asp
+      - .aspx
+      - .ashx
+      - .asmx
+  filter_deploy:
+    Image|endswith:
+      - \msdeploy.exe
+      - \TiWorker.exe
+  condition: all of selection_* and not filter_deploy
+falsepositives:
+  - Application deployments outside the listed deployment tools (baseline your release process)
+level: high
+axoltek:
+  tier: behaviour
+  category: webshell
+  counter_ids: [C05, C02]
+  mandiant_layer: 2
+  verification: V

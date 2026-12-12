@@ -1,0 +1,26 @@
+{
+ "agentic_egress_llm_api": {
+  "positive": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 22,
+    "QueryName": "api.openai.com",
+    "Image": "C:\\ProgramData\\svc\\updater.exe"
+   }
+  ],
+  "negative": [
+   {
+    "timestamp": "2026-11-17T10:00:00Z",
+    "EventID": 22,
+    "QueryName": "api.anthropic.com",
+    "Image": "C:\\Users\\dev\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+   },
+   {
+    "timestamp": "2026-11-17T10:00:01Z",
+    "EventID": 22,
+    "QueryName": "api.example.org",
+    "Image": "C:\\ProgramData\\svc\\updater.exe"
+   }
+  ]
+ }
+}

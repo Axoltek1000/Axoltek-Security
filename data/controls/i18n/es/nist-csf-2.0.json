@@ -1,0 +1,427 @@
+{
+  "_comment": "Spanish (es) display text for nist-csf-2.0.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "GV.OC-01": {
+    "title": "Se comprenden las dependencias de ciberseguridad de la misión y de las partes interesadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.OC-02": {
+    "title": "Se comprenden las necesidades y expectativas de las partes interesadas internas y externas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.OC-03": {
+    "title": "Se comprenden y gestionan las obligaciones legales, regulatorias y contractuales de ciberseguridad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.OC-04": {
+    "title": "Se comprenden los objetivos y servicios críticos de los que dependen otros",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.OC-05": {
+    "title": "Se comprenden los resultados, capacidades y servicios de los que depende la organización",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RM-01": {
+    "title": "Objetivos de gestión del riesgo establecidos y acordados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RM-02": {
+    "title": "Declaraciones de apetito y tolerancia al riesgo fijadas, comunicadas y actualizadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RM-03": {
+    "title": "Actividades de riesgo de ciberseguridad integradas en la gestión de riesgos de la empresa",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RM-04": {
+    "title": "Orientación estratégica sobre las opciones de respuesta al riesgo fijada y comunicada",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RM-05": {
+    "title": "Canales de comunicación sobre el riesgo de ciberseguridad establecidos, también con proveedores",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RM-06": {
+    "title": "Se usa un método estándar para calcular, registrar, clasificar y priorizar los riesgos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RM-07": {
+    "title": "Oportunidades estratégicas (riesgos positivos) descritas e incluidas en las conversaciones sobre riesgos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RR-01": {
+    "title": "La dirección rinde cuentas del riesgo cibernético y promueve una cultura consciente del riesgo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RR-02": {
+    "title": "Funciones, responsabilidades y autoridades de ciberseguridad fijadas, compartidas y aplicadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RR-03": {
+    "title": "Recursos suficientes asignados de acuerdo con la estrategia y la política de riesgos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.RR-04": {
+    "title": "La ciberseguridad se incluye en las prácticas de recursos humanos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.PO-01": {
+    "title": "Políticas de ciberseguridad de la organización establecidas y comunicadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.PO-02": {
+    "title": "Política de ciberseguridad revisada y actualizada a medida que cambian necesidades, amenazas y tecnología",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.OV-01": {
+    "title": "Resultados de la estrategia de riesgos revisados para orientar y ajustar el rumbo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.OV-02": {
+    "title": "Estrategia de riesgos revisada y ajustada para cubrir las necesidades y los riesgos de la organización",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.OV-03": {
+    "title": "Desempeño de la gestión del riesgo cibernético evaluado y revisado para introducir cambios",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-01": {
+    "title": "Programa, estrategia y objetivos de riesgo de la cadena de suministro fijados y acordados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-02": {
+    "title": "Funciones de seguridad de la cadena de suministro para proveedores, clientes y socios fijadas y coordinadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-03": {
+    "title": "Gestión del riesgo de la cadena de suministro integrada en los procesos generales de riesgo cibernético y empresarial",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-04": {
+    "title": "Proveedores conocidos y clasificados según su criticidad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-05": {
+    "title": "Requisitos de seguridad de la cadena de suministro fijados e incluidos en los acuerdos con proveedores",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-06": {
+    "title": "Diligencia debida y planificación antes de iniciar relaciones con proveedores",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-07": {
+    "title": "Riesgos de proveedores y terceros identificados, evaluados, respondidos y supervisados",
+    "assess_note": "Las revisiones de terceros y SaaS muestran parte de la exposición a proveedores; los contratos y la supervisión requieren revisión documental"
+  },
+  "GV.SC-08": {
+    "title": "Proveedores pertinentes incluidos en la planificación, respuesta y recuperación ante incidentes",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-09": {
+    "title": "Seguridad de la cadena de suministro integrada y supervisada durante todo el ciclo de vida del producto",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "GV.SC-10": {
+    "title": "Los planes de la cadena de suministro cubren lo que ocurre al terminar un acuerdo o una colaboración",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.AM-01": {
+    "title": "Inventarios de hardware mantenidos y controlados",
+    "assess_note": "El descubrimiento muestra qué dispositivos responden en la red; el inventario mantenido requiere revisión documental"
+  },
+  "ID.AM-02": {
+    "title": "Inventario de software, sistemas operativos y plataformas",
+    "assess_note": "Las comprobaciones con credenciales enumeran el software instalado; el inventario mantenido requiere revisión documental"
+  },
+  "ID.AM-03": {
+    "title": "Comunicaciones de red y flujos de datos autorizados documentados",
+    "assess_note": "Los escaneos muestran servicios y rutas alcanzables; los diagramas de flujo documentados requieren revisión documental"
+  },
+  "ID.AM-04": {
+    "title": "Inventarios mantenidos de los servicios prestados por proveedores",
+    "assess_note": "Las comprobaciones de nube y SaaS muestran algunos servicios de proveedores; el propio inventario requiere revisión documental"
+  },
+  "ID.AM-05": {
+    "title": "Activos priorizados según su clasificación, criticidad e impacto en el negocio",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.AM-07": {
+    "title": "Inventarios mantenidos de los tipos de datos designados y sus metadatos",
+    "assess_note": "Las comprobaciones de postura de datos encuentran algunos almacenes de datos; el inventario de datos requiere revisión documental"
+  },
+  "ID.AM-08": {
+    "title": "Sistemas, software, servicios y datos gestionados durante todo su ciclo de vida",
+    "assess_note": "Las comprobaciones de fin de vida y parches muestran carencias en el ciclo de vida; los procedimientos de ciclo de vida requieren revisión documental"
+  },
+  "ID.RA-01": {
+    "title": "Vulnerabilidades de los activos identificadas y documentadas",
+    "assess_note": "Los escaneos de vulnerabilidades y parches identifican debilidades conocidas en los activos del alcance"
+  },
+  "ID.RA-02": {
+    "title": "Inteligencia sobre ciberamenazas recibida de foros y fuentes de intercambio",
+    "assess_note": "Se puede observar el uso de fuentes de inteligencia de amenazas; la participación en foros de intercambio requiere entrevista"
+  },
+  "ID.RA-03": {
+    "title": "Amenazas internas y externas para la organización identificadas y registradas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.RA-04": {
+    "title": "Registro del impacto y la probabilidad de que las amenazas aprovechen debilidades",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.RA-05": {
+    "title": "Amenazas, debilidades, probabilidad e impacto usados para priorizar las respuestas al riesgo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.RA-06": {
+    "title": "Respuestas al riesgo elegidas, priorizadas, planificadas, seguidas y comunicadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.RA-07": {
+    "title": "Cambios y excepciones gestionados, evaluados en cuanto a riesgo, registrados y seguidos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.RA-08": {
+    "title": "Procesos establecidos para recibir, analizar y responder a las divulgaciones de vulnerabilidades",
+    "assess_note": "Se puede observar un contacto de seguridad publicado; el proceso de gestión requiere revisión documental"
+  },
+  "ID.RA-09": {
+    "title": "Autenticidad e integridad del hardware y el software comprobadas antes de usarlos",
+    "assess_note": "Las comprobaciones de cadena de suministro y firma muestran parte de esto; los procedimientos de adquisición requieren revisión documental"
+  },
+  "ID.RA-10": {
+    "title": "Proveedores críticos evaluados antes de contratarlos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.IM-01": {
+    "title": "Mejoras identificadas a partir de evaluaciones",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.IM-02": {
+    "title": "Mejoras identificadas a partir de pruebas y ejercicios de seguridad",
+    "assess_note": "Esta intervención es una única prueba que genera puntos de mejora; el proceso continuo requiere evidencias"
+  },
+  "ID.IM-03": {
+    "title": "Mejoras identificadas a partir de la ejecución de los procesos operativos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "ID.IM-04": {
+    "title": "Planes de respuesta a incidentes y otros planes cibernéticos fijados, compartidos, mantenidos y mejorados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PR.AA-01": {
+    "title": "Identidades y credenciales gestionadas para las entidades autorizadas",
+    "assess_note": "Las revisiones del directorio y de identidades muestran cuentas obsoletas o de riesgo; el proceso de altas y bajas requiere revisión documental"
+  },
+  "PR.AA-02": {
+    "title": "Identidades verificadas y vinculadas a credenciales antes de emitirlas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PR.AA-03": {
+    "title": "Usuarios, servicios y hardware autenticados",
+    "assess_note": "Los escaneos y las comprobaciones de configuración muestran autenticación débil o ausente, incluidas carencias de MFA"
+  },
+  "PR.AA-04": {
+    "title": "Las afirmaciones de identidad que pasan entre sistemas se protegen y se comprueban",
+    "assess_note": "Se puede comprobar la configuración de tokens y federación; el diseño completo requiere revisión documental"
+  },
+  "PR.AA-05": {
+    "title": "Permisos de acceso de mínimo privilegio aplicados",
+    "assess_note": "Las comprobaciones de privilegios y pertenencia a grupos muestran derechos excesivos; las revisiones de acceso requieren revisión documental"
+  },
+  "PR.AA-06": {
+    "title": "Acceso físico a los activos gestionado, supervisado y aplicado según el riesgo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PR.AT-01": {
+    "title": "El personal recibe concienciación y formación para realizar tareas generales teniendo en cuenta los riesgos de seguridad",
+    "assess_note": "Los resultados de preparación frente al phishing dan una señal; el programa de formación requiere revisión documental"
+  },
+  "PR.AT-02": {
+    "title": "Las personas con funciones especializadas reciben formación adecuada a esas funciones",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PR.DS-01": {
+    "title": "Datos almacenados mantenidos confidenciales, íntegros y disponibles",
+    "assess_note": "Las comprobaciones de cifrado de disco y almacenamiento muestran parte de esto; las normas de manejo de datos requieren revisión documental"
+  },
+  "PR.DS-02": {
+    "title": "Datos que se mueven entre sistemas mantenidos confidenciales, íntegros y disponibles",
+    "assess_note": "Los escaneos de TLS y protocolos muestran protección de transporte débil o ausente"
+  },
+  "PR.DS-10": {
+    "title": "Datos en procesamiento mantenidos confidenciales, íntegros y disponibles",
+    "assess_note": "Se pueden comprobar algunas opciones de los hosts; la mayoría de las protecciones requieren revisión documental"
+  },
+  "PR.DS-11": {
+    "title": "Copias de seguridad de los datos creadas, protegidas, mantenidas y probadas",
+    "assess_note": "Las comprobaciones de copias de seguridad muestran la configuración; las pruebas de restauración requieren registros de la organización"
+  },
+  "PR.PS-01": {
+    "title": "Líneas base de configuración aplicadas y mantenidas",
+    "assess_note": "Las comprobaciones de bastionado comparan los hosts con la lógica de configuración base propia de Axoltek"
+  },
+  "PR.PS-02": {
+    "title": "Software mantenido, sustituido y retirado en proporción al riesgo",
+    "assess_note": "Las comprobaciones de parches, fin de vida y paquetes con credenciales muestran software obsoleto o sin soporte"
+  },
+  "PR.PS-03": {
+    "title": "Hardware mantenido, sustituido y retirado de acuerdo con el riesgo",
+    "assess_note": "Las comprobaciones de firmware y fin de vida muestran parte de esto; los planes de sustitución requieren revisión documental"
+  },
+  "PR.PS-04": {
+    "title": "Registros generados y disponibles para la supervisión continua",
+    "assess_note": "Se puede comprobar la configuración del registro en los hosts; la recopilación centralizada requiere revisión documental"
+  },
+  "PR.PS-05": {
+    "title": "Se impide la instalación y ejecución de software no autorizado",
+    "assess_note": "Se puede comprobar la configuración del control de aplicaciones; el proceso de aprobación requiere revisión documental"
+  },
+  "PR.PS-06": {
+    "title": "Prácticas de desarrollo de software seguro integradas y supervisadas",
+    "assess_note": "Las comprobaciones de CI/CD y de código muestran parte de esto; el ciclo de vida del desarrollo requiere revisión documental"
+  },
+  "PR.IR-01": {
+    "title": "Redes y entornos protegidos frente al acceso lógico no autorizado",
+    "assess_note": "Los escaneos de segmentación y exposición muestran rutas alcanzables que cruzan límites de confianza"
+  },
+  "PR.IR-02": {
+    "title": "Activos tecnológicos protegidos frente a amenazas ambientales",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "PR.IR-03": {
+    "title": "Los mecanismos de resiliencia cubren las necesidades en condiciones normales y adversas",
+    "assess_note": "Las comprobaciones de redundancia y resiliencia ante DDoS muestran parte de esto; el diseño de resiliencia requiere revisión documental"
+  },
+  "PR.IR-04": {
+    "title": "Capacidad de recursos suficiente para garantizar la disponibilidad",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "DE.CM-01": {
+    "title": "Redes y servicios de red vigilados en busca de posibles eventos adversos",
+    "assess_note": "Las comprobaciones de cobertura de detección muestran la presencia de sensores; las operaciones de supervisión requieren entrevista"
+  },
+  "DE.CM-02": {
+    "title": "Entorno físico supervisado en busca de posibles eventos adversos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "DE.CM-03": {
+    "title": "Actividad del personal y uso de la tecnología supervisados en busca de eventos adversos",
+    "assess_note": "Se puede comprobar la configuración de la política de auditoría; la revisión de la actividad requiere entrevista"
+  },
+  "DE.CM-06": {
+    "title": "Actividad de los proveedores de servicios externos supervisada en busca de eventos adversos",
+    "assess_note": "Se puede comprobar la configuración de los registros de auditoría en la nube; la supervisión del proveedor requiere revisión documental"
+  },
+  "DE.CM-09": {
+    "title": "Hardware, software, entornos de ejecución y sus datos supervisados en busca de eventos adversos",
+    "assess_note": "Se puede comprobar la presencia de EDR y de registro; la gestión de alertas requiere entrevista"
+  },
+  "DE.AE-02": {
+    "title": "Análisis de los eventos de ciberseguridad potencialmente adversos",
+    "assess_note": "Los resultados de la emulación de adversarios muestran si se detectaron los eventos; la práctica de análisis requiere entrevista"
+  },
+  "DE.AE-03": {
+    "title": "Correlación de información procedente de varias fuentes",
+    "assess_note": "Se puede observar la presencia de un SIEM; las reglas de correlación requieren revisión documental"
+  },
+  "DE.AE-04": {
+    "title": "Se comprenden el impacto y el alcance estimados de los eventos adversos",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "DE.AE-06": {
+    "title": "Información sobre eventos adversos facilitada al personal y las herramientas autorizados",
+    "assess_note": "Se puede comprobar la configuración del enrutamiento de alertas; la práctica de guardias requiere entrevista"
+  },
+  "DE.AE-07": {
+    "title": "Inteligencia sobre amenazas y otro contexto usados en el análisis de eventos",
+    "assess_note": "Se puede observar la integración de fuentes; la práctica de los analistas requiere entrevista"
+  },
+  "DE.AE-08": {
+    "title": "Se declaran incidentes cuando los eventos adversos satisfacen los criterios fijados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.MA-01": {
+    "title": "Planes de respuesta a incidentes ejecutados cuando se detectan eventos",
+    "assess_note": "Las comprobaciones de preparación ante incidentes muestran la preparación; la ejecución del plan requiere registros y entrevista"
+  },
+  "RS.MA-02": {
+    "title": "Incidentes notificados clasificados y confirmados como reales",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.MA-03": {
+    "title": "Incidentes categorizados y priorizados según su urgencia",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.MA-04": {
+    "title": "Incidentes escalados cuando está justificado",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.MA-05": {
+    "title": "Aplicación de los criterios para iniciar la recuperación de incidentes",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.AN-03": {
+    "title": "Análisis para averiguar qué pasó y cuál es la causa raíz",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.AN-06": {
+    "title": "Acciones de investigación registradas, preservando su integridad y procedencia",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.AN-07": {
+    "title": "Datos y metadatos del incidente recopilados, preservando su integridad y procedencia",
+    "assess_note": "Se puede comprobar la configuración de conservación de registros y evidencias; los procedimientos forenses requieren revisión documental"
+  },
+  "RS.AN-08": {
+    "title": "Magnitud de un incidente estimada y validada",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.CO-02": {
+    "title": "Partes interesadas internas y externas notificadas de los incidentes",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.CO-03": {
+    "title": "Información compartida con las partes interesadas internas y externas designadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.MI-01": {
+    "title": "Se detiene la propagación de un incidente",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RS.MI-02": {
+    "title": "Se elimina del entorno la causa de un incidente",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RC.RP-01": {
+    "title": "Planes de recuperación ejecutados para restaurar los sistemas afectados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RC.RP-02": {
+    "title": "Acciones de recuperación elegidas, delimitadas, priorizadas y llevadas a cabo",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RC.RP-03": {
+    "title": "Integridad de las copias de seguridad y los recursos de restauración comprobada antes de usarlos",
+    "assess_note": "Se puede comprobar la configuración de integridad de las copias de seguridad; las comprobaciones de restauración requieren registros de la organización"
+  },
+  "RC.RP-04": {
+    "title": "Funciones críticas y riesgo considerados al fijar las normas posteriores al incidente",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RC.RP-05": {
+    "title": "Activos restaurados verificados y funcionamiento normal confirmado",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RC.RP-06": {
+    "title": "Fin de la recuperación declarado según los criterios fijados y registros completados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RC.CO-03": {
+    "title": "Avance de la recuperación compartido con las partes interesadas designadas",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  },
+  "RC.CO-04": {
+    "title": "Actualizaciones públicas sobre la recuperación compartidas por canales y mensajes aprobados",
+    "assess_note": "Fuera del escaneo técnico; la organización debe aportar evidencias de ello"
+  }
+}

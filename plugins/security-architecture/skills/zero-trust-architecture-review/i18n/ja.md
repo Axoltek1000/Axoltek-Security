@@ -1,0 +1,127 @@
+<!-- translation: lang=ja source=plugins/security-architecture/skills/zero-trust-architecture-review/SKILL.md source-sha256=60d6c23a98e3 status=machine reviewed-by= -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -->
+
+# ゼロトラストアーキテクチャのレビュー（`zero-trust-architecture-review`）
+
+> 機械翻訳です（ネイティブによるレビュー待ち）。正式な内容は英語の `SKILL.md` です。コマンド、フラグ、
+> ファイル名、スキル名は英語のままにしています。GUI の正確な表示名は末尾の「GUI ラベル」の表を
+> 参照してください。本文と表が異なる場合は表を優先してください。
+
+ゼロトラストは、ネットワークへの暗黙の信頼を、リクエストごとの継続的な検証に置き換えます。このレビューは、
+組織の実際のアーキテクチャをゼロトラストの柱に照らして対応付け、柱ごとに成熟度レベルを付け、侵入した
+攻撃者が自由に動けてしまう広い信頼や暗黙の信頼がどこに残っているかを明らかにします。これは管理策の
+棚卸しではなくアーキテクチャの評価であり、重要なのはカバレッジです。
+
+**前提条件：** スコープの確認が完了し、対象のアーキテクチャと文書が `engagement/scope.md` にあり、
+`safety-ruleset` の下で作業していること（設計と設定のレビューは Tier 1 です。実環境でのテストはそれぞれの
+スキルで行います）。
+
+## 管理策を柱に対応付ける
+
+CISA ZTMM v2 の各柱（Identity、Devices、Networks、Applications & Workloads、Data）と、横断的な
+機能（Visibility & Analytics、Automation & Orchestration、Governance）を評価します。根拠となる証拠は、
+改めて導き出すのではなく、`active-directory-review`、`entra-m365-review`、`internal-network-pentest`、
+`cloud-posture-review` から取得します。
+
+- **補完的な管理策は正直に評価します。** 組織はすでにファイアウォールと Zscaler のゼロトラスト
+  アクセスブローカーを運用しています。これらが本当にリクエストごとのアクセスを強制している部分は評価に
+  加えます。ただし、ツールがあればゼロトラストが完成していると決めつけず、実際のカバレッジ（どのユーザー、
+  アプリ、場所がその背後にあるか）を評価してください。
+
+## 暗黙の信頼のギャップを見つける
+
+- セグメントに到達できること自体がそのセグメントへの信頼を意味してしまう、フラットな内部ネットワーク。
+- アプリケーションではなくネットワーク全体へのアクセスを端末に与える、VPN 型の広いアクセス。
+- 管理されていない、または状態が証明されていない端末が機密リソースに到達できる。
+- 境界を越えた後、アプリケーションやデータに独自の認可がない。
+
+## 柱ごとに成熟度を評価する
+
+各柱に ZTMM v2 の尺度（Traditional、Initial、Advanced、Optimal）でレベルを付け、1 行の根拠と、最も
+効果の大きい次の一手を 1 つ添えます。目標とする状態のモデルとして NIST SP 800-207 を参照します。
+
+## 指摘事項を記録する
+
+各指摘事項を `risk-scoring` のスキーマで `engagement/findings/` に書き込みます。内容は、何か、どこか
+（柱と影響範囲、マスク済み）、証拠（設定や設計の観察とその出どころのスキル）、ビジネスへの影響、対処
+（柱ごとに追加または強化すべき管理策）、フレームワーク参照（NIST SP 800-207、CISA Zero Trust Maturity
+Model v2、NZISM、NIST CSF）です。柱ごとのレベルは `maturity-benchmark` に渡し、`risk-scoring` で
+採点し、`engagement-orchestrator` で順序を決めます。
+
+## ガードレール
+
+- これは設計と設定のレビューです（Tier 1）。管理策の強制を試したり、回避したり、テストしたりすることは
+  ありません。強制されていると主張されていても証明されていない場合は、確認済みではなく `candidate`
+  （もっともらしい）として記録します。
+- ツールが導入されているからといって柱を完全にカバーしているとは考えないでください。ライセンス上の
+  機能と実際の強制との差を評価します。
+- 攻撃者の助けになるアーキテクチャの詳細は `safety-ruleset` に従って扱い、レビューを `activity-log.md`
+  に記録します。
+
+## Axoltek で実行する
+
+Axoltek にゼロトラストの成熟度計算機はありません。柱ごとの評価はあなたの判断であり、手作業で書きます。
+Axoltek はいくつかの柱について証拠を提供します。
+
+| 柱 | Axoltek が作成できる証拠 |
+|---|---|
+| Networks | Tier 2 タスク `T2-VLAN-ISOLATION-01`（セグメントをまたいで SMB/RDP に到達できるか）と `T2-EGRESS-POSTURE-01`（サーバーが Webhook、トンネル、ペースト、AI-API の分類に到達できるか。組織自身のカナリアの名前を使い、HTTPS をオプトインしない限り DNS の名前解決だけを行います）。 |
+| Devices | 認証付きの強化ルール（ファイアウォール、ディスク暗号化、LAPS、SMB 署名、SSH の設定）。`host-hardening-benchmark` を参照してください。 |
+| Identity | `active-directory-review` と `entra-m365-review` からの ID の証拠。 |
+| Visibility | 通常の実行で得られるテレメトリの前提条件（監査ポリシー、PowerShell のログ記録、Sysmon、ログのサイズ、時刻同期）。 |
+
+到達性タスクの結果は、限界について正直です。「INCONCLUSIVE」は、ポートがブロックされているのか
+ホストが停止しているのかをテストで区別できなかったことを意味します。結論の出ない結果を根拠にセグメント
+分離を評価に加えないでください。
+
+**GUI での操作。** GUI を開きます（Windows では `easy-gui.bat`、Linux/macOS では `./easy-gui.sh`）。
+**02 · 実行 Tier & ガバナンス**（`gui.card_tier`、help id `tier`）で Tier 2 を選び、**承認する Tier-2
+タスク**（`gui.legend_t2`、help id `tier.tasks`）で `T2-VLAN-ISOLATION-01` にチェックを入れ、
+**セキュリティ評価を実行**（`gui.btn_run`、help id `run.controls`）を押します。結果は **04 · 成果物 &
+エグゼクティブハブ**（`gui.card_deliverables`、help id `deliverables`）で確認します。
+
+**CLI。** リポジトリのルートから実行します。`python -m axoltek...` のコマンドの前に、PowerShell では
+`$env:PYTHONPATH='tools'`、bash では `PYTHONPATH=tools` を設定してください。
+
+| タスク | コマンド |
+|---|---|
+| セグメント分離タスクを承認した Tier 2 の実行 | `./tools/easy-run.ps1 -EngagementDir <eng> -Tier 2 -AdminName "<approver name>" -ApproveTasks T2-VLAN-ISOLATION-01` |
+| 実行の中での送信（egress）タスク（コマンドラインのみ。事前に SOC に伝えてください） | `./tools/runner/run-engagement.ps1 -EngagementDir <eng> -Execute -ApproveTask T2-EGRESS-POSTURE-01 -ApprovedBy "<approver name>" -SocDeconflictionTicket <ticket id>` |
+| 送信の態勢テストを単独で行う（組織所有のカナリアの名前をスコープに含む `<eng>/egress/egress-config.json` が必要） | `python -m axoltek.egress --engagement <eng>`。組織自身の HTTPS カナリアへの TCP 接続も開くには `--https` を付けます（データは送信しません） |
+| レポートを作り直す | `python -m axoltek.report.cli render <eng> --frameworks NIST-CSF-2.0` |
+
+送信タスクは、ダッシュボードが収集しない SOC の調整（デコンフリクション）チケットが必要なため、GUI では
+まだ提供されていません。チケットがなければ実行は拒否されます。
+
+**出力の保存先。** Tier 2 タスクの記録：`<eng>/assets/tier23-validation-results.json`。送信の結果：
+`<eng>/findings/egress-posture.json`。テレメトリのチェック：`<eng>/findings/telemetry-prereqs.json`。
+強化：`<eng>/findings/f-harden-*.md`。あなたの柱ごとの評価と指摘事項：`<eng>/findings/`。レポート：
+`<eng>/report/`。
+
+**Tier。** アーキテクチャのレビュー自体は Tier 1 です。到達性と送信のタスク、および認証付きの収集は
+Tier 2 です。
+
+**確認方法。** 各タスクの記録には `outcome` があります：`CONTROL_VERIFIED`、`GAP_CONFIRMED`、
+`INCONCLUSIVE`、`NOT_EXECUTED`。管理策を評価に加える根拠になるのは `CONTROL_VERIFIED` だけです。柱ごとの
+評価をこれらの結果と一致させてください。
+
+---
+
+**言語。** ユーザーが日本語で書いている場合は日本語で回答してください。このファイルは `SKILL.md` の
+日本語版です。ここでの表現と、下の表にある GUI の正確なラベルを使ってください。コマンド、フラグ、
+ファイル名、スキル名は英語のままにします。
+
+<!-- labels:start -->
+<!-- Generated by: python -m axoltek.i18n_tools skill-labels ja (do not edit by hand) -->
+| Key | English | 日本語 |
+|---|---|---|
+| `gui.card_tier` | 02 · Execution Tier & Governance | 02 · 実行 Tier & ガバナンス |
+| `help.tier.title` | 02 · Execution Tier | 02 · 実行 Tier |
+| `gui.legend_t2` | Tier-2 tasks you approve (none are approved by default) | 承認する Tier-2 タスク（デフォルトでは何も承認されません） |
+| `help.tier.tasks.title` | Tier 2 / Tier 3 task approval | Tier 2 / Tier 3 タスクの承認 |
+| `gui.btn_run` | Run Security Assessment | セキュリティ評価を実行 |
+| `help.run.controls.title` | Run, Emergency Stop and Start Fresh | 実行、緊急停止、最初からやり直す |
+| `gui.card_deliverables` | 04 · Deliverables & Executive Hub | 04 · 成果物 & エグゼクティブハブ |
+| `help.deliverables.title` | 04 · Deliverables (reports) | 04 · 成果物（レポート） |
+<!-- labels:end -->

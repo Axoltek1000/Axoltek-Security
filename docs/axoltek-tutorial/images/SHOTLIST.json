@@ -1,0 +1,2278 @@
+{
+  "schema": "axoltek.tutorial-shotlist/1",
+  "about": "Screenshots for docs/axoltek-tutorial, captured from a real device (320x170, RGB565) with the USB-serial-only screen_capture RPC (op begin / chunk / end). Each entry lists the RPC steps that reach the screen, in order; {\"capture\": true} marks the moment to capture, and \"after\" restores the device. ui_goto never starts a transmit or protected item; kind \"run\" items are receive-only. The device refuses to capture while a PIN, password, API key or hotspot passphrase is on screen, so no such screen is listed.",
+  "device": {
+    "w": 320,
+    "h": 170,
+    "format": "png"
+  },
+  "shots": [
+    {
+      "file": "start-controls-home.png",
+      "page": "getting-started",
+      "feature": "start-controls",
+      "kind": "home",
+      "caption": "Buttons, wheel and BACK: the main menu",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": -1,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "start-runscreen-run.png",
+      "page": "getting-started",
+      "feature": "start-runscreen",
+      "kind": "run",
+      "caption": "The run screen (countdown, Stop, more time): the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 2,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ]
+    },
+    {
+      "file": "start-btmode-restart.png",
+      "page": "getting-started",
+      "feature": "start-btmode",
+      "kind": "run",
+      "caption": "Bluetooth mode: the restart card",
+      "best_effort": true,
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 3,
+          "sub": 0,
+          "run": true
+        },
+        {
+          "wait_ms": 150
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "wait_ms": 25000
+        },
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        },
+        {
+          "wait_ms": 15000
+        }
+      ],
+      "privacy_check": "Before publishing, check the image shows no device name, network name (SSID) or hardware address from a bystander. This shot restarts the device into Bluetooth mode (about 10 s) and back; the runner does not reconnect after a restart, so take it in its own run with --only if the USB link drops. Best effort: the restart card is on screen for well under a second, so this capture often fails; it may be taken by hand in privacy mode."
+    },
+    {
+      "file": "start-btmode-header.png",
+      "page": "getting-started",
+      "feature": "start-btmode",
+      "kind": "run",
+      "caption": "Bluetooth mode: the BLE menu with the BT MODE header",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 3,
+          "sub": 0,
+          "run": true
+        },
+        {
+          "wait_ms": 25000
+        },
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1500
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        },
+        {
+          "wait_ms": 800
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 3,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 800
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        },
+        {
+          "wait_ms": 15000
+        }
+      ],
+      "privacy_check": "Before publishing, check the image shows no device name, network name (SSID) or hardware address from a bystander. This shot restarts the device into Bluetooth mode (about 10 s) and back; the runner does not reconnect after a restart, so take it in its own run with --only if the USB link drops."
+    },
+    {
+      "file": "start-pairing-menu.png",
+      "page": "getting-started",
+      "feature": "start-pairing",
+      "kind": "menu",
+      "caption": "Pairing with the GUI: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-scan-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-scan",
+      "kind": "menu",
+      "caption": "Scan and inspect access points: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-scan-run.png",
+      "page": "wifi-network",
+      "feature": "wifi-scan",
+      "kind": "run",
+      "caption": "Scan and inspect access points: the list of networks (names masked)",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 0,
+          "run": true
+        },
+        {
+          "wait_ms": 13000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ],
+      "privacy_check": "Before publishing, check that every network name shows as a numbered tag (WiFi-01) and no hardware address is readable."
+    },
+    {
+      "file": "wifi-sniff-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-sniff",
+      "kind": "menu",
+      "caption": "Probe and EAPOL sniff: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 1,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-sniff-run.png",
+      "page": "wifi-network",
+      "feature": "wifi-sniff",
+      "kind": "run",
+      "caption": "Probe and EAPOL sniff: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 1,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ],
+      "privacy_check": "Before publishing, check the image shows no device name, network name (SSID) or hardware address from a bystander."
+    },
+    {
+      "file": "wifi-portal-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-portal",
+      "kind": "menu",
+      "caption": "Captive portal awareness test: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 2,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-wids-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-wids",
+      "kind": "menu",
+      "caption": "Deauth WIDS check: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-wids-run.png",
+      "page": "wifi-network",
+      "feature": "wifi-wids",
+      "kind": "run",
+      "caption": "Deauth WIDS check: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 3,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ],
+      "privacy_check": "Before publishing, check the image shows no device name, network name (SSID) or hardware address from a bystander."
+    },
+    {
+      "file": "wifi-tripwire-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-tripwire",
+      "kind": "menu",
+      "caption": "LAN tripwire: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 4,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-baseline-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-baseline",
+      "kind": "menu",
+      "caption": "Set the LAN baseline: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 5,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-watch-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-watch",
+      "kind": "menu",
+      "caption": "New-device watch: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 6,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-devices-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-devices",
+      "kind": "menu",
+      "caption": "Show LAN devices: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 7,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-diag-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-diag",
+      "kind": "menu",
+      "caption": "Network diagnostics: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 8,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-diag-run.png",
+      "page": "wifi-network",
+      "feature": "wifi-diag",
+      "kind": "run",
+      "caption": "Network diagnostics: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 8,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ]
+    },
+    {
+      "file": "wifi-wireguard-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-wireguard",
+      "kind": "menu",
+      "caption": "WireGuard VPN: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 9,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "wifi-travel-menu.png",
+      "page": "wifi-network",
+      "feature": "wifi-travel",
+      "kind": "menu",
+      "caption": "Travel router: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 0,
+          "sub": 10,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "subghz-band-menu.png",
+      "page": "sub-ghz",
+      "feature": "subghz-band",
+      "kind": "menu",
+      "caption": "Cycle band: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "subghz-hopper-menu.png",
+      "page": "sub-ghz",
+      "feature": "subghz-hopper",
+      "kind": "menu",
+      "caption": "Frequency hopper sweep: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 1,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "subghz-hopper-run.png",
+      "page": "sub-ghz",
+      "feature": "subghz-hopper",
+      "kind": "run",
+      "caption": "Frequency hopper sweep: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 1,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ]
+    },
+    {
+      "file": "subghz-capture-menu.png",
+      "page": "sub-ghz",
+      "feature": "subghz-capture",
+      "kind": "menu",
+      "caption": "Capture a remote and check if it can be copied: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 2,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "subghz-capture-run.png",
+      "page": "sub-ghz",
+      "feature": "subghz-capture",
+      "kind": "run",
+      "caption": "Capture a remote and check if it can be copied: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 2,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ]
+    },
+    {
+      "file": "subghz-saved-menu.png",
+      "page": "sub-ghz",
+      "feature": "subghz-saved",
+      "kind": "menu",
+      "caption": "Saved remotes (play): the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "subghz-universal-menu.png",
+      "page": "sub-ghz",
+      "feature": "subghz-universal",
+      "kind": "menu",
+      "caption": "Universal remote: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 4,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "subghz-spectrum-menu.png",
+      "page": "sub-ghz",
+      "feature": "subghz-spectrum",
+      "kind": "menu",
+      "caption": "Spectrum view: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 5,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "subghz-spectrum-run.png",
+      "page": "sub-ghz",
+      "feature": "subghz-spectrum",
+      "kind": "run",
+      "caption": "Spectrum view: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 1,
+          "sub": 5,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ]
+    },
+    {
+      "file": "nfc-capture-menu.png",
+      "page": "nfc",
+      "feature": "nfc-capture",
+      "kind": "menu",
+      "caption": "Capture an NFC badge: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 2,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "nfc-capture-run.png",
+      "page": "nfc",
+      "feature": "nfc-capture",
+      "kind": "run",
+      "caption": "Capture an NFC badge: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 2,
+          "sub": 0,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ],
+      "privacy_check": "Before publishing, check that any card ID (UID) on the image is masked; without a card the frame shows the waiting screen."
+    },
+    {
+      "file": "nfc-keyaudit-menu.png",
+      "page": "nfc",
+      "feature": "nfc-keyaudit",
+      "kind": "menu",
+      "caption": "MIFARE key audit: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 2,
+          "sub": 1,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "nfc-saved-menu.png",
+      "page": "nfc",
+      "feature": "nfc-saved",
+      "kind": "menu",
+      "caption": "Saved tags: emulate or clone: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 2,
+          "sub": 2,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "nfc-reset-menu.png",
+      "page": "nfc",
+      "feature": "nfc-reset",
+      "kind": "menu",
+      "caption": "Reset the PN532 bus: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 2,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ble-scan-menu.png",
+      "page": "ble-24ghz",
+      "feature": "ble-scan",
+      "kind": "menu",
+      "caption": "BLE device scan: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 3,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ble-scan-run.png",
+      "page": "ble-24ghz",
+      "feature": "ble-scan",
+      "kind": "run",
+      "caption": "BLE device scan: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 3,
+          "sub": 0,
+          "run": true
+        },
+        {
+          "wait_ms": 25000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        },
+        {
+          "wait_ms": 15000
+        }
+      ],
+      "privacy_check": "Before publishing, check the image shows no device name, network name (SSID) or hardware address from a bystander. This shot restarts the device into Bluetooth mode (about 10 s) and back; the runner does not reconnect after a restart, so take it in its own run with --only if the USB link drops."
+    },
+    {
+      "file": "ble-tracker-menu.png",
+      "page": "ble-24ghz",
+      "feature": "ble-tracker",
+      "kind": "menu",
+      "caption": "Tracker and skimmer scan: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 3,
+          "sub": 1,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ble-mousejack-menu.png",
+      "page": "ble-24ghz",
+      "feature": "ble-mousejack",
+      "kind": "menu",
+      "caption": "nRF24 MouseJack check: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 3,
+          "sub": 2,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ble-badble-menu.png",
+      "page": "ble-24ghz",
+      "feature": "ble-badble",
+      "kind": "menu",
+      "caption": "BadBLE HID check: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 3,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ir-capture-menu.png",
+      "page": "infrared",
+      "feature": "ir-capture",
+      "kind": "menu",
+      "caption": "Capture an IR remote: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 4,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ir-capture-run.png",
+      "page": "infrared",
+      "feature": "ir-capture",
+      "kind": "run",
+      "caption": "Capture an IR remote: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 4,
+          "sub": 0,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ]
+    },
+    {
+      "file": "ir-universal-menu.png",
+      "page": "infrared",
+      "feature": "ir-universal",
+      "kind": "menu",
+      "caption": "Universal Remote: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 4,
+          "sub": 1,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ir-saved-menu.png",
+      "page": "infrared",
+      "feature": "ir-saved",
+      "kind": "menu",
+      "caption": "Saved IR remotes (play): the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 4,
+          "sub": 2,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ir-projector-menu.png",
+      "page": "infrared",
+      "feature": "ir-projector",
+      "kind": "menu",
+      "caption": "Test projector IR: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 4,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ir-home-remotes-menu.png",
+      "page": "infrared",
+      "feature": "ir-home-remotes",
+      "kind": "menu",
+      "caption": "Home Remotes: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 4,
+          "sub": 4,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "ir-rooms-menu.png",
+      "page": "infrared",
+      "feature": "ir-rooms",
+      "kind": "menu",
+      "caption": "Rooms: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 4,
+          "sub": 5,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "usb-hidcards-menu.png",
+      "page": "badusb-usb",
+      "feature": "usb-hidcards",
+      "kind": "menu",
+      "caption": "USB security checklist cards: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 5,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "usb-sddrive-menu.png",
+      "page": "badusb-usb",
+      "feature": "usb-sddrive",
+      "kind": "menu",
+      "caption": "USB SD drive (USB test session): the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 5,
+          "sub": 4,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "usb-info-menu.png",
+      "page": "badusb-usb",
+      "feature": "usb-info",
+      "kind": "menu",
+      "caption": "USB mode and build: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 5,
+          "sub": 5,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "usb-info-run.png",
+      "page": "badusb-usb",
+      "feature": "usb-info",
+      "kind": "run",
+      "caption": "USB mode and build: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 5,
+          "sub": 5,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ]
+    },
+    {
+      "file": "voice-ollama-menu.png",
+      "page": "voice-audio",
+      "feature": "voice-ollama",
+      "kind": "menu",
+      "caption": "Ask Ollama (AI tip): the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 6,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "voice-dbmeter-menu.png",
+      "page": "voice-audio",
+      "feature": "voice-dbmeter",
+      "kind": "menu",
+      "caption": "Acoustic dB meter: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 6,
+          "sub": 1,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "voice-dbmeter-run.png",
+      "page": "voice-audio",
+      "feature": "voice-dbmeter",
+      "kind": "run",
+      "caption": "Acoustic dB meter: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 6,
+          "sub": 1,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ]
+    },
+    {
+      "file": "voice-fox-menu.png",
+      "page": "voice-audio",
+      "feature": "voice-fox",
+      "kind": "menu",
+      "caption": "RF fox-hunt tone: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 6,
+          "sub": 2,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "voice-bt-menu.png",
+      "page": "voice-audio",
+      "feature": "voice-bt",
+      "kind": "menu",
+      "caption": "Pair a Bluetooth headset: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 6,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "voice-commands-menu.png",
+      "page": "voice-audio",
+      "feature": "voice-commands",
+      "kind": "menu",
+      "caption": "Voice commands: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 6,
+          "sub": 4,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "voice-commands-run.png",
+      "page": "voice-audio",
+      "feature": "voice-commands",
+      "kind": "run",
+      "caption": "Voice commands: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 6,
+          "sub": 4,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ],
+      "privacy_check": "Before publishing, check the image shows no device name, network name (SSID) or hardware address from a bystander."
+    },
+    {
+      "file": "voice-wake-menu.png",
+      "page": "voice-audio",
+      "feature": "voice-wake",
+      "kind": "menu",
+      "caption": "Wake word on/off: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 6,
+          "sub": 5,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "walk-checkpoints-menu.png",
+      "page": "field-walk",
+      "feature": "walk-checkpoints",
+      "kind": "menu",
+      "caption": "Mark and move between checkpoints: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 7,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "walk-summary-menu.png",
+      "page": "field-walk",
+      "feature": "walk-summary",
+      "kind": "menu",
+      "caption": "Walk summary and reset: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 7,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-wifi-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-wifi",
+      "kind": "menu",
+      "caption": "Connect to Wi-Fi: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 0,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-ai-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-ai",
+      "kind": "menu",
+      "caption": "AI connection (Ollama host, API key, providers): the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 1,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-pairing-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-pairing",
+      "kind": "menu",
+      "caption": "GUI pairing code: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 3,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-bt-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-bt",
+      "kind": "menu",
+      "caption": "Pair Bluetooth audio or microphone: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 4,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-clock-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-clock",
+      "kind": "menu",
+      "caption": "Clock, timer and time zone: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 5,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-radio-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-radio",
+      "kind": "menu",
+      "caption": "Internet radio and device volume: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 7,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-display-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-display",
+      "kind": "menu",
+      "caption": "Screen rotation and brightness: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 10,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-clear-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-clear",
+      "kind": "menu",
+      "caption": "Clear captures: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 12,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-protected-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-protected",
+      "kind": "menu",
+      "caption": "Factory reset and power off: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 13,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-selftest-menu.png",
+      "page": "settings-selftest",
+      "feature": "settings-selftest",
+      "kind": "menu",
+      "caption": "Hardware self-test: the menu item, highlighted",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 15,
+          "run": false
+        },
+        {
+          "wait_ms": 500
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": []
+    },
+    {
+      "file": "settings-selftest-run.png",
+      "page": "settings-selftest",
+      "feature": "settings-selftest",
+      "kind": "run",
+      "caption": "Hardware self-test: the run screen while it works",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 15,
+          "run": true
+        },
+        {
+          "wait_ms": 3000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ],
+      "privacy_check": "Before publishing, check that any address on the image is masked (192.168.x.x)."
+    },
+    {
+      "file": "settings-selftest-done.png",
+      "page": "settings-selftest",
+      "feature": "settings-selftest",
+      "kind": "run",
+      "caption": "Hardware self-test: the summary card",
+      "steps": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 600
+        },
+        {
+          "rpc": "ui_goto",
+          "menu": 8,
+          "sub": 15,
+          "run": true
+        },
+        {
+          "wait_ms": 22000
+        },
+        {
+          "capture": true
+        }
+      ],
+      "after": [
+        {
+          "rpc": "run_stop"
+        },
+        {
+          "wait_ms": 1200
+        },
+        {
+          "rpc": "ui_input",
+          "input": "back"
+        }
+      ],
+      "privacy_check": "Before publishing, check that any address on the image is masked (192.168.x.x). The reference unit has no MicroSD card, so the MicroSD line shows FAIL."
+    }
+  ]
+}

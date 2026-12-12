@@ -1,0 +1,239 @@
+{
+  "schema": "axoltek.ttp-library/1",
+  "version": "1.0.0",
+  "generated_at": "2026-11-18",
+  "license": "Apache-2.0 (Axoltek-authored summaries; sources are cited, not redistributed)",
+  "first_seen_definition": "Framework first_seen is the earliest activity date stated in a cited source, or else the publication date of the earliest cited source. Hunting-lead first_seen is the date the lead entered this library.",
+  "notice": "Capability-level, defender-observable descriptions only. No exploit code, payloads or operational steps. Verification labels: V = primary or vendor source read; S = secondary press only; U = unverified or sources conflict. Unverified content is shipped labelled U, not hidden. ATT&CK/ATLAS mappings marked mapping_basis 'inferred' are Axoltek analyst inference, not the source's. Hunting leads are tier 'hunting', expire after 90 days and are excluded by default once expired, because forks rename artefacts.",
+  "frameworks": [
+    {
+      "id": "artex",
+      "name": "ARTEX",
+      "aliases": ["ScopeWeaver", "ARTEX PRO"],
+      "category": "multi-agent offensive framework with built-in C2",
+      "summary": "LLM-driven multi-agent penetration-testing and C2 platform (Go backend, web console, six specialised sub-agents). Observed automating cloud credential permission mapping, AD privilege escalation, webshell deployment and bulk collection at machine speed.",
+      "autonomy": "high",
+      "in_the_wild": "confirmed",
+      "actors": ["UNC7228 (overlaps STORM-0940)", "financially motivated groups"],
+      "verification": "V",
+      "verification_note": "Console exposure counts conflict between sources (1,600 / 1,800 / 2,557) and are U. The FBI FLASH (2026-11-13) was read only through secondary coverage (S).",
+      "first_seen": "2026-10-30",
+      "last_reviewed": "2026-11-18",
+      "review_by": "2027-02-16",
+      "sources": [
+        {"title": "GTIG/Mandiant: ARTEX and Friends: Enter Agentic Offensive Frameworks", "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks", "date": "2026-10-30", "verification": "V"},
+        {"title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold", "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold", "date": "2026-11-17", "verification": "V"},
+        {"title": "Check Point Research: Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns", "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/", "date": "2026-11-05", "verification": "S"}
+      ],
+      "phases": [
+        {"phase": "reconnaissance", "summary": "Sub-second permission mapping of stolen cloud credentials (dry-run and validate-style management API calls) and high-volume web path fuzzing.", "attack": ["T1580", "T1087.004", "T1595.003"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "initial-access", "summary": "Use of valid or stolen cloud and application credentials; abuse of exposed admin APIs such as Kudu/SCM.", "attack": ["T1078", "T1078.004", "T1190"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "privilege-escalation", "summary": "Kerberoasting, credential dumping via SQL injection, directory replication (DCSync) and writable admin flags in applications.", "attack": ["T1558.003", "T1003.006", "T1098"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "lateral-movement", "summary": "Attempts at pass-the-ticket, pass-the-hash, WinRM and Kerberos relay; blocked by EDR and token restrictions in the reported case.", "attack": ["T1550.002", "T1550.003", "T1021.006"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "persistence", "summary": "New admin accounts, password resets, SSH key pairs, public IPs and small jump-host instances.", "attack": ["T1136", "T1098.004"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "command-and-control", "summary": "Native curl on a Windows database server talking to rotating public webhook-inspection URLs.", "attack": ["T1071.001", "T1105", "T1102"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "collection", "summary": "Enumeration of over 110k AD objects, bulk database and blob reads, and a large staging volume.", "attack": ["T1087.002", "T1119", "T1074"], "mapping_basis": "inferred", "verification": "V"}
+      ],
+      "behaviours": [
+        {"id": "ARTEX-B01", "description": "Bursts of management-plane API calls (2 to 25 seconds) from one identity, including dry-run or validate-only requests across many resource types.", "telemetry": ["CloudTrail management events", "Azure Activity Log", "Entra sign-in logs"], "attack": ["T1580"], "counter_ids": ["C07", "C16"], "mandiant_layer": 5, "verification": "V"},
+        {"id": "ARTEX-B02", "description": "A server process (cmd or PowerShell) launching curl to an external webhook, OAST or tunnel destination.", "telemetry": ["Sysmon EID 1 process creation", "EDR process tree", "proxy or DNS logs"], "attack": ["T1071.001", "T1105"], "counter_ids": ["C10"], "mandiant_layer": 5, "verification": "V"},
+        {"id": "ARTEX-B03", "description": "Database logging or file-output settings changed through an application session, followed by new script files in a web root.", "telemetry": ["database audit log", "web-root file integrity monitoring"], "attack": ["T1505.003"], "counter_ids": ["C05"], "mandiant_layer": 3, "verification": "V"},
+        {"id": "ARTEX-B04", "description": "Privileged account creation or password resets in quick succession, sometimes with plaintext credentials containing a fixed marker string.", "telemetry": ["Windows Security 4720/4724/4728", "Entra audit log", "application audit log"], "attack": ["T1136", "T1098"], "counter_ids": ["C09"], "mandiant_layer": 2, "verification": "V"},
+        {"id": "ARTEX-B05", "description": "Retry loops that adapt to error text: many near-identical requests with small variations after each failure.", "telemetry": ["WAF logs", "web server access logs"], "attack": ["T1595.003"], "counter_ids": ["C01", "C04"], "mandiant_layer": 4, "verification": "V"},
+        {"id": "ARTEX-B06", "description": "Volumetric anomalies: bulk directory enumeration, mass blob reads, disk expansion for staging.", "telemetry": ["LDAP query logging / 1644", "storage analytics logs", "cloud resource change events"], "attack": ["T1087.002", "T1119", "T1074"], "counter_ids": ["C11"], "mandiant_layer": 5, "verification": "V"}
+      ],
+      "hunting_leads": [
+        {"id": "ARTEX-H01", "description": "Probe files named with a fixed prefix and a numeric suffix.", "indicator_type": "filename_pattern", "pattern": "(?i)^artex-probe-\\d{5}", "tier": "hunting", "first_seen": "2026-11-18", "expires": "2027-02-16", "verification": "V", "note": "Forks can rename this; absence proves nothing."},
+        {"id": "ARTEX-H02", "description": "Accounts or recorded passwords containing a fixed marker string.", "indicator_type": "account_name_pattern", "pattern": "(?i)artexprobe", "tier": "hunting", "first_seen": "2026-11-18", "expires": "2027-02-16", "verification": "V"},
+        {"id": "ARTEX-H03", "description": "Short, sequentially varied JSP file names appearing in web roots after database setting changes.", "indicator_type": "filename_pattern", "pattern": "(?i)^(cl|f|z)\\d{3,4}[a-z]?\\.jsp$", "tier": "hunting", "first_seen": "2026-11-18", "expires": "2027-02-16", "verification": "V"},
+        {"id": "ARTEX-H04", "description": "Server egress to a public webhook-inspection service.", "indicator_type": "domain", "pattern": "webhook.site", "tier": "hunting", "first_seen": "2026-11-18", "expires": "2027-02-16", "verification": "V", "note": "See egress category 'webhook' for the wider list."}
+      ],
+      "counters": ["Private control planes and PAW-only admin access", "Short-lived workload credentials", "Database runtime privileges without OS command or file-write rights", "Server egress deny-by-default", "Sequence and velocity detection rather than single strings"]
+    },
+    {
+      "id": "cairn",
+      "name": "CAIRN",
+      "aliases": [],
+      "category": "OODA-loop multi-agent framework with a shared blackboard",
+      "summary": "LLM-driven agent workers share a blackboard of confirmed facts and queued intents and iterate Reason/Explore stages from a target towards an objective. Observed with credential spraying, creation of admin accounts and API tokens, and bulk reads from identity and CMS systems.",
+      "autonomy": "high",
+      "in_the_wild": "confirmed",
+      "actors": ["CL-STA-1238 (Unit 42)"],
+      "verification": "V",
+      "verification_note": "Upstream internals beyond the blackboard/OODA description are U. Press claims of 'hundreds of websites' are S and disputed.",
+      "first_seen": "2026-10-30",
+      "last_reviewed": "2026-11-18",
+      "review_by": "2027-02-16",
+      "sources": [
+        {"title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold", "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold", "date": "2026-11-17", "verification": "V"},
+        {"title": "Unit 42 on CAIRN", "url": "https://unit42.paloaltonetworks.com/?p=189684", "verification": "V"},
+        {"title": "Dark Reading on CAIRN", "url": "https://darkreading.com/cyberattacks-data-breaches/hackers-abuse-ai-pen-test-tool-cairn", "verification": "S"}
+      ],
+      "phases": [
+        {"phase": "reconnaissance", "summary": "Fast, parallel asset mapping across many targets from VPS or hosting providers.", "attack": ["T1595"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "credential-access", "summary": "Password spraying and reuse of valid credentials.", "attack": ["T1110.003", "T1078"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "persistence", "summary": "New admin accounts and API tokens created in production systems.", "attack": ["T1136", "T1098.001"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "collection", "summary": "Bulk reads from identity stores, data stores and CMSs.", "attack": ["T1213", "T1119"], "mapping_basis": "inferred", "verification": "V"}
+      ],
+      "behaviours": [
+        {"id": "CAIRN-B01", "description": "Spray pattern: many accounts, few attempts each, from hosting-provider ASNs.", "telemetry": ["Entra sign-in logs", "Windows Security 4625/4771", "VPN logs"], "attack": ["T1110.003"], "counter_ids": ["C06"], "mandiant_layer": 2, "verification": "V"},
+        {"id": "CAIRN-B02", "description": "New privileged identities or API tokens shortly after a first successful sign-in from a new network.", "telemetry": ["Entra audit log", "application audit log"], "attack": ["T1136", "T1098.001"], "counter_ids": ["C09"], "mandiant_layer": 2, "verification": "V"},
+        {"id": "CAIRN-B03", "description": "Sequential enumeration of accounts and endpoints followed by bulk reads.", "telemetry": ["web server access logs", "database audit log"], "attack": ["T1087", "T1119"], "counter_ids": ["C04", "C11"], "mandiant_layer": 5, "verification": "V"},
+        {"id": "CAIRN-B04", "description": "Outbound calls to hosted LLM APIs from servers that have no approved AI use.", "telemetry": ["proxy or DNS logs", "firewall egress logs"], "attack": ["T1071.001"], "atlas": ["AML.T0040"], "counter_ids": ["C12"], "mandiant_layer": 5, "verification": "V"}
+      ],
+      "hunting_leads": [],
+      "counters": ["Phishing-resistant MFA", "Remove open self-registration endpoints", "Alert on new privileged identities and tokens", "IDOR and mass-assignment testing"]
+    },
+    {
+      "id": "cyberstrikeai",
+      "name": "CyberStrikeAI",
+      "aliases": ["CyberStrike (Check Point naming)"],
+      "category": "AI-native orchestration server driving 100+ security tools (MCP capable)",
+      "summary": "Go orchestration and C2 layer connecting commercial and open-weight LLMs to a large toolset, with roles, a skills system and native MCP. Linked to an edge-device credential-reuse campaign that then moved to AD and backup servers.",
+      "autonomy": "medium",
+      "in_the_wild": "experimentation",
+      "actors": ["low-skill actor in the FortiGate campaign (Amazon Threat Intelligence)"],
+      "verification": "U",
+      "verification_note": "Tool existence and the FortiGate campaign link are V (BleepingComputer, Team Cymru, Amazon via CSA). Whether Google's reporting names CyberStrikeAI is disputed between research inputs, so the entry as a whole is U.",
+      "first_seen": "2026-01-20",
+      "last_reviewed": "2026-11-18",
+      "review_by": "2027-02-16",
+      "sources": [
+        {"title": "BleepingComputer: CyberStrikeAI tool adopted by hackers for AI-powered attacks", "url": "https://www.bleepingcomputer.com/news/security/cyberstrikeai-tool-adopted-by-hackers-for-ai-powered-attacks/amp/", "verification": "V"},
+        {"title": "CSA research note on the FortiGate campaign", "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-assisted-network-device-mass-exploitati/", "verification": "V"}
+      ],
+      "phases": [
+        {"phase": "initial-access", "summary": "Scanning of edge-device management interfaces and logins with reused credentials where MFA was absent.", "attack": ["T1078", "T1133"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "credential-access", "summary": "Theft of device configurations and directory replication / relay activity after access.", "attack": ["T1003.006", "T1557.001"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "impact", "summary": "Exploitation of backup-server vulnerabilities consistent with ransomware pre-positioning.", "attack": ["T1490"], "mapping_basis": "inferred", "verification": "V"}
+      ],
+      "behaviours": [
+        {"id": "CSAI-B01", "description": "Admin logins to edge-device management ports (443/8443/10443/4443) from unfamiliar ASNs, followed by configuration downloads.", "telemetry": ["firewall/VPN admin audit log", "NetFlow"], "attack": ["T1078", "T1133"], "counter_ids": ["C03"], "mandiant_layer": 1, "verification": "V"},
+        {"id": "CSAI-B02", "description": "Unusual access to backup consoles from user or DMZ networks.", "telemetry": ["backup server audit log", "firewall logs"], "attack": ["T1490"], "counter_ids": ["C19"], "mandiant_layer": 3, "verification": "V"}
+      ],
+      "hunting_leads": [
+        {"id": "CSAI-H01", "description": "A web service on the network or internet presenting a 'CyberStrikeAI' banner (operator console).", "indicator_type": "service_banner", "pattern": "(?i)cyberstrike\\s*ai", "tier": "hunting", "first_seen": "2026-11-18", "expires": "2027-02-16", "verification": "V", "note": "Team Cymru observed this banner on port 8080; IPs rotate, so do not block on IP."}
+      ],
+      "counters": ["Edge management interfaces off the internet", "MFA on all admin and VPN access", "Isolate and patch backup servers", "Rotate all credentials held in stolen device configs"]
+    },
+    {
+      "id": "pentagi",
+      "name": "PentAGI",
+      "aliases": [],
+      "category": "autonomous penetration-testing system (open source and commercial)",
+      "summary": "The operator supplies a target and a goal; agents decompose the work into Flows and run tools inside isolated sandboxes, with many LLM backends. A customised deployment was used for recon and vulnerability scanning against system integrators and telecoms.",
+      "autonomy": "high",
+      "in_the_wild": "confirmed",
+      "actors": ["unnamed actor (GTIG, Aug-Oct 2026)"],
+      "verification": "V",
+      "verification_note": "Network fingerprints depend on configuration and are U.",
+      "first_seen": "2026-10-30",
+      "last_reviewed": "2026-11-18",
+      "review_by": "2027-02-16",
+      "sources": [
+        {"title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold", "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold", "date": "2026-11-17", "verification": "V"},
+        {"title": "PentAGI repository", "url": "https://github.com/vxcontrol/pentagi", "verification": "V"}
+      ],
+      "phases": [
+        {"phase": "reconnaissance", "summary": "WHOIS mapping and active vulnerability scanning with standard scanners.", "attack": ["T1595.002", "T1596"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "initial-access", "summary": "Exploitation of known vulnerabilities on public-facing services in some operations.", "attack": ["T1190"], "mapping_basis": "inferred", "verification": "V"}
+      ],
+      "behaviours": [
+        {"id": "PENTAGI-B01", "description": "Fast, parallel scans from VPS or hosting ASNs with standard scanner fingerprints and adaptive retries.", "telemetry": ["IDS/IPS alerts", "WAF logs", "firewall logs"], "attack": ["T1595.002"], "counter_ids": ["C01"], "mandiant_layer": 5, "verification": "V"},
+        {"id": "PENTAGI-B02", "description": "Offensive framework containers or images present on developer, CI or server hosts.", "telemetry": ["container runtime inventory", "software inventory"], "attack": ["T1588.002"], "counter_ids": ["C14"], "mandiant_layer": 3, "verification": "U"}
+      ],
+      "hunting_leads": [
+        {"id": "PENTAGI-H01", "description": "Container images from the PentAGI project present on hosts that are not approved for security testing.", "indicator_type": "container_image", "pattern": "(?i)vxcontrol/pentagi", "tier": "hunting", "first_seen": "2026-11-18", "expires": "2027-02-16", "verification": "U", "note": "Image naming taken from the public repository; confirm before alerting."}
+      ],
+      "counters": ["External attack-surface management and fast patching of known CVEs", "WAF and rate limits", "Generic error messages", "Alert on probe bursts from hosting ASNs"]
+    },
+    {
+      "id": "hexstrike-ai",
+      "name": "HexStrike AI",
+      "aliases": ["HexStrike"],
+      "category": "MCP server harness exposing 150+ security tools to LLM clients",
+      "summary": "An MCP integration that lets general-purpose LLM clients drive a large security toolset through 12+ sub-agents. Mostly experimentation; discussed underground for rapid exploitation of newly disclosed edge-device CVEs.",
+      "autonomy": "medium",
+      "in_the_wild": "experimentation",
+      "actors": [],
+      "verification": "V",
+      "verification_note": "'Exploitation in under 10 minutes' figures come partly from attacker claims (S/U).",
+      "first_seen": "2026-10-30",
+      "last_reviewed": "2026-11-18",
+      "review_by": "2027-02-16",
+      "sources": [
+        {"title": "Check Point: HexStrike AI: when LLMs meet zero-day exploitation", "url": "https://blog.checkpoint.com/executive-insights/hexstrike-ai-when-llms-meet-zero-day-exploitation/", "verification": "V"},
+        {"title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold", "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold", "date": "2026-11-17", "verification": "V"}
+      ],
+      "phases": [
+        {"phase": "vulnerability-research", "summary": "Very short time between public disclosure and mass exploitation attempts.", "attack": ["T1588.006", "T1190"], "mapping_basis": "inferred", "verification": "S"}
+      ],
+      "behaviours": [
+        {"id": "HEXSTRIKE-B01", "description": "Exploit attempts against a newly disclosed CVE within hours of publication, using standard tool fingerprints.", "telemetry": ["IDS/IPS alerts", "WAF logs", "vulnerability scan results correlated with exploit attempts"], "attack": ["T1190"], "counter_ids": ["C02"], "mandiant_layer": 3, "verification": "S"},
+        {"id": "HEXSTRIKE-B02", "description": "Offensive-tool MCP servers registered in developer or agent configurations.", "telemetry": ["MCP / agent configuration audit (S-4)"], "attack": ["T1588.002"], "atlas": ["AML.T0040"], "counter_ids": ["C14"], "mandiant_layer": 3, "verification": "U"}
+      ],
+      "hunting_leads": [
+        {"id": "HEXSTRIKE-H01", "description": "An MCP server entry referencing the HexStrike project in agent or IDE configuration files.", "indicator_type": "mcp_server_name", "pattern": "(?i)hexstrike", "tier": "hunting", "first_seen": "2026-11-18", "expires": "2027-02-16", "verification": "U"}
+      ],
+      "counters": ["KEV/EPSS-driven emergency patching within hours to days", "Virtual patching with WAF/IPS", "Inventory of internet-facing devices", "MCP and AI-tool governance"]
+    },
+    {
+      "id": "exploit-agent",
+      "name": "exploit_agent",
+      "aliases": [],
+      "category": "custom fully automated patch-diff exploitation agent (not public)",
+      "summary": "First reported case of fully automated vulnerability discovery and exploitation with no human in the loop: it continuously diffs web-application patches, drafts and runs exploits, then runs post-compromise scripts including webshell installation and removal of rival webshells.",
+      "autonomy": "high",
+      "in_the_wild": "confirmed",
+      "actors": ["unnamed (config notes reportedly in Russian, S)"],
+      "verification": "V",
+      "verification_note": "Target sectors (French media, entertainment and education sites) from GTIG (V); actor language from Security Affairs (S).",
+      "first_seen": "2026-11-17",
+      "last_reviewed": "2026-11-18",
+      "review_by": "2027-02-16",
+      "sources": [
+        {"title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold", "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold", "date": "2026-11-17", "verification": "V"},
+        {"title": "Security Affairs: Google GTIG warns AI agents automate exploits", "url": "https://securityaffairs.com/203260/hacking/google-gtig-warns-ai-agents-automate-exploits-steal-credentials-and-scale-cybercrime.html", "verification": "S"}
+      ],
+      "phases": [
+        {"phase": "vulnerability-research", "summary": "Continuous diffing of published web-application patches to find n-days.", "attack": ["T1588.006"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "initial-access", "summary": "Automated exploitation of public-facing web applications shortly after patches ship.", "attack": ["T1190"], "mapping_basis": "inferred", "verification": "V"},
+        {"phase": "persistence", "summary": "Webshell installation and removal of other attackers' webshells.", "attack": ["T1505.003"], "mapping_basis": "inferred", "verification": "V"}
+      ],
+      "behaviours": [
+        {"id": "EXPLOITAGENT-B01", "description": "New or replaced script files in web roots shortly after a public patch release for that application.", "telemetry": ["web-root file integrity monitoring", "web server access logs"], "attack": ["T1505.003"], "counter_ids": ["C02", "C05"], "mandiant_layer": 3, "verification": "V"},
+        {"id": "EXPLOITAGENT-B02", "description": "Patch lag on internet-facing web applications measured in days rather than hours.", "telemetry": ["patch and version inventory (S-7)", "KEV emergency lane (R-2)"], "attack": ["T1190"], "counter_ids": ["C02"], "mandiant_layer": 3, "verification": "V"}
+      ],
+      "hunting_leads": [],
+      "counters": ["Hours-based patch SLAs for internet-facing apps", "Post-patch compromise hunt (D-3)", "Read-only web roots and file integrity monitoring"]
+    },
+    {
+      "id": "llm-querying-malware",
+      "name": "LLM-querying malware (HONESTCUE, PROMPTSPY)",
+      "aliases": ["HONESTCUE", "PROMPTSPY"],
+      "category": "malware that calls hosted LLM APIs at run time",
+      "summary": "Malware families reported to query LLMs while running, for example to regenerate or obfuscate code. Few technical details are public.",
+      "autonomy": "low",
+      "in_the_wild": "confirmed",
+      "actors": [],
+      "verification": "V",
+      "verification_note": "Named in GTIG reporting (V); behavioural specifics are few and labelled U.",
+      "first_seen": "2026-10-30",
+      "last_reviewed": "2026-11-18",
+      "review_by": "2027-02-16",
+      "sources": [
+        {"title": "GTIG/Mandiant: ARTEX and Friends: Enter Agentic Offensive Frameworks", "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks", "date": "2026-10-30", "verification": "V"}
+      ],
+      "phases": [
+        {"phase": "defense-evasion", "summary": "Run-time generation or obfuscation of code through a hosted LLM.", "attack": ["T1027"], "atlas": ["AML.T0040"], "mapping_basis": "inferred", "verification": "U"},
+        {"phase": "command-and-control", "summary": "HTTPS requests from an unexpected process to an LLM API endpoint.", "attack": ["T1071.001", "T1102"], "mapping_basis": "inferred", "verification": "U"}
+      ],
+      "behaviours": [
+        {"id": "LLMMAL-B01", "description": "A process or host not on the approved AI egress list connecting to a hosted LLM API.", "telemetry": ["proxy or DNS logs", "Sysmon EID 3/22", "EDR network events"], "attack": ["T1071.001"], "atlas": ["AML.T0040"], "counter_ids": ["C12"], "mandiant_layer": 5, "verification": "U"},
+        {"id": "LLMMAL-B02", "description": "LLM provider API keys embedded in binaries, scripts or environment files on endpoints.", "telemetry": ["secret scanning (S-2)", "file inventory"], "attack": ["T1552.001"], "counter_ids": ["C12", "C13"], "mandiant_layer": 2, "verification": "U"}
+      ],
+      "hunting_leads": [],
+      "counters": ["Approved AI egress list per host role", "Classify destinations with the 'llm-api' egress category", "Secret scanning for LLM provider keys"]
+    }
+  ]
+}

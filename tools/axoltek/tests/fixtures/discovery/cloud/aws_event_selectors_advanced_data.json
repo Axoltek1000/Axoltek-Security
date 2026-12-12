@@ -1,0 +1,1 @@
+{"TrailARN": "arn:aws:cloudtrail:ap-southeast-2:123456789012:trail/regional", "AdvancedEventSelectors": [{"Name": "S3 data", "FieldSelectors": [{"Field": "eventCategory", "Equals": ["Data"]}, {"Field": "resources.type", "Equals": ["AWS::S3::Object"]}]}]}

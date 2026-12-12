@@ -1,0 +1,1 @@
+Advisory AA26-123: Administrators should not ignore this update. Apply the patch for CVE-2026-1234 within 48 hours, then restart the service. Previous versions are affected.

@@ -1,0 +1,71 @@
+{
+  "_comment": "Simplified Chinese (zh-Hans) display text for nz-privacy-act-2020.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "NZPA-IPP-1": {
+    "title": "仅为合法目的且仅在需要时收集个人信息",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-2": {
+    "title": "在可行时直接从本人处收集个人信息",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-3": {
+    "title": "告知当事人信息收集的情况、原因及其享有的权利",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-3A": {
+    "title": "当信息是从他人处收集时告知当事人",
+    "assess_note": "由《2025 年隐私修正法》新增；据报于 2026 年 5 月 1 日生效（请核实生效日期和措辞）"
+  },
+  "NZPA-IPP-4": {
+    "title": "以合法、公平且不过度侵扰的方式收集个人信息",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-5": {
+    "title": "以合理的安全保护措施保护所持有的个人信息",
+    "assess_note": "仅涉及技术保护措施（补丁、加密、访问控制、暴露）；策略和人员保护措施需要组织证据"
+  },
+  "NZPA-IPP-6": {
+    "title": "应当事人请求，允许其查阅所持有的关于其本人的个人信息",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-7": {
+    "title": "允许当事人要求更正其个人信息",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-8": {
+    "title": "在使用个人信息之前核实其准确且为最新",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-9": {
+    "title": "个人信息的保留时间不超过所需的期限",
+    "assess_note": "在范围内发现的过期或被遗忘的数据存储仅供参考；保留期限表需要组织证据"
+  },
+  "NZPA-IPP-10": {
+    "title": "个人信息仅用于收集时的目的，例外情形有限",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-11": {
+    "title": "仅在有限的理由范围内向他人披露个人信息",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-IPP-12": {
+    "title": "仅在对方提供相当程度保护的情况下将个人信息传送到境外",
+    "assess_note": "观察到的 AI 或云端出站流量及数据托管区域仅供参考；每次传输的法律依据需要组织证据"
+  },
+  "NZPA-IPP-13": {
+    "title": "仅在允许的范围内分配和使用唯一标识符",
+    "assess_note": "不在技术扫描范围内；需要组织提供证据"
+  },
+  "NZPA-P6-ASSESS": {
+    "title": "及时评估隐私泄露是否可能造成严重损害",
+    "assess_note": "属于泄露响应义务；需要组织为其流程及任何通知提供证据"
+  },
+  "NZPA-P6-NOTIFY-COMMISSIONER": {
+    "title": "在切实可行的情况下尽快向隐私专员通报须通报的隐私泄露",
+    "assess_note": "属于泄露响应义务；需要组织为其流程及任何通知提供证据"
+  },
+  "NZPA-P6-NOTIFY-INDIVIDUALS": {
+    "title": "就须通报的隐私泄露通知受影响的人，或发布公告",
+    "assess_note": "属于泄露响应义务；需要组织为其流程及任何通知提供证据"
+  }
+}

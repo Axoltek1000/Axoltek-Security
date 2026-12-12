@@ -1,0 +1,45 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+# {{ "[DEMO DATA] " if model.demo_mode else "" }}{{ model.company_name|mdcell }} - {{ t("ita.title", "Do this Monday: IT-admin checklist") }}
+
+{% if model.demo_mode %}
+> **{{ t("demo.banner") }}**
+{% endif %}
+- **{{ t("hdr.engagement_id") }}:** `{{ model.engagement_id|mdcell }}`
+- **{{ t("hdr.generated") }}:** {{ (model.generated_at or "")[:10] }}
+{% if lang and lang != 'en' and (body_in_lang is defined and body_in_lang) %}
+
+> _{{ t("report.translation_notice", "Machine-translated from English. The English version is the reference version; if they differ, the English version prevails.") }}_
+{% endif %}
+{% if lang and lang != 'en' and not (body_in_lang is defined and body_in_lang) %}
+
+> _{{ t("report.body_english_note", "Finding details (titles, descriptions and fix steps) are shown in English, except for some standard checks that have a prepared translation. Headings, labels and explanations are in your chosen language. The English version is the reference version; if they differ, the English version prevails.") }}_
+{% endif %}
+
+{{ t("ita.note", "Most urgent first. These are plain-language tasks for a person to carry out and confirm; nothing here runs automatically, and domain controllers, backup servers, hypervisors and OT are never changed by automation.") }}
+
+{% if checklist %}
+{% for i in checklist %}
+- [ ] **{{ i.action|mdcell }}**{% if i.overdue %} ({{ t("adv.overdue", "overdue") }}){% endif %}{% if i.target %} - {{ t("ita.target", "Where") }}: {{ i.target|mdcell }}{% endif %}{% if i.due %} - {{ t("adv.col_due", "Due") }}: {{ i.due }}{% endif %} - {{ t("ita.why", "Why") }}: {{ i.why|mdcell }}
+{% endfor %}
+{% else %}
+{{ t("ita.none", "Nothing urgent this week: no open known-exploited items, matching advisories or high-severity findings.") }}
+{% endif %}
+{% if model.host_patch_status %}
+
+## {{ t("report.hp_title") }}
+
+{{ t("report.hp_intro") }}
+
+| {{ t("report.hp_col_host") }} | {{ t("report.hp_col_os") }} | {{ t("report.hp_col_last_patch") }} | {{ t("report.hp_col_pending") }} | {{ t("report.hp_col_reboot") }} | {{ t("report.hp_col_eol") }} | {{ t("report.hp_col_confirmed") }} | {{ t("report.hp_col_kev") }} | {{ t("report.hp_col_ruled_out") }} | {{ t("report.hp_col_result") }} |
+|:---|:---|:---|:---:|:---:|:---|:---:|:---:|:---:|:---|
+{% for h in model.host_patch_status %}
+| `{{ h.ip|mdcell }}`{% if h.hostname %} {{ h.hostname|mdcell }}{% endif %} | {{ (h.os or "-")|mdcell }} | {{ (h.last_patch_date or "-")|mdcell }} | {{ h.pending_updates if h.pending_updates is not none else "-" }} | {% if h.reboot_required is sameas true %}{{ t("report.hp_yes") }}{% elif h.reboot_required is sameas false %}{{ t("report.hp_no") }}{% else %}{{ t("report.hp_not_checked") }}{% endif %} | {% if h.eol_state in ("eol", "eol_soon") %}{{ t("report.hp_eol_" ~ h.eol_state) }}{% else %}-{% endif %} | {{ h.confirmed.critical }}/{{ h.confirmed.high }}/{{ h.confirmed.medium }}/{{ h.confirmed.low }} | {{ h.kev_count }} | {{ h.ruled_out_count }} | {% if h.reach_status in ("ok", "auth_failed", "hostkey_mismatch", "timeout", "unreachable", "error", "not_attempted") %}{{ t("report.hp_reach_" ~ h.reach_status) }}{% else %}{{ t("report.hp_reach_not_attempted") }}{% endif %} |
+{% endfor %}
+
+{% for rs in ("ok", "auth_failed", "hostkey_mismatch", "timeout", "unreachable", "error", "not_attempted") %}
+- {{ t("report.hp_legend_" ~ rs) }}
+{% endfor %}
+{% endif %}
+{% include "_adaptive.md.j2" %}
+{% include "_legal_footer.md.j2" %}

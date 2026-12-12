@@ -1,0 +1,1498 @@
+{
+  "schema": "axoltek.control-catalog/2",
+  "framework": "HIPAA-Security",
+  "title": "HIPAA Security Rule (45 CFR Part 164 Subpart C)",
+  "version": "45-CFR-164",
+  "edition_date": "2013-01-25",
+  "source": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C",
+  "jurisdiction": "US",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text; IDs are referenced for interoperability only.",
+  "attribution": "HIPAA Security Rule, 45 CFR Part 164 Subpart C (U.S. federal regulation, public domain). Section numbers referenced; titles are Axoltek's own paraphrases. HIPAA has no product certification.",
+  "licence_note": "Section and paragraph citations with own-words titles only; regulation text and HHS guidance are not reproduced. The required/addressable designation is recorded as a fact in spec_type.",
+  "title_policy": "own-words-paraphrase",
+  "completeness": {
+    "scope": "All standards in 45 CFR 164.308, 164.310, 164.312, 164.314 and 164.316, with every named implementation specification (164.314 specifications at paragraph level)",
+    "expected_count": 63
+  },
+  "allow_hub_inheritance": true,
+  "verify_items": [
+    "Citations checked against the codified rule as last amended 2013-01-25 (78 FR 5566). HHS proposed Security Rule changes in January 2025; confirm whether a final rule changed paragraph numbers or the required/addressable split before relying on spec_type.",
+    "Addressable does not mean optional: the entity documents whether each one is reasonable and appropriate, and what it does instead if not.",
+    "A technical scan cannot show that a covered entity or business associate meets HIPAA; most items need policy, contract and records review."
+  ],
+  "last_reviewed": "2026-11-28",
+  "reviewed_by": "maintainer",
+  "controls": [
+    {
+      "id": "164.308(a)(1)",
+      "title": "Ongoing process to find, rank and reduce risks to ePHI",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Scan findings feed the technical part of risk work; the overall process needs document review",
+      "hub_refs": [
+        "GV.RM-01",
+        "ID.RA-01",
+        "ID.RA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(1)(ii)(A)",
+      "title": "Risk analysis covering threats and weaknesses to ePHI",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Scan gives vulnerability input; the written, organisation-wide risk analysis needs document review",
+      "hub_refs": [
+        "ID.RA-01",
+        "ID.RA-03",
+        "ID.RA-04",
+        "ID.RA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(1)(ii)(B)",
+      "title": "Measures that bring ePHI risks down to a reasonable level",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Scan shows open patch and configuration gaps; the risk treatment plan needs document review",
+      "hub_refs": [
+        "ID.RA-06",
+        "PR.PS-02",
+        "GV.RM-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(1)(ii)(C)",
+      "title": "Sanctions applied to staff who breach security policy",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(1)(ii)(D)",
+      "title": "Regular review of system activity records such as logs and access reports",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan shows whether logging is on; whether people review the records needs document review",
+      "hub_refs": [
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.AE-03",
+        "PR.PS-04"
+      ],
+      "evidence_hint": [
+        "config",
+        "log",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(2)",
+      "title": "A named person is responsible for security",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(3)",
+      "title": "Staff get only the ePHI access their role needs",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "people",
+      "assessable": "partial",
+      "assess_note": "Credentialed checks can show stale or excessive accounts; HR processes need document review",
+      "hub_refs": [
+        "PR.AA-05",
+        "GV.RR-04"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(3)(ii)(A)",
+      "title": "Staff working with ePHI are authorised or supervised",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(3)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(3)(ii)(B)",
+      "title": "Checks that a person's ePHI access is appropriate before granting it",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(3)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.RR-04"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(3)(ii)(C)",
+      "title": "Access removed when employment or the role ends",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(3)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "people",
+      "assessable": "partial",
+      "assess_note": "Credentialed checks can show dormant enabled accounts; the leaver process needs document review",
+      "hub_refs": [
+        "GV.RR-04",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(4)",
+      "title": "Approving and limiting who can reach ePHI",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Credentialed checks show group and privilege settings; access policy needs document review",
+      "hub_refs": [
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(4)(ii)(A)",
+      "title": "Clearinghouse functions kept separate from the wider organisation",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(4)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-01",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(4)(ii)(B)",
+      "title": "Process for granting access to ePHI systems",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(4)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Scan shows who holds access; the approval process needs document review",
+      "hub_refs": [
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(4)(ii)(C)",
+      "title": "Process for setting up, reviewing and changing user access",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(4)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Scan shows current account state; review and change records need document review",
+      "hub_refs": [
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(5)",
+      "title": "Security awareness and training programme for all staff",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "people",
+      "assessable": "partial",
+      "assess_note": "Scan covers the technical items (malware, logon, passwords); training needs document review",
+      "hub_refs": [
+        "PR.AT-01"
+      ],
+      "evidence_hint": [
+        "config",
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(5)(ii)(A)",
+      "title": "Periodic security reminders to staff",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(5)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AT-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(5)(ii)(B)",
+      "title": "Guarding against, detecting and reporting malicious software",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(5)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan shows whether anti-malware is present, running and up to date; the procedure for reporting malware needs document review",
+      "hub_refs": [
+        "DE.CM-09"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(5)(ii)(C)",
+      "title": "Watching log-in attempts and reporting odd patterns",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(5)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan shows whether logon events are recorded; monitoring and reporting need document review",
+      "hub_refs": [
+        "DE.CM-03",
+        "PR.PS-04"
+      ],
+      "evidence_hint": [
+        "config",
+        "log"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(5)(ii)(D)",
+      "title": "Rules for creating, changing and protecting passwords",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(5)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan shows password policy settings; user guidance needs document review",
+      "hub_refs": [
+        "PR.AA-01",
+        "PR.AA-03"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(6)",
+      "title": "Security incident procedures are in place",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MA-01",
+        "DE.AE-08"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(6)(ii)",
+      "title": "Incidents identified, responded to, contained and recorded",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(6)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MA-01",
+        "RS.MI-01",
+        "RS.CO-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(7)",
+      "title": "Contingency plan for emergencies that harm ePHI systems",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Scan can show backup configuration; the contingency plan needs document review",
+      "hub_refs": [
+        "RC.RP-01",
+        "PR.DS-11",
+        "PR.IR-03"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(7)(ii)(A)",
+      "title": "Retrievable exact copies of ePHI are made and kept",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(7)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan can show backup jobs exist; restore ability needs test records",
+      "hub_refs": [
+        "PR.DS-11"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(7)(ii)(B)",
+      "title": "Plan to restore lost data after a disaster",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(7)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RC.RP-01",
+        "RC.RP-03"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(7)(ii)(C)",
+      "title": "Keeping critical security running while in emergency mode",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(7)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.IR-03"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(7)(ii)(D)",
+      "title": "Contingency plans tested and revised from time to time",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(7)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.IM-02",
+        "ID.IM-04"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(7)(ii)(E)",
+      "title": "How critical each application and data set is to contingency work",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(a)(7)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-05",
+        "GV.OC-04"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(a)(8)",
+      "title": "Periodic technical and non-technical evaluation of security",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "A scan run adds technical evaluation evidence; the periodic programme needs document review",
+      "hub_refs": [
+        "ID.IM-02",
+        "ID.RA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(b)(1)",
+      "title": "Business associates give written assurances that they protect ePHI",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.308(b)(3)",
+      "title": "Those assurances recorded in a written contract or arrangement",
+      "group": "Administrative",
+      "safeguard": "Administrative",
+      "parent": "164.308(b)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(a)(1)",
+      "title": "Facility access limited to authorised people",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(a)(2)(i)",
+      "title": "Facility access arrangements that support recovery in an emergency",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": "164.310(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06",
+        "RC.RP-01"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(a)(2)(ii)",
+      "title": "Plan protecting the facility and equipment from unauthorised access",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": "164.310(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(a)(2)(iii)",
+      "title": "Checking people's facility access against their role, visitors included",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": "164.310(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(a)(2)(iv)",
+      "title": "Records of repairs and changes to physical security components",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": "164.310(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(b)",
+      "title": "Rules on how and where workstations with ePHI access are used",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(c)",
+      "title": "Workstations with ePHI access physically protected",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-06"
+      ],
+      "evidence_hint": [
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(d)(1)",
+      "title": "Control of hardware and media holding ePHI as it moves or leaves",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-08",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "observation"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(d)(2)(i)",
+      "title": "Safe final disposal of ePHI and the media it sits on",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": "164.310(d)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-08",
+        "PR.PS-03"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(d)(2)(ii)",
+      "title": "ePHI wiped from media before it is reused",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": "164.310(d)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-08",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(d)(2)(iii)",
+      "title": "Record of hardware and media movements and who is responsible",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": "164.310(d)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.AM-01",
+        "ID.AM-08"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.310(d)(2)(iv)",
+      "title": "Exact ePHI copy made before equipment is moved",
+      "group": "Physical",
+      "safeguard": "Physical",
+      "parent": "164.310(d)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.DS-11"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(a)(1)",
+      "title": "Technical access control so only authorised users and software reach ePHI",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan shows account, privilege and exposure settings; access policy needs document review",
+      "hub_refs": [
+        "PR.AA-05",
+        "PR.AA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(a)(2)(i)",
+      "title": "Each user has a unique name or number for tracking",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": "164.312(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Credentialed checks can show shared or default accounts; full identity records need review",
+      "hub_refs": [
+        "PR.AA-01"
+      ],
+      "evidence_hint": [
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(a)(2)(ii)",
+      "title": "Way to reach needed ePHI during an emergency",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": "164.312(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AA-05",
+        "PR.IR-03"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(a)(2)(iii)",
+      "title": "Idle sessions ended or locked automatically",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": "164.312(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Credentialed checks show screen-lock and idle-timeout settings",
+      "hub_refs": [
+        "PR.PS-01",
+        "PR.AA-03"
+      ],
+      "evidence_hint": [
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(a)(2)(iv)",
+      "title": "ePHI encrypted and decrypted with a suitable mechanism",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": "164.312(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Credentialed checks show whether disk encryption is on for scanned endpoints; encryption of ePHI in databases, applications and backups needs document review",
+      "hub_refs": [
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(b)",
+      "title": "Audit mechanisms record and allow review of activity on ePHI systems",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Credentialed checks show audit policy, auditd and log size settings; the practice of reviewing the records needs document review",
+      "hub_refs": [
+        "PR.PS-04",
+        "DE.CM-01",
+        "DE.CM-03"
+      ],
+      "evidence_hint": [
+        "config",
+        "log",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(c)(1)",
+      "title": "ePHI protected from improper change or destruction",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan shows some integrity settings; data handling controls need document review",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-10"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(c)(2)",
+      "title": "Electronic means to confirm ePHI has not been altered or destroyed",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": "164.312(c)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan shows integrity tooling where present; application-level checks need review",
+      "hub_refs": [
+        "PR.DS-01",
+        "DE.CM-09"
+      ],
+      "evidence_hint": [
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(d)",
+      "title": "Identity of people or systems confirmed before ePHI access",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Scan shows weak or legacy authentication; full coverage such as MFA needs review",
+      "hub_refs": [
+        "PR.AA-03",
+        "PR.AA-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(e)(1)",
+      "title": "ePHI protected while it travels over networks",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Scan shows TLS versions, plaintext services and signing settings",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(e)(2)(i)",
+      "title": "Changes to ePHI in transit detectable until it is disposed of",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": "164.312(e)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Scan shows message-signing and integrity protection on network protocols",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.312(e)(2)(ii)",
+      "title": "ePHI encrypted in transit where appropriate",
+      "group": "Technical",
+      "safeguard": "Technical",
+      "parent": "164.312(e)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "addressable",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Scan shows whether services use current TLS or other encryption",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.314(a)(1)",
+      "title": "Business associate contracts or arrangements meet the rule's terms",
+      "group": "Organizational",
+      "safeguard": "Organizational",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.314(a)(2)",
+      "title": "Contract terms for business associates, other arrangements and subcontractors",
+      "group": "Organizational",
+      "safeguard": "Organizational",
+      "parent": "164.314(a)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.314(b)(1)",
+      "title": "Group health plan documents protect ePHI handled by the plan sponsor",
+      "group": "Organizational",
+      "safeguard": "Organizational",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05",
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.314(b)(2)",
+      "title": "Plan document terms on safeguards, separation, agents and incident reporting",
+      "group": "Organizational",
+      "safeguard": "Organizational",
+      "parent": "164.314(b)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-05",
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.316(a)",
+      "title": "Reasonable written security policies and procedures adopted",
+      "group": "Documentation",
+      "safeguard": "Documentation",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.316(b)(1)",
+      "title": "Policies, actions and assessments kept in written or electronic form",
+      "group": "Documentation",
+      "safeguard": "Documentation",
+      "parent": null,
+      "level": 1,
+      "kind": "requirement",
+      "spec_type": "standard",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.316(b)(2)(i)",
+      "title": "Documentation kept for six years from creation or last effective date",
+      "group": "Documentation",
+      "safeguard": "Documentation",
+      "parent": "164.316(b)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.OC-03"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.316(b)(2)(ii)",
+      "title": "Documentation available to the people who apply it",
+      "group": "Documentation",
+      "safeguard": "Documentation",
+      "parent": "164.316(b)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    },
+    {
+      "id": "164.316(b)(2)(iii)",
+      "title": "Documentation reviewed and updated when needed",
+      "group": "Documentation",
+      "safeguard": "Documentation",
+      "parent": "164.316(b)(1)",
+      "level": 2,
+      "kind": "requirement",
+      "spec_type": "required",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-02"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified"
+    }
+  ]
+}

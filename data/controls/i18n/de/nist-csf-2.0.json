@@ -1,0 +1,427 @@
+{
+  "_comment": "German (de) display text for nist-csf-2.0.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "GV.OC-01": {
+    "title": "Abhängigkeiten von Auftrag und Stakeholdern im Bereich Cybersicherheit sind verstanden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.OC-02": {
+    "title": "Bedürfnisse und Erwartungen interner und externer Stakeholder sind verstanden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.OC-03": {
+    "title": "Gesetzliche, regulatorische und vertragliche Pflichten zur Cybersicherheit sind verstanden und werden gesteuert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.OC-04": {
+    "title": "Kritische Ziele und Dienste, auf die sich andere verlassen, sind verstanden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.OC-05": {
+    "title": "Ergebnisse, Fähigkeiten und Dienste, von denen die Organisation abhängt, sind verstanden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RM-01": {
+    "title": "Ziele des Risikomanagements festgelegt und vereinbart",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RM-02": {
+    "title": "Aussagen zu Risikobereitschaft und -toleranz festgelegt, kommuniziert und aktuell gehalten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RM-03": {
+    "title": "Aktivitäten zu Cyberrisiken in das unternehmensweite Risikomanagement eingebunden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RM-04": {
+    "title": "Strategische Richtung für Optionen der Risikobehandlung festgelegt und kommuniziert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RM-05": {
+    "title": "Kommunikationswege für Cyberrisiken eingerichtet, auch mit Lieferanten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RM-06": {
+    "title": "Eine einheitliche Methode zum Berechnen, Erfassen, Einordnen und Priorisieren von Risiken wird genutzt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RM-07": {
+    "title": "Strategische Chancen (positive Risiken) beschrieben und in Risikogespräche einbezogen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RR-01": {
+    "title": "Die Leitung ist für Cyberrisiken verantwortlich und fördert eine risikobewusste Kultur",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RR-02": {
+    "title": "Rollen, Verantwortlichkeiten und Befugnisse für Cybersicherheit festgelegt, geteilt und durchgesetzt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RR-03": {
+    "title": "Ausreichende Ressourcen gemäß Risikostrategie und Richtlinie zugewiesen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.RR-04": {
+    "title": "Cybersicherheit in die Personalpraktiken einbezogen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.PO-01": {
+    "title": "Richtlinien der Organisation zur Cybersicherheit festgelegt und kommuniziert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.PO-02": {
+    "title": "Cybersicherheitsrichtlinie überprüft und angepasst, wenn sich Bedarf, Bedrohungen und Technik ändern",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.OV-01": {
+    "title": "Ergebnisse der Risikostrategie überprüft, um die Richtung zu bestimmen und anzupassen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.OV-02": {
+    "title": "Risikostrategie überprüft und angepasst, damit sie Bedarf und Risiken der Organisation abdeckt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.OV-03": {
+    "title": "Leistung des Cyber-Risikomanagements bewertet und auf nötige Änderungen geprüft",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-01": {
+    "title": "Programm, Strategie und Ziele für Lieferkettenrisiken festgelegt und vereinbart",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-02": {
+    "title": "Sicherheitsrollen in der Lieferkette für Lieferanten, Kunden und Partner festgelegt und abgestimmt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-03": {
+    "title": "Management von Lieferkettenrisiken in übergreifende Cyber- und Unternehmensrisikoprozesse eingebunden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-04": {
+    "title": "Lieferanten bekannt und nach ihrer Kritikalität eingestuft",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-05": {
+    "title": "Sicherheitsanforderungen an die Lieferkette festgelegt und in Lieferantenvereinbarungen aufgenommen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-06": {
+    "title": "Sorgfaltsprüfung und Planung vor Aufnahme von Lieferantenbeziehungen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-07": {
+    "title": "Risiken durch Lieferanten und Dritte erkannt, bewertet, behandelt und überwacht",
+    "assess_note": "Prüfungen von Drittanbietern und SaaS zeigen einen Teil der Lieferantenrisiken; Verträge und Überwachung erfordern eine Dokumentenprüfung"
+  },
+  "GV.SC-08": {
+    "title": "Relevante Lieferanten in Vorfallsplanung, -reaktion und Wiederherstellung einbezogen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-09": {
+    "title": "Lieferkettensicherheit über den gesamten Produktlebenszyklus eingebaut und überwacht",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "GV.SC-10": {
+    "title": "Lieferkettenpläne regeln, was nach dem Ende einer Vereinbarung oder Partnerschaft geschieht",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.AM-01": {
+    "title": "Hardware-Inventare gepflegt und nachverfolgt",
+    "assess_note": "Die Erkennung zeigt, welche Geräte im Netzwerk antworten; das gepflegte Inventar erfordert eine Dokumentenprüfung"
+  },
+  "ID.AM-02": {
+    "title": "Software, Betriebssysteme und Plattformen inventarisiert",
+    "assess_note": "Authentifizierte Prüfungen listen installierte Software auf; das gepflegte Inventar erfordert eine Dokumentenprüfung"
+  },
+  "ID.AM-03": {
+    "title": "Autorisierte Netzwerkkommunikation und Datenflüsse dokumentiert",
+    "assess_note": "Scans zeigen erreichbare Dienste und Pfade; die dokumentierten Datenflussdiagramme erfordern eine Dokumentenprüfung"
+  },
+  "ID.AM-04": {
+    "title": "Inventare der von Lieferanten erbrachten Dienste gepflegt",
+    "assess_note": "Cloud- und SaaS-Prüfungen zeigen einige Lieferantendienste; das Inventar selbst erfordert eine Dokumentenprüfung"
+  },
+  "ID.AM-05": {
+    "title": "Assets nach Einstufung, Kritikalität und geschäftlicher Auswirkung priorisiert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.AM-07": {
+    "title": "Inventare festgelegter Datentypen und ihrer Metadaten gepflegt",
+    "assess_note": "Prüfungen des Datenschutzstatus finden einige Datenspeicher; das Dateninventar erfordert eine Dokumentenprüfung"
+  },
+  "ID.AM-08": {
+    "title": "Systeme, Software, Dienste und Daten über ihren gesamten Lebenszyklus verwaltet",
+    "assess_note": "End-of-Life- und Patch-Prüfungen zeigen Lücken im Lebenszyklus; Lebenszyklusverfahren erfordern eine Dokumentenprüfung"
+  },
+  "ID.RA-01": {
+    "title": "Schwachstellen von Assets erkannt und dokumentiert",
+    "assess_note": "Schwachstellen- und Patch-Scans erkennen bekannte Schwachstellen an Assets im Prüfumfang"
+  },
+  "ID.RA-02": {
+    "title": "Informationen zu Cyberbedrohungen aus Austauschforen und Quellen bezogen",
+    "assess_note": "Die Nutzung von Bedrohungs-Feeds kann beobachtet werden; die Mitgliedschaft in Austauschforen erfordert ein Interview"
+  },
+  "ID.RA-03": {
+    "title": "Interne und externe Bedrohungen für die Organisation erkannt und erfasst",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.RA-04": {
+    "title": "Mögliche Auswirkung und Wahrscheinlichkeit der Ausnutzung von Schwachstellen erfasst",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.RA-05": {
+    "title": "Bedrohungen, Schwachstellen, Wahrscheinlichkeit und Auswirkung zur Priorisierung der Risikobehandlung genutzt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.RA-06": {
+    "title": "Risikobehandlungen ausgewählt, priorisiert, geplant, verfolgt und kommuniziert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.RA-07": {
+    "title": "Änderungen und Ausnahmen gesteuert, risikobewertet, erfasst und verfolgt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.RA-08": {
+    "title": "Prozesse zum Empfangen, Analysieren und Beantworten von Schwachstellenmeldungen eingerichtet",
+    "assess_note": "Ein veröffentlichter Sicherheitskontakt kann beobachtet werden; der Bearbeitungsprozess erfordert eine Dokumentenprüfung"
+  },
+  "ID.RA-09": {
+    "title": "Echtheit und Integrität von Hardware und Software vor der Nutzung geprüft",
+    "assess_note": "Prüfungen von Lieferkette und Signaturen zeigen einen Teil davon; Beschaffungsverfahren erfordern eine Dokumentenprüfung"
+  },
+  "ID.RA-10": {
+    "title": "Kritische Lieferanten vor der Beauftragung bewertet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.IM-01": {
+    "title": "Verbesserungen aus Bewertungen abgeleitet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.IM-02": {
+    "title": "Verbesserungen aus Sicherheitstests und Übungen abgeleitet",
+    "assess_note": "Dieser Auftrag ist ein einzelner Test, der Verbesserungspunkte liefert; der laufende Prozess muss nachgewiesen werden"
+  },
+  "ID.IM-03": {
+    "title": "Verbesserungen aus dem Betrieb der Prozesse abgeleitet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "ID.IM-04": {
+    "title": "Pläne zur Vorfallsreaktion und weitere Cyberpläne festgelegt, geteilt, gepflegt und verbessert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PR.AA-01": {
+    "title": "Identitäten und Zugangsdaten autorisierter Entitäten verwaltet",
+    "assess_note": "Verzeichnis- und Identitätsprüfungen zeigen veraltete oder riskante Konten; der Eintritts- und Austrittsprozess erfordert eine Dokumentenprüfung"
+  },
+  "PR.AA-02": {
+    "title": "Identitäten vor der Ausgabe geprüft und an Zugangsdaten gebunden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PR.AA-03": {
+    "title": "Benutzer, Dienste und Hardware authentifiziert",
+    "assess_note": "Scans und Konfigurationsprüfungen zeigen schwache oder fehlende Authentifizierung, einschließlich MFA-Lücken"
+  },
+  "PR.AA-04": {
+    "title": "Zwischen Systemen übermittelte Identitätsangaben geschützt und geprüft",
+    "assess_note": "Token- und Föderationseinstellungen können geprüft werden; das Gesamtkonzept erfordert eine Dokumentenprüfung"
+  },
+  "PR.AA-05": {
+    "title": "Zugriffsrechte nach dem Prinzip der minimalen Rechte durchgesetzt",
+    "assess_note": "Prüfungen von Berechtigungen und Gruppenmitgliedschaften zeigen überhöhte Rechte; Zugriffsüberprüfungen erfordern eine Dokumentenprüfung"
+  },
+  "PR.AA-06": {
+    "title": "Physischer Zugang zu Assets risikogerecht verwaltet, überwacht und durchgesetzt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PR.AT-01": {
+    "title": "Mitarbeitende sensibilisiert und geschult, um allgemeine Aufgaben mit Blick auf Sicherheitsrisiken zu erledigen",
+    "assess_note": "Ergebnisse zur Phishing-Bereitschaft geben einen Hinweis; das Schulungsprogramm erfordert eine Dokumentenprüfung"
+  },
+  "PR.AT-02": {
+    "title": "Personen in spezialisierten Rollen erhalten passende Schulungen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PR.DS-01": {
+    "title": "Gespeicherte Daten vertraulich, unversehrt und verfügbar gehalten",
+    "assess_note": "Prüfungen von Festplattenverschlüsselung und Speicher zeigen einen Teil davon; Regeln zum Umgang mit Daten erfordern eine Dokumentenprüfung"
+  },
+  "PR.DS-02": {
+    "title": "Zwischen Systemen übertragene Daten vertraulich, unversehrt und verfügbar gehalten",
+    "assess_note": "TLS- und Protokoll-Scans zeigen schwachen oder fehlenden Transportschutz"
+  },
+  "PR.DS-10": {
+    "title": "Daten in der Verarbeitung vertraulich, unversehrt und verfügbar gehalten",
+    "assess_note": "Einige Host-Einstellungen können geprüft werden; die meisten Schutzmaßnahmen erfordern eine Dokumentenprüfung"
+  },
+  "PR.DS-11": {
+    "title": "Datensicherungen erstellt, geschützt, gepflegt und getestet",
+    "assess_note": "Backup-Prüfungen zeigen die Konfiguration; Wiederherstellungstests erfordern Aufzeichnungen der Organisation"
+  },
+  "PR.PS-01": {
+    "title": "Konfigurations-Baselines angewendet und gepflegt",
+    "assess_note": "Härtungsprüfungen vergleichen Hosts mit der eigenen Grundkonfigurationslogik von Axoltek"
+  },
+  "PR.PS-02": {
+    "title": "Software risikogerecht gepflegt, ersetzt und entfernt",
+    "assess_note": "Patch-, End-of-Life- und authentifizierte Paketprüfungen zeigen veraltete oder nicht mehr unterstützte Software"
+  },
+  "PR.PS-03": {
+    "title": "Hardware risikogerecht gepflegt, ersetzt und entfernt",
+    "assess_note": "Firmware- und End-of-Life-Prüfungen zeigen einen Teil davon; Ersatzpläne erfordern eine Dokumentenprüfung"
+  },
+  "PR.PS-04": {
+    "title": "Protokolldaten erzeugt und für die laufende Überwachung bereitgestellt",
+    "assess_note": "Die Protokollierungskonfiguration kann auf Hosts geprüft werden; die zentrale Sammlung erfordert eine Dokumentenprüfung"
+  },
+  "PR.PS-05": {
+    "title": "Installation und Ausführung nicht autorisierter Software verhindert",
+    "assess_note": "Einstellungen zur Anwendungskontrolle können geprüft werden; der Genehmigungsprozess erfordert eine Dokumentenprüfung"
+  },
+  "PR.PS-06": {
+    "title": "Sichere Praktiken der Softwareentwicklung eingebaut und überwacht",
+    "assess_note": "CI/CD- und Code-Prüfungen zeigen einen Teil davon; der Entwicklungslebenszyklus erfordert eine Dokumentenprüfung"
+  },
+  "PR.IR-01": {
+    "title": "Netzwerke und Umgebungen vor unbefugtem logischem Zugriff geschützt",
+    "assess_note": "Segmentierungs- und Erreichbarkeitsscans zeigen erreichbare Pfade, die Vertrauensgrenzen überschreiten"
+  },
+  "PR.IR-02": {
+    "title": "Technische Assets vor Umweltgefahren geschützt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "PR.IR-03": {
+    "title": "Resilienzmechanismen erfüllen die Anforderungen im Normalbetrieb und unter widrigen Bedingungen",
+    "assess_note": "Redundanz- und DDoS-Resilienzprüfungen zeigen einen Teil davon; das Resilienzkonzept erfordert eine Dokumentenprüfung"
+  },
+  "PR.IR-04": {
+    "title": "Ausreichende Ressourcenkapazität vorgehalten, um die Verfügbarkeit sicherzustellen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "DE.CM-01": {
+    "title": "Netzwerke und Netzwerkdienste auf mögliche schädliche Ereignisse überwacht",
+    "assess_note": "Prüfungen der Erkennungsabdeckung zeigen vorhandene Sensoren; der Überwachungsbetrieb erfordert ein Interview"
+  },
+  "DE.CM-02": {
+    "title": "Physische Umgebung auf mögliche schädliche Ereignisse überwacht",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "DE.CM-03": {
+    "title": "Aktivitäten des Personals und Techniknutzung auf schädliche Ereignisse überwacht",
+    "assess_note": "Einstellungen der Überwachungsrichtlinie können geprüft werden; die Auswertung der Aktivitäten erfordert ein Interview"
+  },
+  "DE.CM-06": {
+    "title": "Aktivitäten externer Dienstleister auf schädliche Ereignisse überwacht",
+    "assess_note": "Einstellungen der Cloud-Audit-Protokolle können geprüft werden; die Überwachung beim Anbieter erfordert eine Dokumentenprüfung"
+  },
+  "DE.CM-09": {
+    "title": "Hardware, Software, Laufzeitumgebungen und ihre Daten auf schädliche Ereignisse überwacht",
+    "assess_note": "Vorhandensein von EDR und Protokollierung kann geprüft werden; die Bearbeitung von Alarmen erfordert ein Interview"
+  },
+  "DE.AE-02": {
+    "title": "Potenziell schädliche Cybersicherheitsereignisse analysiert",
+    "assess_note": "Ergebnisse der Angreiferemulation zeigen, ob Ereignisse erkannt wurden; die Analysepraxis erfordert ein Interview"
+  },
+  "DE.AE-03": {
+    "title": "Informationen aus mehreren Quellen korreliert",
+    "assess_note": "Das Vorhandensein eines SIEM kann beobachtet werden; Korrelationsregeln erfordern eine Dokumentenprüfung"
+  },
+  "DE.AE-04": {
+    "title": "Geschätzte Auswirkung und Reichweite schädlicher Ereignisse verstanden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "DE.AE-06": {
+    "title": "Informationen zu schädlichen Ereignissen an berechtigte Mitarbeitende und Werkzeuge weitergegeben",
+    "assess_note": "Einstellungen zur Alarmweiterleitung können geprüft werden; die Bereitschaftspraxis erfordert ein Interview"
+  },
+  "DE.AE-07": {
+    "title": "Bedrohungsinformationen und weiterer Kontext in der Ereignisanalyse genutzt",
+    "assess_note": "Die Feed-Einbindung kann beobachtet werden; die Analystenpraxis erfordert ein Interview"
+  },
+  "DE.AE-08": {
+    "title": "Vorfälle ausgerufen, wenn schädliche Ereignisse festgelegte Kriterien erfüllen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.MA-01": {
+    "title": "Pläne zur Vorfallsreaktion bei erkannten Ereignissen ausgeführt",
+    "assess_note": "Prüfungen der Vorfallsbereitschaft zeigen die Vorbereitung; die Umsetzung des Plans erfordert Aufzeichnungen und ein Interview"
+  },
+  "RS.MA-02": {
+    "title": "Gemeldete Vorfälle gesichtet und als echt bestätigt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.MA-03": {
+    "title": "Vorfälle eingestuft und nach Dringlichkeit priorisiert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.MA-04": {
+    "title": "Vorfälle bei Bedarf eskaliert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.MA-05": {
+    "title": "Kriterien für den Beginn der Wiederherstellung nach Vorfällen angewendet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.AN-03": {
+    "title": "Analyse durchgeführt, um den Hergang und die Grundursache zu ermitteln",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.AN-06": {
+    "title": "Untersuchungsschritte mit gewahrter Integrität und Herkunft aufgezeichnet",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.AN-07": {
+    "title": "Vorfallsdaten und Metadaten mit gewahrter Integrität und Herkunft gesammelt",
+    "assess_note": "Einstellungen zur Protokollaufbewahrung und Beweissicherung können geprüft werden; forensische Verfahren erfordern eine Dokumentenprüfung"
+  },
+  "RS.AN-08": {
+    "title": "Ausmaß eines Vorfalls geschätzt und bestätigt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.CO-02": {
+    "title": "Interne und externe Stakeholder über Vorfälle informiert",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.CO-03": {
+    "title": "Informationen mit festgelegten internen und externen Stakeholdern geteilt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.MI-01": {
+    "title": "Ausbreitung eines Vorfalls gestoppt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RS.MI-02": {
+    "title": "Ursache eines Vorfalls aus der Umgebung entfernt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RC.RP-01": {
+    "title": "Wiederherstellungspläne ausgeführt, um betroffene Systeme wiederherzustellen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RC.RP-02": {
+    "title": "Wiederherstellungsmaßnahmen ausgewählt, abgegrenzt, priorisiert und durchgeführt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RC.RP-03": {
+    "title": "Integrität von Backups und Wiederherstellungsressourcen vor der Nutzung geprüft",
+    "assess_note": "Einstellungen zur Backup-Integrität können geprüft werden; Wiederherstellungsprüfungen erfordern Aufzeichnungen der Organisation"
+  },
+  "RC.RP-04": {
+    "title": "Kritische Funktionen und Risiken bei der Festlegung des Normalbetriebs nach einem Vorfall berücksichtigt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RC.RP-05": {
+    "title": "Wiederhergestellte Assets geprüft und Normalbetrieb bestätigt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RC.RP-06": {
+    "title": "Ende der Wiederherstellung nach festgelegten Kriterien erklärt und Aufzeichnungen vervollständigt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RC.CO-03": {
+    "title": "Fortschritt der Wiederherstellung mit festgelegten Stakeholdern geteilt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "RC.CO-04": {
+    "title": "Öffentliche Informationen zur Wiederherstellung über genehmigte Kanäle und Botschaften geteilt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  }
+}

@@ -1,0 +1,163 @@
+{
+ "hosts": [
+  {
+   "hostname": "gw01.example.test",
+   "collected_at": "2026-11-17T12:00:00Z",
+   "web_root_files": [
+    {
+     "path": "/var/www/html/index.php",
+     "mtime": "2026-09-01T00:00:00Z"
+    },
+    {
+     "path": "/var/www/html/uploads/cl1217.jsp",
+     "mtime": "2026-11-02T03:04:05Z"
+    },
+    {
+     "path": "/var/www/html/logo.png",
+     "mtime": "2026-11-05T00:00:00Z"
+    }
+   ],
+   "local_admins": [
+    {
+     "name": "root",
+     "added": "2020-01-01T00:00:00Z"
+    },
+    {
+     "name": "artexprobe",
+     "added": "2026-11-03T01:00:00Z"
+    }
+   ],
+   "ad_admins": [
+    {
+     "name": "alice",
+     "group": "Domain Admins",
+     "whenChanged": "2024-01-01T00:00:00Z"
+    },
+    {
+     "name": "svc-probe",
+     "group": "Domain Admins",
+     "whenChanged": "2026-11-04T00:00:00Z"
+    },
+    {
+     "name": "bob",
+     "group": "Marketing",
+     "whenChanged": "2026-11-04T00:00:00Z"
+    }
+   ],
+   "scheduled_tasks": [
+    {
+     "name": "\\Microsoft\\Windows\\Defrag",
+     "created": "2019-01-01T00:00:00Z",
+     "command": "defrag.exe"
+    },
+    {
+     "name": "\\Updater",
+     "created": "2026-11-03T02:00:00Z",
+     "command": "cmd /c curl https://x.webhook.site"
+    }
+   ],
+   "services": [
+    {
+     "name": "W32Time",
+     "install_date": "2019-01-01T00:00:00Z",
+     "path": "svchost.exe"
+    }
+   ],
+   "authorized_keys": [
+    {
+     "user": "root",
+     "fingerprint": "SHA256:old",
+     "mtime": "2025-01-01T00:00:00Z"
+    },
+    {
+     "user": "root",
+     "fingerprint": "SHA256:new",
+     "comment": "probe@vps",
+     "mtime": "2026-11-03T04:00:00Z"
+    }
+   ],
+   "connections": [
+    {
+     "remote_ip": "198.51.100.77",
+     "remote_port": 443,
+     "pid": 4242,
+     "process": "curl"
+    },
+    {
+     "remote_ip": "203.0.113.1",
+     "remote_port": 443,
+     "pid": 99,
+     "process": "apt"
+    }
+   ],
+   "dns_cache": [
+    {
+     "entry": "abc.webhook.site",
+     "record_type": "A",
+     "data": "198.51.100.77",
+     "status": "0"
+    },
+    {
+     "entry": "deb.example.org",
+     "record_type": "A",
+     "data": "203.0.113.1",
+     "status": "0"
+    },
+    {
+     "entry": "x1.trycloudflare.com",
+     "record_type": "A",
+     "data": "198.51.100.88",
+     "status": "0"
+    }
+   ]
+  },
+  {
+   "hostname": "web02.example.test",
+   "web_root_files": [
+    {
+     "path": "/var/www/html/index.php",
+     "mtime": "2026-09-01T00:00:00Z"
+    }
+   ],
+   "local_admins": [
+    {
+     "name": "root",
+     "added": "2020-01-01T00:00:00Z"
+    }
+   ],
+   "connections": [],
+   "dns_cache": []
+  },
+  {
+   "hostname": "win01.example.test",
+   "collected_at": "2026-11-17T12:00:00Z",
+   "os_family": "windows",
+   "connections": [],
+   "processes": {},
+   "dns_cache": [],
+   "persistence": [
+    {
+     "kind": "service",
+     "name": "W32Time",
+     "path": "svchost.exe",
+     "details": "",
+     "user": "SYSTEM"
+    },
+    {
+     "kind": "service",
+     "name": "updsvc",
+     "path": "C:\\ProgramData\\u.exe",
+     "details": "",
+     "user": "SYSTEM"
+    },
+    {
+     "kind": "scheduled_task",
+     "name": "\\Defrag",
+     "path": "defrag.exe",
+     "details": "",
+     "user": "SYSTEM"
+    }
+   ]
+  }
+ ]
+}

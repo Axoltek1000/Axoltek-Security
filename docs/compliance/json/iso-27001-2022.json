@@ -1,0 +1,1241 @@
+{
+  "schema": "axoltek.compliance-mapping/1",
+  "framework": "ISO-27001-2022",
+  "display": "ISO/IEC 27001:2022 Annex A",
+  "catalogue_file": "data/controls/iso-27001-2022.json",
+  "catalogue_version": "2022 + Amd 1:2024",
+  "version_note": "Edition 2022 with Amendment 1:2024 (climate wording in clauses 4.1 and 4.2 only; Annex A unchanged). All 93 Annex A controls are listed. Clauses 4-10 (the management system) are organisational and are covered in the gap list.",
+  "status_note": "Axoltek is a tool an organisation can use inside its information security management system. Only an accredited certification body can audit that management system; nothing here replaces that audit.",
+  "alignment_note": "Alignment indicator only, not certification, attestation or legal advice. Axoltek supports, is aligned with, or helps produce evidence for the controls listed; it never makes an organisation meet a framework on its own, and an auditor decides what evidence is sufficient.",
+  "attribution": "ISO/IEC 27001:2022 and ISO/IEC 27001:2022/Amd 1:2024 (c) ISO and IEC, all rights reserved. Annex A control and clause numbers are referenced for interoperability only; titles are Axoltek's own paraphrases and no ISO text is reproduced. No ISO or IEC endorsement is implied. Obtain the standards from ISO or your national standards body.",
+  "last_reviewed": "2026-12-11",
+  "source": "data/controls/axoltek-compliance-map.json",
+  "statements": {
+    "operate": "supports",
+    "assess": "helps produce evidence for",
+    "evidence": "helps produce evidence for",
+    "tool_controls": "aligned with"
+  },
+  "summary": {
+    "total": 93,
+    "operate": 10,
+    "assess": 31,
+    "evidence": 5,
+    "out_of_scope": 47
+  },
+  "controls": [
+    {
+      "id": "A.5.1",
+      "title": "Approved security policy set, published and kept under review",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.2",
+      "title": "Security duties assigned to named roles",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.3",
+      "title": "Conflicting duties split between different people",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": "Axoltek's own two-person rule is listed under the tool's own controls.",
+      "tool_controls": [
+        "T-TWO-PERSON"
+      ]
+    },
+    {
+      "id": "A.5.4",
+      "title": "Leaders require staff and contractors to follow the security rules",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.5",
+      "title": "Working contacts kept with regulators and law enforcement",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.6",
+      "title": "Links kept with security forums and specialist groups",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.7",
+      "title": "Threat data gathered, analysed and turned into action",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-THREATINTEL"
+      ],
+      "reason": null,
+      "note": "Uses operator-downloaded feeds to rank findings; analysing threat intelligence for the business stays a human task.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.8",
+      "title": "Security built into the way projects are run",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.9",
+      "title": "Register of assets and the information they hold, each with an owner",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DISCOVERY",
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": "Discovery shows what is on in-scope networks; assigning owners is the organisation's job.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.10",
+      "title": "Rules for proper use and handling of assets",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.11",
+      "title": "Organisation property handed back when people leave or contracts end",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.12",
+      "title": "Information graded by how sensitive and valuable it is",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.13",
+      "title": "Sensitivity markings applied to information in line with the grading scheme",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.14",
+      "title": "Rules and agreements for moving information safely inside and outside",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-EMAIL",
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": "Checks transport protection of email and web services only.",
+      "tool_controls": [
+        "T-NO-TELEMETRY"
+      ]
+    },
+    {
+      "id": "A.5.15",
+      "title": "Access permitted only as business and security needs justify",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY",
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SIGNED-SCOPE",
+        "T-AI-READONLY"
+      ]
+    },
+    {
+      "id": "A.5.16",
+      "title": "Identities created, maintained and removed across their whole life",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": "Finds stale, orphaned and service identities.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.17",
+      "title": "Passwords and other secrets issued, protected and changed safely",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PASSWORD",
+        "F-SECRETS",
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-DEVICE-BIND",
+        "T-VAULT"
+      ]
+    },
+    {
+      "id": "A.5.18",
+      "title": "Access permissions granted, reviewed and withdrawn according to the rules",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": "Shows current permissions; the periodic access review is a management process.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.19",
+      "title": "Risks from suppliers identified and handled",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-THIRDPARTY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.20",
+      "title": "Security terms written into supplier contracts",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.21",
+      "title": "Risks in the technology and software supply chain handled",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-SUPPLY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.22",
+      "title": "Supplier security watched over time and their changes assessed",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.23",
+      "title": "Safe buying, use, oversight and exit of cloud services",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.24",
+      "title": "Incident handling plans, roles and steps prepared in advance",
+      "coverage": [
+        "assess",
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IR-READY",
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Reviews incident plans and provides fixed containment playbooks; the incident plan itself is the organisation's.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.25",
+      "title": "Security events triaged to decide whether they count as incidents",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-WARROOM"
+      ],
+      "reason": null,
+      "note": "Detections open incidents and a person decides in the war room.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.26",
+      "title": "Incidents dealt with by following the prepared steps",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": "Containment steps run only after two named people approve on two enrolled devices.",
+      "tool_controls": [
+        "T-STOP",
+        "T-OWN-ASSETS"
+      ]
+    },
+    {
+      "id": "A.5.27",
+      "title": "Lessons from incidents fed back to strengthen controls",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-WARROOM",
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": "Timelines and a lessons-learned reminder; the review meeting is the organisation's.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.28",
+      "title": "Evidence about incidents gathered and kept intact",
+      "coverage": [
+        "operate",
+        "evidence"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-WARROOM",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": "Hash-chained, tamper-evident incident records and DFIR packs. Not a forensic chain-of-custody service.",
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "A.5.29",
+      "title": "Security kept at the right level during disruption",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.30",
+      "title": "Technology ready to support business continuity targets",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": "Reviews backup and restore readiness; it does not test business continuity plans.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.31",
+      "title": "Legal, regulatory and contract duties on security identified and met",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.32",
+      "title": "Intellectual property and software licence rights respected",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.33",
+      "title": "Records protected against loss, tampering and unauthorised release",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": "Axoltek protects its own records (see the tool's own controls), not the organisation's records.",
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "A.5.34",
+      "title": "Personal data handled to meet privacy obligations",
+      "coverage": [],
+      "statement": "out of scope (legal)",
+      "features": [],
+      "reason": "legal",
+      "note": null,
+      "tool_controls": [
+        "T-NO-TELEMETRY",
+        "T-MASK",
+        "T-OWN-DATA-PRIVACY"
+      ]
+    },
+    {
+      "id": "A.5.35",
+      "title": "Security approach reviewed by someone independent at set times",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": "An independent reviewer can use Axoltek's reports and packs as input.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.5.36",
+      "title": "Adherence to the organisation's own security rules checked regularly",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED",
+        "F-DRIFT",
+        "F-REPORT"
+      ],
+      "reason": null,
+      "note": "Checks technical settings against baselines; adherence to written rules needs document review.",
+      "tool_controls": [
+        "T-SELFCHECK"
+      ]
+    },
+    {
+      "id": "A.5.37",
+      "title": "Operating procedures written down and available to those who need them",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.6.1",
+      "title": "Background checks on people before they join, scaled to the role",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.6.2",
+      "title": "Employment agreements spell out each side's security duties",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.6.3",
+      "title": "Staff taught and regularly reminded about security",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-PHISH"
+      ],
+      "reason": null,
+      "note": "Reviews readiness evidence; it does not deliver training.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.6.4",
+      "title": "Formal process for staff who break security rules",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.6.5",
+      "title": "Security duties that continue after someone leaves or changes role",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.6.6",
+      "title": "Confidentiality agreements in place and kept current",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.6.7",
+      "title": "Protections for people working away from the office",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK",
+        "F-EXPOSURE"
+      ],
+      "reason": null,
+      "note": "Checks remote-access services; home-working rules are the organisation's.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.6.8",
+      "title": "Simple way for staff to report suspected security events",
+      "coverage": [],
+      "statement": "out of scope (people)",
+      "features": [],
+      "reason": "people",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.1",
+      "title": "Physical boundaries defined around areas holding sensitive assets",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.2",
+      "title": "Entry to secure areas limited to authorised people",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.3",
+      "title": "Buildings, rooms and work areas locked and secured against intrusion",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.4",
+      "title": "Premises watched for unauthorised physical access",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.5",
+      "title": "Protection from fire, flood and other physical or environmental hazards",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.6",
+      "title": "Rules for working inside secure areas",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.7",
+      "title": "Desks cleared and screens locked when left unattended",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.8",
+      "title": "Equipment placed and shielded to cut physical risk",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.9",
+      "title": "Protection of devices and assets taken off-site",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.10",
+      "title": "Removable and storage media controlled from purchase to disposal",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.11",
+      "title": "Power and other utilities protected against failure",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.12",
+      "title": "Power and data cables protected from damage and tapping",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.13",
+      "title": "Equipment serviced so it stays reliable and secure",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.7.14",
+      "title": "Data wiped before equipment is thrown away or reused",
+      "coverage": [],
+      "statement": "out of scope (physical)",
+      "features": [],
+      "reason": "physical",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.1",
+      "title": "Laptops, phones and other end-user devices protected and configured",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED",
+        "F-VULN"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.2",
+      "title": "Admin and other elevated rights limited and tightly managed",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-AI-READONLY"
+      ]
+    },
+    {
+      "id": "A.8.3",
+      "title": "Access to information restricted in line with the access rules",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY",
+        "F-CLOUD",
+        "F-DATA"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-GUI-GUARD"
+      ]
+    },
+    {
+      "id": "A.8.4",
+      "title": "Who can read or change source code and build tools kept under control",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC"
+      ],
+      "reason": null,
+      "note": "CI/CD and repository access review.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.5",
+      "title": "Strong sign-in methods such as multi-factor authentication in use",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-IDENTITY",
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-DEVICE-BIND"
+      ]
+    },
+    {
+      "id": "A.8.6",
+      "title": "Capacity of systems monitored and planned ahead",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.7",
+      "title": "Defences against malicious software in place and kept current",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": "Checks that endpoint protection is present and current; it is not itself anti-malware.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.8",
+      "title": "Known software weaknesses found, prioritised and fixed promptly",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-VULN",
+        "F-PATCH",
+        "F-THREATINTEL",
+        "F-REMEDIATE"
+      ],
+      "reason": null,
+      "note": "Finds, ranks and tracks fixes; installing patches stays a human-approved change.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.9",
+      "title": "Secure baseline settings defined, applied and kept from drifting",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-CRED",
+        "F-DRIFT"
+      ],
+      "reason": null,
+      "note": "Compares settings with baselines and reports drift between assessments.",
+      "tool_controls": [
+        "T-SELFCHECK"
+      ]
+    },
+    {
+      "id": "A.8.10",
+      "title": "Data deleted once it is no longer needed",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": [
+        "T-OWN-DATA-PRIVACY"
+      ]
+    },
+    {
+      "id": "A.8.11",
+      "title": "Sensitive data hidden or masked where full values are not needed",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": "Axoltek masks identities in its own output (tool's own controls), not in the organisation's systems.",
+      "tool_controls": [
+        "T-MASK"
+      ]
+    },
+    {
+      "id": "A.8.12",
+      "title": "Measures to stop sensitive data leaking out",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-SECRETS",
+        "F-EXPOSURE",
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": "Finds exposed data and secrets; it is not a data loss prevention product.",
+      "tool_controls": [
+        "T-NO-TELEMETRY"
+      ]
+    },
+    {
+      "id": "A.8.13",
+      "title": "Backups taken, protected and test-restored",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-BACKUP"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.14",
+      "title": "Enough duplicate capacity to keep key services running",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.15",
+      "title": "Event logs recorded, protected and kept",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-DETECT-COV",
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-AUDIT-CHAIN"
+      ]
+    },
+    {
+      "id": "A.8.16",
+      "title": "Systems and networks watched for unusual behaviour",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-LIVE-DETECT",
+        "F-DETECT-COV",
+        "F-DECOY"
+      ],
+      "reason": null,
+      "note": "Nine detectors over imported logs plus decoys. Not continuous 24x7 monitoring.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.17",
+      "title": "System clocks kept in step with a trusted time source",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.18",
+      "title": "Powerful system tools that bypass controls tightly restricted",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.19",
+      "title": "Software installed on live systems only through a controlled route",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRED",
+        "F-PATCH"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.20",
+      "title": "Networks and network devices protected and managed",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK",
+        "F-VULN",
+        "F-WIRELESS"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SSRF"
+      ]
+    },
+    {
+      "id": "A.8.21",
+      "title": "Network services set up with sound security features and service levels",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK",
+        "F-CRYPTO",
+        "F-EMAIL"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.22",
+      "title": "Networks divided into separate zones for different groups",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-NETWORK",
+        "F-OT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.23",
+      "title": "Access to harmful websites filtered",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.24",
+      "title": "Encryption and key handling done to a defined and current standard",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-CRYPTO"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-VAULT"
+      ]
+    },
+    {
+      "id": "A.8.25",
+      "title": "Security built into each stage of building software and systems",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC",
+        "F-SUPPLY"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.26",
+      "title": "Security needs set when building or buying applications",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC",
+        "F-AI"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SSRF",
+        "T-GUI-GUARD"
+      ]
+    },
+    {
+      "id": "A.8.27",
+      "title": "Sound security design principles set and applied to systems",
+      "coverage": [
+        "evidence"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-ZT"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-FAIL-CLOSED"
+      ]
+    },
+    {
+      "id": "A.8.28",
+      "title": "Code written using safe programming practices",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC",
+        "F-SECRETS"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": [
+        "T-SSRF"
+      ]
+    },
+    {
+      "id": "A.8.29",
+      "title": "Security tests run during development and before go-live",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-APPSEC"
+      ],
+      "reason": null,
+      "note": "Runs security tests the organisation schedules; acceptance before go-live is the organisation's decision.",
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.30",
+      "title": "Outsourced development directed, watched and reviewed",
+      "coverage": [],
+      "statement": "out of scope (organisational)",
+      "features": [],
+      "reason": "organisational",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.31",
+      "title": "Development, test and live environments kept apart",
+      "coverage": [
+        "assess"
+      ],
+      "statement": "helps produce evidence for",
+      "features": [
+        "F-APPSEC",
+        "F-CLOUD"
+      ],
+      "reason": null,
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.32",
+      "title": "Changes to systems and facilities approved and controlled",
+      "coverage": [
+        "operate",
+        "evidence"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-REMEDIATE",
+        "F-CONTAIN"
+      ],
+      "reason": null,
+      "note": "Only for changes Axoltek itself proposes or carries out; the organisation's wider change process is out of scope.",
+      "tool_controls": [
+        "T-TWO-PERSON",
+        "T-OWN-ASSETS"
+      ]
+    },
+    {
+      "id": "A.8.33",
+      "title": "Data used for testing chosen and protected with care",
+      "coverage": [],
+      "statement": "out of scope (not-covered)",
+      "features": [],
+      "reason": "not-covered",
+      "note": null,
+      "tool_controls": []
+    },
+    {
+      "id": "A.8.34",
+      "title": "Live systems protected while audits and tests are run on them",
+      "coverage": [
+        "operate"
+      ],
+      "statement": "supports",
+      "features": [
+        "F-SCOPE"
+      ],
+      "reason": null,
+      "note": "Signed scope, testing windows, rate limits, approvals and STOP protect live systems during Axoltek's own tests.",
+      "tool_controls": [
+        "T-FAIL-CLOSED",
+        "T-SIGNED-SCOPE",
+        "T-STOP",
+        "T-OWN-ASSETS"
+      ]
+    }
+  ]
+}

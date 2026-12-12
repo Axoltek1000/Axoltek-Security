@@ -1,0 +1,115 @@
+{
+  "_comment": "Reviewed exceptions for tests/test_overclaim_lint.py. Each entry needs file (glob, repo-relative), term (the matched text, lower-case), optional key (JSON key path or locale key) and contains (substring of the scanned text), a justification, and status accepted | pending. pending = a real overclaim in a file another work stream owns; it needs an owner and fails when AXOLTEK_OVERCLAIM_STRICT=1. Entries that no longer match fail the test, so this file only shrinks. Licence: REUSE.toml (tools/**/*.json, Apache-2.0).",
+  "entries": [
+    {
+      "file": "tools/axoltek/router/policy.py",
+      "term": "compliant",
+      "contains": "five-eyes-compliant",
+      "justification": "LEGACY_TAG_ALIASES key: the old tag id is accepted on input for one release only so pre-rename model catalogs keep working. Never displayed.",
+      "status": "accepted"
+    },
+    {
+      "file": "tools/axoltek/router/policy.py",
+      "term": "compliant",
+      "contains": "eu-compliant",
+      "justification": "LEGACY_TAG_ALIASES key: the old tag id is accepted on input for one release only so pre-rename model catalogs keep working. Never displayed.",
+      "status": "accepted"
+    },
+    {
+      "file": "tools/axoltek/locales/fr.json",
+      "term": "conformes",
+      "key": "det.intro",
+      "contains": "Sigma v2",
+      "justification": "Says the detection rule FILES follow the Sigma v2 file format (English: 'conforming to Sigma v2'); a format statement, not regulatory compliance of a target.",
+      "status": "accepted"
+    },
+    {
+      "file": "tools/axoltek/locales/pt.json",
+      "term": "em conformidade",
+      "key": "det.intro",
+      "contains": "Sigma v2",
+      "justification": "Says the detection rule FILES follow the Sigma v2 file format (English: 'conforming to Sigma v2'); a format statement, not regulatory compliance of a target.",
+      "status": "accepted"
+    },
+    {
+      "file": "tools/axoltek/locales/it.json",
+      "term": "conformi",
+      "key": "det.intro",
+      "contains": "conformi a Sigma v2",
+      "justification": "Says the detection rule FILES follow the Sigma v2 file format (English: 'conforming to Sigma v2'); a format statement, not regulatory compliance of a target.",
+      "status": "accepted"
+    },
+    {
+      "file": "docs/COMPLIANCE-AND-CERTIFICATIONS.md",
+      "term": "certified",
+      "contains": "Can this tool be \"certified\"?",
+      "justification": "A question heading; the section under it answers scheme by scheme that the tool is not and cannot itself be certified.",
+      "status": "accepted"
+    },
+    {
+      "file": "tools/Invoke-Tier2And3Validation.ps1",
+      "term": "certification",
+      "contains": "Audit Certification Services",
+      "justification": "Remediation advice to turn on auditing of the Windows certification-authority (AD CS) role on CA servers; names a PKI service, not a claim about Axoltek's output or the target's status.",
+      "status": "accepted"
+    },
+    {
+      "file": "data/controls/nzism.json",
+      "term": "certification",
+      "contains": "Certification and accreditation",
+      "justification": "Name of the NZISM chapter the control belongs to (a catalogue grouping label). It names the standard's own topic and claims nothing about Axoltek or the target.",
+      "status": "accepted"
+    },
+    {
+      "file": "docs/COMPLIANCE-AND-CERTIFICATIONS.md",
+      "term": "certification",
+      "contains": "on the way to your own certification or audit",
+      "justification": "Describes the user's own certification process that Axoltek evidence can support; the same paragraph states Axoltek is not certified.",
+      "status": "accepted"
+    },
+    {
+      "file": "docs/COMPLIANCE-AND-CERTIFICATIONS.md",
+      "term": "compliant",
+      "contains": "REUSE-compliant release export",
+      "justification": "Refers to the repository's own licence metadata following the REUSE specification (checked with reuse lint); not a security or regulatory compliance claim.",
+      "status": "accepted"
+    },
+    {
+      "file": "docs/COMPLIANCE-AND-CERTIFICATIONS.md",
+      "term": "soc 2 report",
+      "contains": "SOC 2 report for any hosted commercial service (CPA firm)",
+      "justification": "Item in a list of independent assurance that a third party (a CPA firm) would have to issue; it states what Axoltek does NOT have.",
+      "status": "accepted"
+    },
+    {
+      "file": "docs/COMPLIANCE.md",
+      "term": "certification",
+      "contains": "Formal certification requires an accredited auditor",
+      "justification": "Explains that real certification needs an accredited auditor, in the disclaimer that says Axoltek is not a certification.",
+      "status": "accepted"
+    },
+    {
+      "file": "docs/LEGAL.md",
+      "term": "certification",
+      "contains": "regulatory certification of the hardware",
+      "justification": "Assigns radio-regulatory certification of third-party hardware to its maker; not a claim made by Axoltek.",
+      "status": "accepted"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "term": "compliant",
+      "contains": "only *offers* compliant",
+      "justification": "Should say 'offers models that meet the selected profile' (same fix already made in router/policy.py); docs file outside unit C7.",
+      "status": "pending",
+      "owner": "docs (docs/ARCHITECTURE.md)"
+    },
+    {
+      "file": "docs/GUIDE.md",
+      "term": "certification",
+      "contains": "pqc-certification",
+      "justification": "Scope preset file name tier3-regulated-gov-finance-pqc-certification.scope.json implies a certification engagement; renaming the preset (scopes/, README, GUI preset list) is outside unit C7.",
+      "status": "pending",
+      "owner": "scope presets (scopes/ + docs/GUIDE.md)"
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+ "agentic_aws_access_denied": {
+  "positive": [
+   {
+    "eventName": "ListBuckets",
+    "eventSource": "s3.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ],
+  "negative": [
+   {
+    "eventName": "ListBuckets",
+    "eventSource": "s3.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ]
+ },
+ "agentic_aws_access_denied_storm": {
+  "positive": [
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "eventName": "ListRoles",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:05Z"
+   },
+   {
+    "eventName": "GetSecretValue",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:10Z"
+   },
+   {
+    "eventName": "DescribeInstances",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:15Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:20Z"
+   },
+   {
+    "eventName": "ListRoles",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:25Z"
+   },
+   {
+    "eventName": "GetSecretValue",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:30Z"
+   },
+   {
+    "eventName": "DescribeInstances",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:35Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:40Z"
+   },
+   {
+    "eventName": "ListRoles",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:45Z"
+   },
+   {
+    "eventName": "GetSecretValue",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:50Z"
+   },
+   {
+    "eventName": "DescribeInstances",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:55Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:00Z"
+   },
+   {
+    "eventName": "ListRoles",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:05Z"
+   },
+   {
+    "eventName": "GetSecretValue",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:10Z"
+   },
+   {
+    "eventName": "DescribeInstances",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:15Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:20Z"
+   },
+   {
+    "eventName": "ListRoles",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:25Z"
+   },
+   {
+    "eventName": "GetSecretValue",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:30Z"
+   },
+   {
+    "eventName": "DescribeInstances",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/leaked",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:35Z"
+   }
+  ],
+  "negative": [
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:05Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:10Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:15Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:20Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:25Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:30Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:35Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:40Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:45Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:50Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:00:55Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:00Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:05Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:10Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:15Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:20Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:25Z"
+   },
+   {
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+     "arn": "arn:aws:iam::111122223333:user/ci",
+     "type": "IAMUser"
+    },
+    "errorCode": "AccessDenied",
+    "timestamp": "2026-11-17T10:01:30Z"
+   }
+  ]
+ }
+}

@@ -1,0 +1,427 @@
+{
+  "_comment": "French display text for NIST-CSF-2.0 control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "GV.OC-01": {
+    "title": "Mission et dépendances des parties prenantes en matière de cybersécurité comprises",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.OC-02": {
+    "title": "Besoins et attentes des parties prenantes internes et externes compris",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.OC-03": {
+    "title": "Obligations légales, réglementaires et contractuelles de cybersécurité comprises et gérées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.OC-04": {
+    "title": "Objectifs et services critiques dont d'autres dépendent compris",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.OC-05": {
+    "title": "Résultats, capacités et services dont l'organisation dépend compris",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RM-01": {
+    "title": "Objectifs de gestion des risques établis et approuvés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RM-02": {
+    "title": "Déclarations d'appétence et de tolérance au risque définies, communiquées et tenues à jour",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RM-03": {
+    "title": "Activités liées aux risques cyber intégrées à la gestion des risques de l'entreprise",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RM-04": {
+    "title": "Orientation stratégique sur les options de réponse aux risques définie et communiquée",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RM-05": {
+    "title": "Canaux de communication sur les risques cyber établis, y compris avec les fournisseurs",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RM-06": {
+    "title": "Une méthode standard pour calculer, consigner, catégoriser et classer les risques est utilisée",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RM-07": {
+    "title": "Opportunités stratégiques (risques positifs) décrites et intégrées aux échanges sur les risques",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RR-01": {
+    "title": "La direction répond des risques cyber et promeut une culture consciente des risques",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RR-02": {
+    "title": "Rôles, responsabilités et pouvoirs en cybersécurité définis, partagés et appliqués",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RR-03": {
+    "title": "Ressources suffisantes allouées conformément à la stratégie et à la politique de risque",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.RR-04": {
+    "title": "Cybersécurité intégrée aux pratiques de ressources humaines",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.PO-01": {
+    "title": "Politiques de cybersécurité de l'organisation établies et communiquées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.PO-02": {
+    "title": "Politique de cybersécurité revue et mise à jour selon l'évolution des besoins, des menaces et des technologies",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.OV-01": {
+    "title": "Résultats de la stratégie de risque examinés pour éclairer et ajuster l'orientation",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.OV-02": {
+    "title": "Stratégie de risque revue et ajustée pour couvrir les besoins et risques de l'organisation",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.OV-03": {
+    "title": "Performance de la gestion des risques cyber évaluée et examinée en vue d'ajustements",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-01": {
+    "title": "Programme, stratégie et objectifs de gestion des risques de la chaîne d'approvisionnement définis et approuvés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-02": {
+    "title": "Rôles de sécurité de la chaîne d'approvisionnement pour fournisseurs, clients et partenaires définis et coordonnés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-03": {
+    "title": "Gestion des risques de la chaîne d'approvisionnement intégrée aux processus plus larges de risques cyber et d'entreprise",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-04": {
+    "title": "Fournisseurs connus et classés selon leur criticité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-05": {
+    "title": "Exigences de sécurité de la chaîne d'approvisionnement définies et inscrites dans les accords fournisseurs",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-06": {
+    "title": "Vérifications préalables et planification effectuées avant d'engager une relation fournisseur",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-07": {
+    "title": "Risques liés aux fournisseurs et aux tiers identifiés, évalués, traités et surveillés",
+    "assess_note": "Les revues des tiers et des services SaaS montrent une partie de l'exposition aux fournisseurs ; les contrats et la surveillance nécessitent un examen des documents"
+  },
+  "GV.SC-08": {
+    "title": "Fournisseurs concernés intégrés à la planification, à la réponse et à la reprise en cas d'incident",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-09": {
+    "title": "Sécurité de la chaîne d'approvisionnement intégrée et surveillée tout au long du cycle de vie des produits",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "GV.SC-10": {
+    "title": "Les plans de la chaîne d'approvisionnement prévoient ce qui se passe après la fin d'un accord ou d'un partenariat",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.AM-01": {
+    "title": "Inventaires du matériel tenus à jour et suivis",
+    "assess_note": "La découverte montre quels appareils répondent sur le réseau ; l'inventaire tenu à jour nécessite un examen des documents"
+  },
+  "ID.AM-02": {
+    "title": "Logiciels, systèmes d'exploitation et plateformes inventoriés",
+    "assess_note": "Les vérifications authentifiées listent les logiciels installés ; l'inventaire tenu à jour nécessite un examen des documents"
+  },
+  "ID.AM-03": {
+    "title": "Communications réseau et flux de données autorisés documentés",
+    "assess_note": "Les analyses montrent les services et chemins accessibles ; les schémas de flux documentés nécessitent un examen des documents"
+  },
+  "ID.AM-04": {
+    "title": "Inventaires des services fournis par les fournisseurs tenus à jour",
+    "assess_note": "Les vérifications cloud et SaaS montrent une partie des services fournisseurs ; l'inventaire lui-même nécessite un examen des documents"
+  },
+  "ID.AM-05": {
+    "title": "Actifs priorisés selon leur classification, leur criticité et leur impact métier",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.AM-07": {
+    "title": "Inventaires des types de données désignés et de leurs métadonnées tenus à jour",
+    "assess_note": "Les vérifications de la posture des données repèrent certains espaces de stockage ; l'inventaire des données nécessite un examen des documents"
+  },
+  "ID.AM-08": {
+    "title": "Systèmes, logiciels, services et données gérés tout au long de leur cycle de vie",
+    "assess_note": "Les vérifications de fin de vie et des correctifs montrent des lacunes de cycle de vie ; les procédures de cycle de vie nécessitent un examen des documents"
+  },
+  "ID.RA-01": {
+    "title": "Vulnérabilités des actifs identifiées et documentées",
+    "assess_note": "Les analyses de vulnérabilités et de correctifs repèrent les faiblesses connues sur les actifs du périmètre"
+  },
+  "ID.RA-02": {
+    "title": "Renseignement sur les cybermenaces reçu de forums et de sources de partage",
+    "assess_note": "L'utilisation de flux de renseignement sur les menaces peut être observée ; l'adhésion à des forums de partage nécessite un entretien"
+  },
+  "ID.RA-03": {
+    "title": "Menaces internes et externes pesant sur l'organisation identifiées et consignées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.RA-04": {
+    "title": "Impact et probabilité d'exploitation des faiblesses par les menaces consignés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.RA-05": {
+    "title": "Menaces, faiblesses, probabilité et impact utilisés pour prioriser les réponses aux risques",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.RA-06": {
+    "title": "Réponses aux risques choisies, priorisées, planifiées, suivies et communiquées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.RA-07": {
+    "title": "Changements et exceptions gérés, évalués sous l'angle des risques, consignés et suivis",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.RA-08": {
+    "title": "Processus de réception, d'analyse et de réponse aux signalements de vulnérabilités établis",
+    "assess_note": "Un contact de sécurité publié peut être observé ; le processus de traitement nécessite un examen des documents"
+  },
+  "ID.RA-09": {
+    "title": "Authenticité et intégrité du matériel et des logiciels vérifiées avant utilisation",
+    "assess_note": "Les vérifications de la chaîne d'approvisionnement et des signatures en montrent une partie ; les procédures d'acquisition nécessitent un examen des documents"
+  },
+  "ID.RA-10": {
+    "title": "Fournisseurs critiques évalués avant d'être retenus",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.IM-01": {
+    "title": "Améliorations identifiées à partir des évaluations",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.IM-02": {
+    "title": "Améliorations identifiées à partir des tests et exercices de sécurité",
+    "assess_note": "Cette mission est un test qui produit des pistes d'amélioration ; le processus continu doit être prouvé"
+  },
+  "ID.IM-03": {
+    "title": "Améliorations identifiées à partir de l'exécution des processus opérationnels",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "ID.IM-04": {
+    "title": "Plans de réponse aux incidents et autres plans cyber définis, partagés, tenus à jour et améliorés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PR.AA-01": {
+    "title": "Identités et identifiants gérés pour les entités autorisées",
+    "assess_note": "Les revues de l'annuaire et des identités montrent les comptes obsolètes ou à risque ; le processus d'arrivée et de départ nécessite un examen des documents"
+  },
+  "PR.AA-02": {
+    "title": "Identités vérifiées et associées aux identifiants avant leur délivrance",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PR.AA-03": {
+    "title": "Utilisateurs, services et matériels authentifiés",
+    "assess_note": "Les analyses et vérifications de configuration montrent les authentifications faibles ou absentes, y compris les lacunes de MFA"
+  },
+  "PR.AA-04": {
+    "title": "Assertions d'identité échangées entre systèmes protégées et vérifiées",
+    "assess_note": "Les paramètres de jetons et de fédération peuvent être vérifiés ; la conception complète nécessite un examen des documents"
+  },
+  "PR.AA-05": {
+    "title": "Droits d'accès appliqués selon le principe du moindre privilège",
+    "assess_note": "Les vérifications des privilèges et des appartenances aux groupes montrent les droits excessifs ; les revues d'accès nécessitent un examen des documents"
+  },
+  "PR.AA-06": {
+    "title": "Accès physique aux actifs géré, surveillé et appliqué selon le risque",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PR.AT-01": {
+    "title": "Personnel sensibilisé et formé pour accomplir ses tâches courantes en tenant compte des risques de sécurité",
+    "assess_note": "Les résultats de préparation à l'hameçonnage donnent une indication ; le programme de formation nécessite un examen des documents"
+  },
+  "PR.AT-02": {
+    "title": "Personnes occupant des rôles spécialisés formées selon ces rôles",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PR.DS-01": {
+    "title": "Données stockées maintenues confidentielles, intègres et disponibles",
+    "assess_note": "Les vérifications du chiffrement des disques et du stockage en montrent une partie ; les règles de traitement des données nécessitent un examen des documents"
+  },
+  "PR.DS-02": {
+    "title": "Données circulant entre systèmes maintenues confidentielles, intègres et disponibles",
+    "assess_note": "Les analyses TLS et des protocoles montrent une protection du transport faible ou absente"
+  },
+  "PR.DS-10": {
+    "title": "Données en cours de traitement maintenues confidentielles, intègres et disponibles",
+    "assess_note": "Certains paramètres d'hôte peuvent être vérifiés ; la plupart des protections nécessitent un examen des documents"
+  },
+  "PR.DS-11": {
+    "title": "Sauvegardes des données créées, protégées, tenues à jour et testées",
+    "assess_note": "Les vérifications des sauvegardes montrent la configuration ; les tests de restauration nécessitent des comptes rendus de l'organisation"
+  },
+  "PR.PS-01": {
+    "title": "Configurations de référence appliquées et maintenues",
+    "assess_note": "Les vérifications de durcissement comparent les hôtes à la logique de référence propre à Axoltek"
+  },
+  "PR.PS-02": {
+    "title": "Logiciels maintenus, remplacés et retirés en fonction du risque",
+    "assess_note": "Les vérifications des correctifs, de la fin de vie et des paquets (authentifiées) montrent les logiciels obsolètes ou non pris en charge"
+  },
+  "PR.PS-03": {
+    "title": "Matériel entretenu, remplacé et retiré en fonction du risque",
+    "assess_note": "Les vérifications du micrologiciel et de la fin de vie en montrent une partie ; les plans de remplacement nécessitent un examen des documents"
+  },
+  "PR.PS-04": {
+    "title": "Journaux générés et rendus disponibles pour une surveillance continue",
+    "assess_note": "La configuration de la journalisation peut être vérifiée sur les hôtes ; la collecte centralisée nécessite un examen des documents"
+  },
+  "PR.PS-05": {
+    "title": "Installation et exécution de logiciels non autorisés empêchées",
+    "assess_note": "Les paramètres de contrôle des applications peuvent être vérifiés ; le processus d'approbation nécessite un examen des documents"
+  },
+  "PR.PS-06": {
+    "title": "Pratiques de développement logiciel sécurisé intégrées et surveillées",
+    "assess_note": "Les vérifications CI/CD et du code en montrent une partie ; le cycle de développement nécessite un examen des documents"
+  },
+  "PR.IR-01": {
+    "title": "Réseaux et environnements protégés contre les accès logiques non autorisés",
+    "assess_note": "Les analyses de segmentation et d'exposition montrent les chemins accessibles qui franchissent des limites de confiance"
+  },
+  "PR.IR-02": {
+    "title": "Actifs technologiques protégés contre les menaces environnementales",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "PR.IR-03": {
+    "title": "Mécanismes de résilience adaptés aux besoins en conditions normales et dégradées",
+    "assess_note": "Les vérifications de la redondance et de la résilience aux attaques DDoS en montrent une partie ; la conception de la résilience nécessite un examen des documents"
+  },
+  "PR.IR-04": {
+    "title": "Capacité de ressources suffisante maintenue pour garantir la disponibilité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "DE.CM-01": {
+    "title": "Réseaux et services réseau surveillés pour détecter d'éventuels événements indésirables",
+    "assess_note": "Les vérifications de la couverture de détection montrent la présence de capteurs ; les opérations de surveillance nécessitent un entretien"
+  },
+  "DE.CM-02": {
+    "title": "Environnement physique surveillé pour détecter d'éventuels événements indésirables",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "DE.CM-03": {
+    "title": "Activité du personnel et utilisation des technologies surveillées pour détecter les événements indésirables",
+    "assess_note": "Les paramètres de politique d'audit peuvent être vérifiés ; l'examen de l'activité nécessite un entretien"
+  },
+  "DE.CM-06": {
+    "title": "Activité des prestataires de services externes surveillée pour détecter les événements indésirables",
+    "assess_note": "Les paramètres des journaux d'audit cloud peuvent être vérifiés ; la surveillance des prestataires nécessite un examen des documents"
+  },
+  "DE.CM-09": {
+    "title": "Matériel, logiciels, environnements d'exécution et leurs données surveillés pour détecter les événements indésirables",
+    "assess_note": "La présence d'un EDR et de la journalisation peut être vérifiée ; le traitement des alertes nécessite un entretien"
+  },
+  "DE.AE-02": {
+    "title": "Événements de cybersécurité potentiellement indésirables analysés",
+    "assess_note": "Les résultats d'émulation d'adversaire montrent si les événements ont été détectés ; la pratique d'analyse nécessite un entretien"
+  },
+  "DE.AE-03": {
+    "title": "Informations provenant de plusieurs sources corrélées",
+    "assess_note": "La présence d'un SIEM peut être observée ; les règles de corrélation nécessitent un examen des documents"
+  },
+  "DE.AE-04": {
+    "title": "Impact et étendue estimés des événements indésirables compris",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "DE.AE-06": {
+    "title": "Informations sur les événements indésirables transmises au personnel et aux outils autorisés",
+    "assess_note": "Les paramètres d'acheminement des alertes peuvent être vérifiés ; la pratique d'astreinte nécessite un entretien"
+  },
+  "DE.AE-07": {
+    "title": "Renseignement sur les menaces et autres éléments de contexte utilisés dans l'analyse des événements",
+    "assess_note": "L'intégration des flux peut être observée ; la pratique des analystes nécessite un entretien"
+  },
+  "DE.AE-08": {
+    "title": "Incidents déclarés lorsque les événements indésirables répondent à des critères définis",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.MA-01": {
+    "title": "Plans de réponse aux incidents exécutés lorsque des événements sont détectés",
+    "assess_note": "Les vérifications de préparation aux incidents montrent le niveau de préparation ; l'exécution du plan nécessite des comptes rendus et un entretien"
+  },
+  "RS.MA-02": {
+    "title": "Incidents signalés triés et confirmés comme réels",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.MA-03": {
+    "title": "Incidents classés et priorisés selon leur urgence",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.MA-04": {
+    "title": "Incidents remontés dans la hiérarchie lorsque c'est justifié",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.MA-05": {
+    "title": "Critères de lancement de la reprise après incident appliqués",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.AN-03": {
+    "title": "Analyse menée pour établir ce qui s'est passé et la cause première",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.AN-06": {
+    "title": "Actions d'investigation consignées en préservant leur intégrité et leur provenance",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.AN-07": {
+    "title": "Données et métadonnées d'incident collectées en préservant leur intégrité et leur provenance",
+    "assess_note": "La conservation des journaux et les paramètres de preuve peuvent être vérifiés ; les procédures d'investigation numérique nécessitent un examen des documents"
+  },
+  "RS.AN-08": {
+    "title": "Ampleur d'un incident estimée et validée",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.CO-02": {
+    "title": "Parties prenantes internes et externes informées des incidents",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.CO-03": {
+    "title": "Informations partagées avec les parties prenantes internes et externes désignées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.MI-01": {
+    "title": "Propagation d'un incident stoppée",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RS.MI-02": {
+    "title": "Cause d'un incident éliminée de l'environnement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RC.RP-01": {
+    "title": "Plans de reprise exécutés pour restaurer les systèmes touchés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RC.RP-02": {
+    "title": "Actions de reprise choisies, cadrées, priorisées et réalisées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RC.RP-03": {
+    "title": "Intégrité des sauvegardes et des ressources de restauration vérifiée avant utilisation",
+    "assess_note": "Les paramètres d'intégrité des sauvegardes peuvent être vérifiés ; les contrôles de restauration nécessitent des comptes rendus de l'organisation"
+  },
+  "RC.RP-04": {
+    "title": "Fonctions critiques et risques pris en compte pour définir le fonctionnement après incident",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RC.RP-05": {
+    "title": "Actifs restaurés vérifiés et retour au fonctionnement normal confirmé",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RC.RP-06": {
+    "title": "Fin de la reprise déclarée selon des critères définis et dossiers complétés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RC.CO-03": {
+    "title": "Avancement de la reprise partagé avec les parties prenantes désignées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "RC.CO-04": {
+    "title": "Communications publiques sur la reprise diffusées par des canaux et messages approuvés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_comment": "Traditional Chinese (zh-Hant) display text for cis-v8.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "CIS-1": { "title": "盤點並管控環境中的硬體裝置" },
+  "CIS-2": { "title": "盤點並管控已安裝的軟體與應用程式" },
+  "CIS-3": { "title": "對敏感資料進行分類、保護與存取控制", "axoltek_scope": "資料分類，以及靜態與傳輸中資料的加密" },
+  "CIS-4": { "title": "為裝置與軟體實施並維護安全強化設定" },
+  "CIS-5": { "title": "全生命週期管理使用者與服務帳戶", "axoltek_scope": "唯一憑證，以及及時停用不再使用的帳戶" },
+  "CIS-6": { "title": "落實最小權限存取與強式身分驗證", "axoltek_scope": "最小權限與多重要素驗證（MFA）" },
+  "CIS-7": { "title": "持續識別並修補安全漏洞" },
+  "CIS-8": { "title": "蒐集、保留並審查安全稽核日誌", "axoltek_scope": "日誌集中收集與定期審查" },
+  "CIS-9": { "title": "強化電子郵件處理與網頁瀏覽器防護", "axoltek_scope": "DMARC、SPF 與郵件過濾" },
+  "CIS-10": { "title": "部署並維護反惡意程式與端點防禦能力", "axoltek_scope": "端點偵測與回應（EDR）" },
+  "CIS-11": { "title": "維護經測試的備份與資料復原程序" },
+  "CIS-12": { "title": "強化、分段並管理網路基礎設施", "axoltek_scope": "網路分段與防火牆" },
+  "CIS-13": { "title": "監測網路流量並運作防禦告警機制" }
+}

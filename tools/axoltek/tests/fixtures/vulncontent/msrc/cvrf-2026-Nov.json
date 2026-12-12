@@ -1,0 +1,30 @@
+{"DocumentTitle": {"Value": "SYNTHETIC November 2026 Security Updates (test fixture, not Microsoft data)"},
+ "DocumentType": {"Value": "Security Update"},
+ "DocumentTracking": {"Identification": {"ID": {"Value": "2026-Nov"}, "Alias": {"Value": "2026-Nov"}},
+   "Status": 2, "Version": "1.0", "InitialReleaseDate": "2026-11-10T08:00:00", "CurrentReleaseDate": "2026-11-10T08:00:00"},
+ "ProductTree": {"Branch": [], "FullProductName": [
+   {"ProductID": "90001", "Value": "Windows 11 Version 23H2 for x64-based Systems"},
+   {"ProductID": "90002", "Value": "Windows Server 2022"},
+   {"ProductID": "90003", "Value": "Windows Server 2022 (Server Core installation)"},
+   {"ProductID": "90004", "Value": "Windows 11 Version 23H2 for ARM64-based Systems"},
+   {"ProductID": "90005", "Value": "Windows 10 Version 22H2 for x64-based Systems"}]},
+ "Vulnerability": [
+   {"Title": {"Value": "Synthetic Example Service Remote Code Execution Vulnerability"}, "CVE": "CVE-2026-90201",
+    "Threats": [
+      {"Description": {"Value": "Remote Code Execution"}, "ProductID": ["90001", "90002", "90003", "90004", "90005"], "Type": 0},
+      {"Description": {"Value": "Critical"}, "ProductID": ["90001", "90002", "90003", "90004", "90005"], "Type": 3},
+      {"Description": {"Value": "Publicly Disclosed:No;Exploited:Yes;Latest Software Release:Exploitation Detected"}, "Type": 1}],
+    "CVSSScoreSets": [{"BaseScore": 8.8, "TemporalScore": 8.2, "Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C", "ProductID": ["90001", "90002", "90003", "90004", "90005"]}],
+    "Remediations": [
+      {"Description": {"Value": "5990101"}, "Supercedence": "5990001", "ProductID": ["90001", "90004"], "Type": 2, "SubType": "Security Update", "FixedBuild": "10.0.22631.4460"},
+      {"Description": {"Value": "5990102"}, "Supercedence": "5990002", "ProductID": ["90002", "90003"], "Type": 2, "SubType": "Security Update", "FixedBuild": "10.0.20348.2849"},
+      {"Description": {"Value": "5990105"}, "Supercedence": "5990005", "ProductID": ["90005"], "Type": 2, "SubType": "Security Update"}]},
+   {"Title": {"Value": "Synthetic Example Driver Information Disclosure Vulnerability"}, "CVE": "CVE-2026-90202",
+    "Threats": [
+      {"Description": {"Value": "Important"}, "ProductID": ["90001", "90002"], "Type": 3},
+      {"Description": {"Value": "Publicly Disclosed:No;Exploited:No;Latest Software Release:Exploitation Less Likely"}, "Type": 1}],
+    "CVSSScoreSets": [{"BaseScore": 9.0, "ProductID": ["90001", "90002"]}],
+    "Remediations": [
+      {"Description": {"Value": "5990101"}, "Supercedence": "5990001", "ProductID": ["90001"], "Type": 2, "SubType": "Security Update", "FixedBuild": "10.0.22631.4460"},
+      {"Description": {"Value": "5990102"}, "Supercedence": "5990002", "ProductID": ["90002"], "Type": 2, "SubType": "Security Update", "FixedBuild": "10.0.20348.2849"}]}
+ ]}

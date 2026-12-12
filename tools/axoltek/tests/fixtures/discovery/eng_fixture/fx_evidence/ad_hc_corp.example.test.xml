@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HealthcheckData>
+  <DomainFQDN>corp.example.test</DomainFQDN>
+  <RiskRules>
+    <HealthcheckRiskRule><Points>50</Points><Category>PrivilegedAccounts</Category><Model>AccountTakeOver</Model><RiskId>P-Kerberoasting</RiskId><Rationale>Presence of 2 admin accounts which can be Kerberoasted</Rationale></HealthcheckRiskRule>
+    <HealthcheckRiskRule><Points>0</Points><Category>Hygiene</Category><Model>Inactive</Model><RiskId>A-Zero</RiskId><Rationale>zero points rule</Rationale></HealthcheckRiskRule>
+    <HealthcheckRiskRule><Points>10</Points><Category>Anomalies</Category><Model>Audit</Model><RiskId>A-AuditDC</RiskId><Rationale>Audit policy on DC is incomplete</Rationale></HealthcheckRiskRule>
+  </RiskRules>
+</HealthcheckData>

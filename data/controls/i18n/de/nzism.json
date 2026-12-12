@@ -1,0 +1,207 @@
+{
+  "_comment": "German (de) display text for nzism.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "NZISM-2.4": {
+    "title": "Vorbereitung auf die Migration zur Post-Quanten-Kryptografie",
+    "assess_note": "Nur Inventar quantenanfälliger Algorithmen im Prüfumfang; der Migrationsplan erfordert einen organisatorischen Nachweis"
+  },
+  "NZISM-4.3": {
+    "title": "Sicherheitsaudits von Systemen anhand ihrer dokumentierten Kontrollen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-5.5": {
+    "title": "Standardarbeitsanweisungen für den sicheren Betrieb von Systemen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-6.1": {
+    "title": "Regelmäßige Überprüfungen der Informationssicherheit",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-6.2": {
+    "title": "Schwachstellenanalyse und -behebung bei Systemen",
+    "assess_note": "Schwachstellenscan und authentifizierter Patch-Nachweis für den geprüften Umfang"
+  },
+  "NZISM-6.3": {
+    "title": "Kontrolliertes Änderungsmanagement für Systeme",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-6.4": {
+    "title": "Fähigkeit zu Geschäftskontinuität und Notfallwiederherstellung",
+    "assess_note": "Nur Nachweis der Backup-Konfiguration; Kontinuitätspläne und Tests erfordern einen organisatorischen Nachweis"
+  },
+  "NZISM-7.1": {
+    "title": "Erkennen von Informationssicherheitsvorfällen",
+    "assess_note": "Nur im Prüfumfang beobachtete Voraussetzungen für Erkennungstelemetrie"
+  },
+  "NZISM-7.2": {
+    "title": "Melden von Informationssicherheitsvorfällen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-7.3": {
+    "title": "Bewältigen von Informationssicherheitsvorfällen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-9.1": {
+    "title": "Sicherheitsbewusstsein und Schulung der Mitarbeitenden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-10.8": {
+    "title": "Netzwerkdesign, Architektur und IP-Adressverwaltung",
+    "assess_note": "Nur ermittelte Topologie und Adressierung; die Konzeptdokumentation erfordert einen organisatorischen Nachweis"
+  },
+  "NZISM-11.8": {
+    "title": "Sicherheit von Multifunktionsgeräten und Netzwerkdruckern",
+    "assess_note": "Nur im Prüfumfang gefundene erreichbare Dienste von Druckern und Multifunktionsgeräten"
+  },
+  "NZISM-12.1": {
+    "title": "Auswahl und Beschaffung evaluierter Sicherheitsprodukte",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-12.2": {
+    "title": "Sichere Installation und Konfiguration von Produkten",
+    "assess_note": "Konfigurations- und Standardeinstellungsprüfungen für den geprüften Umfang"
+  },
+  "NZISM-12.4": {
+    "title": "Patchen und Aktualisieren von Produkten und Firmware",
+    "assess_note": "Nachweise zu fehlenden Patches und End-of-Life für den geprüften Umfang"
+  },
+  "NZISM-12.7": {
+    "title": "Lieferkettenrisiken bei Produkten und Dienstleistungen",
+    "assess_note": "Nur Befunde zu Softwarezusammensetzung und Abhängigkeiten; das Lieferantenrisikomanagement erfordert einen organisatorischen Nachweis"
+  },
+  "NZISM-13.4": {
+    "title": "Bereinigen von Datenträgern und IT-Geräten vor Wiederverwendung oder Abgabe",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZISM-14.1": {
+    "title": "Gehärtete Standard-Betriebsumgebungen für Arbeitsplatzrechner und Server",
+    "assess_note": "Host-Härtungsprüfungen für den geprüften Umfang"
+  },
+  "NZISM-14.2": {
+    "title": "Anwendungs-Positivlisten auf Arbeitsplatzrechnern und Servern",
+    "assess_note": "Nur auf gescannten Hosts beobachtete Positivlisten-Konfiguration"
+  },
+  "NZISM-14.3": {
+    "title": "Schutz von Webanwendungen und ihrer Konfiguration",
+    "assess_note": "Webanwendungs- und API-Prüfungen für den geprüften Umfang"
+  },
+  "NZISM-14.4": {
+    "title": "Sichere Praktiken der Softwareentwicklung",
+    "assess_note": "Nur Befunde zu Pipeline, Repository und Agentenkonfiguration; der Entwicklungsprozess erfordert einen organisatorischen Nachweis"
+  },
+  "NZISM-14.5": {
+    "title": "Sichere Entwicklung von Webanwendungen",
+    "assess_note": "Nur Testergebnisse der Webanwendung; der Entwicklungsprozess erfordert einen organisatorischen Nachweis"
+  },
+  "NZISM-15.2": {
+    "title": "Schutz der E-Mail-Infrastruktur einschließlich Absenderauthentifizierung",
+    "assess_note": "SPF-, DKIM- und DMARC-Einträge für Domains im Prüfumfang geprüft"
+  },
+  "NZISM-16.1": {
+    "title": "Identifizierung, Authentifizierung und Autorisierung von Benutzern",
+    "assess_note": "Prüfungen der Authentifizierungskonfiguration und schwacher Zugangsdaten für den geprüften Umfang"
+  },
+  "NZISM-16.3": {
+    "title": "Einschränken und Kontrollieren des privilegierten Benutzerzugriffs",
+    "assess_note": "Prüfungen privilegierter Konten und Gruppen für den geprüften Umfang"
+  },
+  "NZISM-16.4": {
+    "title": "Prozesse und Werkzeuge zur Verwaltung privilegierter Zugriffe",
+    "assess_note": "Nur technische Indikatoren (zum Beispiel Verwaltung lokaler Administratorpasswörter)"
+  },
+  "NZISM-16.5": {
+    "title": "Absichern des Fernzugriffs auf Systeme",
+    "assess_note": "Erreichbare Fernzugriffsdienste und deren Authentifizierung für den geprüften Umfang"
+  },
+  "NZISM-16.6": {
+    "title": "Ereignisüberwachung, Protokollierung und Auditierung",
+    "assess_note": "Voraussetzungen für Überwachungsrichtlinie, Protokollweiterleitung und Zeitsynchronisierung für den geprüften Umfang"
+  },
+  "NZISM-16.7": {
+    "title": "Mehrfaktor-Authentifizierung",
+    "assess_note": "Nur im Prüfumfang beobachtete MFA-Konfiguration in Verzeichnis und Cloud"
+  },
+  "NZISM-17.1": {
+    "title": "Kryptografische Grundlagen einschließlich Verschlüsselung gespeicherter Daten",
+    "assess_note": "Prüfungen der Festplatten- und Speicherverschlüsselung für den geprüften Umfang"
+  },
+  "NZISM-17.2": {
+    "title": "Verwendung zugelassener kryptografischer Algorithmen",
+    "assess_note": "Von gescannten Diensten angebotene Algorithmen"
+  },
+  "NZISM-17.3": {
+    "title": "Verwendung zugelassener kryptografischer Protokolle",
+    "assess_note": "Von gescannten Diensten angebotene Protokollversionen"
+  },
+  "NZISM-17.4": {
+    "title": "Konfiguration von Transport Layer Security",
+    "assess_note": "Prüfungen von TLS-Version und Cipher für den geprüften Umfang"
+  },
+  "NZISM-17.5": {
+    "title": "Konfiguration von Secure Shell",
+    "assess_note": "Prüfungen der SSH-Serverkonfiguration für den geprüften Umfang"
+  },
+  "NZISM-17.9": {
+    "title": "Verwaltung kryptografischer Schlüssel",
+    "assess_note": "Nur Befunde zu TLS-Schlüsseln, Ablaufdaten und offengelegten Geheimnissen; Schlüsselverwaltungsprozesse erfordern einen organisatorischen Nachweis"
+  },
+  "NZISM-18.1": {
+    "title": "Netzwerkverwaltung einschließlich Verwaltungsschnittstellen und Segmentierung",
+    "assess_note": "Erreichbare Verwaltungsschnittstellen und Erreichbarkeit zwischen Zonen für den geprüften Umfang"
+  },
+  "NZISM-18.2": {
+    "title": "Sicherheit drahtloser lokaler Netzwerke",
+    "assess_note": "Ergebnisse der Funknetzprüfung für den geprüften Umfang"
+  },
+  "NZISM-18.4": {
+    "title": "Erkennung und Abwehr von Angriffen (Intrusion Detection und Prevention)",
+    "assess_note": "Nur Indikatoren zur Erkennungsabdeckung"
+  },
+  "NZISM-19.3": {
+    "title": "Firewall-Filterung zwischen Sicherheitsdomänen",
+    "assess_note": "Erreichbare Dienste und Status der Host-Firewall für den geprüften Umfang"
+  },
+  "NZISM-20.1": {
+    "title": "Kontrollen für die Datenübertragung zwischen Systemen und Sicherheitsdomänen",
+    "assess_note": "Nur im Prüfumfang gefundene unverschlüsselte oder uneingeschränkte Übertragungsdienste; Übertragungsgenehmigungen erfordern einen organisatorischen Nachweis"
+  },
+  "NZISM-20.4": {
+    "title": "Datenbanksicherheit",
+    "assess_note": "Prüfungen zu Erreichbarkeit und Konfiguration von Datenbanken nur für den geprüften Umfang"
+  },
+  "NZISM-21.1": {
+    "title": "Sicherheit behördeneigener Mobilgeräte",
+    "assess_note": "Nur im Prüfumfang beobachteter Geräteverwaltungs- und Verschlüsselungsstatus"
+  },
+  "NZISM-22.1": {
+    "title": "Risikomanagement für Cloud-Computing-Dienste",
+    "assess_note": "Nur Befunde zum Cloud-Sicherheitsstatus; die Risikobewertung der Dienste erfordert einen organisatorischen Nachweis"
+  },
+  "NZISM-22.2": {
+    "title": "Sicherheit der Virtualisierung",
+    "assess_note": "Nur Befunde zu Hypervisoren und Containern"
+  },
+  "NZISM-22.3": {
+    "title": "Trennung durch virtuelle LANs",
+    "assess_note": "VLAN-Erreichbarkeitsprüfungen für den geprüften Umfang"
+  },
+  "NZISM-23.3": {
+    "title": "Identitätsmanagement und Zugriffskontrolle in der Public Cloud",
+    "assess_note": "Prüfungen des Cloud-Identitätsstatus für den geprüften Umfang"
+  },
+  "NZISM-23.4": {
+    "title": "Datenschutz in der Public Cloud",
+    "assess_note": "Nur Einstellungen zu Erreichbarkeit und Verschlüsselung von Speichern"
+  },
+  "NZISM-23.5": {
+    "title": "Protokollierung und Alarmierung in der Public Cloud",
+    "assess_note": "Prüfungen der Cloud-Audit-Protokollkonfiguration für den geprüften Umfang"
+  },
+  "NZPA-IPP-5": {
+    "title": "Gespeicherte personenbezogene Informationen mit angemessenen Sicherheitsvorkehrungen schützen (hier veraltet)",
+    "assess_note": "Veraltet: verwenden Sie NZ-Privacy-Act-2020 NZPA-IPP-5"
+  },
+  "NZPA-IPP-10": {
+    "title": "Personenbezogene Informationen nur für den Erhebungszweck nutzen (hier veraltet)",
+    "assess_note": "Veraltet: verwenden Sie NZ-Privacy-Act-2020 NZPA-IPP-10"
+  }
+}

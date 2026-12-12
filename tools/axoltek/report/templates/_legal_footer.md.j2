@@ -1,0 +1,28 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{#- LIC-12: Appropriate Legal Notices and data attribution for Markdown reports (verbatim lines are not translated). -#}
+
+---
+
+**{{ legal.attribution }}**
+
+{{ legal.copyright }}. {{ t("legal.rpt_licence", "Licensed under the Apache License 2.0 (Apache-2.0). Provided as is, with NO WARRANTY.") }} {{ t("legal.rpt_source", "Source code:") }} {{ legal.source_url }}
+
+{{ t("legal.rpt_point_in_time", "Point-in-time assessment. This report is not legal advice and not a certification or attestation.") }}
+{% if lang and lang != 'en' and body_in_lang is defined and not body_in_lang %}
+_{{ t("report.body_english_note", "Finding details (titles, descriptions and fix steps) are shown in English, except for some standard checks that have a prepared translation. Headings, labels and explanations are in your chosen language. The English version is the reference version; if they differ, the English version prevails.") }}_
+
+{% elif lang and lang != 'en' %}
+{% if body_in_lang is not defined %}_{{ t("legal.rpt_mt_maybe", "Headings use reviewed translations. Any finding text shown in this language was machine-translated from English; the English version is authoritative.") }}_
+
+{% endif %}_{{ t("report.translation_notice", "Machine-translated from English. The English version is the reference version; if they differ, the English version prevails.") }}_
+
+{% endif %}
+{% if framework_attributions is defined and framework_attributions %}
+{{ t("report.fw_footer_title", "Framework references") }}:{% for a in framework_attributions %} {{ a.attribution|mdcell }}{% if not loop.last %} ·{% endif %}{% endfor %}
+
+{% endif %}
+{#- D2-legal-attributions: only the data sources this report used (see _legal_footer.html.j2).
+    The text is looked up by id in axoltek/legal.py (trusted constants), so it is printed unescaped and verbatim. -#}
+{% set _ds = model.data_sources_used if (model is defined and model is mapping and model.data_sources_used is defined and model.data_sources_used is iterable and model.data_sources_used is not string and model.data_sources_used is not mapping and model.data_sources_used) else legal.default_data_sources %}
+{{ t("legal.rpt_data_sources", "Data sources") }}:{% for s in _ds if s is mapping and legal.data_attribution_texts.get(s.id) %} {{ legal.data_attribution_texts[s.id]|safe }}{% if not loop.last %} ·{% endif %}{% endfor %}

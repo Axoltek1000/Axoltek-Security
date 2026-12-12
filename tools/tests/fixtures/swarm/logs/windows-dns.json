@@ -1,0 +1,3 @@
+{"TimeCreated": "2026-11-20T09:00:00Z", "ClientIP": "192.168.1.40", "ServerIP": "192.168.1.1", "QueryName": "host0.example.net", "QueryType": "A"}
+{"TimeCreated": "2026-11-20T09:00:01Z", "ClientIP": "192.168.1.40", "ServerIP": "192.168.1.1", "QueryName": "host1.example.net", "QueryType": "A"}
+{"TimeCreated": "2026-11-20T09:00:02Z", "ClientIP": "192.168.1.40", "ServerIP": "192.168.1.1", "QueryName": "host2.example.net", "QueryType": "A"}

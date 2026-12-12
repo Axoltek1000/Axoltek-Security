@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "assessment-orchestrator",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Multi-agent, persistent-state engagement orchestrator for authorized internal security assessments, the mandatory scope/authorization gate, an autonomous Tier-1 runner, and safe-by-default rules of engagement (Tier 1-3 plus a Prohibited class, untrusted-data rule) inherited by every active skill.",
+  "keywords": ["pentest", "engagement", "orchestration", "scope", "authorization", "safety"]
+}

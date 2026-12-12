@@ -1,0 +1,34 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date.",
+ "os": {
+  "productName": "Windows Server 2022 Standard",
+  "displayVersion": "21H2",
+  "currentBuild": "20348",
+  "ubr": 2849,
+  "editionId": "ServerStandard",
+  "installationType": "Server",
+  "arch": "AMD64",
+  "domainRole": 3,
+  "hostname": "SIM-SRV01"
+ },
+ "apps": [
+  {
+   "n": "7-Zip 24.08 (x64)",
+   "v": "24.08",
+   "p": "Example Archiver Project",
+   "o": "hklm64"
+  },
+  {
+   "n": "Example Backup Agent",
+   "v": "5.2.0",
+   "p": "Example Backup Ltd",
+   "o": "hklm64"
+  }
+ ],
+ "appsTruncated": false,
+ "appsCollected": true,
+ "hotfixes": [
+  "KB5990102",
+  "KB5990002"
+ ]
+}

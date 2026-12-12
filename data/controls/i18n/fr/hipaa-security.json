@@ -1,0 +1,255 @@
+{
+  "_comment": "French display text for HIPAA-Security control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "164.308(a)(1)": {
+    "title": "Processus continu pour repérer, classer et réduire les risques pesant sur les ePHI",
+    "assess_note": "Les constats de l'analyse alimentent la partie technique du travail sur les risques ; le processus global nécessite un examen des documents"
+  },
+  "164.308(a)(1)(ii)(A)": {
+    "title": "Analyse des risques couvrant les menaces et les faiblesses touchant les ePHI",
+    "assess_note": "L'analyse fournit des données sur les vulnérabilités ; l'analyse des risques écrite, à l'échelle de l'organisation, nécessite un examen des documents"
+  },
+  "164.308(a)(1)(ii)(B)": {
+    "title": "Mesures ramenant les risques pesant sur les ePHI à un niveau raisonnable",
+    "assess_note": "L'analyse montre les correctifs manquants et les lacunes de configuration ; le plan de traitement des risques nécessite un examen des documents"
+  },
+  "164.308(a)(1)(ii)(C)": {
+    "title": "Sanctions appliquées au personnel qui enfreint la politique de sécurité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(1)(ii)(D)": {
+    "title": "Examen régulier des traces d'activité des systèmes, comme les journaux et les rapports d'accès",
+    "assess_note": "L'analyse montre si la journalisation est activée ; la relecture effective des traces nécessite un examen des documents"
+  },
+  "164.308(a)(2)": {
+    "title": "Une personne nommément désignée est responsable de la sécurité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(3)": {
+    "title": "Le personnel n'a accès qu'aux ePHI nécessaires à son rôle",
+    "assess_note": "Les vérifications authentifiées peuvent révéler des comptes obsolètes ou excessifs ; les processus RH nécessitent un examen des documents"
+  },
+  "164.308(a)(3)(ii)(A)": {
+    "title": "Le personnel travaillant avec des ePHI est autorisé ou encadré",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(3)(ii)(B)": {
+    "title": "Vérification que l'accès d'une personne aux ePHI est approprié avant de l'accorder",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(3)(ii)(C)": {
+    "title": "Accès retiré à la fin du contrat de travail ou du rôle",
+    "assess_note": "Les vérifications authentifiées peuvent révéler des comptes inactifs encore activés ; le processus de départ nécessite un examen des documents"
+  },
+  "164.308(a)(4)": {
+    "title": "Approuver et limiter qui peut accéder aux ePHI",
+    "assess_note": "Les vérifications authentifiées montrent les paramètres de groupes et de privilèges ; la politique d'accès nécessite un examen des documents"
+  },
+  "164.308(a)(4)(ii)(A)": {
+    "title": "Fonctions de chambre de compensation séparées du reste de l'organisation",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(4)(ii)(B)": {
+    "title": "Processus d'octroi des accès aux systèmes contenant des ePHI",
+    "assess_note": "L'analyse montre qui détient des accès ; le processus d'approbation nécessite un examen des documents"
+  },
+  "164.308(a)(4)(ii)(C)": {
+    "title": "Processus de création, de revue et de modification des accès utilisateurs",
+    "assess_note": "L'analyse montre l'état actuel des comptes ; les traces de revue et de modification nécessitent un examen des documents"
+  },
+  "164.308(a)(5)": {
+    "title": "Programme de sensibilisation et de formation à la sécurité pour tout le personnel",
+    "assess_note": "L'analyse couvre les éléments techniques (logiciels malveillants, connexion, mots de passe) ; la formation nécessite un examen des documents"
+  },
+  "164.308(a)(5)(ii)(A)": {
+    "title": "Rappels de sécurité périodiques au personnel",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(5)(ii)(B)": {
+    "title": "Se protéger contre les logiciels malveillants, les détecter et les signaler",
+    "assess_note": "L'analyse montre si l'anti-malware est présent, actif et à jour ; la procédure de signalement des logiciels malveillants nécessite un examen des documents"
+  },
+  "164.308(a)(5)(ii)(C)": {
+    "title": "Surveiller les tentatives de connexion et signaler les comportements inhabituels",
+    "assess_note": "L'analyse montre si les événements de connexion sont enregistrés ; la surveillance et le signalement nécessitent un examen des documents"
+  },
+  "164.308(a)(5)(ii)(D)": {
+    "title": "Règles de création, de modification et de protection des mots de passe",
+    "assess_note": "L'analyse montre les paramètres de la politique de mots de passe ; les consignes aux utilisateurs nécessitent un examen des documents"
+  },
+  "164.308(a)(6)": {
+    "title": "Des procédures de gestion des incidents de sécurité sont en place",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(6)(ii)": {
+    "title": "Incidents identifiés, traités, maîtrisés et consignés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(7)": {
+    "title": "Plan de continuité pour les situations d'urgence qui affectent les systèmes contenant des ePHI",
+    "assess_note": "L'analyse peut montrer la configuration des sauvegardes ; le plan de continuité nécessite un examen des documents"
+  },
+  "164.308(a)(7)(ii)(A)": {
+    "title": "Des copies exactes et récupérables des ePHI sont réalisées et conservées",
+    "assess_note": "L'analyse peut montrer que des tâches de sauvegarde existent ; la capacité de restauration nécessite des comptes rendus de test"
+  },
+  "164.308(a)(7)(ii)(B)": {
+    "title": "Plan de restauration des données perdues après un sinistre",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(7)(ii)(C)": {
+    "title": "Maintenir les fonctions de sécurité critiques en mode d'urgence",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(7)(ii)(D)": {
+    "title": "Plans de continuité testés et révisés périodiquement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(7)(ii)(E)": {
+    "title": "Degré de criticité de chaque application et jeu de données pour la continuité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(a)(8)": {
+    "title": "Évaluation périodique, technique et non technique, de la sécurité",
+    "assess_note": "Une analyse apporte une preuve d'évaluation technique ; le programme périodique nécessite un examen des documents"
+  },
+  "164.308(b)(1)": {
+    "title": "Les partenaires commerciaux garantissent par écrit qu'ils protègent les ePHI",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.308(b)(3)": {
+    "title": "Ces garanties sont consignées dans un contrat ou un accord écrit",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(a)(1)": {
+    "title": "Accès aux locaux limité aux personnes autorisées",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(a)(2)(i)": {
+    "title": "Modalités d'accès aux locaux permettant la reprise en cas d'urgence",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(a)(2)(ii)": {
+    "title": "Plan protégeant les locaux et les équipements contre les accès non autorisés",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(a)(2)(iii)": {
+    "title": "Contrôle de l'accès des personnes aux locaux selon leur rôle, visiteurs compris",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(a)(2)(iv)": {
+    "title": "Traces des réparations et modifications des éléments de sécurité physique",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(b)": {
+    "title": "Règles sur la manière et le lieu d'utilisation des postes de travail ayant accès aux ePHI",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(c)": {
+    "title": "Postes de travail ayant accès aux ePHI protégés physiquement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(d)(1)": {
+    "title": "Contrôle du matériel et des supports contenant des ePHI lors de leurs déplacements ou de leur sortie",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(d)(2)(i)": {
+    "title": "Élimination définitive et sûre des ePHI et de leurs supports",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(d)(2)(ii)": {
+    "title": "ePHI effacées des supports avant leur réutilisation",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(d)(2)(iii)": {
+    "title": "Registre des mouvements de matériel et de supports et des personnes responsables",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.310(d)(2)(iv)": {
+    "title": "Copie exacte des ePHI réalisée avant le déplacement d'un équipement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.312(a)(1)": {
+    "title": "Contrôle d'accès technique pour que seuls les utilisateurs et logiciels autorisés atteignent les ePHI",
+    "assess_note": "L'analyse montre les paramètres de comptes, de privilèges et d'exposition ; la politique d'accès nécessite un examen des documents"
+  },
+  "164.312(a)(2)(i)": {
+    "title": "Chaque utilisateur dispose d'un nom ou d'un numéro unique pour le suivi",
+    "assess_note": "Les vérifications authentifiées peuvent révéler des comptes partagés ou par défaut ; les registres d'identité complets doivent être examinés"
+  },
+  "164.312(a)(2)(ii)": {
+    "title": "Moyen d'accéder aux ePHI nécessaires en cas d'urgence",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.312(a)(2)(iii)": {
+    "title": "Sessions inactives fermées ou verrouillées automatiquement",
+    "assess_note": "Les vérifications authentifiées montrent les paramètres de verrouillage d'écran et de délai d'inactivité"
+  },
+  "164.312(a)(2)(iv)": {
+    "title": "ePHI chiffrées et déchiffrées avec un mécanisme adapté",
+    "assess_note": "Les vérifications authentifiées montrent si le chiffrement du disque est activé sur les postes analysés ; le chiffrement des ePHI dans les bases de données, les applications et les sauvegardes nécessite un examen des documents"
+  },
+  "164.312(b)": {
+    "title": "Des mécanismes d'audit enregistrent l'activité sur les systèmes contenant des ePHI et permettent de l'examiner",
+    "assess_note": "Les vérifications authentifiées montrent la politique d'audit, auditd et la taille des journaux ; la pratique de relecture des traces nécessite un examen des documents"
+  },
+  "164.312(c)(1)": {
+    "title": "ePHI protégées contre toute modification ou destruction abusive",
+    "assess_note": "L'analyse montre certains paramètres d'intégrité ; les mesures de traitement des données nécessitent un examen des documents"
+  },
+  "164.312(c)(2)": {
+    "title": "Moyens électroniques pour confirmer que les ePHI n'ont pas été modifiées ni détruites",
+    "assess_note": "L'analyse montre les outils d'intégrité lorsqu'ils existent ; les vérifications au niveau applicatif doivent être examinées"
+  },
+  "164.312(d)": {
+    "title": "Identité des personnes ou des systèmes confirmée avant tout accès aux ePHI",
+    "assess_note": "L'analyse montre les authentifications faibles ou obsolètes ; la couverture complète, par exemple la MFA, doit être examinée"
+  },
+  "164.312(e)(1)": {
+    "title": "ePHI protégées lors de leur transmission sur les réseaux",
+    "assess_note": "L'analyse montre les versions de TLS, les services en clair et les paramètres de signature"
+  },
+  "164.312(e)(2)(i)": {
+    "title": "Modifications des ePHI en transit détectables jusqu'à leur élimination",
+    "assess_note": "L'analyse montre la signature des messages et la protection de l'intégrité sur les protocoles réseau"
+  },
+  "164.312(e)(2)(ii)": {
+    "title": "ePHI chiffrées en transit lorsque c'est approprié",
+    "assess_note": "L'analyse montre si les services utilisent une version actuelle de TLS ou un autre chiffrement"
+  },
+  "164.314(a)(1)": {
+    "title": "Les contrats ou accords avec les partenaires commerciaux respectent les exigences de la règle",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.314(a)(2)": {
+    "title": "Clauses contractuelles pour les partenaires commerciaux, les autres accords et les sous-traitants",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.314(b)(1)": {
+    "title": "Les documents du régime collectif de santé protègent les ePHI traitées par le promoteur du régime",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.314(b)(2)": {
+    "title": "Clauses du document du régime sur les garanties, la séparation, les agents et le signalement des incidents",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.316(a)": {
+    "title": "Adoption de politiques et procédures de sécurité écrites et raisonnables",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.316(b)(1)": {
+    "title": "Politiques, actions et évaluations conservées sous forme écrite ou électronique",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.316(b)(2)(i)": {
+    "title": "Documentation conservée six ans à compter de sa création ou de sa dernière date d'application",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.316(b)(2)(ii)": {
+    "title": "Documentation mise à la disposition des personnes qui l'appliquent",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "164.316(b)(2)(iii)": {
+    "title": "Documentation revue et mise à jour si nécessaire",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  }
+}

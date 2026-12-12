@@ -1,0 +1,13 @@
+{
+  "schema": "axoltek.nvd-product-index/1",
+  "built": "2026-11-17T00:00:00Z",
+  "products": {
+    "apache:http_server": [
+      {"cve": "CVE-2021-41773", "baseSeverity": "HIGH", "exact": "2.4.49"},
+      {"cve": "CVE-2021-42013", "baseSeverity": "CRITICAL", "versionStartIncluding": "2.4.49", "versionEndExcluding": "2.4.51"}
+    ],
+    "openbsd:openssh": [
+      {"cve": "CVE-2024-6387", "baseSeverity": "HIGH", "versionStartIncluding": "8.5", "versionEndExcluding": "9.8"}
+    ]
+  }
+}

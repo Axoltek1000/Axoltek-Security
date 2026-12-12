@@ -1,0 +1,207 @@
+{
+  "_comment": "Italian display text for NZISM-NZPA control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "NZISM-2.4": {
+    "title": "Preparazione alla migrazione verso la crittografia post-quantistica",
+    "assess_note": "Solo inventario degli algoritmi vulnerabili ai computer quantistici osservati nell'ambito; il piano di migrazione richiede evidenza organizzativa"
+  },
+  "NZISM-4.3": {
+    "title": "Audit di sicurezza dei sistemi rispetto ai controlli documentati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-5.5": {
+    "title": "Procedure operative standard per gestire i sistemi in modo sicuro",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-6.1": {
+    "title": "Revisioni periodiche della sicurezza delle informazioni",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-6.2": {
+    "title": "Analisi delle vulnerabilità e correzione dei sistemi",
+    "assess_note": "Evidenze della scansione delle vulnerabilità e delle patch con credenziali per l'ambito verificato"
+  },
+  "NZISM-6.3": {
+    "title": "Gestione controllata delle modifiche ai sistemi",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-6.4": {
+    "title": "Capacità di continuità operativa e di disaster recovery",
+    "assess_note": "Solo evidenza della configurazione dei backup; piani di continuità e relativi test richiedono evidenza organizzativa"
+  },
+  "NZISM-7.1": {
+    "title": "Rilevamento degli incidenti di sicurezza delle informazioni",
+    "assess_note": "Solo prerequisiti di telemetria per il rilevamento osservati nell'ambito"
+  },
+  "NZISM-7.2": {
+    "title": "Segnalazione degli incidenti di sicurezza delle informazioni",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-7.3": {
+    "title": "Gestione degli incidenti di sicurezza delle informazioni",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-9.1": {
+    "title": "Sensibilizzazione e formazione sulla sicurezza per il personale",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-10.8": {
+    "title": "Progettazione e architettura della rete e gestione degli indirizzi IP",
+    "assess_note": "Solo topologia e indirizzamento rilevati; la documentazione di progetto richiede evidenza organizzativa"
+  },
+  "NZISM-11.8": {
+    "title": "Sicurezza dei dispositivi multifunzione e delle stampanti di rete",
+    "assess_note": "Solo servizi esposti di stampanti e dispositivi multifunzione rilevati nell'ambito"
+  },
+  "NZISM-12.1": {
+    "title": "Selezione e acquisizione di prodotti di sicurezza valutati",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-12.2": {
+    "title": "Installazione e configurazione sicure dei prodotti",
+    "assess_note": "Controlli di configurazione e delle impostazioni predefinite per l'ambito verificato"
+  },
+  "NZISM-12.4": {
+    "title": "Applicazione di patch e aggiornamenti a prodotti e firmware",
+    "assess_note": "Evidenze di patch mancanti e fine del supporto per l'ambito verificato"
+  },
+  "NZISM-12.7": {
+    "title": "Rischio della catena di fornitura in prodotti e servizi",
+    "assess_note": "Solo rilievi su composizione del software e dipendenze; la gestione del rischio dei fornitori richiede evidenza organizzativa"
+  },
+  "NZISM-13.4": {
+    "title": "Sanificazione di supporti e apparecchiature IT prima del riutilizzo o della dismissione",
+    "assess_note": "Fuori dall'ambito della scansione tecnica; l'organizzazione deve fornirne evidenza"
+  },
+  "NZISM-14.1": {
+    "title": "Ambienti operativi standard rafforzati per postazioni di lavoro e server",
+    "assess_note": "Controlli di hardening degli host per l'ambito verificato"
+  },
+  "NZISM-14.2": {
+    "title": "Allow-listing delle applicazioni su postazioni di lavoro e server",
+    "assess_note": "Solo configurazione dell'allow-listing osservata sugli host analizzati"
+  },
+  "NZISM-14.3": {
+    "title": "Protezione delle applicazioni web e della loro configurazione",
+    "assess_note": "Controlli su applicazioni web e API per l'ambito verificato"
+  },
+  "NZISM-14.4": {
+    "title": "Pratiche di sviluppo software sicuro",
+    "assess_note": "Solo rilievi su pipeline, repository e configurazione degli agenti; il processo di sviluppo richiede evidenza organizzativa"
+  },
+  "NZISM-14.5": {
+    "title": "Sviluppo sicuro delle applicazioni web",
+    "assess_note": "Solo risultati dei test sulle applicazioni web; il processo di sviluppo richiede evidenza organizzativa"
+  },
+  "NZISM-15.2": {
+    "title": "Protezioni dell'infrastruttura di posta elettronica, inclusa l'autenticazione del mittente",
+    "assess_note": "Record SPF, DKIM e DMARC verificati per i domini nell'ambito"
+  },
+  "NZISM-16.1": {
+    "title": "Identificazione, autenticazione e autorizzazione degli utenti",
+    "assess_note": "Controlli sulla configurazione dell'autenticazione e sulle credenziali deboli per l'ambito verificato"
+  },
+  "NZISM-16.3": {
+    "title": "Limitare e controllare l'accesso degli utenti privilegiati",
+    "assess_note": "Controlli su account e gruppi privilegiati per l'ambito verificato"
+  },
+  "NZISM-16.4": {
+    "title": "Processi e strumenti di gestione degli accessi privilegiati",
+    "assess_note": "Solo indicatori tecnici (ad esempio la gestione delle password dell'amministratore locale)"
+  },
+  "NZISM-16.5": {
+    "title": "Protezione dell'accesso remoto ai sistemi",
+    "assess_note": "Servizi di accesso remoto esposti e relativa autenticazione per l'ambito verificato"
+  },
+  "NZISM-16.6": {
+    "title": "Monitoraggio degli eventi, registrazione e audit",
+    "assess_note": "Prerequisiti di criteri di audit, inoltro dei log e sincronizzazione dell'ora per l'ambito verificato"
+  },
+  "NZISM-16.7": {
+    "title": "Autenticazione a più fattori",
+    "assess_note": "Solo configurazione MFA di directory e cloud osservata nell'ambito"
+  },
+  "NZISM-17.1": {
+    "title": "Fondamenti di crittografia, inclusa la cifratura dei dati inattivi",
+    "assess_note": "Controlli sulla cifratura di dischi e archiviazione per l'ambito verificato"
+  },
+  "NZISM-17.2": {
+    "title": "Uso di algoritmi crittografici approvati",
+    "assess_note": "Algoritmi offerti dai servizi analizzati"
+  },
+  "NZISM-17.3": {
+    "title": "Uso di protocolli crittografici approvati",
+    "assess_note": "Versioni dei protocolli offerte dai servizi analizzati"
+  },
+  "NZISM-17.4": {
+    "title": "Configurazione di Transport Layer Security",
+    "assess_note": "Controlli su versioni TLS e cifrari per l'ambito verificato"
+  },
+  "NZISM-17.5": {
+    "title": "Configurazione di Secure Shell",
+    "assess_note": "Controlli sulla configurazione del server SSH per l'ambito verificato"
+  },
+  "NZISM-17.9": {
+    "title": "Gestione delle chiavi crittografiche",
+    "assess_note": "Solo rilievi su chiavi TLS, scadenze e segreti esposti; i processi di gestione delle chiavi richiedono evidenza organizzativa"
+  },
+  "NZISM-18.1": {
+    "title": "Gestione della rete, incluse interfacce di gestione e segmentazione",
+    "assess_note": "Interfacce di gestione esposte e raggiungibilità tra zone per l'ambito verificato"
+  },
+  "NZISM-18.2": {
+    "title": "Sicurezza delle reti locali wireless",
+    "assess_note": "Risultati della valutazione wireless per l'ambito verificato"
+  },
+  "NZISM-18.4": {
+    "title": "Rilevamento e prevenzione delle intrusioni",
+    "assess_note": "Solo indicatori di copertura del rilevamento"
+  },
+  "NZISM-19.3": {
+    "title": "Filtraggio firewall tra domini di sicurezza",
+    "assess_note": "Servizi esposti e stato del firewall degli host per l'ambito verificato"
+  },
+  "NZISM-20.1": {
+    "title": "Controlli sul trasferimento di dati tra sistemi e domini di sicurezza",
+    "assess_note": "Solo servizi di trasferimento non cifrati o senza restrizioni rilevati nell'ambito; le approvazioni dei trasferimenti richiedono evidenza organizzativa"
+  },
+  "NZISM-20.4": {
+    "title": "Sicurezza dei database",
+    "assess_note": "Solo controlli su esposizione e configurazione dei database per l'ambito verificato"
+  },
+  "NZISM-21.1": {
+    "title": "Sicurezza dei dispositivi mobili di proprietà dell'ente",
+    "assess_note": "Solo stato di gestione e cifratura dei dispositivi osservato nell'ambito"
+  },
+  "NZISM-22.1": {
+    "title": "Gestione del rischio per i servizi di cloud computing",
+    "assess_note": "Solo rilievi sulla postura cloud; la valutazione del rischio dei servizi richiede evidenza organizzativa"
+  },
+  "NZISM-22.2": {
+    "title": "Sicurezza della virtualizzazione",
+    "assess_note": "Solo rilievi su hypervisor e container"
+  },
+  "NZISM-22.3": {
+    "title": "Separazione tramite LAN virtuali",
+    "assess_note": "Controlli di raggiungibilità tra VLAN per l'ambito verificato"
+  },
+  "NZISM-23.3": {
+    "title": "Gestione delle identità e controllo degli accessi nel cloud pubblico",
+    "assess_note": "Controlli sulla postura delle identità cloud per l'ambito verificato"
+  },
+  "NZISM-23.4": {
+    "title": "Protezione dei dati nel cloud pubblico",
+    "assess_note": "Solo impostazioni di esposizione e cifratura dell'archiviazione"
+  },
+  "NZISM-23.5": {
+    "title": "Registrazione e avvisi nel cloud pubblico",
+    "assess_note": "Controlli sulla configurazione dei log di audit cloud per l'ambito verificato"
+  },
+  "NZPA-IPP-5": {
+    "title": "Proteggere le informazioni personali detenute con ragionevoli misure di sicurezza (obsoleto qui)",
+    "assess_note": "Obsoleto: usare NZ-Privacy-Act-2020 NZPA-IPP-5"
+  },
+  "NZPA-IPP-10": {
+    "title": "Usare le informazioni personali solo per lo scopo della raccolta (obsoleto qui)",
+    "assess_note": "Obsoleto: usare NZ-Privacy-Act-2020 NZPA-IPP-10"
+  }
+}

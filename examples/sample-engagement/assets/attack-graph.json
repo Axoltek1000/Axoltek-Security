@@ -1,0 +1,518 @@
+{
+  "version": "1.0",
+  "summary": {
+    "total_nodes": 26,
+    "total_edges": 23,
+    "node_counts": {
+      "asset": 6,
+      "service": 1,
+      "identity": 2,
+      "finding": 17,
+      "external_endpoint": 0
+    },
+    "edge_counts": {
+      "exposes": 1,
+      "reaches": 9,
+      "authenticates": 3,
+      "exploits": 10
+    },
+    "hypothesis_edges": 13,
+    "deterministic_edges": 10
+  },
+  "nodes": [
+    {
+      "id": "finding:F-0001",
+      "type": "finding",
+      "label": "F-0001: Local administrator password reused ac...",
+      "properties": {
+        "finding_id": "F-0001",
+        "title": "Local administrator password reused across servers enables domain compromise",
+        "severity": "Critical",
+        "cvss": "8.8  (AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)",
+        "cve": "",
+        "workstream": "identity",
+        "mitre_attack": "T1078.003 (Valid Accounts: Local Accounts), T1550.002 (Pass the Hash), T1021.002 (SMB/Windows Admin Shares)"
+      },
+      "is_external": false
+    },
+    {
+      "id": "asset:10.50.20.0_24",
+      "type": "asset",
+      "label": "10.50.20.0/24",
+      "properties": {
+        "target_ref": "10.50.20.0/24",
+        "is_tier0": false,
+        "tier": 1
+      },
+      "is_external": false
+    },
+    {
+      "id": "service:10.50.20.0_24:445",
+      "type": "service",
+      "label": "TCP (445/tcp)",
+      "properties": {
+        "port": 445,
+        "proto": "tcp",
+        "asset": "asset:10.50.20.0_24"
+      },
+      "is_external": false
+    },
+    {
+      "id": "identity:Domain_Admins",
+      "type": "identity",
+      "label": "Domain Admins",
+      "properties": {
+        "tier": 0,
+        "is_tier0": true
+      },
+      "is_external": false
+    },
+    {
+      "id": "finding:F-0002",
+      "type": "finding",
+      "label": "F-0002: Weak and reused passwords widespread, ...",
+      "properties": {
+        "finding_id": "F-0002",
+        "title": "Weak and reused passwords widespread, including privileged accounts",
+        "severity": "High",
+        "cvss": "8.1  (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N)",
+        "cve": "",
+        "workstream": "identity",
+        "mitre_attack": "T1078.003 (Valid Accounts: Local Accounts), T1550.002 (Pass the Hash), T1021.002 (SMB/Windows Admin Shares)"
+      },
+      "is_external": false
+    },
+    {
+      "id": "asset:corp.example.internal___512_en",
+      "type": "asset",
+      "label": "corp.example.internal \u2014 512 en",
+      "properties": {
+        "target_ref": "corp.example.internal \u2014 512 en",
+        "is_tier0": false,
+        "tier": 1
+      },
+      "is_external": false
+    },
+    {
+      "id": "identity:Local_Administrator",
+      "type": "identity",
+      "label": "Local Administrator",
+      "properties": {
+        "tier": 1,
+        "is_tier0": false
+      },
+      "is_external": false
+    },
+    {
+      "id": "finding:F-0003",
+      "type": "finding",
+      "label": "F-0003: End-of-life Windows Server 2012 R2 run...",
+      "properties": {
+        "finding_id": "F-0003",
+        "title": "End-of-life Windows Server 2012 R2 running an internet-reachable service",
+        "severity": "High",
+        "cvss": "7.5  (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N)",
+        "cve": "",
+        "workstream": "patch",
+        "mitre_attack": "T1190 (Exploit Public-Facing Application), T1210 (Exploitation of Remote Services)"
+      },
+      "is_external": false
+    },
+    {
+      "id": "asset:10.50.20.40",
+      "type": "asset",
+      "label": "10.50.20.40",
+      "properties": {
+        "target_ref": "10.50.20.40",
+        "is_tier0": false,
+        "tier": 1
+      },
+      "is_external": false
+    },
+    {
+      "id": "finding:F-0004",
+      "type": "finding",
+      "label": "F-0004: System disk encryption (BitLocker / De...",
+      "properties": {
+        "finding_id": "F-0004",
+        "title": "System disk encryption (BitLocker / Device Encryption) unconfirmed or off",
+        "severity": "Medium",
+        "cvss": "6.2  (AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N)",
+        "cve": "",
+        "workstream": "host",
+        "mitre_attack": "T1005 (Data from Local System), T1555.004 (Windows Credential Manager)"
+      },
+      "is_external": false
+    },
+    {
+      "id": "asset:EXAMPLE-PC__System_volume_C__",
+      "type": "asset",
+      "label": "EXAMPLE-PC (System volume C:)",
+      "properties": {
+        "target_ref": "EXAMPLE-PC (System volume C:)",
+        "is_tier0": false,
+        "tier": 1
+      },
+      "is_external": false
+    },
+    {
+      "id": "finding:F-0005",
+      "type": "finding",
+      "label": "F-0005: Legacy name resolution (NetBIOS-over-T...",
+      "properties": {
+        "finding_id": "F-0005",
+        "title": "Legacy name resolution (NetBIOS-over-TCP/IP / LLMNR) enabled on active adapter",
+        "severity": "Medium",
+        "cvss": "5.3  (AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N)",
+        "cve": "",
+        "workstream": "host",
+        "mitre_attack": "T1557.001 (Adversary-in-the-Middle: LLMNR/NBT-NS Poisoning and SMB Relay)"
+      },
+      "is_external": false
+    },
+    {
+      "id": "asset:127.0.0.1",
+      "type": "asset",
+      "label": "127.0.0.1",
+      "properties": {
+        "target_ref": "127.0.0.1",
+        "is_tier0": false,
+        "tier": 1
+      },
+      "is_external": false
+    },
+    {
+      "id": "finding:F-0006",
+      "type": "finding",
+      "label": "F-0006: Endpoint privilege & credential hygien...",
+      "properties": {
+        "finding_id": "F-0006",
+        "title": "Endpoint privilege & credential hygiene (daily admin context and min password length)",
+        "severity": "Low",
+        "cvss": "4.4  (AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N)",
+        "cve": "",
+        "workstream": "identity",
+        "mitre_attack": "T1078.003 (Valid Accounts: Local Accounts), T1548.002 (Bypass User Account Control)"
+      },
+      "is_external": false
+    },
+    {
+      "id": "asset:EXAMPLE-PC",
+      "type": "asset",
+      "label": "EXAMPLE-PC",
+      "properties": {
+        "target_ref": "EXAMPLE-PC",
+        "is_tier0": false,
+        "tier": 1
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0001:step_1",
+      "type": "finding",
+      "label": "[HYPOTHESIS] Phish a workstation",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 1,
+        "description": "Phish a workstation"
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0001:step_3",
+      "type": "finding",
+      "label": "[HYPOTHESIS] lateral to server",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 3,
+        "description": "lateral to server"
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0004:step_1",
+      "type": "finding",
+      "label": "[HYPOTHESIS] Physical theft or unauthorized a",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 1,
+        "description": "Physical theft or unauthorized access to powered-off endpoint"
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0004:step_2",
+      "type": "finding",
+      "label": "[HYPOTHESIS] offline mounting of unencrypted ",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 2,
+        "description": "offline mounting of unencrypted NTFS volume"
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0004:step_3",
+      "type": "finding",
+      "label": "[HYPOTHESIS] extraction of SAM/SYSTEM hives a",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 3,
+        "description": "extraction of SAM/SYSTEM hives and DPAPI master keys."
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0005:step_1",
+      "type": "finding",
+      "label": "[HYPOTHESIS] Attacker on local subnet runs pa",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 1,
+        "description": "Attacker on local subnet runs passive poisoner"
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0005:step_2",
+      "type": "finding",
+      "label": "[HYPOTHESIS] responds to broadcast name query",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 2,
+        "description": "responds to broadcast name query from EXAMPLE-PC"
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0005:step_3",
+      "type": "finding",
+      "label": "[HYPOTHESIS] captures NetNTLMv2 hash for offl",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 3,
+        "description": "captures NetNTLMv2 hash for offline cracking or relay."
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0006:step_1",
+      "type": "finding",
+      "label": "[HYPOTHESIS] Malicious attachment or supply-c",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 1,
+        "description": "Malicious attachment or supply-chain package executes in user context"
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0006:step_2",
+      "type": "finding",
+      "label": "[HYPOTHESIS] inherits administrative token or",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 2,
+        "description": "inherits administrative token or bypasses UAC"
+      },
+      "is_external": false
+    },
+    {
+      "id": "hypothesis:F-0006:step_3",
+      "type": "finding",
+      "label": "[HYPOTHESIS] disables security controls or du",
+      "properties": {
+        "is_hypothesis": true,
+        "step": 3,
+        "description": "disables security controls or dumps credential store."
+      },
+      "is_external": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "asset:10.50.20.0_24",
+      "target": "service:10.50.20.0_24:445",
+      "relation": "exposes",
+      "is_hypothesis": false,
+      "evidence": "",
+      "label": "exposes"
+    },
+    {
+      "source": "finding:F-0001",
+      "target": "service:10.50.20.0_24:445",
+      "relation": "exploits",
+      "is_hypothesis": false,
+      "evidence": "F-0001",
+      "label": "Exploits (Critical)"
+    },
+    {
+      "source": "identity:Domain_Admins",
+      "target": "asset:10.50.20.0_24",
+      "relation": "authenticates",
+      "is_hypothesis": false,
+      "evidence": "",
+      "label": "authenticates"
+    },
+    {
+      "source": "finding:F-0002",
+      "target": "asset:corp.example.internal___512_en",
+      "relation": "exploits",
+      "is_hypothesis": false,
+      "evidence": "F-0002",
+      "label": "Affects (High)"
+    },
+    {
+      "source": "identity:Local_Administrator",
+      "target": "asset:corp.example.internal___512_en",
+      "relation": "authenticates",
+      "is_hypothesis": false,
+      "evidence": "",
+      "label": "authenticates"
+    },
+    {
+      "source": "finding:F-0003",
+      "target": "asset:10.50.20.40",
+      "relation": "exploits",
+      "is_hypothesis": false,
+      "evidence": "F-0003",
+      "label": "Affects (High)"
+    },
+    {
+      "source": "finding:F-0004",
+      "target": "asset:EXAMPLE-PC__System_volume_C__",
+      "relation": "exploits",
+      "is_hypothesis": false,
+      "evidence": "F-0004",
+      "label": "Affects (Medium)"
+    },
+    {
+      "source": "finding:F-0005",
+      "target": "asset:127.0.0.1",
+      "relation": "exploits",
+      "is_hypothesis": false,
+      "evidence": "F-0005",
+      "label": "Affects (Medium)"
+    },
+    {
+      "source": "finding:F-0006",
+      "target": "asset:EXAMPLE-PC",
+      "relation": "exploits",
+      "is_hypothesis": false,
+      "evidence": "F-0006",
+      "label": "Affects (Low)"
+    },
+    {
+      "source": "identity:Local_Administrator",
+      "target": "asset:EXAMPLE-PC",
+      "relation": "authenticates",
+      "is_hypothesis": false,
+      "evidence": "",
+      "label": "authenticates"
+    },
+    {
+      "source": "finding:F-0001",
+      "target": "hypothesis:F-0001:step_1",
+      "relation": "exploits",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 1"
+    },
+    {
+      "source": "hypothesis:F-0001:step_1",
+      "target": "identity:Local_Administrator",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 2"
+    },
+    {
+      "source": "identity:Local_Administrator",
+      "target": "hypothesis:F-0001:step_3",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 3"
+    },
+    {
+      "source": "hypothesis:F-0001:step_3",
+      "target": "identity:Domain_Admins",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 4"
+    },
+    {
+      "source": "finding:F-0004",
+      "target": "hypothesis:F-0004:step_1",
+      "relation": "exploits",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 1"
+    },
+    {
+      "source": "hypothesis:F-0004:step_1",
+      "target": "hypothesis:F-0004:step_2",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 2"
+    },
+    {
+      "source": "hypothesis:F-0004:step_2",
+      "target": "hypothesis:F-0004:step_3",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 3"
+    },
+    {
+      "source": "finding:F-0005",
+      "target": "hypothesis:F-0005:step_1",
+      "relation": "exploits",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 1"
+    },
+    {
+      "source": "hypothesis:F-0005:step_1",
+      "target": "hypothesis:F-0005:step_2",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 2"
+    },
+    {
+      "source": "hypothesis:F-0005:step_2",
+      "target": "hypothesis:F-0005:step_3",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 3"
+    },
+    {
+      "source": "finding:F-0006",
+      "target": "hypothesis:F-0006:step_1",
+      "relation": "exploits",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 1"
+    },
+    {
+      "source": "hypothesis:F-0006:step_1",
+      "target": "hypothesis:F-0006:step_2",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 2"
+    },
+    {
+      "source": "hypothesis:F-0006:step_2",
+      "target": "hypothesis:F-0006:step_3",
+      "relation": "reaches",
+      "is_hypothesis": true,
+      "evidence": "AI Attack Path Inference",
+      "label": "Hypothesis Step 3"
+    }
+  ]
+}

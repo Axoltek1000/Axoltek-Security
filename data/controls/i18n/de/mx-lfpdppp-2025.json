@@ -1,0 +1,39 @@
+{
+  "_comment": "German (de) display text for mx-lfpdppp-2025.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "MX-PRINCIPLES": {
+    "title": "Beim Umgang mit personenbezogenen Daten die Datenschutzgrundsätze befolgen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "Betroffenen vor oder bei der Verarbeitung ihrer Daten einen Datenschutzhinweis geben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "Administrative, technische und physische Sicherheitsmaßnahmen für personenbezogene Daten aufrechterhalten",
+    "assess_note": "Nur technische Maßnahmen; administrative und physische Maßnahmen erfordern einen organisatorischen Nachweis"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "Betroffene rasch über eine Verletzung informieren, die sie erheblich beeinträchtigt",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "Personenbezogene Daten vertraulich behandeln, auch nach Ende der Geschäftsbeziehung",
+    "assess_note": "Nur Nachweise zu Zugriffskontrolle und Erreichbarkeit; Vertraulichkeitspflichten der Mitarbeitenden erfordern einen organisatorischen Nachweis"
+  },
+  "MX-PROCESSOR": {
+    "title": "Auftragsverarbeiter an die Weisungen und Sicherheitspflichten des Verantwortlichen binden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "MX-TRANSFERS": {
+    "title": "Personenbezogene Daten nur unter den zulässigen Bedingungen an Dritte übermitteln",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "MX-ARCO": {
+    "title": "Anträge auf Auskunft, Berichtigung, Löschung und Widerspruch bearbeiten",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "Nicht mehr benötigte personenbezogene Daten zuerst sperren und dann löschen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  }
+}

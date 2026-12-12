@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axoltek.net/schemas/alerting-config-1.json",
+  "title": "Axoltek alerting configuration (<engagement>/alerting.json)",
+  "description": "SPDX-License-Identifier: Apache-2.0. Wave-4 alert intake service, approval push and decoy auto-response. See docs/THREAT-MODEL-alert-service.md.",
+  "type": "object",
+  "required": ["schema"],
+  "properties": {
+    "schema": { "const": "axoltek.alerting-config/1" },
+    "_comment": { "type": "string" },
+    "engagementShortId": { "type": "string", "pattern": "^[A-Za-z0-9-]{0,16}$" },
+    "service": {
+      "type": "object",
+      "properties": {
+        "bind": { "type": "string" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "allowNonLoopbackBind": { "type": "boolean" },
+        "publicBaseUrl": { "type": "string", "pattern": "^(https?://[A-Za-z0-9.\\-\\[\\]:]+)?$" },
+        "trustedProxies": { "type": "array", "items": { "type": "string" } },
+        "maxBodyBytes": { "type": "integer", "minimum": 1024, "maximum": 65536 },
+        "replayWindowSeconds": { "type": "integer", "minimum": 30, "maximum": 300 },
+        "rateLimit": {
+          "type": "object",
+          "properties": {
+            "perSourcePerMinute": { "type": "integer", "minimum": 1 },
+            "globalPerMinute": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "queueSize": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "workerCap": { "type": "integer", "minimum": 1, "maximum": 128 }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "auth": { "enum": ["hmac", "bearer"] },
+          "bearerAcknowledged": { "type": "boolean" },
+          "secret": { "type": "string", "minLength": 32 },
+          "secretEnv": { "type": "string", "pattern": "^[A-Z_][A-Z0-9_]{0,63}$" },
+          "detector": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key_hex"],
+        "properties": {
+          "label": { "type": "string", "maxLength": 40 },
+          "device_id": { "type": ["string", "null"], "pattern": "^[0-9a-f]{12}$" },
+          "key_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "key_id": { "type": "string" },
+          "created": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "approvers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$" },
+          "name": { "type": "string", "minLength": 2 },
+          "channels": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "channels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["ntfy", "teams", "slack", "smtp", "webhook"] },
+          "url": { "type": "string" },
+          "urlEnv": { "type": "string" },
+          "topic": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$" },
+          "token": { "type": "string" },
+          "tokenEnv": { "type": "string" },
+          "host": { "type": "string" },
+          "port": { "type": "integer" },
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "userEnv": { "type": "string" },
+          "passwordEnv": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "protected": {
+      "type": "object",
+      "properties": {
+        "gateways": { "type": "array", "items": { "type": "string" } },
+        "dnsServers": { "type": "array", "items": { "type": "string" } },
+        "domainControllers": { "type": "array", "items": { "type": "string" } },
+        "neverTouchHosts": { "type": "array", "items": { "type": "string" } },
+        "allowList": { "type": "array", "items": { "type": "string" } },
+        "approverNetworks": { "type": "array", "items": { "type": "string" } },
+        "ownAddresses": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "deception": {
+      "type": "object",
+      "properties": {
+        "autoResponse": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "approvedBy": { "type": "string" },
+            "approvedAt": { "type": "string" },
+            "expiresAt": { "type": "string" },
+            "blockAdapter": { "enum": ["windows_firewall", "opnsense", "webhook", "none"] },
+            "maxConcurrentBlocks": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "maxBlocksPerHour": { "type": "integer", "minimum": 0, "maximum": 30 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "adapters": {
+      "type": "object",
+      "properties": {
+        "entra": { "type": "object", "properties": { "tokenEnv": { "type": "string" } }, "additionalProperties": false },
+        "opnsense": {
+          "type": "object",
+          "properties": {
+            "baseUrl": { "type": "string", "pattern": "^https://" },
+            "alias": { "type": "string", "pattern": "^[A-Za-z0-9_]{1,31}$" },
+            "keyEnv": { "type": "string" },
+            "secretEnv": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "webhook": {
+          "type": "object",
+          "properties": { "url": { "type": "string" }, "urlEnv": { "type": "string" }, "tokenEnv": { "type": "string" } },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": { "live": { "type": "boolean" } },
+      "additionalProperties": false
+    },
+    "packages": {
+      "type": "object",
+      "properties": {
+        "ttlHours": { "const": 4 },
+        "linkTtlMinutes": { "type": "integer", "minimum": 5, "maximum": 240 },
+        "maxOpen": { "type": "integer", "minimum": 1, "maximum": 500 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+Axoltek universal remote library: third-party notices
+
+[axoltek-builtin] 14 sets authored by Axoltek, licensed Apache-2.0 (full text: LICENSES/Apache-2.0.txt in the Axoltek repository).
+
+[ha-irp] Contains infrared code tables derived from Home Assistant infrared-protocols, MIT licence, Copyright (c) 2026 Home Assistant Team. Source: https://github.com/home-assistant-libs/infrared-protocols.
+
+[flipper-irdb] Contains infrared code files from Flipper-IRDB released under CC0-1.0 (files created at or after commit 2319685 only).
+
+[mit-community] Contains infrared code data derived from MIT-licensed community code files (MIT licence text included with the bundle).
+
+Licence text for [ha-irp]: MIT (LICENSES/ha-irp.txt)
+Licence text for [flipper-irdb]: CC0-1.0 (LICENSES/flipper-irdb.txt)
+Licence text for [mit-community]: MIT (LICENSES/mit-community.txt)
+Licence text for [axoltek-builtin]: Apache-2.0

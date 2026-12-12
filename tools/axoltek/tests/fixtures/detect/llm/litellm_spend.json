@@ -1,0 +1,182 @@
+[
+ {
+  "request_id": "r0",
+  "startTime": "2026-11-04T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r1",
+  "startTime": "2026-11-05T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r2",
+  "startTime": "2026-11-06T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r3",
+  "startTime": "2026-11-07T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r4",
+  "startTime": "2026-11-08T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r5",
+  "startTime": "2026-11-09T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r6",
+  "startTime": "2026-11-10T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r7",
+  "startTime": "2026-11-11T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r8",
+  "startTime": "2026-11-12T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r9",
+  "startTime": "2026-11-13T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r10",
+  "startTime": "2026-11-14T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r11",
+  "startTime": "2026-11-15T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r12",
+  "startTime": "2026-11-16T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "r13",
+  "startTime": "2026-11-17T10:00:00+00:00",
+  "api_key": "hashed_base_key_0001",
+  "model": "gpt-4o",
+  "spend": 2.5,
+  "total_tokens": 10000,
+  "user": "svc-chat"
+ },
+ {
+  "request_id": "churn0",
+  "startTime": "2026-11-16T10:00:00+00:00",
+  "api_key": "hashed_churn_key_0000",
+  "model": "gpt-4o",
+  "spend": 1.0,
+  "total_tokens": 4000,
+  "user": "tmp-0"
+ },
+ {
+  "request_id": "churn1",
+  "startTime": "2026-11-16T10:00:00+00:00",
+  "api_key": "hashed_churn_key_0001",
+  "model": "gpt-4o",
+  "spend": 1.0,
+  "total_tokens": 4000,
+  "user": "tmp-1"
+ },
+ {
+  "request_id": "churn2",
+  "startTime": "2026-11-16T10:00:00+00:00",
+  "api_key": "hashed_churn_key_0002",
+  "model": "gpt-4o",
+  "spend": 1.0,
+  "total_tokens": 4000,
+  "user": "tmp-2"
+ },
+ {
+  "request_id": "churn3",
+  "startTime": "2026-11-16T10:00:00+00:00",
+  "api_key": "hashed_churn_key_0003",
+  "model": "gpt-4o",
+  "spend": 1.0,
+  "total_tokens": 4000,
+  "user": "tmp-3"
+ },
+ {
+  "request_id": "churn4",
+  "startTime": "2026-11-16T10:00:00+00:00",
+  "api_key": "hashed_churn_key_0004",
+  "model": "gpt-4o",
+  "spend": 1.0,
+  "total_tokens": 4000,
+  "user": "tmp-4"
+ },
+ {
+  "request_id": "churn5",
+  "startTime": "2026-11-16T10:00:00+00:00",
+  "api_key": "hashed_churn_key_0005",
+  "model": "gpt-4o",
+  "spend": 1.0,
+  "total_tokens": 4000,
+  "user": "tmp-5"
+ }
+]

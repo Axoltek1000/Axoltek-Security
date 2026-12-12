@@ -1,0 +1,30 @@
+{
+  "schema": "axoltek.control-catalog/1",
+  "framework": "NIST-AI-RMF-1.0",
+  "title": "NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)",
+  "version": "1.0",
+  "attribution": "NIST AI Risk Management Framework (AI RMF 1.0), U.S. Government work, public domain. IDs referenced; titles paraphrased. No NIST endorsement is implied.",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text. 'confidence' marks how sure the maintainers are that the ID and scope are exact; verify 'medium' or 'unverified' entries against the published standard before relying on them.",
+  "source": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "controls": [
+    {"id": "GOVERN 1", "function": "GOVERN", "title": "Policies, processes and practices for mapping, measuring and managing AI risk are in place and followed", "confidence": "high"},
+    {"id": "GOVERN 2", "function": "GOVERN", "title": "Accountability structures give the right people authority and training for AI risk", "confidence": "high"},
+    {"id": "GOVERN 3", "function": "GOVERN", "title": "Workforce diversity, equity, inclusion and accessibility inform AI risk decisions", "confidence": "high"},
+    {"id": "GOVERN 4", "function": "GOVERN", "title": "Teams are committed to a culture that considers and communicates AI risk", "confidence": "high"},
+    {"id": "GOVERN 5", "function": "GOVERN", "title": "Processes exist for robust engagement with relevant AI actors and affected parties", "confidence": "high"},
+    {"id": "GOVERN 6", "function": "GOVERN", "title": "Policies address AI risks from third-party software, data and supply chain", "confidence": "high"},
+    {"id": "MAP 1", "function": "MAP", "title": "Context of the AI system is established and understood", "confidence": "high"},
+    {"id": "MAP 2", "function": "MAP", "title": "The AI system is categorised", "confidence": "high"},
+    {"id": "MAP 3", "function": "MAP", "title": "AI capabilities, intended use, goals, benefits and costs are understood", "confidence": "high"},
+    {"id": "MAP 4", "function": "MAP", "title": "Risks and benefits are mapped for all components, including third-party ones", "confidence": "high"},
+    {"id": "MAP 5", "function": "MAP", "title": "Impacts on individuals, groups, organisations and society are characterised", "confidence": "high"},
+    {"id": "MEASURE 1", "function": "MEASURE", "title": "Appropriate methods and metrics for AI risk are identified and applied", "confidence": "high"},
+    {"id": "MEASURE 2", "function": "MEASURE", "title": "AI systems are evaluated for trustworthy characteristics (including security and resilience)", "confidence": "high"},
+    {"id": "MEASURE 3", "function": "MEASURE", "title": "Mechanisms track identified AI risks over time", "confidence": "high"},
+    {"id": "MEASURE 4", "function": "MEASURE", "title": "Feedback about the efficacy of measurement is gathered and assessed", "confidence": "high"},
+    {"id": "MANAGE 1", "function": "MANAGE", "title": "AI risks from MAP and MEASURE are prioritised, responded to and managed", "confidence": "high"},
+    {"id": "MANAGE 2", "function": "MANAGE", "title": "Strategies to maximise benefit and minimise negative impact are planned, prepared and documented", "confidence": "high"},
+    {"id": "MANAGE 3", "function": "MANAGE", "title": "AI risks and benefits from third-party entities are managed", "confidence": "high"},
+    {"id": "MANAGE 4", "function": "MANAGE", "title": "Risk treatments, including response, recovery and communication plans, are documented and monitored", "confidence": "high"}
+  ]
+}

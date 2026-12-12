@@ -1,0 +1,28 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{% extends "variant_base.html.j2" %}
+{% set ans_pill = {"gap_evidenced": "pill-gap", "no_gap_observed": "pill-met", "not_assessed": "pill-na"} %}
+{% block doc_title %}{{ t("ins.title", "Cyber-insurance questionnaire preparation") }}{% endblock %}
+{% block heading %}{{ t("ins.title", "Cyber-insurance questionnaire preparation") }}{% endblock %}
+{% block content %}
+{% if kpi_tiles_html %}<div class="card" id="insurer-glance"><h2>{{ t("viz.glance_title", "At a glance") }}</h2>{{ kpi_tiles_html | safe }}</div>{% endif %}
+<div class="card">
+  <p class="muted">{{ t("ins.note", "Common proposal-form themes mapped to this assessment's evidence. This is a preparation aid, not an answer to any insurer: the policyholder answers the insurer, and every answer must be checked by a person.") }}</p>
+  {% if insurer %}
+  <div class="tbl-wrap" role="region" tabindex="0" aria-label="{{ t("report.table_label", "Table") }}">
+  <table>
+    <thead><tr><th>#</th><th>{{ t("ins.col_question", "Question theme") }}</th><th>{{ t("ins.col_answer", "What the evidence shows") }}</th><th>{{ t("ins.col_evidence", "Evidence") }}</th></tr></thead>
+    <tbody>
+    {% for q in insurer %}
+      <tr><td class="code">{{ q.id }}</td><td>{{ q.question }}</td>
+        <td><span class="{{ ans_pill.get(q.answer, 'pill-na') }}">{{ t("ins.answer_" + q.answer, q.answer) }}</span></td>
+        <td class="muted">{% for e in q.evidence %}{{ e }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% for n in q.notes %}<br>{{ n }}{% endfor %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">{{ t("ins.no_data", "The questionnaire mapping (data/ai-readiness/insurer-questionnaire.json) is not available.") }}</p>
+  {% endif %}
+</div>
+{% endblock %}

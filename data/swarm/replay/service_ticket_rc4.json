@@ -1,0 +1,13 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0. SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors. Harmless sample events (synthetic, RFC 5737 addresses, example names) replayed in memory through the detection rules. Nothing is run or sent.",
+  "schema": "axoltek.swarm.replay-scenario/1",
+  "scenario_id": "service_ticket_rc4",
+  "techniques": ["T1558.003"],
+  "phase": "lateral_movement",
+  "expected": ["agentic_tgs_rc4"],
+  "events": [
+    {"EventID": 4769, "TimeCreated": "2099-01-01T10:07:00Z", "Computer": "dir-01.example.test",
+     "TargetUserName": "example.user@EXAMPLE.TEST", "ServiceName": "svc-example-sql",
+     "TicketEncryptionType": "0x17", "IpAddress": "192.0.2.20"}
+  ]
+}

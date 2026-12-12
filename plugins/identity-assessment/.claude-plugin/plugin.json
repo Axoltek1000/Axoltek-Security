@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "identity-assessment",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Identity and access review: on-prem Active Directory privilege-escalation and account-administration review, Entra ID / Microsoft 365 identity, conditional-access and tenant hardening review, and non-human identity (service principals, workload identities, API keys) and OAuth consent-grant review.",
+  "keywords": ["active-directory", "entra", "azure-ad", "m365", "identity", "privilege-escalation", "nhi", "oauth"]
+}

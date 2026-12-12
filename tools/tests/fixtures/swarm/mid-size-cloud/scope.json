@@ -1,0 +1,16 @@
+{
+  "engagementId": "ENG-FIXTURE-MID-SIZE-CLOUD",
+  "engagement": "Synthetic fixture estate (mid-size cloud)",
+  "authorizedBy": "Fixture Owner (synthetic)",
+  "inScopeCidrs": [
+    "198.51.100.0/24",
+    "203.0.113.0/24"
+  ],
+  "inScopeHosts": [],
+  "inScopeDomains": [],
+  "window": {
+    "start": "2000-01-01T00:00:00Z",
+    "end": "2099-12-31T23:59:59Z"
+  },
+  "outOfScope": []
+}

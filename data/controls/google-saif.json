@@ -1,0 +1,18 @@
+{
+  "schema": "axoltek.control-catalog/1",
+  "framework": "Google-SAIF",
+  "title": "Google Secure AI Framework (SAIF) - six core elements",
+  "version": "2023",
+  "attribution": "Google Secure AI Framework (SAIF), (c) Google LLC. Risk and control IDs referenced; titles are Axoltek's own paraphrases. No Google endorsement is implied.",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text. 'confidence' marks how sure the maintainers are that the ID and scope are exact; verify 'medium' or 'unverified' entries against the published standard before relying on them.",
+  "source": "https://safety.google/cybersecurity-advancements/saif/",
+  "id_note": "SAIF-1..SAIF-6 are Axoltek's numbering of the six SAIF core elements in published order; SAIF itself does not assign IDs.",
+  "controls": [
+    {"id": "SAIF-1", "element": "Core element", "title": "Expand strong security foundations to the AI ecosystem", "confidence": "high"},
+    {"id": "SAIF-2", "element": "Core element", "title": "Extend detection and response to bring AI into the organisation's threat universe", "confidence": "high"},
+    {"id": "SAIF-3", "element": "Core element", "title": "Automate defences to keep pace with existing and new threats", "confidence": "high"},
+    {"id": "SAIF-4", "element": "Core element", "title": "Harmonise platform-level controls for consistent security across the organisation", "confidence": "high"},
+    {"id": "SAIF-5", "element": "Core element", "title": "Adapt controls and create faster feedback loops for AI deployment", "confidence": "high"},
+    {"id": "SAIF-6", "element": "Core element", "title": "Contextualise AI system risks in surrounding business processes", "confidence": "high"}
+  ]
+}

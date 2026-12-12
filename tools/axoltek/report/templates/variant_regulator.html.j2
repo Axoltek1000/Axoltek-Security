@@ -1,0 +1,86 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{% extends "variant_base.html.j2" %}
+{% block doc_title %}{{ t("reg.title", "Regulator and auditor summary") }}{% endblock %}
+{% block heading %}{{ t("reg.title", "Regulator and auditor summary") }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ t("reg.scope", "Scope and coverage") }}</h2>
+  <p>{{ t("reg.assessed", "Domains assessed") }}: <strong>{{ regulator.coverage.assessed_domain_count or 0 }}</strong> / {{ regulator.coverage.total_domain_count or 0 }}</p>
+  {% if regulator.coverage.domains_unassessed %}<p class="muted">{{ t("reg.not_assessed", "Not assessed (never scored)") }}: {{ regulator.coverage.domains_unassessed|join(", ") }}</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>{{ t("reg.evidence", "Evidence integrity") }}</h2>
+  <p>{{ t("eve.total", "Total Evidence Artifacts") }}: <strong>{{ regulator.evidence.total_evidence_entries or 0 }}</strong></p>
+  <p>{{ t("eve.head", "Chain Head Hash") }}: <span class="code">{{ regulator.evidence.chain_head_hash or "—" }}</span></p>
+  {% if regulator.auditor_pack %}
+  <p>{{ t("reg.pack", "Auditor evidence pack") }}: <a href="{{ regulator.auditor_pack }}">{{ regulator.auditor_pack }}</a></p>
+  {% else %}
+  <p class="muted">{{ t("reg.no_pack", 'Auditor evidence pack not built yet. Build it in 04 Deliverables with "Build auditor evidence pack".') }}</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>{{ t("reg.lifecycle", "Remediation governance") }}</h2>
+  <p>{{ t("trend.sla_card", "Within SLA") }}: <strong>{{ (regulator.sla_compliance_pct|string + "%") if regulator.sla_compliance_pct is not none else "—" }}</strong> &middot; {{ t("trend.mttr_card", "Mean days to verified fix") }}: <strong>{{ regulator.mttr_days if regulator.mttr_days is not none else "—" }}</strong></p>
+  <p>{{ t("reg.risk_accepted", "Risk acceptances on record") }}: <strong>{{ regulator.risk_accepted|length }}</strong></p>
+  {% if regulator.risk_accepted %}<ul>{% for r in regulator.risk_accepted %}<li><span class="code">{{ r.id }}</span> {{ r.title }}{% if r.owner %} ({{ r.owner }}){% endif %}</li>{% endfor %}</ul>{% endif %}
+  <p class="muted">{{ t("reg.telemetry", "Telemetry prerequisites (detection claims)") }}: {% if regulator.telemetry.present %}{{ t("reg.tel_all_pass", "all pass") if regulator.telemetry.all_pass else t("reg.tel_some_fail", "some failing - detection readiness not scored") }}{% else %}{{ t("reg.tel_none", "not checked - no detection readiness is claimed") }}{% endif %}</p>
+</div>
+
+{% if compliance_rows %}
+<div class="card">
+  <h2>{{ t("comp.title_indicator", "Framework alignment (indicator)") }}</h2>
+  <p class="muted">{{ t("comp.note", "Alignment indicator to guide remediation — not a certification or attestation of compliance.") }} {{ t("comp.indicator_note", "Each domain is placed in a band from its maturity score. This shows where to focus, not whether any control is in place.") }}</p>
+  {% if maturity_heatmap_svg %}<div class="diagram-wrap">{{ maturity_heatmap_svg | safe }}</div>{% endif %}
+  <div class="tbl-wrap" role="region" tabindex="0" aria-label="{{ t("report.table_label", "Table") }}">
+  <table>
+    <thead><tr><th>{{ t("comp.col_domain", "Domain") }}</th>{% for std in compliance_standards %}<th>{{ std }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in compliance_rows %}
+      <tr><td><strong>{{ row.domain }}</strong></td>
+      {% for fw in row.frameworks %}<td><span class="pill-{{ fw.status_css or 'na' }}">{{ t(fw.status_key or "comp.status_na", "N/A") }}</span><br><span class="muted">{{ fw.ref }}</span></td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endif %}
+{# C5-report-frameworks: frameworks chosen by jurisdiction and sector, method, limitations, not-legal-advice #}
+{% set rf = reg_frameworks if reg_frameworks is defined and reg_frameworks else {"views": [], "jurisdictions": [], "sectors": []} %}
+<div class="card">
+  <h2>{{ t("report.reg_frameworks_title", "Frameworks for your jurisdiction and sector") }}</h2>
+  {% if rf.views %}
+  <p class="muted">{{ t("report.reg_frameworks_intro", "These views were chosen from the jurisdiction and sector recorded for this engagement, plus any frameworks chosen for the report.") }}</p>
+  <ul>
+  {% for gv in rf.views %}
+    <li><strong>{{ gv.title }}</strong> <span class="code">{{ gv.framework }}</span>{% if gv.reason_keys %} &middot; {{ t("report.reg_selected_because", "Chosen because") }}: {% for rk in gv.reason_keys %}{{ t(rk, rk) }}{% if not loop.last %}; {% endif %}{% endfor %}{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% elif rf.jurisdictions or rf.sectors %}
+  <p class="muted">{{ t("report.reg_no_matching_frameworks", "A jurisdiction or sector is recorded ({list}), but no framework view is available for it.")|replace("{list}", ((rf.jurisdictions or []) + (rf.sectors or []))|join(", ")) }}</p>
+  {% else %}
+  <p class="muted">{{ t("report.reg_no_frameworks", "No jurisdiction or sector is recorded for this engagement, so no law-specific view was chosen.") }}</p>
+  {% endif %}
+  {% for gv in rf.views %}
+  <p class="notice-legal">{{ t("report.reg_not_legal_advice", "Not legal advice; not a determination of compliance with {law}.")|replace("{law}", gv.title) }}</p>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>{{ t("report.reg_method_title", "Method") }}</h2>
+  <p>{{ t("report.reg_method_text", "Automated technical checks were run against the systems in the agreed scope. Each finding and check result is linked to framework controls through a reviewed mapping table. Only direct evidence sets a control's status; controls a scan cannot test are listed as outside the technical scan.") }}</p>
+  <h2>{{ t("report.reg_limits_title", "Limitations") }}</h2>
+  <ul>
+    <li>{{ t("report.reg_limit_point_in_time", "Results describe the tested systems at the time of testing only.") }}</li>
+    <li>{{ t("report.reg_limit_scope", "Systems, sites and processes outside the agreed scope were not examined.") }}</li>
+    <li>{{ t("report.reg_limit_org", "Policies, contracts, training and other organisational measures need document review and interviews; a scan cannot show them.") }}</li>
+    <li>{{ t("report.reg_limit_refs", "Some legal references are marked as still to be verified.") }}</li>
+  </ul>
+</div>
+
+{% for gv in rf.views %}
+{% include "_framework_gap.html.j2" %}
+{% endfor %}
+{% endblock %}

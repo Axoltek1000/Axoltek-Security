@@ -1,0 +1,19 @@
+{
+ "engagementName": "discovery-lane-fixture",
+ "engagement": "discovery-lane-fixture",
+ "authorizedBy": "Fixture Owner",
+ "window": {
+  "start": "2000-01-01T00:00:00Z",
+  "end": "2099-12-31T23:59:59Z"
+ },
+ "inScopeCidrs": [],
+ "inScopeHosts": [],
+ "inScopeDomains": [],
+ "outOfScope": [],
+ "assessmentHostInScope": true,
+ "identityScope": {
+  "adDomains": [
+   "corp.example.test"
+  ]
+ }
+}

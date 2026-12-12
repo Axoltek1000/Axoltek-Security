@@ -1,0 +1,90 @@
+{
+  "attribution": "Synthetic seed rows made by Axoltek for offline demos and tests (documentation ranges and illustrative coordinates); not DB-IP data. DB-IP Lite data downloaded at runtime keeps its own attribution: Geographical data courtesy of DB-IP (https://db-ip.com) under CC-BY 4.0 license",
+  "license": "Apache-2.0",
+  "synthetic": true,
+  "snapshot": "2026-11-01",
+  "records": [
+    {
+      "prefix": "13.32.0.0/15",
+      "country_code": "US",
+      "country_name": "United States",
+      "asn": 16509,
+      "org": "Amazon.com, Inc.",
+      "latitude": 38.9072,
+      "longitude": -77.0369
+    },
+    {
+      "prefix": "20.190.128.0/18",
+      "country_code": "US",
+      "country_name": "United States",
+      "asn": 8075,
+      "org": "Microsoft Corporation",
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    },
+    {
+      "prefix": "34.64.0.0/11",
+      "country_code": "US",
+      "country_name": "United States",
+      "asn": 15169,
+      "org": "Google LLC",
+      "latitude": 37.4220,
+      "longitude": -122.0841
+    },
+    {
+      "prefix": "142.250.0.0/15",
+      "country_code": "US",
+      "country_name": "United States",
+      "asn": 15169,
+      "org": "Google LLC",
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    {
+      "prefix": "198.51.100.0/24",
+      "country_code": "US",
+      "country_name": "United States",
+      "asn": 64500,
+      "org": "Documentation RFC5737",
+      "latitude": 40.7128,
+      "longitude": -74.0060
+    },
+    {
+      "prefix": "203.0.113.0/24",
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "asn": 64501,
+      "org": "Documentation RFC5737",
+      "latitude": 52.3676,
+      "longitude": 4.9041
+    },
+    {
+      "prefix": "192.0.2.0/24",
+      "country_code": "RU",
+      "country_name": "Russian Federation",
+      "asn": 64502,
+      "org": "Documentation RFC5737",
+      "latitude": 55.7558,
+      "longitude": 37.6173
+    },
+    {
+      "prefix": "1.1.1.0/24",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "asn": 13335,
+      "org": "Cloudflare, Inc.",
+      "latitude": -33.8688,
+      "longitude": 151.2093
+    },
+    {
+      "prefix": "8.8.8.0/24",
+      "country_code": "US",
+      "country_name": "United States",
+      "asn": 15169,
+      "org": "Google LLC",
+      "latitude": 37.4220,
+      "longitude": -122.0841
+    }
+  ]
+}
+

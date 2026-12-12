@@ -1,0 +1,71 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for nz-privacy-act-2020.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "NZPA-IPP-1": {
+    "title": "Coletar informações pessoais apenas para uma finalidade lícita e apenas quando necessário",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-2": {
+    "title": "Coletar informações pessoais diretamente junto da pessoa, sempre que for viável",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-3": {
+    "title": "Informar as pessoas sobre a coleta, o seu motivo e os direitos que têm",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-3A": {
+    "title": "Informar as pessoas quando as suas informações foram coletadas junto de outra pessoa",
+    "assess_note": "Acrescentado pela Privacy Amendment Act 2025; em vigor, segundo informações, a 1 de maio de 2026 (confirme a entrada em vigor e o texto)"
+  },
+  "NZPA-IPP-4": {
+    "title": "Coletar informações pessoais de forma lícita, justa e sem intrusão excessiva",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-5": {
+    "title": "Proteger as informações pessoais armazenadas com salvaguardas de segurança razoáveis",
+    "assess_note": "Apenas salvaguardas técnicas (correções, criptografia, controle de acesso, exposição); as salvaguardas de política e de pessoas precisam de evidências organizativas"
+  },
+  "NZPA-IPP-6": {
+    "title": "Dar às pessoas, a pedido, acesso às informações pessoais que se armazenam sobre elas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-7": {
+    "title": "Permitir que as pessoas peçam a correção das suas informações pessoais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-8": {
+    "title": "Confirmar que as informações pessoais estão corretas e atualizadas antes de as usar",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-9": {
+    "title": "Não armazenar informações pessoais mais tempo do que o necessário",
+    "assess_note": "Os repositórios de dados obsoletos ou esquecidos encontrados no escopo são apenas indicativos; o calendário de retenção precisa de evidências organizativas"
+  },
+  "NZPA-IPP-10": {
+    "title": "Usar informações pessoais apenas para a finalidade da coleta, com exceções limitadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-11": {
+    "title": "Divulgar informações pessoais a terceiros apenas com fundamentos limitados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-IPP-12": {
+    "title": "Enviar informações pessoais para o estrangeiro apenas quando houver proteção comparável",
+    "assess_note": "As saídas de dados observadas para IA ou nuvem e as regiões de alojamento de dados são apenas indicativas; a base legal de cada transferência precisa de evidências organizativas"
+  },
+  "NZPA-IPP-13": {
+    "title": "Atribuir e usar identificadores únicos apenas dentro dos limites permitidos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "NZPA-P6-ASSESS": {
+    "title": "Avaliar rapidamente se uma violação de privacidade pode causar danos graves",
+    "assess_note": "Dever de resposta a violações; a organização precisa apresentar evidências do seu processo e de eventuais notificações"
+  },
+  "NZPA-P6-NOTIFY-COMMISSIONER": {
+    "title": "Notificar o Privacy Commissioner de uma violação de privacidade notificável logo que possível",
+    "assess_note": "Dever de resposta a violações; a organização precisa apresentar evidências do seu processo e de eventuais notificações"
+  },
+  "NZPA-P6-NOTIFY-INDIVIDUALS": {
+    "title": "Notificar as pessoas afetadas, ou fazer um aviso público, de uma violação de privacidade notificável",
+    "assess_note": "Dever de resposta a violações; a organização precisa apresentar evidências do seu processo e de eventuais notificações"
+  }
+}

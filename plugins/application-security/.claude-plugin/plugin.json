@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "application-security",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Application and workload security: web + API testing (OWASP Top 10 / API Top 10 / WSTG), secret and credential exposure scanning, software supply-chain / SBOM review, container + Kubernetes security, CI/CD and Infrastructure-as-Code review, database / data posture (DSPM), and AI / LLM / RAG / MCP agent posture (OWASP LLM Top 10, MITRE ATLAS).",
+  "keywords": ["appsec", "owasp", "api", "secrets", "sbom", "supply-chain", "containers", "kubernetes", "cicd", "iac", "database", "dspm", "ai", "llm", "mcp"]
+}

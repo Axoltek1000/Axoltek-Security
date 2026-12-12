@@ -1,0 +1,99 @@
+{
+  "_comment": "French display text for GDPR control titles (Axoltek's own-words paraphrases). IDs stay English.",
+  "Art.5(1)(f)": {
+    "title": "Protéger les données personnelles contre l'utilisation non autorisée, la perte ou les dommages",
+    "assess_note": "Mesures de protection techniques uniquement ; les mesures organisationnelles doivent être prouvées"
+  },
+  "Art.5(2)": {
+    "title": "Le responsable du traitement répond du respect des principes et peut le démontrer",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.24(1)": {
+    "title": "Le responsable du traitement met en place des mesures adaptées et peut prouver leur efficacité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.25(1)": {
+    "title": "Intégrer la protection des données dès la conception des traitements et des systèmes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.25(2)": {
+    "title": "Par défaut, ne traiter que les données nécessaires et ne pas les rendre accessibles à tous",
+    "assess_note": "Les espaces de stockage de données exposés publiquement et les accès par défaut trop larges relevés dans le périmètre ne sont qu'indicatifs"
+  },
+  "Art.28(1)": {
+    "title": "Ne faire appel qu'à des sous-traitants offrant des garanties de sécurité suffisantes",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.28(3)(c)": {
+    "title": "Le contrat de sous-traitance impose au sous-traitant les mesures de sécurité de l'Art.32",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.29": {
+    "title": "Les personnes agissant pour un responsable du traitement ou un sous-traitant ne traitent les données que sur instruction",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.30": {
+    "title": "Tenir un registre des activités de traitement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.32(1)(a)": {
+    "title": "Pseudonymiser et chiffrer les données personnelles lorsque c'est approprié",
+    "assess_note": "Chiffrement au repos et en transit observé sur les hôtes analysés ; la pseudonymisation doit être prouvée par l'organisation"
+  },
+  "Art.32(1)(b)": {
+    "title": "Garantir dans la durée la confidentialité, l'intégrité, la disponibilité et la résilience des systèmes de traitement",
+    "assess_note": "Preuve technique pour le périmètre testé uniquement"
+  },
+  "Art.32(1)(c)": {
+    "title": "Pouvoir rétablir rapidement la disponibilité des données personnelles et l'accès à celles-ci",
+    "assess_note": "Preuve de la configuration des sauvegardes uniquement ; les tests de restauration doivent être prouvés par l'organisation"
+  },
+  "Art.32(1)(d)": {
+    "title": "Tester, analyser et évaluer régulièrement l'efficacité des mesures de sécurité",
+    "assess_note": "Cette mission n'est qu'un test ponctuel ; le processus régulier doit être prouvé par l'organisation"
+  },
+  "Art.32(2)": {
+    "title": "Fixer le niveau de sécurité en tenant compte des risques que présente le traitement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.32(4)": {
+    "title": "Les personnes ayant accès aux données personnelles ne les traitent que sur instruction du responsable du traitement",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.33(1)": {
+    "title": "Notifier une violation de données personnelles à l'autorité de contrôle dans les meilleurs délais",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.33(3)": {
+    "title": "Inclure les informations requises dans la notification de violation adressée à l'autorité",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.33(5)": {
+    "title": "Documenter chaque violation de données personnelles, ses effets et les mesures correctives prises",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.34(1)": {
+    "title": "Informer les personnes concernées d'une violation susceptible de les exposer à un risque élevé",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.35(1)": {
+    "title": "Réaliser une analyse d'impact relative à la protection des données pour les traitements à haut risque",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.35(7)": {
+    "title": "Couvrir le contenu minimal exigé dans une analyse d'impact",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.37": {
+    "title": "Désigner un délégué à la protection des données lorsque c'est obligatoire",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  },
+  "Art.44": {
+    "title": "Ne transférer des données personnelles hors de l'EEE que dans les conditions du chapitre V",
+    "assess_note": "Les flux sortants observés vers l'IA ou le cloud et les régions d'hébergement ne sont qu'indicatifs ; la base du transfert doit être prouvée par l'organisation"
+  },
+  "Art.46": {
+    "title": "Prévoir des garanties appropriées pour les transferts sans décision d'adéquation",
+    "assess_note": "Hors du périmètre de l'analyse technique ; l'organisation doit en apporter la preuve"
+  }
+}

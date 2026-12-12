@@ -1,0 +1,8 @@
+ii 	openssl	3.0.11-1~deb12u2	amd64	openssl	3.0.11-1~deb12u2
+ii 	libssl3	3.0.11-1~deb12u2	amd64	openssl	3.0.11-1~deb12u2
+ii 	openssh-server	1:9.2p1-2+deb12u3	amd64	openssh	1:9.2p1-2+deb12u3
+ii 	linux-image-6.1.0-18-amd64	6.1.76-1	amd64	linux-signed-amd64	6.1.76+1
+ii 	linux-image-6.1.0-21-amd64	6.1.90-1	amd64	linux-signed-amd64	6.1.90+1
+rc 	oldpkg	1.0-1	amd64	oldpkg	1.0-1
+ii 	bad pkg	1.0	amd64		
+ii 	id: F-PATCH-REMOTE-01	1	amd64		

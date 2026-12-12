@@ -1,0 +1,139 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{#- Wave 1 "Adaptive defence" timeline, Markdown form (see _adaptive.html.j2). Wave 2 adds the optional AI summary and English AI notes. Wave 4 adds `adaptive.w4` (routes as predictions, attack-stage coverage, tempo, Watcher). Wave 5 adds `adaptive.w5` (closed loop, response packages, decoys, sample-attack detections, safeguards). -#}
+{% if adaptive is defined and adaptive %}
+## {{ adaptive.title }}
+
+{% if adaptive.state == "full" -%}
+{{ adaptive.intro }}
+
+{% if adaptive.when %}{{ adaptive.when }}
+
+{% endif %}{% if adaptive.earlier %}{{ adaptive.earlier }}
+
+{% endif %}{% if adaptive.chain %}{{ adaptive.chain }}
+
+{% endif %}{% if adaptive.stop %}{{ adaptive.stop }}
+
+{% endif %}{% if adaptive.ai %}**{{ adaptive.ai.title }}**
+
+{{ adaptive.ai.summary }}
+
+{% endif %}{% if adaptive.approvals %}{{ adaptive.approvals }}
+
+{% endif %}{% for cyc in adaptive.cycles %}### {{ cyc.label }}
+
+{% if cyc.rows -%}
+| {{ t("adapt.col_time", "Time")|mdcell }} | {{ t("adapt.col_trigger", "Trigger")|mdcell }} | {{ t("adapt.col_observation", "What was seen")|mdcell }} | {{ t("adapt.col_route", "Likely attacker route (hypothesis)")|mdcell }} | {{ t("adapt.col_action", "Action")|mdcell }} | {{ t("adapt.col_approved", "Approved by")|mdcell }} | {{ t("adapt.col_verification", "Re-check")|mdcell }} | {{ t("adapt.col_decided", "Decided by")|mdcell }} |
+|---|---|---|---|---|---|---|---|
+{% for r in cyc.rows -%}
+| `{{ r.time|mdcell }}` | {{ r.trigger|mdcell }} | {{ r.observation|mdcell }} | {{ r.route|mdcell }} | {{ r.action|mdcell }}{% if r.ai_note %} ({{ t("adapt.ai_note", "AI-assisted note (English)")|mdcell }}: {{ r.ai_note|mdcell }}){% endif %} | {{ r.approved|mdcell }} | {{ r.verification|mdcell }} | {{ r.decided|mdcell }} |
+{% endfor %}
+{%- else -%}
+{{ t("adapt.no_items", "Nothing happened in this round.") }}
+{% endif %}
+
+{% endfor %}**{{ t("adapt.totals", "Totals") }}**
+
+{% for x in adaptive.totals %}- {{ x.label }}: **{{ x.value }}**
+{% endfor %}
+**{{ t("adapt.tempo", "Speed") }}**
+
+{% for x in adaptive.tempo %}- {{ x }}
+{% endfor %}
+{%- else -%}
+{{ adaptive.note }}
+{% endif %}{% if adaptive.w4 %}{% set w4 = adaptive.w4 %}{% if w4.routes %}
+
+**{{ w4.routes.title }}**
+
+{{ w4.routes.intro }}{% if w4.routes.public %} {{ w4.routes.public }}{% endif %}
+
+
+{% if w4.routes.rows -%}
+| {{ t("adapt.col_route_title", "Predicted route")|mdcell }} | {{ t("adapt.col_stages", "Stages")|mdcell }} | {{ t("adapt.col_state", "State")|mdcell }} | {{ t("adapt.col_score", "Likelihood (0-100)")|mdcell }} |
+|---|---|---|---|
+{% for r in w4.routes.rows -%}
+| {{ r.title|mdcell }} | {{ r.stages|mdcell }} | {{ r.state|mdcell }} | {{ r.score }} |
+{% endfor %}
+
+{% else -%}
+{{ w4.routes.none }}
+
+{% endif -%}
+{{ w4.routes.totals }}{% if w4.routes.trend %} {{ w4.routes.trend }}{% endif %}
+
+{% endif %}{% if w4.coverage %}
+
+**{{ w4.coverage.title }}**
+
+{{ w4.coverage.intro }}
+
+{% if w4.coverage.rows -%}
+| {{ t("adapt.col_stage", "Attack stage")|mdcell }} | {{ t("adapt.col_detections", "Detections")|mdcell }} | {{ t("adapt.col_hardening", "Hardening")|mdcell }} | {{ t("adapt.col_deception", "Decoys")|mdcell }} | {{ t("adapt.col_coverage", "Coverage")|mdcell }} |
+|---|---|---|---|---|
+{% for r in w4.coverage.rows -%}
+| {{ r.phase|mdcell }} | {{ r.detections }} | {{ r.hardening }} | {{ r.deception }} | {% if r.state_id == "gap" %}**{{ r.state|mdcell }}**{% else %}{{ r.state|mdcell }}{% endif %} |
+{% endfor %}
+
+{{ w4.coverage.gaps }}
+{% else -%}
+{{ w4.coverage.none }}
+{% endif %}{% endif %}{% if w4.tempo %}
+
+**{{ w4.tempo.title }}**
+
+{{ w4.tempo.intro }}
+
+{% for x in w4.tempo.lines %}- {{ x }}
+{% endfor %}{% endif %}{% if w4.watcher %}
+
+**{{ w4.watcher.title }}**
+
+{% for x in w4.watcher.rows %}- {{ x.label }}: **{{ x.value }}**
+{% endfor %}{% endif %}{% endif %}{% if adaptive.w5 %}{% set w5 = adaptive.w5 %}{% if w5.loop %}
+
+**{{ w5.loop.title }}**
+
+{{ w5.loop.intro }}
+
+**{{ w5.loop.line }}**
+{% if w5.loop.none %}
+{{ w5.loop.none }}
+{% endif %}{% endif %}{% if w5.respond %}
+
+**{{ w5.respond.title }}**
+
+{{ w5.respond.line }}{% if w5.respond.speed %} {{ w5.respond.speed }}{% endif %}
+
+{{ w5.respond.note }}
+{% endif %}{% if w5.decoys %}
+
+**{{ w5.decoys.title }}**
+
+{{ w5.decoys.line }}
+{% endif %}{% if w5.replay %}
+
+**{{ w5.replay.title }}**
+
+{{ w5.replay.intro }}
+
+{% if w5.replay.rows -%}
+| {{ t("adapt.col_stage", "Attack stage")|mdcell }} | {{ t("adapt.col_fired", "Detections that fired")|mdcell }} | {{ t("adapt.col_missed", "Missed")|mdcell }} |
+|---|---|---|
+{% for r in w5.replay.rows -%}
+| {{ r.phase|mdcell }} | {{ r.fired }} | {{ r.missed }} |
+{% endfor %}
+{% else -%}
+{{ w5.replay.none }}
+{% endif %}
+{{ w5.replay.totals }}
+{% endif %}{% if w5.trust %}
+
+**{{ w5.trust.title }}**
+
+{% for x in w5.trust.rows %}- {{ x }}
+{% endfor %}{% endif %}{% endif %}
+
+---
+{% endif %}

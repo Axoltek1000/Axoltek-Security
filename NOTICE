@@ -1,0 +1,34 @@
+Axoltek Autonomous Security Suite
+Copyright (C) 2026 Axoltek (axoltek.net) and contributors.
+
+This product is licensed under the Apache License, Version 2.0
+(the full text is in LICENSE).
+SPDX-License-Identifier: Apache-2.0
+
+Website: https://www.axoltek.net
+Source:  https://github.com/axoltek/axoltek
+
+Trademarks. Axoltek(TM), the Axoltek logo and the Axoltek mascot are
+unregistered trademarks of Axoltek (axoltek.net). The Apache License,
+Version 2.0 grants no permission to use them (section 6); see TRADEMARKS.md.
+The brand media files are not covered by the Apache License: they are under
+LicenseRef-Axoltek-Brand-Assets (all rights reserved); see
+LICENSES/LicenseRef-Axoltek-Brand-Assets.txt.
+
+Device firmware. The Axoltek handheld device firmware is proprietary and
+unpublished. It is not part of this repository and is not licensed under
+the Apache License, Version 2.0.
+
+No warranty: provided "AS IS" under sections 7 and 8 of the licence; see
+DISCLAIMER.md for the project status.
+
+This product includes Feather icons, Copyright (c) 2013-2017 Cole Bemis,
+under the MIT licence (see THIRD-PARTY-NOTICES.md section 9.1). Other
+third-party components, data and attributions are listed, with their own
+licences and required notices, in THIRD-PARTY-NOTICES.md and LICENSES/.
+They keep their own licences.
+
+Attribution. The app and generated reports show a short attribution line.
+Please keep it in versions you pass on (a request, not an extra licence
+condition). The attribution line reads:
+    "Based on Axoltek (axoltek.net) - Apache-2.0 - https://github.com/axoltek/axoltek"

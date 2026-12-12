@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "resilience-and-response",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Resilience and response: incident-response readiness (NIST SP 800-61) and backup / ransomware recoverability (Essential Eight backups, 3-2-1-1-0, tested restores). Assessed by design and evidence review, never by detonating anything.",
+  "keywords": ["incident-response", "dfir", "backup", "ransomware", "recovery", "resilience"]
+}

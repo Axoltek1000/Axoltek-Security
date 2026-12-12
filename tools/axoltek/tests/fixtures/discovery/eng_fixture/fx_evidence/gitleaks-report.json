@@ -1,0 +1,22 @@
+[
+ {
+  "Description": "Generic API Key",
+  "StartLine": 12,
+  "EndLine": 12,
+  "Match": "api_key = FAKE_MATCH_VALUE_DO_NOT_STORE",
+  "Secret": "FAKE_SECRET_VALUE_DO_NOT_STORE",
+  "File": "src/config.py",
+  "Commit": "abc123",
+  "RuleID": "generic-api-key",
+  "Fingerprint": "abc123:src/config.py:generic-api-key:12"
+ },
+ {
+  "Description": "Generic API Key",
+  "StartLine": 3,
+  "Match": "x",
+  "Secret": "FAKE_SECRET_VALUE_DO_NOT_STORE_2",
+  "File": "deploy/settings.ini",
+  "RuleID": "generic-api-key",
+  "Fingerprint": "abc123:deploy/settings.ini:generic-api-key:3"
+ }
+]

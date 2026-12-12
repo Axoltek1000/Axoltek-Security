@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axoltek.net/schemas/control-catalog-2.json",
+  "title": "Axoltek control catalogue (data/controls/*.json)",
+  "description": "Licensed Apache-2.0 (REUSE.toml covers data/**). Accepts axoltek.control-catalog/1 (legacy, loose) and axoltek.control-catalog/2 (full metadata). Contract: docs/CREDENTIALED-DEPTH-DESIGN.md section 3.11. Cross-file rules (hub_refs resolve in the NIST CSF 2.0 hub, aliases unique, i18n sidecars under data/controls/i18n/ name real control ids) are enforced by axoltek.governance.crosswalk.validate_catalogues.",
+  "type": "object",
+  "required": ["schema", "framework", "title"],
+  "properties": {
+    "schema": { "enum": ["axoltek.control-catalog/1", "axoltek.control-catalog/2"] },
+    "framework": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "maxLength": 64 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "version": { "type": ["string", "null"] },
+    "edition_date": { "type": ["string", "null"] },
+    "source": { "type": "string" },
+    "jurisdiction": { "type": ["string", "null"] },
+    "alignment_note": { "type": "string", "pattern": "not certification" },
+    "attribution": { "type": "string", "minLength": 1 },
+    "licence_note": { "type": "string" },
+    "title_policy": { "enum": ["own-words-paraphrase", "official-short-name-unmodified"] },
+    "completeness": {
+      "type": "object",
+      "required": ["scope"],
+      "properties": {
+        "scope": { "type": "string" },
+        "expected_count": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "allow_hub_inheritance": { "type": "boolean" },
+    "verify_items": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "id_migration": { "type": "object",
+                      "description": "Old control ids whose meaning changed between editions: {old_id: {old_meaning, now_see[]}}. Mappings must not keep an old id with its old meaning.",
+                      "additionalProperties": { "type": "object", "required": ["now_see"],
+                                                "properties": { "old_meaning": { "type": "string" },
+                                                                "now_see": { "type": "array", "items": { "type": "string", "minLength": 1 } } } } },
+    "last_reviewed": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "reviewed_by": { "type": "string" },
+    "is_hub": { "type": "boolean" },
+    "controls": { "type": "array", "items": { "$ref": "#/$defs/control_v1" } },
+    "strategies": { "type": "array", "items": { "$ref": "#/$defs/control_v1" } }
+  },
+  "anyOf": [
+    { "required": ["controls"] },
+    { "required": ["strategies"] }
+  ],
+  "allOf": [
+    {
+      "if": { "properties": { "schema": { "const": "axoltek.control-catalog/2" } }, "required": ["schema"] },
+      "then": {
+        "required": ["version", "source", "alignment_note", "attribution", "licence_note", "title_policy",
+                     "completeness", "allow_hub_inheritance", "verify_items", "last_reviewed", "controls"],
+        "properties": {
+          "controls": { "type": "array", "items": { "$ref": "#/$defs/control_v2" } }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "csf_id": { "type": "string", "pattern": "^(GV|ID|PR|DE|RS|RC)\\.[A-Z]{2}-[0-9]{2}$" },
+    "control_v1": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 139 }
+      }
+    },
+    "control_v2": {
+      "type": "object",
+      "required": ["id", "title", "nature", "assessable", "hub_refs", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^\\S+$" },
+        "title": {
+          "type": "string", "minLength": 1, "maxLength": 90,
+          "pattern": "[^.\\s]$",
+          "not": { "pattern": "\\b([Ss]hall|[Ss]hould|[Mm]ust|SHALL|SHOULD|MUST)\\b" }
+        },
+        "group": { "type": ["string", "null"] },
+        "parent": { "type": ["string", "null"] },
+        "level": { "type": ["integer", "null"], "minimum": 1 },
+        "kind": { "enum": ["control", "clause", "requirement", "principle", "article"] },
+        "nature": { "enum": ["technical", "organisational", "people", "physical", "legal-process"] },
+        "assessable": { "enum": ["scan", "partial", "no"] },
+        "assess_note": { "type": "string", "maxLength": 300 },
+        "hub_refs": { "type": "array", "items": { "$ref": "#/$defs/csf_id" }, "uniqueItems": true },
+        "evidence_hint": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["scan", "config", "log", "document", "interview", "observation"] }
+        },
+        "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "confidence": { "enum": ["high", "medium", "low", "unverified"] },
+        "ref_status": { "enum": ["verified", "verify"] },
+        "cde_conditional": { "type": "boolean" },
+        "article_ref": { "type": ["string", "null"] },
+        "legacy_refs": { "type": "array", "items": { "type": ["string", "object"] } },
+        "iso27002_ref": { "type": ["string", "null"] },
+        "deprecated": { "type": "boolean", "description": "true = kept only so old mappings resolve; gap views hide the row and point to superseded_by." },
+        "superseded_by": { "type": "object", "required": ["framework", "id"], "additionalProperties": false,
+                           "description": "Where a deprecated control now lives; crosswalk.validate_catalogues checks that it resolves.",
+                           "properties": { "framework": { "type": "string", "minLength": 1 }, "id": { "type": "string", "minLength": 1 } } },
+        "i18n": { "type": "object",
+                  "description": "Legacy, allowed but UNUSED (owner Q10). Translated display text lives in per-locale sidecar files data/controls/i18n/<locale>/<catalogue-file-stem>.json ({control_id: {title, assess_note?}}), read by axoltek.governance.crosswalk.localized_title with English fallback and checked by validate_control_sidecars. Only own-words-paraphrase catalogues may be translated; control IDs stay English. Do not fill this map.",
+                  "propertyNames": { "pattern": "^(de|es|fr|it|pt|ja|ko|zh-Hans|zh-Hant)$" },
+                  "additionalProperties": { "type": "object", "additionalProperties": false,
+                                            "properties": { "title": { "type": "string", "minLength": 1, "maxLength": 90 } } } }
+      },
+      "if": { "properties": { "assessable": { "enum": ["scan", "partial"] } }, "required": ["assessable"] },
+      "then": { "properties": { "hub_refs": { "minItems": 1 } } }
+    }
+  }
+}

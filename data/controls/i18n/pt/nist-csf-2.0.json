@@ -1,0 +1,427 @@
+{
+  "_comment": "Portuguese (pt, Brazilian) display text for nist-csf-2.0.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "GV.OC-01": {
+    "title": "Missão e dependências de cibersegurança das partes interessadas compreendidas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.OC-02": {
+    "title": "Necessidades e expectativas das partes interessadas internas e externas compreendidas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.OC-03": {
+    "title": "Obrigações legais, regulamentares e contratuais de cibersegurança compreendidas e gerenciadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.OC-04": {
+    "title": "Objetivos e serviços críticos de que outros dependem compreendidos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.OC-05": {
+    "title": "Resultados, capacidades e serviços de que a organização depende compreendidos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RM-01": {
+    "title": "Objetivos de gestão do risco definidos e acordados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RM-02": {
+    "title": "Declarações de apetite e tolerância ao risco definidas, comunicadas e mantidas atualizadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RM-03": {
+    "title": "Atividades de risco de cibersegurança integradas na gestão do risco empresarial",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RM-04": {
+    "title": "Orientação estratégica sobre as opções de resposta ao risco definida e comunicada",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RM-05": {
+    "title": "Canais de comunicação sobre o risco de cibersegurança criados, incluindo com fornecedores",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RM-06": {
+    "title": "Está em uso uma forma padrão de calcular, registrar, categorizar e classificar riscos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RM-07": {
+    "title": "Oportunidades estratégicas (riscos positivos) descritas e incluídas nas discussões sobre risco",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RR-01": {
+    "title": "A liderança responde pelo risco cibernético e promove uma cultura atenta ao risco",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RR-02": {
+    "title": "Funções, responsabilidades e autoridade de cibersegurança definidas, compartilhadas e aplicadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RR-03": {
+    "title": "Recursos suficientes atribuídos de acordo com a estratégia e a política de risco",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.RR-04": {
+    "title": "Cibersegurança incluída nas práticas de recursos humanos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.PO-01": {
+    "title": "Políticas de cibersegurança da organização definidas e comunicadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.PO-02": {
+    "title": "Política de cibersegurança revista e atualizada à medida que mudam as necessidades, ameaças e tecnologia",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.OV-01": {
+    "title": "Resultados da estratégia de risco revistos para orientar e ajustar o rumo",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.OV-02": {
+    "title": "Estratégia de risco revista e ajustada para abranger as necessidades e os riscos da organização",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.OV-03": {
+    "title": "Desempenho da gestão do risco cibernético avaliado e revisto para eventuais alterações",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-01": {
+    "title": "Programa, estratégia e objetivos de risco da cadeia de fornecimento definidos e acordados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-02": {
+    "title": "Funções de segurança na cadeia de fornecimento para fornecedores, clientes e parceiros definidas e coordenadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-03": {
+    "title": "Gestão do risco da cadeia de fornecimento integrada nos processos mais amplos de risco cibernético e empresarial",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-04": {
+    "title": "Fornecedores conhecidos e classificados pela sua criticidade",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-05": {
+    "title": "Requisitos de segurança da cadeia de fornecimento definidos e incluídos nos acordos com fornecedores",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-06": {
+    "title": "Diligência prévia e planejamento feitos antes de iniciar relações com fornecedores",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-07": {
+    "title": "Riscos de fornecedores e terceiros identificados, avaliados, tratados e monitorados",
+    "assess_note": "As revisões de terceiros e de SaaS mostram alguma exposição a fornecedores; os contratos e a monitorização precisam de revisão documental"
+  },
+  "GV.SC-08": {
+    "title": "Fornecedores relevantes incluídos no planejamento, na resposta e na recuperação de incidentes",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-09": {
+    "title": "Segurança da cadeia de fornecimento integrada e monitorada ao longo do ciclo de vida do produto",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "GV.SC-10": {
+    "title": "Os planos da cadeia de fornecimento cobrem o que acontece após o fim de um acordo ou parceria",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.AM-01": {
+    "title": "Inventários de hardware mantidos e acompanhados",
+    "assess_note": "A descoberta mostra que dispositivos respondem na rede; o inventário mantido precisa de revisão documental"
+  },
+  "ID.AM-02": {
+    "title": "Software, sistemas operacionais e plataformas inventariados",
+    "assess_note": "As verificações com credenciais listam o software instalado; o inventário mantido precisa de revisão documental"
+  },
+  "ID.AM-03": {
+    "title": "Comunicações de rede e fluxos de dados autorizados documentados",
+    "assess_note": "As análises mostram os serviços e caminhos acessíveis; os diagramas de fluxo documentados precisam de revisão documental"
+  },
+  "ID.AM-04": {
+    "title": "Inventários dos serviços prestados por fornecedores mantidos",
+    "assess_note": "As verificações de nuvem e SaaS mostram alguns serviços de fornecedores; o próprio inventário precisa de revisão documental"
+  },
+  "ID.AM-05": {
+    "title": "Ativos priorizados por classificação, criticidade e impacto no negócio",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.AM-07": {
+    "title": "Inventários dos tipos de dados designados e dos seus metadados mantidos",
+    "assess_note": "As verificações da postura dos dados encontram alguns repositórios de dados; o inventário de dados precisa de revisão documental"
+  },
+  "ID.AM-08": {
+    "title": "Sistemas, software, serviços e dados gerenciados ao longo de todo o seu ciclo de vida",
+    "assess_note": "As verificações de fim de vida e de correções mostram lacunas no ciclo de vida; os procedimentos de ciclo de vida precisam de revisão documental"
+  },
+  "ID.RA-01": {
+    "title": "Vulnerabilidades dos ativos identificadas e documentadas",
+    "assess_note": "As análises de vulnerabilidades e correções identificam fraquezas conhecidas nos ativos dentro do escopo"
+  },
+  "ID.RA-02": {
+    "title": "Informações sobre ciberameaças recebidas de fóruns e fontes de compartilhamento",
+    "assess_note": "A utilização de fontes de informações sobre ameaças pode ser observada; a participação em fóruns de compartilhamento precisa de entrevista"
+  },
+  "ID.RA-03": {
+    "title": "Ameaças internas e externas à organização identificadas e registradas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.RA-04": {
+    "title": "Impacto e probabilidade de as ameaças explorarem fraquezas registrados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.RA-05": {
+    "title": "Ameaças, fraquezas, probabilidade e impacto usados para priorizar as respostas ao risco",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.RA-06": {
+    "title": "Respostas ao risco escolhidas, priorizadas, planeadas, acompanhadas e comunicadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.RA-07": {
+    "title": "Alterações e exceções gerenciadas, avaliadas quanto ao risco, registradas e acompanhadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.RA-08": {
+    "title": "Processos para receber, analisar e responder a divulgações de vulnerabilidades estabelecidos",
+    "assess_note": "Um contato de segurança publicado pode ser observado; o processo de tratamento precisa de revisão documental"
+  },
+  "ID.RA-09": {
+    "title": "Autenticidade e integridade do hardware e do software verificadas antes da utilização",
+    "assess_note": "As verificações da cadeia de fornecimento e de assinaturas mostram parte disto; os procedimentos de aquisição precisam de revisão documental"
+  },
+  "ID.RA-10": {
+    "title": "Fornecedores críticos avaliados antes de serem contratados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.IM-01": {
+    "title": "Melhorias identificadas a partir de avaliações",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.IM-02": {
+    "title": "Melhorias identificadas a partir de testes e exercícios de segurança",
+    "assess_note": "Este trabalho é um único teste que gera pontos de melhoria; o processo contínuo precisa de evidências"
+  },
+  "ID.IM-03": {
+    "title": "Melhorias identificadas a partir da execução dos processos operacionais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "ID.IM-04": {
+    "title": "Planos de resposta a incidentes e outros planos cibernéticos definidos, compartilhados, mantidos e melhorados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PR.AA-01": {
+    "title": "Identidades e credenciais gerenciadas para entidades autorizadas",
+    "assess_note": "As revisões do diretório e das identidades mostram contas obsoletas ou de risco; o processo de entradas e saídas precisa de revisão documental"
+  },
+  "PR.AA-02": {
+    "title": "Identidades verificadas e associadas às credenciais antes da emissão",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PR.AA-03": {
+    "title": "Usuários, serviços e hardware autenticados",
+    "assess_note": "As análises e as verificações de configuração mostram autenticação fraca ou em falta, incluindo lacunas de MFA"
+  },
+  "PR.AA-04": {
+    "title": "Declarações de identidade trocadas entre sistemas protegidas e verificadas",
+    "assess_note": "As configurações de tokens e de federação podem ser verificadas; o desenho completo precisa de revisão documental"
+  },
+  "PR.AA-05": {
+    "title": "Permissões de acesso com o menor privilégio aplicadas",
+    "assess_note": "As verificações de privilégios e de membros de grupos mostram direitos excessivos; as revisões de acesso precisam de revisão documental"
+  },
+  "PR.AA-06": {
+    "title": "Acesso físico aos ativos gerenciado, monitorado e aplicado em função do risco",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PR.AT-01": {
+    "title": "Pessoal sensibilizado e formado para fazer tarefas gerais tendo em conta os riscos de segurança",
+    "assess_note": "Os resultados de preparação contra phishing dão um sinal; o programa de formação precisa de revisão documental"
+  },
+  "PR.AT-02": {
+    "title": "Pessoas em funções especializadas recebem formação adequada a essas funções",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PR.DS-01": {
+    "title": "Dados armazenados mantidos confidenciais, íntegros e disponíveis",
+    "assess_note": "As verificações de criptografia de disco e de armazenamento mostram parte disto; as regras de tratamento de dados precisam de revisão documental"
+  },
+  "PR.DS-02": {
+    "title": "Dados em circulação entre sistemas mantidos confidenciais, íntegros e disponíveis",
+    "assess_note": "As análises de TLS e de protocolos mostram proteção de transporte fraca ou em falta"
+  },
+  "PR.DS-10": {
+    "title": "Dados em processamento mantidos confidenciais, íntegros e disponíveis",
+    "assess_note": "Algumas configurações dos hosts podem ser verificadas; a maior parte das proteções precisa de revisão documental"
+  },
+  "PR.DS-11": {
+    "title": "Cópias de segurança dos dados criadas, protegidas, mantidas e testadas",
+    "assess_note": "As verificações de cópias de segurança mostram a configuração; os testes de restauro precisam de registros da organização"
+  },
+  "PR.PS-01": {
+    "title": "Configurações de base aplicadas e mantidas",
+    "assess_note": "As verificações de proteção comparam os hosts com a lógica de base de referência própria da Axoltek"
+  },
+  "PR.PS-02": {
+    "title": "Software mantido, substituído e removido de forma proporcional ao risco",
+    "assess_note": "As verificações de correções, de fim de vida e de pacotes com credenciais mostram software desatualizado ou sem suporte"
+  },
+  "PR.PS-03": {
+    "title": "Hardware mantido, substituído e removido de acordo com o risco",
+    "assess_note": "As verificações de firmware e de fim de vida mostram parte disto; os planos de substituição precisam de revisão documental"
+  },
+  "PR.PS-04": {
+    "title": "Registros gerados e disponibilizados para monitorização contínua",
+    "assess_note": "A configuração dos registros pode ser verificada nos hosts; a coleta centralizada precisa de revisão documental"
+  },
+  "PR.PS-05": {
+    "title": "Instalação e execução de software não autorizado impedidas",
+    "assess_note": "As configurações de controle de aplicações podem ser verificadas; o processo de aprovação precisa de revisão documental"
+  },
+  "PR.PS-06": {
+    "title": "Práticas de desenvolvimento de software seguro integradas e monitoradas",
+    "assess_note": "As verificações de CI/CD e de código mostram parte disto; o ciclo de vida de desenvolvimento precisa de revisão documental"
+  },
+  "PR.IR-01": {
+    "title": "Redes e ambientes protegidos contra acesso lógico não autorizado",
+    "assess_note": "As análises de segmentação e exposição mostram caminhos acessíveis que atravessam limites de confiança"
+  },
+  "PR.IR-02": {
+    "title": "Ativos tecnológicos protegidos contra ameaças ambientais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "PR.IR-03": {
+    "title": "Mecanismos de resiliência respondem às necessidades em condições normais e adversas",
+    "assess_note": "As verificações de redundância e de resiliência a DDoS mostram parte disto; o desenho da resiliência precisa de revisão documental"
+  },
+  "PR.IR-04": {
+    "title": "Capacidade de recursos suficiente mantida para garantir a disponibilidade",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "DE.CM-01": {
+    "title": "Redes e serviços de rede vigiados para detectar possíveis eventos adversos",
+    "assess_note": "As verificações de cobertura de detecção mostram a presença de sensores; as operações de monitorização precisam de entrevista"
+  },
+  "DE.CM-02": {
+    "title": "Ambiente físico monitorado para detectar possíveis eventos adversos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "DE.CM-03": {
+    "title": "Atividade do pessoal e utilização da tecnologia monitoradas para detectar eventos adversos",
+    "assess_note": "As configurações da política de auditoria podem ser verificadas; a revisão da atividade precisa de entrevista"
+  },
+  "DE.CM-06": {
+    "title": "Atividade de prestadores de serviços externos monitorada para detectar eventos adversos",
+    "assess_note": "As configurações de registros de auditoria na nuvem podem ser verificadas; a monitorização do fornecedor precisa de revisão documental"
+  },
+  "DE.CM-09": {
+    "title": "Hardware, software, ambientes de execução e os seus dados monitorados para detectar eventos adversos",
+    "assess_note": "A presença de EDR e de registros pode ser verificada; o tratamento de alertas precisa de entrevista"
+  },
+  "DE.AE-02": {
+    "title": "Eventos de cibersegurança potencialmente adversos analisados",
+    "assess_note": "Os resultados da emulação de adversários mostram se os eventos foram detectados; a prática de análise precisa de entrevista"
+  },
+  "DE.AE-03": {
+    "title": "Informação de várias fontes correlacionada",
+    "assess_note": "A presença de um SIEM pode ser observada; as regras de correlação precisam de revisão documental"
+  },
+  "DE.AE-04": {
+    "title": "Impacto e alcance estimados dos eventos adversos compreendidos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "DE.AE-06": {
+    "title": "Informação sobre eventos adversos fornecida ao pessoal e às ferramentas autorizados",
+    "assess_note": "As configurações de encaminhamento de alertas podem ser verificadas; a prática das escalas de prevenção precisa de entrevista"
+  },
+  "DE.AE-07": {
+    "title": "Informações sobre ameaças e outro contexto usados na análise de eventos",
+    "assess_note": "A integração de fontes pode ser observada; a prática dos analistas precisa de entrevista"
+  },
+  "DE.AE-08": {
+    "title": "Incidentes declarados quando os eventos adversos cumprem critérios definidos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.MA-01": {
+    "title": "Planos de resposta a incidentes executados quando são detectados eventos",
+    "assess_note": "As verificações de preparação para incidentes mostram a preparação; a execução do plano precisa de registros e entrevista"
+  },
+  "RS.MA-02": {
+    "title": "Incidentes comunicados triados e confirmados como reais",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.MA-03": {
+    "title": "Incidentes classificados e priorizados por urgência",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.MA-04": {
+    "title": "Incidentes escalados na hierarquia quando se justifica",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.MA-05": {
+    "title": "Critérios para iniciar a recuperação de incidentes aplicados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.AN-03": {
+    "title": "Análise feita para apurar o que aconteceu e a causa raiz",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.AN-06": {
+    "title": "Ações de investigação registradas, preservando a integridade e a proveniência",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.AN-07": {
+    "title": "Dados e metadados de incidentes coletados, preservando a integridade e a proveniência",
+    "assess_note": "As configurações de retenção de registros e de evidências podem ser verificadas; os procedimentos forenses precisam de revisão documental"
+  },
+  "RS.AN-08": {
+    "title": "Dimensão de um incidente estimada e validada",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.CO-02": {
+    "title": "Partes interessadas internas e externas notificadas dos incidentes",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.CO-03": {
+    "title": "Informação compartilhada com as partes interessadas internas e externas designadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.MI-01": {
+    "title": "Propagação de um incidente travada",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RS.MI-02": {
+    "title": "Causa de um incidente eliminada do ambiente",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RC.RP-01": {
+    "title": "Planos de recuperação executados para restaurar os sistemas afetados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RC.RP-02": {
+    "title": "Ações de recuperação escolhidas, delimitadas, priorizadas e executadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RC.RP-03": {
+    "title": "Integridade das cópias de segurança e dos recursos de restauro verificada antes da utilização",
+    "assess_note": "As configurações de integridade das cópias de segurança podem ser verificadas; as verificações de restauro precisam de registros da organização"
+  },
+  "RC.RP-04": {
+    "title": "Funções críticas e risco tidos em conta ao definir as normas pós-incidente",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RC.RP-05": {
+    "title": "Ativos restaurados verificados e funcionamento normal confirmado",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RC.RP-06": {
+    "title": "Fim da recuperação declarado segundo critérios definidos e registros concluídos",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RC.CO-03": {
+    "title": "Progresso da recuperação compartilhado com as partes interessadas designadas",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  },
+  "RC.CO-04": {
+    "title": "Atualizações públicas sobre a recuperação compartilhadas por canais e mensagens aprovados",
+    "assess_note": "Fora da varredura técnica; a organização precisa apresentar evidências disto"
+  }
+}

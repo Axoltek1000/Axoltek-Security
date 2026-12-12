@@ -1,0 +1,2717 @@
+{
+ "schema": "axoltek.control-catalog/2",
+ "framework": "PCI-DSS-4.0.1",
+ "title": "PCI DSS",
+ "version": "4.0.1",
+ "edition_date": "2024-06",
+ "source": "https://www.pcisecuritystandards.org/",
+ "jurisdiction": null,
+ "alignment_note": "Alignment indicator, not certification. Shows where scan evidence relates to PCI DSS requirement numbers; it is not a PCI DSS assessment and does not show compliance.",
+ "attribution": "PCI DSS is a standard of PCI Security Standards Council, LLC. Requirement numbers are referenced for interoperability; titles are Axoltek's own paraphrases. No endorsement by PCI Security Standards Council is implied.",
+ "licence_note": "IDs and own-words titles only; no requirement text, headings, testing procedures, guidance or customised approach objectives are intended to be reproduced.",
+ "title_policy": "own-words-paraphrase",
+ "completeness": {
+  "scope": "12 principal requirements, 63 sub-requirements, scan-relevant defined requirements",
+  "expected_count": 122
+ },
+ "allow_hub_inheritance": false,
+ "verify_items": [
+  "Not an ASV scan (11.3.2 requires a PCI SSC Approved Scanning Vendor).",
+  "Not a QSA assessment or a ROC/SAQ.",
+  "Customised-approach requirements are not evaluated.",
+  "Future-dated requirements became mandatory on 31 March 2025.",
+  "Requirements marked cde_conditional apply only to hosts tagged as cardholder data environment in scope.json.",
+  "Defined requirement numbers with ref_status 'verify' are to be checked against a licensed copy of PCI DSS v4.0.1 before release.",
+  "Titles are Axoltek paraphrases written as observation-style noun phrases; maintainer re-check against a licensed copy of PCI DSS v4.0.1 is pending before release."
+ ],
+ "last_reviewed": "2026-11-28",
+ "reviewed_by": "maintainer",
+ "controls": [
+  {
+   "id": "1",
+   "title": "Network filtering controls and their upkeep",
+   "group": "1",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Scan shows exposed services and filtering effects; rule-set reviews need documents.",
+   "hub_refs": [
+    "PR.IR-01",
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "2",
+   "title": "Secure configuration of system components",
+   "group": "2",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Scan and credentialed checks show configuration; standards need documents.",
+   "hub_refs": [
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "3",
+   "title": "Minimisation and protection of stored account data",
+   "group": "3",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Only relevant to hosts tagged as cardholder data environment.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "4",
+   "title": "Encryption of card data crossing public networks",
+   "group": "4",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "TLS checks give evidence for tagged card data hosts only.",
+   "hub_refs": [
+    "PR.DS-02"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "5",
+   "title": "Malware defences for systems and networks",
+   "group": "5",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Credentialed checks show anti-malware state; coverage decisions need documents.",
+   "hub_refs": [
+    "DE.CM-09",
+    "PR.PS-05"
+   ],
+   "evidence_hint": [
+    "config",
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "6",
+   "title": "Security of systems and software across their life",
+   "group": "6",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Vulnerability and patch scans give evidence; development practice needs documents.",
+   "hub_refs": [
+    "ID.RA-01",
+    "PR.PS-02",
+    "PR.PS-06"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "7",
+   "title": "Need-to-know limits on access to components and card data",
+   "group": "7",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Account and group data give partial evidence; access approvals need documents.",
+   "hub_refs": [
+    "PR.AA-05"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "8",
+   "title": "User identification and authentication",
+   "group": "8",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Directory and authentication settings give partial evidence.",
+   "hub_refs": [
+    "PR.AA-01",
+    "PR.AA-03"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "9",
+   "title": "Physical access controls for card data",
+   "group": "9",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "physical",
+   "assessable": "no",
+   "assess_note": "Physical controls are outside a technical scan.",
+   "hub_refs": [
+    "PR.AA-06"
+   ],
+   "evidence_hint": [
+    "observation",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "10",
+   "title": "Logging and monitoring of access to components and card data",
+   "group": "10",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Logging configuration can be checked; review practice needs evidence.",
+   "hub_refs": [
+    "PR.PS-04",
+    "DE.CM-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "log"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "11",
+   "title": "Recurring security testing programme",
+   "group": "11",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "This engagement is one test instance; the regular programme needs evidence.",
+   "hub_refs": [
+    "ID.RA-01",
+    "ID.IM-02"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12",
+   "title": "Organisational security policies and programmes",
+   "group": "12",
+   "parent": null,
+   "level": 1,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "Mostly outside a technical scan; discovery and end-of-life findings support scoping and asset review only.",
+   "hub_refs": [
+    "GV.PO-01"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview",
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "1.1",
+   "title": "Governance roles and procedures for network security controls",
+   "group": "1",
+   "parent": "1",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "1.2",
+   "title": "Network filtering rule-set definition and upkeep",
+   "group": "1",
+   "parent": "1",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Rule-set exports can be reviewed; change records need documents.",
+   "hub_refs": [
+    "PR.IR-01",
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "1.3",
+   "title": "Card data environment traffic restriction",
+   "group": "1",
+   "parent": "1",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Scans from outside the tagged segment give evidence of reachable services.",
+   "hub_refs": [
+    "PR.IR-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "1.4",
+   "title": "Trust-boundary filtering between networks",
+   "group": "1",
+   "parent": "1",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "External exposure scans give evidence of boundary filtering.",
+   "hub_refs": [
+    "PR.IR-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "1.5",
+   "title": "Dual-homed device risk to the card data environment",
+   "group": "1",
+   "parent": "1",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Endpoint firewall settings on tagged hosts give partial evidence.",
+   "hub_refs": [
+    "PR.IR-01",
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "2.1",
+   "title": "Governance roles and procedures for secure configuration",
+   "group": "2",
+   "parent": "2",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "2.2",
+   "title": "Hardening state of system components",
+   "group": "2",
+   "parent": "2",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Hardening checks give evidence; configuration standards need documents.",
+   "hub_refs": [
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "2.3",
+   "title": "Wireless environment security settings",
+   "group": "2",
+   "parent": "2",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Wireless assessment gives partial evidence where wireless is in scope.",
+   "hub_refs": [
+    "PR.IR-01",
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "3.1",
+   "title": "Governance roles and procedures for stored account data protection",
+   "group": "3",
+   "parent": "3",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "3.2",
+   "title": "Minimisation of stored account data",
+   "group": "3",
+   "parent": "3",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Data discovery may find stored data; retention rules need documents.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "3.3",
+   "title": "Post-authorisation retention of sensitive authentication data",
+   "group": "3",
+   "parent": "3",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Data discovery may find such data; absence cannot be proven by scan.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "3.4",
+   "title": "Masking and copy limits for full card numbers",
+   "group": "3",
+   "parent": "3",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "no",
+   "assess_note": "Application behaviour review is outside a technical scan.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "observation",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "3.5",
+   "title": "Protection of stored card numbers",
+   "group": "3",
+   "parent": "3",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Encryption settings give partial evidence on tagged hosts.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "3.6",
+   "title": "Custody of keys for stored account data",
+   "group": "3",
+   "parent": "3",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "no",
+   "assess_note": "Key custody is outside a technical scan.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "3.7",
+   "title": "Cryptographic key lifecycle management",
+   "group": "3",
+   "parent": "3",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Key management procedures are outside a technical scan.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "4.1",
+   "title": "Governance roles and procedures for card data transmission encryption",
+   "group": "4",
+   "parent": "4",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "4.2",
+   "title": "Transport encryption for card numbers",
+   "group": "4",
+   "parent": "4",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "TLS checks on tagged hosts give evidence; end-user messaging channels need documents.",
+   "hub_refs": [
+    "PR.DS-02"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "5.1",
+   "title": "Governance roles and procedures for anti-malware",
+   "group": "5",
+   "parent": "5",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "5.2",
+   "title": "Malware prevention, detection and response",
+   "group": "5",
+   "parent": "5",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Credentialed checks show anti-malware presence.",
+   "hub_refs": [
+    "DE.CM-09",
+    "PR.PS-05"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "5.3",
+   "title": "Anti-malware operating status and updates",
+   "group": "5",
+   "parent": "5",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Credentialed checks show signature age and status.",
+   "hub_refs": [
+    "DE.CM-09"
+   ],
+   "evidence_hint": [
+    "config",
+    "log"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "5.4",
+   "title": "Anti-phishing protection for people",
+   "group": "5",
+   "parent": "5",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Email domain checks give partial evidence of anti-phishing measures.",
+   "hub_refs": [
+    "PR.AT-01",
+    "DE.CM-09"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.1",
+   "title": "Governance roles and procedures for secure systems and software",
+   "group": "6",
+   "parent": "6",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.2",
+   "title": "Secure development of bespoke and custom software",
+   "group": "6",
+   "parent": "6",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Pipeline and code checks give partial evidence where repositories are in scope.",
+   "hub_refs": [
+    "PR.PS-06"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.3",
+   "title": "Vulnerability identification, ranking and remediation",
+   "group": "6",
+   "parent": "6",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Vulnerability and patch scans give evidence; software inventory and ranking process need documents.",
+   "hub_refs": [
+    "ID.RA-01",
+    "PR.PS-02"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.4",
+   "title": "Web-facing application attack protection",
+   "group": "6",
+   "parent": "6",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Web scans give partial evidence; protection design needs documents.",
+   "hub_refs": [
+    "PR.PS-06",
+    "PR.IR-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.5",
+   "title": "Change control for system components",
+   "group": "6",
+   "parent": "6",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Change records are outside a technical scan.",
+   "hub_refs": [
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "7.1",
+   "title": "Governance roles and procedures for access restriction",
+   "group": "7",
+   "parent": "7",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "7.2",
+   "title": "Definition and granting of access rights",
+   "group": "7",
+   "parent": "7",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Group membership data give partial evidence.",
+   "hub_refs": [
+    "PR.AA-05"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "7.3",
+   "title": "Enforcement through access control systems",
+   "group": "7",
+   "parent": "7",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Directory settings give partial evidence.",
+   "hub_refs": [
+    "PR.AA-05"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.1",
+   "title": "Governance roles and procedures for identification and authentication",
+   "group": "8",
+   "parent": "8",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.2",
+   "title": "User identity and account lifecycle management",
+   "group": "8",
+   "parent": "8",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Directory account data give partial evidence.",
+   "hub_refs": [
+    "PR.AA-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.3",
+   "title": "Authentication strength for users and administrators",
+   "group": "8",
+   "parent": "8",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Password and lockout policy settings give partial evidence.",
+   "hub_refs": [
+    "PR.AA-03"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.4",
+   "title": "MFA coverage for card data environment access",
+   "group": "8",
+   "parent": "8",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "MFA configuration gives partial evidence for tagged hosts.",
+   "hub_refs": [
+    "PR.AA-03"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "8.5",
+   "title": "MFA system misuse resistance",
+   "group": "8",
+   "parent": "8",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "MFA configuration gives partial evidence.",
+   "hub_refs": [
+    "PR.AA-03"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.6",
+   "title": "Use controls for system and application accounts",
+   "group": "8",
+   "parent": "8",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Secrets scans and service account data give partial evidence.",
+   "hub_refs": [
+    "PR.AA-01",
+    "PR.AA-05"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "9.1",
+   "title": "Governance roles and procedures for physical security",
+   "group": "9",
+   "parent": "9",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "9.2",
+   "title": "Site entry controls for card data locations",
+   "group": "9",
+   "parent": "9",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "physical",
+   "assessable": "no",
+   "assess_note": "Physical controls are outside a technical scan.",
+   "hub_refs": [
+    "PR.AA-06"
+   ],
+   "evidence_hint": [
+    "observation"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "9.3",
+   "title": "Staff and visitor physical access authorisation",
+   "group": "9",
+   "parent": "9",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "physical",
+   "assessable": "no",
+   "assess_note": "Physical controls are outside a technical scan.",
+   "hub_refs": [
+    "PR.AA-06"
+   ],
+   "evidence_hint": [
+    "observation",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "9.4",
+   "title": "Storage, handling and destruction of card data media",
+   "group": "9",
+   "parent": "9",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "physical",
+   "assessable": "no",
+   "assess_note": "Media handling is outside a technical scan.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "observation",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "9.5",
+   "title": "Tamper and substitution safeguards for card-reading devices",
+   "group": "9",
+   "parent": "9",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "physical",
+   "assessable": "no",
+   "assess_note": "Device inspection is outside a technical scan.",
+   "hub_refs": [
+    "PR.PS-03"
+   ],
+   "evidence_hint": [
+    "observation",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "10.1",
+   "title": "Governance roles and procedures for logging and monitoring",
+   "group": "10",
+   "parent": "10",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.2",
+   "title": "Audit log content for user activity and anomalies",
+   "group": "10",
+   "parent": "10",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Audit policy settings give partial evidence.",
+   "hub_refs": [
+    "PR.PS-04"
+   ],
+   "evidence_hint": [
+    "config",
+    "log"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.3",
+   "title": "Audit log integrity and loss safeguards",
+   "group": "10",
+   "parent": "10",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Log permissions and forwarding settings give partial evidence.",
+   "hub_refs": [
+    "PR.PS-04",
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.4",
+   "title": "Audit log review for anomalies",
+   "group": "10",
+   "parent": "10",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "Log tooling may be visible; review practice needs evidence.",
+   "hub_refs": [
+    "DE.AE-02"
+   ],
+   "evidence_hint": [
+    "log",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.5",
+   "title": "Audit log retention",
+   "group": "10",
+   "parent": "10",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Retention settings give partial evidence.",
+   "hub_refs": [
+    "PR.PS-04"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.6",
+   "title": "Time synchronisation across systems",
+   "group": "10",
+   "parent": "10",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Time sync settings give partial evidence.",
+   "hub_refs": [
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.7",
+   "title": "Detection and handling of critical security control failures",
+   "group": "10",
+   "parent": "10",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Alerting configuration gives partial evidence.",
+   "hub_refs": [
+    "DE.CM-09",
+    "RS.MA-01"
+   ],
+   "evidence_hint": [
+    "log",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.1",
+   "title": "Governance roles and procedures for security testing",
+   "group": "11",
+   "parent": "11",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Organisation to evidence: documents and role assignments are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.2",
+   "title": "Wireless access point inventory and rogue detection",
+   "group": "11",
+   "parent": "11",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Wireless assessment gives partial evidence.",
+   "hub_refs": [
+    "ID.AM-01",
+    "DE.CM-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.3",
+   "title": "Internal and external vulnerability scanning cadence and remediation",
+   "group": "11",
+   "parent": "11",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "This engagement is one internal scan instance and is not an approved scanning vendor scan; cadence needs evidence.",
+   "hub_refs": [
+    "ID.RA-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.4",
+   "title": "Penetration testing programme and remediation",
+   "group": "11",
+   "parent": "11",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Engagement results give partial evidence; the regular programme needs documents.",
+   "hub_refs": [
+    "ID.RA-01",
+    "ID.IM-02"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.5",
+   "title": "Intrusion and file-integrity monitoring",
+   "group": "11",
+   "parent": "11",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Detection tooling configuration gives partial evidence.",
+   "hub_refs": [
+    "DE.CM-01",
+    "DE.CM-09"
+   ],
+   "evidence_hint": [
+    "config",
+    "log"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.6",
+   "title": "Payment page change and tamper detection",
+   "group": "11",
+   "parent": "11",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Only for tagged payment page hosts; tooling needs evidence.",
+   "hub_refs": [
+    "DE.CM-09"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": true
+  },
+  {
+   "id": "12.1",
+   "title": "Information security policy upkeep and communication",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Policy documents are outside a technical scan.",
+   "hub_refs": [
+    "GV.PO-01"
+   ],
+   "evidence_hint": [
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.2",
+   "title": "Acceptable-use rules for end-user technologies",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Policy documents are outside a technical scan.",
+   "hub_refs": [
+    "GV.PO-01"
+   ],
+   "evidence_hint": [
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.3",
+   "title": "Risk identification and handling for the card data environment",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "End-of-life findings give partial evidence; risk analyses need documents.",
+   "hub_refs": [
+    "ID.RA-05",
+    "ID.AM-08"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.4",
+   "title": "Executive accountability for card data security",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Governance is outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-01"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.5",
+   "title": "Card data security scope documentation and confirmation",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "Discovery supports scoping; scope confirmation needs documents.",
+   "hub_refs": [
+    "ID.AM-01",
+    "ID.AM-02",
+    "ID.AM-03"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.6",
+   "title": "Ongoing security awareness programme",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "people",
+   "assessable": "no",
+   "assess_note": "Training records are outside a technical scan.",
+   "hub_refs": [
+    "PR.AT-01"
+   ],
+   "evidence_hint": [
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.7",
+   "title": "Personnel screening against insider risk",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "people",
+   "assessable": "no",
+   "assess_note": "Screening records are outside a technical scan.",
+   "hub_refs": [
+    "GV.RR-04"
+   ],
+   "evidence_hint": [
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.8",
+   "title": "Third-party service provider risk management",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Supplier records are outside a technical scan.",
+   "hub_refs": [
+    "GV.SC-07"
+   ],
+   "evidence_hint": [
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.9",
+   "title": "Service provider support for customer card data security",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Service provider agreements are outside a technical scan.",
+   "hub_refs": [
+    "GV.SC-05"
+   ],
+   "evidence_hint": [
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.10",
+   "title": "Incident response readiness",
+   "group": "12",
+   "parent": "12",
+   "level": 2,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Incident response plans and exercises are outside a technical scan.",
+   "hub_refs": [
+    "RS.MA-01"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "high",
+   "ref_status": "verified",
+   "cde_conditional": false
+  },
+  {
+   "id": "1.2.1",
+   "title": "Configuration standards for network filtering rule sets",
+   "group": "1",
+   "parent": "1.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Rule-set exports can be compared; standards need documents.",
+   "hub_refs": [
+    "PR.IR-01",
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "1.3.1",
+   "title": "Inbound traffic restriction toward the card data environment",
+   "group": "1",
+   "parent": "1.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "Reachability scans toward tagged hosts give direct evidence.",
+   "hub_refs": [
+    "PR.IR-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "1.3.2",
+   "title": "Outbound traffic restriction from the card data environment",
+   "group": "1",
+   "parent": "1.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Egress tests from tagged hosts give partial evidence.",
+   "hub_refs": [
+    "PR.IR-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "1.4.1",
+   "title": "Filtering controls at trusted/untrusted network boundaries",
+   "group": "1",
+   "parent": "1.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "External scans give partial evidence of a boundary.",
+   "hub_refs": [
+    "PR.IR-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "1.4.2",
+   "title": "Inbound restriction from untrusted networks",
+   "group": "1",
+   "parent": "1.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "External exposure scans give direct evidence.",
+   "hub_refs": [
+    "PR.IR-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "1.5.1",
+   "title": "Security settings on dual-connected computing devices",
+   "group": "1",
+   "parent": "1.5",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Host firewall settings give partial evidence.",
+   "hub_refs": [
+    "PR.IR-01",
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "2.2.1",
+   "title": "Configuration standard coverage of system components",
+   "group": "2",
+   "parent": "2.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "Hardening checks show drift; standards need documents.",
+   "hub_refs": [
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "2.2.2",
+   "title": "Vendor default account handling",
+   "group": "2",
+   "parent": "2.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "Default credential checks give direct evidence.",
+   "hub_refs": [
+    "PR.AA-01",
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "2.2.4",
+   "title": "Exposure of unneeded services, protocols and functions",
+   "group": "2",
+   "parent": "2.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "Port and service scans give direct evidence.",
+   "hub_refs": [
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "2.2.5",
+   "title": "Justification and added safeguards for insecure services",
+   "group": "2",
+   "parent": "2.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Scans find insecure services; justification needs documents.",
+   "hub_refs": [
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "2.2.7",
+   "title": "Encryption of non-console administrative access",
+   "group": "2",
+   "parent": "2.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "Remote admin protocol checks give direct evidence.",
+   "hub_refs": [
+    "PR.DS-02",
+    "PR.AA-05"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "3.5.1",
+   "title": "Unreadability of stored card numbers (hash, truncation, token, encryption)",
+   "group": "3",
+   "parent": "3.5",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Data discovery and encryption settings give partial evidence.",
+   "hub_refs": [
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "4.2.1",
+   "title": "Transport cryptography strength and server-key trust for card data",
+   "group": "4",
+   "parent": "4.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "TLS protocol, cipher and server-key trust checks give direct evidence.",
+   "hub_refs": [
+    "PR.DS-02"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "5.2.1",
+   "title": "Anti-malware deployment coverage",
+   "group": "5",
+   "parent": "5.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Credentialed checks show deployment.",
+   "hub_refs": [
+    "DE.CM-09",
+    "PR.PS-05"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "5.3.1",
+   "title": "Anti-malware engine and signature currency",
+   "group": "5",
+   "parent": "5.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Credentialed checks show update status.",
+   "hub_refs": [
+    "DE.CM-09"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "5.4.1",
+   "title": "Automated anti-phishing mechanisms",
+   "group": "5",
+   "parent": "5.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Email authentication records give partial evidence.",
+   "hub_refs": [
+    "PR.AT-01",
+    "DE.CM-09"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.3.1",
+   "title": "Vulnerability identification and risk ranking",
+   "group": "6",
+   "parent": "6.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "Vulnerability scans give direct evidence for scanned hosts.",
+   "hub_refs": [
+    "ID.RA-01",
+    "ID.RA-05"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.3.3",
+   "title": "Timeliness of security patch installation",
+   "group": "6",
+   "parent": "6.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "Patch and missing-update checks give direct evidence.",
+   "hub_refs": [
+    "ID.RA-01",
+    "PR.PS-02"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.4.1",
+   "title": "Assessment or shielding of web-facing applications",
+   "group": "6",
+   "parent": "6.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Web scans give partial evidence.",
+   "hub_refs": [
+    "PR.PS-06",
+    "ID.RA-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "6.4.2",
+   "title": "Automated attack blocking for web-facing applications",
+   "group": "6",
+   "parent": "6.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Web protection detection gives partial evidence.",
+   "hub_refs": [
+    "PR.IR-01",
+    "DE.CM-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "7.2.1",
+   "title": "Least-privilege access control model",
+   "group": "7",
+   "parent": "7.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "Privileged group data give partial evidence.",
+   "hub_refs": [
+    "PR.AA-05"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.2.1",
+   "title": "Unique user ID assignment",
+   "group": "8",
+   "parent": "8.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Directory data give partial evidence.",
+   "hub_refs": [
+    "PR.AA-01"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.2.2",
+   "title": "Exception-only use of shared and generic accounts",
+   "group": "8",
+   "parent": "8.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Account naming and usage data give partial evidence.",
+   "hub_refs": [
+    "PR.AA-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.2.6",
+   "title": "Stale user account clean-up (90-day window)",
+   "group": "8",
+   "parent": "8.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Last-logon data give partial evidence.",
+   "hub_refs": [
+    "PR.AA-01"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.3.6",
+   "title": "Password length and complexity settings for user accounts",
+   "group": "8",
+   "parent": "8.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Password policy settings give partial evidence.",
+   "hub_refs": [
+    "PR.AA-03"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.4.1",
+   "title": "MFA on non-console admin access into the card data environment",
+   "group": "8",
+   "parent": "8.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "MFA settings for tagged hosts give partial evidence.",
+   "hub_refs": [
+    "PR.AA-03"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "8.4.2",
+   "title": "MFA on all access into the card data environment",
+   "group": "8",
+   "parent": "8.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "MFA settings for tagged hosts give partial evidence.",
+   "hub_refs": [
+    "PR.AA-03"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "8.4.3",
+   "title": "MFA on remote access from outside the network",
+   "group": "8",
+   "parent": "8.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Remote access exposure and settings give partial evidence.",
+   "hub_refs": [
+    "PR.AA-03"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.6.1",
+   "title": "Interactive login restriction for system and application accounts",
+   "group": "8",
+   "parent": "8.6",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Service account settings give partial evidence.",
+   "hub_refs": [
+    "PR.AA-05"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.6.2",
+   "title": "Hard-coded system account passwords in scripts and source",
+   "group": "8",
+   "parent": "8.6",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "Secrets scans give direct evidence where code and files are in scope.",
+   "hub_refs": [
+    "PR.AA-01",
+    "PR.DS-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "8.6.3",
+   "title": "Protection and rotation of system and application account passwords",
+   "group": "8",
+   "parent": "8.6",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Password age data give partial evidence.",
+   "hub_refs": [
+    "PR.AA-01"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.2.1",
+   "title": "Audit logging enablement on system components",
+   "group": "10",
+   "parent": "10.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Audit policy settings give partial evidence.",
+   "hub_refs": [
+    "PR.PS-04"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.4.1",
+   "title": "Daily review of security events and key logs",
+   "group": "10",
+   "parent": "10.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "Log tooling may be visible; daily review needs evidence.",
+   "hub_refs": [
+    "DE.AE-02"
+   ],
+   "evidence_hint": [
+    "log",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.5.1",
+   "title": "Audit log retention period (one year)",
+   "group": "10",
+   "parent": "10.5",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Retention settings give partial evidence.",
+   "hub_refs": [
+    "PR.PS-04"
+   ],
+   "evidence_hint": [
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.6.1",
+   "title": "Clock synchronisation technology",
+   "group": "10",
+   "parent": "10.6",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Time sync settings give partial evidence.",
+   "hub_refs": [
+    "PR.PS-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "10.7.2",
+   "title": "Alerting on critical security control system failures",
+   "group": "10",
+   "parent": "10.7",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Alerting configuration gives partial evidence.",
+   "hub_refs": [
+    "DE.CM-09",
+    "RS.MA-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "log"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.2.1",
+   "title": "Authorised and rogue wireless access point management",
+   "group": "11",
+   "parent": "11.2",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "Wireless surveys give direct evidence at the time of the scan.",
+   "hub_refs": [
+    "ID.AM-01",
+    "DE.CM-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.3.1",
+   "title": "Quarterly internal vulnerability scanning",
+   "group": "11",
+   "parent": "11.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "scan",
+   "assess_note": "This engagement is one scan instance; the quarterly cadence needs evidence.",
+   "hub_refs": [
+    "ID.RA-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.3.2",
+   "title": "Quarterly external scanning by an approved scanning vendor",
+   "group": "11",
+   "parent": "11.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Not an ASV scan: external scan results are supporting evidence only.",
+   "hub_refs": [
+    "ID.RA-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.4.1",
+   "title": "Penetration testing methodology",
+   "group": "11",
+   "parent": "11.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "Engagement method gives partial evidence.",
+   "hub_refs": [
+    "ID.RA-01",
+    "ID.IM-02"
+   ],
+   "evidence_hint": [
+    "document",
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.4.5",
+   "title": "Segmentation control testing for card data environment isolation",
+   "group": "11",
+   "parent": "11.4",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Reachability tests toward tagged hosts give partial evidence.",
+   "hub_refs": [
+    "PR.IR-01",
+    "ID.RA-01"
+   ],
+   "evidence_hint": [
+    "scan"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "11.5.1",
+   "title": "Network intrusion detection and prevention coverage",
+   "group": "11",
+   "parent": "11.5",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Sensor configuration gives partial evidence.",
+   "hub_refs": [
+    "DE.CM-01"
+   ],
+   "evidence_hint": [
+    "config",
+    "log"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "11.6.1",
+   "title": "Payment page change and tamper alerting",
+   "group": "11",
+   "parent": "11.6",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Payment page header checks give partial evidence.",
+   "hub_refs": [
+    "DE.CM-09"
+   ],
+   "evidence_hint": [
+    "scan",
+    "config"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": true
+  },
+  {
+   "id": "12.3.4",
+   "title": "Review of hardware and software in use, including end of support",
+   "group": "12",
+   "parent": "12.3",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "End-of-life findings give partial evidence.",
+   "hub_refs": [
+    "ID.AM-08",
+    "ID.RA-01"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.5.1",
+   "title": "Inventory of in-scope system components",
+   "group": "12",
+   "parent": "12.5",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "technical",
+   "assessable": "partial",
+   "assess_note": "Discovery gives partial evidence.",
+   "hub_refs": [
+    "ID.AM-01",
+    "ID.AM-02"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.5.2",
+   "title": "Annual confirmation of card data security scope",
+   "group": "12",
+   "parent": "12.5",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "partial",
+   "assess_note": "Discovery supports scoping; confirmation needs documents.",
+   "hub_refs": [
+    "ID.AM-03"
+   ],
+   "evidence_hint": [
+    "scan",
+    "document"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  },
+  {
+   "id": "12.10.1",
+   "title": "Incident response plan readiness",
+   "group": "12",
+   "parent": "12.10",
+   "level": 3,
+   "kind": "requirement",
+   "nature": "organisational",
+   "assessable": "no",
+   "assess_note": "Incident response plans and exercises are outside a technical scan.",
+   "hub_refs": [
+    "RS.MA-01"
+   ],
+   "evidence_hint": [
+    "document",
+    "interview"
+   ],
+   "aliases": [],
+   "confidence": "medium",
+   "ref_status": "verify",
+   "cde_conditional": false
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+﻿{
+    "engagement":  "SAMPLE - internal posture assessment (example only)",
+    "lastUpdated":  "2026-10-30T17:51:23+00:00",
+    "phase":  "Completed",
+    "mode":  "EXECUTE (autonomous Tier-1)",
+    "tasks":  {
+                  "T1-DISC-CIDR-01":  {
+                                          "taskId":  "T1-DISC-CIDR-01",
+                                          "phase":  "Phase 1: Discovery",
+                                          "tool":  "nmap",
+                                          "target":  "10.50.10.0/24",
+                                          "status":  "FALLBACK_USED",
+                                          "updatedAt":  "2026-10-30T17:50:46+00:00"
+                                      },
+                  "T1-DISC-CIDR-02":  {
+                                          "taskId":  "T1-DISC-CIDR-02",
+                                          "phase":  "Phase 1: Discovery",
+                                          "tool":  "nmap",
+                                          "target":  "10.50.20.0/24",
+                                          "status":  "FALLBACK_USED",
+                                          "updatedAt":  "2026-10-30T17:50:46+00:00"
+                                      },
+                  "T1-SVC-HOST-001":  {
+                                          "taskId":  "T1-SVC-HOST-001",
+                                          "phase":  "Phase 2: Service Scan",
+                                          "tool":  "nmap",
+                                          "target":  "10.50.30.15",
+                                          "status":  "FALLBACK_USED",
+                                          "updatedAt":  "2026-10-30T17:50:46+00:00"
+                                      },
+                  "T1-HOST-POSTURE-01":  {
+                                             "taskId":  "T1-HOST-POSTURE-01",
+                                             "phase":  "Phase 3: Host \u0026 Wi-Fi Audit",
+                                             "tool":  "native-posture-collector",
+                                             "target":  "EXAMPLE-PC",
+                                             "status":  "COMPLETED",
+                                             "updatedAt":  "2026-10-30T17:50:49+00:00"
+                                         },
+                  "T1-EXPANDED-DISCOVERY-01":  {
+                                                   "taskId":  "T1-EXPANDED-DISCOVERY-01",
+                                                   "phase":  "Phase 3b: Expanded Discovery",
+                                                   "tool":  "Invoke-ExpandedDiscovery.ps1",
+                                                   "target":  "enterprise-scope",
+                                                   "status":  "COMPLETED",
+                                                   "updatedAt":  "2026-10-30T17:50:58+00:00"
+                                               },
+                  "T2-VLAN-ISOLATION-01":  {
+                                               "taskId":  "T2-VLAN-ISOLATION-01",
+                                               "phase":  "Phase 4: Tier-2 Execution",
+                                               "tool":  "Invoke-Tier2And3Validation.ps1",
+                                               "target":  "10.50.30.15",
+                                               "status":  "COMPLETED",
+                                               "updatedAt":  "2026-10-30T17:51:08+00:00"
+                                           },
+                  "T2-CRED-AUDIT-01":  {
+                                           "taskId":  "T2-CRED-AUDIT-01",
+                                           "phase":  "Phase 4: Tier-2 Execution",
+                                           "tool":  "Invoke-Tier2And3Validation.ps1",
+                                           "target":  "10.50.30.15",
+                                           "status":  "COMPLETED",
+                                           "updatedAt":  "2026-10-30T17:51:08+00:00"
+                                       },
+                  "T2-NHI-OAUTH-01":  {
+                                          "taskId":  "T2-NHI-OAUTH-01",
+                                          "phase":  "Phase 4: Tier-2 Execution",
+                                          "tool":  "Invoke-Tier2And3Validation.ps1",
+                                          "target":  "10.50.30.15",
+                                          "status":  "COMPLETED",
+                                          "updatedAt":  "2026-10-30T17:51:08+00:00"
+                                      },
+                  "T2-DB-HANDSHAKE-01":  {
+                                             "taskId":  "T2-DB-HANDSHAKE-01",
+                                             "phase":  "Phase 4: Tier-2 Execution",
+                                             "tool":  "Invoke-Tier2And3Validation.ps1",
+                                             "target":  "10.50.30.15",
+                                             "status":  "COMPLETED",
+                                             "updatedAt":  "2026-10-30T17:51:09+00:00"
+                                         },
+                  "T2-CLOUD-CSPM-01":  {
+                                           "taskId":  "T2-CLOUD-CSPM-01",
+                                           "phase":  "Phase 4: Tier-2 Execution",
+                                           "tool":  "Invoke-Tier2And3Validation.ps1",
+                                           "target":  "10.50.30.15",
+                                           "status":  "COMPLETED",
+                                           "updatedAt":  "2026-10-30T17:51:10+00:00"
+                                       },
+                  "T2-EMAIL-SPOOFCHECK-01":  {
+                                                 "taskId":  "T2-EMAIL-SPOOFCHECK-01",
+                                                 "phase":  "Phase 4: Tier-2 Execution",
+                                                 "tool":  "Invoke-Tier2And3Validation.ps1",
+                                                 "target":  "10.50.30.15",
+                                                 "status":  "COMPLETED",
+                                                 "updatedAt":  "2026-10-30T17:51:10+00:00"
+                                             },
+                  "T2-APPSEC-SCAN-01":  {
+                                            "taskId":  "T2-APPSEC-SCAN-01",
+                                            "phase":  "Phase 4: Tier-2 Execution",
+                                            "tool":  "Invoke-Tier2And3Validation.ps1",
+                                            "target":  "10.50.30.15",
+                                            "status":  "COMPLETED",
+                                            "updatedAt":  "2026-10-30T17:51:10+00:00"
+                                        },
+                  "T2-K8S-BENCH-01":  {
+                                          "taskId":  "T2-K8S-BENCH-01",
+                                          "phase":  "Phase 4: Tier-2 Execution",
+                                          "tool":  "Invoke-Tier2And3Validation.ps1",
+                                          "target":  "10.50.30.15",
+                                          "status":  "COMPLETED",
+                                          "updatedAt":  "2026-10-30T17:51:10+00:00"
+                                      },
+                  "T2-HOST-PRIVESC-01":  {
+                                             "taskId":  "T2-HOST-PRIVESC-01",
+                                             "phase":  "Phase 4: Tier-2 Execution",
+                                             "tool":  "Invoke-Tier2And3Validation.ps1",
+                                             "target":  "10.50.30.15",
+                                             "status":  "COMPLETED",
+                                             "updatedAt":  "2026-10-30T17:51:11+00:00"
+                                         },
+                  "T2-OT-BOUNDARY-01":  {
+                                            "taskId":  "T2-OT-BOUNDARY-01",
+                                            "phase":  "Phase 4: Tier-2 Execution",
+                                            "tool":  "Invoke-Tier2And3Validation.ps1",
+                                            "target":  "10.50.30.15",
+                                            "status":  "COMPLETED",
+                                            "updatedAt":  "2026-10-30T17:51:12+00:00"
+                                        },
+                  "T2-CRYPTO-CIPHERS-01":  {
+                                               "taskId":  "T2-CRYPTO-CIPHERS-01",
+                                               "phase":  "Phase 4: Tier-2 Execution",
+                                               "tool":  "Invoke-Tier2And3Validation.ps1",
+                                               "target":  "10.50.30.15",
+                                               "status":  "COMPLETED",
+                                               "updatedAt":  "2026-10-30T17:51:12+00:00"
+                                           },
+                  "T2-AI-REDTEAM-01":  {
+                                           "taskId":  "T2-AI-REDTEAM-01",
+                                           "phase":  "Phase 4: Tier-2 Execution",
+                                           "tool":  "Invoke-Tier2And3Validation.ps1",
+                                           "target":  "10.50.30.15",
+                                           "status":  "COMPLETED",
+                                           "updatedAt":  "2026-10-30T17:51:14+00:00"
+                                       },
+                  "T3-HARDENING-FINAL-01":  {
+                                                "taskId":  "T3-HARDENING-FINAL-01",
+                                                "phase":  "Phase 5: Tier-3 Execution",
+                                                "tool":  "Invoke-Tier2And3Validation.ps1",
+                                                "target":  "10.50.30.15",
+                                                "status":  "COMPLETED",
+                                                "updatedAt":  "2026-10-30T17:51:17+00:00"
+                                            },
+                  "T3-PURPLE-TELEMETRY-01":  {
+                                                 "taskId":  "T3-PURPLE-TELEMETRY-01",
+                                                 "phase":  "Phase 5: Tier-3 Execution",
+                                                 "tool":  "Invoke-Tier2And3Validation.ps1",
+                                                 "target":  "10.50.30.15",
+                                                 "status":  "DENIED_OR_FAILED",
+                                                 "updatedAt":  "2026-10-30T17:51:17+00:00"
+                                             },
+                  "T3-IAM-CANARY-01":  {
+                                           "taskId":  "T3-IAM-CANARY-01",
+                                           "phase":  "Phase 5: Tier-3 Execution",
+                                           "tool":  "Invoke-Tier2And3Validation.ps1",
+                                           "target":  "10.50.30.15",
+                                           "status":  "DENIED_OR_FAILED",
+                                           "updatedAt":  "2026-10-30T17:51:17+00:00"
+                                       },
+                  "T3-NHI-CANARY-01":  {
+                                           "taskId":  "T3-NHI-CANARY-01",
+                                           "phase":  "Phase 5: Tier-3 Execution",
+                                           "tool":  "Invoke-Tier2And3Validation.ps1",
+                                           "target":  "10.50.30.15",
+                                           "status":  "DENIED_OR_FAILED",
+                                           "updatedAt":  "2026-10-30T17:51:17+00:00"
+                                       },
+                  "T3-DB-CANARY-01":  {
+                                          "taskId":  "T3-DB-CANARY-01",
+                                          "phase":  "Phase 5: Tier-3 Execution",
+                                          "tool":  "Invoke-Tier2And3Validation.ps1",
+                                          "target":  "10.50.30.15",
+                                          "status":  "DENIED_OR_FAILED",
+                                          "updatedAt":  "2026-10-30T17:51:18+00:00"
+                                      },
+                  "T3-CLOUD-CANARY-01":  {
+                                             "taskId":  "T3-CLOUD-CANARY-01",
+                                             "phase":  "Phase 5: Tier-3 Execution",
+                                             "tool":  "Invoke-Tier2And3Validation.ps1",
+                                             "target":  "10.50.30.15",
+                                             "status":  "COMPLETED",
+                                             "updatedAt":  "2026-10-30T17:51:19+00:00"
+                                         },
+                  "T3-EMAIL-CANARY-01":  {
+                                             "taskId":  "T3-EMAIL-CANARY-01",
+                                             "phase":  "Phase 5: Tier-3 Execution",
+                                             "tool":  "Invoke-Tier2And3Validation.ps1",
+                                             "target":  "10.50.30.15",
+                                             "status":  "COMPLETED",
+                                             "updatedAt":  "2026-10-30T17:51:19+00:00"
+                                         },
+                  "T3-APPSEC-CANARY-01":  {
+                                              "taskId":  "T3-APPSEC-CANARY-01",
+                                              "phase":  "Phase 5: Tier-3 Execution",
+                                              "tool":  "Invoke-Tier2And3Validation.ps1",
+                                              "target":  "10.50.30.15",
+                                              "status":  "COMPLETED",
+                                              "updatedAt":  "2026-10-30T17:51:19+00:00"
+                                          },
+                  "T3-K8S-CANARY-01":  {
+                                           "taskId":  "T3-K8S-CANARY-01",
+                                           "phase":  "Phase 5: Tier-3 Execution",
+                                           "tool":  "Invoke-Tier2And3Validation.ps1",
+                                           "target":  "10.50.30.15",
+                                           "status":  "COMPLETED",
+                                           "updatedAt":  "2026-10-30T17:51:19+00:00"
+                                       },
+                  "T3-OT-CANARY-01":  {
+                                          "taskId":  "T3-OT-CANARY-01",
+                                          "phase":  "Phase 5: Tier-3 Execution",
+                                          "tool":  "Invoke-Tier2And3Validation.ps1",
+                                          "target":  "10.50.30.15",
+                                          "status":  "COMPLETED",
+                                          "updatedAt":  "2026-10-30T17:51:19+00:00"
+                                      },
+                  "T3-CRYPTO-CANARY-01":  {
+                                              "taskId":  "T3-CRYPTO-CANARY-01",
+                                              "phase":  "Phase 5: Tier-3 Execution",
+                                              "tool":  "Invoke-Tier2And3Validation.ps1",
+                                              "target":  "10.50.30.15",
+                                              "status":  "COMPLETED",
+                                              "updatedAt":  "2026-10-30T17:51:20+00:00"
+                                          },
+                  "T3-AI-CANARY-01":  {
+                                          "taskId":  "T3-AI-CANARY-01",
+                                          "phase":  "Phase 5: Tier-3 Execution",
+                                          "tool":  "Invoke-Tier2And3Validation.ps1",
+                                          "target":  "10.50.30.15",
+                                          "status":  "COMPLETED",
+                                          "updatedAt":  "2026-10-30T17:51:22+00:00"
+                                      }
+              }
+}

@@ -1,0 +1,38 @@
+{
+ "_comment": "SYNTHETIC E2E fixture (tools/tests/e2e). Invented data: not a real host, vendor advisory or lifecycle date.",
+ "outputs": {
+  "os.release": "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=debian\n",
+  "os.kernel": "Linux 6.1.0-21-amd64 x86_64\n",
+  "pkg.detect": "/usr/bin/dpkg-query\n",
+  "pkg.dpkg": "ii \topenssl\t3.0.11-1~deb12u2\tamd64\topenssl\t3.0.11-1~deb12u2\nii \tlibssl3\t3.0.11-1~deb12u2\tamd64\topenssl\t3.0.11-1~deb12u2\nii \tbash\t5.2.15-3\tamd64\tbash\t5.2.15-3\nii \topenssh-server\t1:9.2p1-2+deb12u3\tamd64\topenssh\t1:9.2p1-2+deb12u3\nii \tlinux-image-6.1.0-21-amd64\t6.1.90-1\tamd64\tlinux\t6.1.90-1\n",
+  "upd.reboot": [
+   "",
+   2,
+   "ls: cannot access '/run/reboot-required': No such file or directory"
+  ],
+  "upd.apt_auto": "APT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\n",
+  "cfg.sshd_dropins": "PasswordAuthentication no\nPermitRootLogin no\n",
+  "cfg.sshd_main": "Include /etc/ssh/sshd_config.d/*.conf\nX11Forwarding no\n",
+  "cfg.listen": "tcp   LISTEN 0 128 0.0.0.0:22 0.0.0.0:*\n",
+  "cfg.passwd": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1::/usr/sbin:/usr/sbin/nologin\nsimadmin:x:1000:1000::/home/simadmin:/bin/bash\n",
+  "cfg.groups": "sudo:x:27:simadmin\n",
+  "cfg.selinux": [
+   "",
+   127
+  ],
+  "cfg.apparmor": "Y\n",
+  "cfg.fw_units": [
+   "inactive\ninactive\nactive\n",
+   3
+  ],
+  "cfg.auditd": "active\n",
+  "cfg.perms": "644 root root /etc/passwd\n640 root shadow /etc/shadow\n640 root shadow /etc/gshadow\n600 root root /etc/ssh/sshd_config\n",
+  "cfg.sysctl": "0\n2\n",
+  "cfg.timesync": "yes\n",
+  "sudo.sshd_t": "permitrootlogin no\npasswordauthentication no\nx11forwarding no\nmaxauthtries 3\n",
+  "sudo.nft": "table inet filter {\n chain input {\n type filter hook input priority 0; policy drop;\n tcp dport 22 accept\n }\n}\n",
+  "sudo.iptables": "",
+  "sudo.ufw": "Status: inactive\n",
+  "sudo.auditctl": "-w /etc/passwd -p wa\n"
+ }
+}

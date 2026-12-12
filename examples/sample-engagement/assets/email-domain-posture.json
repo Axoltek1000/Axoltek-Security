@@ -1,0 +1,21 @@
+﻿{
+    "domain":  "corp.example.internal",
+    "collectedAt":  "2026-10-30T17:50:59+00:00",
+    "hasMx":  true,
+    "mxRecords":  [
+                      "mail.corp.example.internal (pref 10)",
+                      "smtp-backup.corp.example.internal (pref 20)"
+                  ],
+    "hasSpf":  true,
+    "spfRecord":  "v=spf1 include:_spf.google.com +all",
+    "spfPolicy":  "insecure (+all)",
+    "hasDmarc":  false,
+    "dmarcRecord":  "",
+    "dmarcPolicy":  "missing",
+    "hasDkim":  false,
+    "dkimSelectors":  [
+
+                      ],
+    "hasMtaSts":  false,
+    "hasDnssec":  false
+}

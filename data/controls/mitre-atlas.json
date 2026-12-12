@@ -1,0 +1,28 @@
+{
+  "schema": "axoltek.control-catalog/1",
+  "framework": "MITRE-ATLAS",
+  "title": "MITRE ATLAS (Adversarial Threat Landscape for AI Systems) - selected techniques",
+  "version": "selected (2025)",
+  "attribution": "MITRE ATLAS(TM), (c) The MITRE Corporation. Technique IDs referenced under MITRE's terms of use; names are Axoltek's own short paraphrases. No MITRE endorsement is implied.",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text. 'confidence' marks how sure the maintainers are that the ID and scope are exact; verify 'medium' or 'unverified' entries against the published standard before relying on them.",
+  "source": "https://atlas.mitre.org/",
+  "controls": [
+    {"id": "AML.T0051", "tactic_hint": "Initial Access / Execution", "title": "LLM prompt injection", "confidence": "high"},
+    {"id": "AML.T0051.000", "tactic_hint": "Initial Access / Execution", "title": "LLM prompt injection: direct", "confidence": "high"},
+    {"id": "AML.T0051.001", "tactic_hint": "Initial Access / Execution", "title": "LLM prompt injection: indirect (via retrieved or ingested data)", "confidence": "high"},
+    {"id": "AML.T0054", "tactic_hint": "Privilege Escalation / Defense Evasion", "title": "LLM jailbreak", "confidence": "high"},
+    {"id": "AML.T0056", "tactic_hint": "Discovery / Exfiltration", "title": "LLM meta prompt (system prompt) extraction", "confidence": "medium"},
+    {"id": "AML.T0057", "tactic_hint": "Exfiltration", "title": "LLM data leakage", "confidence": "medium"},
+    {"id": "AML.T0053", "tactic_hint": "Execution / Privilege Escalation", "title": "LLM plugin / tool compromise", "confidence": "medium"},
+    {"id": "AML.T0010", "tactic_hint": "Initial Access", "title": "AI supply chain compromise", "confidence": "high"},
+    {"id": "AML.T0018", "tactic_hint": "Persistence / ML Attack Staging", "title": "Backdoor ML model", "confidence": "high"},
+    {"id": "AML.T0020", "tactic_hint": "Resource Development", "title": "Poison training data", "confidence": "high"},
+    {"id": "AML.T0024", "tactic_hint": "Exfiltration", "title": "Exfiltration via AI inference API", "confidence": "high"},
+    {"id": "AML.T0029", "tactic_hint": "Impact", "title": "Denial of AI service", "confidence": "high"},
+    {"id": "AML.T0034", "tactic_hint": "Impact", "title": "Cost harvesting", "confidence": "high"},
+    {"id": "AML.T0040", "tactic_hint": "AI Model Access", "title": "AI model inference API access", "confidence": "high"},
+    {"id": "AML.T0043", "tactic_hint": "ML Attack Staging", "title": "Craft adversarial data", "confidence": "high"},
+    {"id": "AML.T0049", "tactic_hint": "Initial Access", "title": "Exploit public-facing application", "confidence": "medium"},
+    {"id": "AML.T0055", "tactic_hint": "Credential Access", "title": "Unsecured credentials", "confidence": "medium"}
+  ]
+}

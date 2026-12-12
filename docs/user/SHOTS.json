@@ -1,0 +1,864 @@
+{
+  "_comment": "Screenshots the user guide (docs/user/<lang>/*.md) needs. Captured in P5 (pending_shots in _i18n_ramp.json must be empty at P5 sign-off) by the screenshot tool into tools/axoltek/tutorial/img/<lang>/<id>.png (one set per GUI language, shared with the GUI guided tour). source=gui: anchor_id is an element id that must exist in tools/gui_server.py (the element scrolled into view; a help window is created on the fly and has no fixed id, so its anchor is an element in the card whose help it shows); source=report: taken from a rendered report. setup names steps from the capture tool's fixed vocabulary; clip is a CSS selector, a list of selectors (their bounding box) or 'viewport'. setup, clip and theme must equal the doc entry of the same id in tools/axoltek/tutorial/SHOTLIST.json, which drives tools/tests/capture-gui-screenshots.mjs (checked by tools/axoltek/tests/test_gui_tutorial_shots.py). Use only the sample engagement and simulated hosts: never a real user name, computer name, address or account. Checked by tools/axoltek/tests/test_user_docs_i18n.py. Licence: REUSE.toml (docs/**).",
+  "schema": "axoltek.user-doc-shots/1",
+  "image_dir": "tools/axoltek/tutorial/img/{lang}",
+  "shots": [
+    {
+      "id": "gui-overview",
+      "pages": [
+        "index"
+      ],
+      "what": "Top of the Axoltek window with the Where do I start? panel open.",
+      "source": "gui",
+      "anchor_id": "start-guide",
+      "setup": [
+        "viewport-top",
+        "open-details:#start-guide"
+      ],
+      "theme": "light",
+      "clip": "viewport"
+    },
+    {
+      "id": "help-popup",
+      "pages": [
+        "index"
+      ],
+      "what": "An (i) help window open, showing title, what, when, safe and skip.",
+      "source": "gui",
+      "anchor_id": "scope-pill",
+      "setup": [
+        "open-help:scope"
+      ],
+      "theme": "light",
+      "clip": [
+        ".card:has(#scope-pill) > .card-hd",
+        ".help-panel:not([hidden])"
+      ]
+    },
+    {
+      "id": "setup-wizard-aup",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "Setup wizard, step 0 acceptable-use rules.",
+      "source": "gui",
+      "anchor_id": "wizard-aup",
+      "setup": [
+        "open-wizard"
+      ],
+      "theme": "light",
+      "clip": "#wizard-aup"
+    },
+    {
+      "id": "language-select",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The language list in the header, opened.",
+      "source": "gui",
+      "anchor_id": "lang-select",
+      "setup": [
+        "viewport-top",
+        "focus:#lang-select"
+      ],
+      "theme": "light",
+      "clip": "header"
+    },
+    {
+      "id": "start-guide",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Where do I start? panel with its goals.",
+      "source": "gui",
+      "anchor_id": "start-guide",
+      "setup": [
+        "open-details:#start-guide"
+      ],
+      "theme": "light",
+      "clip": "#start-guide"
+    },
+    {
+      "id": "scope-card",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "01 Scope & Engagement card filled with demo names and the box ticked.",
+      "source": "gui",
+      "anchor_id": "btn-apply-auth",
+      "setup": [
+        "set-tier:1",
+        "fill-demo-scope"
+      ],
+      "theme": "light",
+      "clip": ".card:has(#btn-apply-auth)"
+    },
+    {
+      "id": "tier-card",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "02 Execution Tier card with Tier 1 selected.",
+      "source": "gui",
+      "anchor_id": "tier-badge",
+      "setup": [
+        "set-tier:1"
+      ],
+      "theme": "light",
+      "clip": ".card:has(#tier-badge)"
+    },
+    {
+      "id": "run-controls",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "Scan speed profile and the Run, Emergency Stop and Start Fresh buttons.",
+      "source": "gui",
+      "anchor_id": "run-btn",
+      "setup": [
+        "set-tier:1"
+      ],
+      "theme": "light",
+      "clip": [
+        "label[for=scan-profile-select]",
+        "#run-btn",
+        "#reset-btn",
+        ".help-row:has([data-help=\"run.controls\"])"
+      ]
+    },
+    {
+      "id": "stepper-live",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "Execution Stepper during a simulated run.",
+      "source": "gui",
+      "anchor_id": "run-status-pill",
+      "setup": [
+        "simulated-run:live"
+      ],
+      "theme": "light",
+      "clip": ".card:has(#run-status-pill)"
+    },
+    {
+      "id": "deliverables-card",
+      "pages": [
+        "user-guide",
+        "reports"
+      ],
+      "what": "04 Deliverables card after a run of the sample engagement.",
+      "source": "gui",
+      "anchor_id": "report-date-pill",
+      "setup": [
+        "sample-engagement"
+      ],
+      "theme": "light",
+      "clip": ".card:has(#report-date-pill)"
+    },
+    {
+      "id": "cred-overview",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Look inside your computers card at Tier 2 with its five tabs.",
+      "source": "gui",
+      "anchor_id": "cw-stepper",
+      "setup": [
+        "set-tier:2"
+      ],
+      "theme": "light",
+      "clip": "#env-card"
+    },
+    {
+      "id": "cred-step1-permission",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 1: Windows and Linux tick boxes.",
+      "source": "gui",
+      "anchor_id": "env-linux-authorize",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:1"
+      ],
+      "theme": "light",
+      "clip": "#cw-step-1"
+    },
+    {
+      "id": "cred-step1-record",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 1: written permission form filled with synthetic demo values.",
+      "source": "gui",
+      "anchor_id": "cw-auth",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:1",
+        "fill-demo-authorization"
+      ],
+      "theme": "light",
+      "clip": "#cw-auth"
+    },
+    {
+      "id": "cred-step2-windows",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 2: Windows sign-in fields (password box empty) and What will be read.",
+      "source": "gui",
+      "anchor_id": "cw-2a",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:2",
+        "fill-demo-host:windows"
+      ],
+      "theme": "light",
+      "clip": "#cw-2a"
+    },
+    {
+      "id": "cred-step2-linux",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 2: Linux sign-in choices with the SSH agent selected.",
+      "source": "gui",
+      "anchor_id": "cw-2b",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:2",
+        "fill-demo-host:linux"
+      ],
+      "theme": "light",
+      "clip": "#cw-2b"
+    },
+    {
+      "id": "cred-step2-create-key",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 2: Create a scanning key result with a synthetic public key and authorized_keys line.",
+      "source": "gui",
+      "anchor_id": "cw-ssh-create-box",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:2",
+        "show-demo-scan-key"
+      ],
+      "theme": "light",
+      "clip": "#cw-ssh-create-box"
+    },
+    {
+      "id": "cred-step3-hostkeys",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 3: server identity table with New and Already trusted rows.",
+      "source": "gui",
+      "anchor_id": "cw-hk-table",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:3",
+        "show-fingerprint-dialog"
+      ],
+      "theme": "light",
+      "clip": "#cw-step-3"
+    },
+    {
+      "id": "cred-step3-changed",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 3: a CHANGED row with the Replace trusted identity button.",
+      "source": "gui",
+      "anchor_id": "cw-hk-table",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:3",
+        "show-fingerprint-dialog:changed"
+      ],
+      "theme": "light",
+      "clip": "#cw-hk-table"
+    },
+    {
+      "id": "cred-step4-sudo",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 4: administrator checks with the read-only command list.",
+      "source": "gui",
+      "anchor_id": "cw-sudo-cmds",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:4"
+      ],
+      "theme": "light",
+      "clip": "#cw-step-4"
+    },
+    {
+      "id": "cred-step5-review",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Step 5: review summary.",
+      "source": "gui",
+      "anchor_id": "cw-review",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:5"
+      ],
+      "theme": "light",
+      "clip": "#cw-step-5"
+    },
+    {
+      "id": "cred-results",
+      "pages": [
+        "credentialed-collection"
+      ],
+      "what": "Credentialed results table after a simulated run, with What to do hints.",
+      "source": "gui",
+      "anchor_id": "cw-res-table",
+      "setup": [
+        "simulated-run",
+        "set-tier:2",
+        "open-results"
+      ],
+      "theme": "light",
+      "clip": "#cw-results"
+    },
+    {
+      "id": "vulndata-status",
+      "pages": [
+        "vulnerability-content"
+      ],
+      "what": "Vulnerability data on this computer, with fresh, old and not downloaded sources.",
+      "source": "gui",
+      "anchor_id": "cw-vuln-list",
+      "setup": [
+        "set-tier:2",
+        "cw-tab:5",
+        "fixture-feed-status"
+      ],
+      "theme": "light",
+      "clip": "#cw-vuln-list"
+    },
+    {
+      "id": "frameworks-selector",
+      "pages": [
+        "compliance-frameworks"
+      ],
+      "what": "Frameworks in the report with ISO 27001 and SOC 2 ticked.",
+      "source": "gui",
+      "anchor_id": "fw-section",
+      "setup": [
+        "load-frameworks"
+      ],
+      "theme": "light",
+      "clip": "#fw-section"
+    },
+    {
+      "id": "auditor-pack",
+      "pages": [
+        "auditor-evidence-pack"
+      ],
+      "what": "Auditor evidence pack options after a build of the sample engagement.",
+      "source": "gui",
+      "anchor_id": "pack-build",
+      "setup": [
+        "sample-engagement",
+        "load-frameworks",
+        "build-pack"
+      ],
+      "theme": "light",
+      "clip": "section:has(#pack-build)"
+    },
+    {
+      "id": "audience-versions",
+      "pages": [
+        "reports"
+      ],
+      "what": "Audience versions of the report, opened.",
+      "source": "gui",
+      "anchor_id": "aad-var",
+      "setup": [
+        "sample-engagement",
+        "open-details:#aad-var"
+      ],
+      "theme": "light",
+      "clip": "#aad-var"
+    },
+    {
+      "id": "defence-console",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Defence console tab (03) with the live feed of a demo adaptive defence run.",
+      "source": "gui",
+      "anchor_id": "defence-tab",
+      "setup": [
+        "sample-engagement",
+        "demo-swarm",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#defence-tab"
+    },
+    {
+      "id": "defence-ai-settings",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Defence AI settings card and the Check an AI model card (AI off, no model checked) in the Defence console tab.",
+      "source": "gui",
+      "anchor_id": "dai-card",
+      "setup": [
+        "sample-engagement",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": [
+        "#dai-card",
+        "#dai-eval-card"
+      ]
+    },
+    {
+      "id": "defence-approvals",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Needs your OK cards in the Defence console tab (synthetic demo queue: Tier 2 cards, a batch, a recommendation-only card and a Tier 3 card that needs a second person).",
+      "source": "gui",
+      "anchor_id": "apr-card",
+      "setup": [
+        "sample-engagement",
+        "demo-approvals",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#apr-card"
+    },
+    {
+      "id": "defence-policy-wizard",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Signed Tier-2 policy card in the Defence console tab (a synthetic signed policy for one check class).",
+      "source": "gui",
+      "anchor_id": "t2w-card",
+      "setup": [
+        "sample-engagement",
+        "demo-approvals",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#t2w-card"
+    },
+    {
+      "id": "defence-routes",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "Likely next attacker moves (three predicted routes, each marked as a prediction, with the stages, the choke points and the attack phase coverage grid) from lane A's synthetic watch-mode demo.",
+      "source": "gui",
+      "anchor_id": "rte-card",
+      "setup": [
+        "sample-engagement",
+        "demo-watch",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#rte-card"
+    },
+    {
+      "id": "defence-watch",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Watch mode card: off by default, the heartbeat of a demo watch, the Run while I'm away (Windows task) controls and what the watcher noticed, with a tarpit suggestion to download.",
+      "source": "gui",
+      "anchor_id": "wch-card",
+      "setup": [
+        "sample-engagement",
+        "demo-watch",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#wch-card"
+    },
+    {
+      "id": "defence-alert-setup",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Alerts and second person card with two example approvers, the loopback public address and the alert service start and stop buttons.",
+      "source": "gui",
+      "anchor_id": "alr-card",
+      "setup": [
+        "sample-engagement",
+        "demo-watch",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#alr-card"
+    },
+    {
+      "id": "defence-log-import",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Import logs card with the file picker, the log kind list and two synthetic imported logs.",
+      "source": "gui",
+      "anchor_id": "imp-card",
+      "setup": [
+        "sample-engagement",
+        "demo-watch",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#imp-card"
+    },
+    {
+      "id": "defence-ceremony",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Fix catalogue key card before the owner's key ceremony: the waiting note, step 1 (read the list of fixes) and step 2 (name, passphrase typed twice, I read the list).",
+      "source": "gui",
+      "anchor_id": "cer-card",
+      "setup": [
+        "sample-engagement",
+        "demo-respond",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#cer-card"
+    },
+    {
+      "id": "defence-exec",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "Fixes that ran (synthetic demo): each with check before, fix, check after and undo, who approved it, the re-check result and one refused fix.",
+      "source": "gui",
+      "anchor_id": "exe-box",
+      "setup": [
+        "sample-engagement",
+        "demo-respond",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": [
+        "#exe-box",
+        "#exe-list"
+      ]
+    },
+    {
+      "id": "defence-response",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "Response drafts (synthetic demo): one released, one waiting for two people and one single-warning draft, with the files to download.",
+      "source": "gui",
+      "anchor_id": "rsp-card",
+      "setup": [
+        "sample-engagement",
+        "demo-respond",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#rsp-card"
+    },
+    {
+      "id": "defence-decoys",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "Decoys (synthetic demo): proposed, released for a person to place, and placed with its end date.",
+      "source": "gui",
+      "anchor_id": "dcy-card",
+      "setup": [
+        "sample-engagement",
+        "demo-respond",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#dcy-card"
+    },
+    {
+      "id": "defence-replay",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "Prove detections fire: the sample attacks by attack stage (fired, partly, missed) and the Run the sample attacks button.",
+      "source": "gui",
+      "anchor_id": "rpl-card",
+      "setup": [
+        "sample-engagement",
+        "demo-respond",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#rpl-card"
+    },
+    {
+      "id": "defence-sandbox",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Script safety box card before its check: the checks, the Check button, the away switch (off) and the firewall rule under Advanced.",
+      "source": "gui",
+      "anchor_id": "sbx-card",
+      "setup": [
+        "sample-engagement",
+        "demo-respond",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#sbx-card"
+    },
+    {
+      "id": "defence-connectors",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Defence connectors card: the vault state, the saved connectors with their last connection test, and the Add connector button (secrets are never shown).",
+      "source": "gui",
+      "anchor_id": "adf-conn-card",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#adf-conn-card",
+      "max_height": 1000
+    },
+    {
+      "id": "defence-live-mode",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Live mode card: the readiness list (vault, connectors, two approvers with phones, scope, time limits) and the switch that needs the typed word.",
+      "source": "gui",
+      "anchor_id": "adf-mode-card",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#adf-mode-card"
+    },
+    {
+      "id": "defence-approver-devices",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The Approvers and their phones card: each approver with their own enrolled phone and the Enrol a device button (the link goes only to that person's own phone).",
+      "source": "gui",
+      "anchor_id": "adf-appr-card",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#adf-appr-card",
+      "max_height": 1000
+    },
+    {
+      "id": "defence-war-room",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The War room card: the sealed war room for the incident, the containment plans with their steps, an undo plan waiting for two people and a plan waiting for approval.",
+      "source": "gui",
+      "anchor_id": "adf-war-card",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#adf-war-card",
+      "max_height": 1000
+    },
+    {
+      "id": "defence-timeline",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The What happened card: the live run step by step (check before, saved settings, action, checked again) with Prepare undo.",
+      "source": "gui",
+      "anchor_id": "adf-tl-card",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#adf-tl-card",
+      "max_height": 1000
+    },
+    {
+      "id": "warroom-card",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The live war room open for one incident: the first card in plain language (title, who it waits for, the clock line, In everyday terms, What is happening, what Go does, the risks, Can it be undone?, what is at stake and the two approval slots).",
+      "source": "gui",
+      "anchor_id": "wr-room",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence",
+        "open-warroom"
+      ],
+      "theme": "light",
+      "clip": "#wr-room .wr-card-pinned",
+      "max_height": 1200
+    },
+    {
+      "id": "warroom-analogy",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The top of a war-room card: the title, the line saying who it waits for, the clock line and the In everyday terms comparison.",
+      "source": "gui",
+      "anchor_id": "wr-room",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence",
+        "open-warroom"
+      ],
+      "theme": "light",
+      "clip": [
+        "#wr-room .wr-card-pinned .wr-card-head",
+        "#wr-room .wr-card-pinned .wr-analogy"
+      ]
+    },
+    {
+      "id": "warroom-countdown",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The clock line at the top of a war-room card: time since the first warning, counting up, as a reminder (nothing happens by itself).",
+      "source": "gui",
+      "anchor_id": "wr-room",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence",
+        "open-warroom"
+      ],
+      "theme": "light",
+      "clip": [
+        "#wr-room .wr-card-pinned .wr-card-head",
+        "#wr-room .wr-card-pinned .wr-countdown"
+      ]
+    },
+    {
+      "id": "warroom-ai-helper",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The AI helper card: the suggested local model for this computer, the AI policy and the switches for rewording cards and answering questions (off until you save them).",
+      "source": "gui",
+      "anchor_id": "wr-ai-card",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence"
+      ],
+      "theme": "light",
+      "clip": "#wr-ai-card",
+      "max_height": 1000
+    },
+    {
+      "id": "warroom-phone",
+      "pages": [
+        "user-guide"
+      ],
+      "what": "The war-room cards at phone width: the same one-column layout the phone link uses on the second approver's enrolled phone, with the clock line on top of every card.",
+      "source": "gui",
+      "anchor_id": "wr-room",
+      "setup": [
+        "sample-engagement",
+        "demo-defence",
+        "switch-tab:defence",
+        "open-warroom",
+        "phone-view"
+      ],
+      "theme": "light",
+      "clip": "#wr-room",
+      "max_height": 1200,
+      "min_crop": 0.4
+    },
+    {
+      "id": "report-remediation",
+      "pages": [
+        "reports"
+      ],
+      "what": "Top of the Remediation Plan of the sample engagement.",
+      "source": "report",
+      "anchor_id": null,
+      "setup": [
+        "sample-engagement",
+        "open-report:remediation"
+      ],
+      "theme": "light",
+      "clip": "viewport"
+    },
+    {
+      "id": "report-badges",
+      "pages": [
+        "reports"
+      ],
+      "what": "Finding cards with Confirmed (credentialed) and Potential (version banner) badges.",
+      "source": "report",
+      "anchor_id": null,
+      "setup": [
+        "sample-engagement",
+        "simulated-run",
+        "open-report:dashboard"
+      ],
+      "theme": "light",
+      "clip": [
+        ".finding-card:has(.chip-cred-confirmed_cred)",
+        ".finding-card:has(.chip-cred-potential)"
+      ]
+    },
+    {
+      "id": "report-ruled-out",
+      "pages": [
+        "reports"
+      ],
+      "what": "The Ruled out by credentialed check appendix.",
+      "source": "report",
+      "anchor_id": null,
+      "setup": [
+        "sample-engagement",
+        "simulated-run",
+        "open-report:dashboard"
+      ],
+      "theme": "light",
+      "clip": "#ruled-out-credentialed"
+    },
+    {
+      "id": "report-framework",
+      "pages": [
+        "reports"
+      ],
+      "what": "A framework section (ISO 27001) of the report.",
+      "source": "report",
+      "anchor_id": null,
+      "setup": [
+        "sample-engagement",
+        "open-report:dashboard"
+      ],
+      "theme": "light",
+      "clip": ".fw-gap"
+    }
+  ]
+}

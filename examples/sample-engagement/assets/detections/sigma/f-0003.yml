@@ -1,0 +1,28 @@
+title: Detect End-of-life Windows Server 2012 R2 running an internet-reachable service (F-0003)
+id: 7038e693-724b-5f67-a256-f238bc009bde
+status: test
+description: >-
+  Place high-sensitivity EDR behavioral policies on legacy hosts; alert on any new service creation (Event ID 7045), scheduled task registration (Event ID 4698), or outbound connections from the legacy server to internal subnets.
+references:
+  - Axoltek Finding F-0003
+  - https://attack.mitre.org/techniques/T1190/
+  - https://attack.mitre.org/techniques/T1210/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.detection_gap
+  - attack.t1190
+  - attack.t1210
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 7045
+      - 4698
+  condition: selection
+falsepositives:
+  - Authorized penetration testing activity
+  - Approved administrative maintenance scripts
+level: high

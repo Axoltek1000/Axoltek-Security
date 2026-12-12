@@ -1,0 +1,6 @@
+{
+  "schema": "axoltek.aup-policy/1",
+  "version": "2026-11-19",
+  "policy": "docs/LEGAL.md#1-acceptable-use-policy",
+  "_comment": "Single source of the acceptable-use policy version, read by tools/gui_server.py and tools/easy-run.ps1. Bump it whenever docs/LEGAL.md section 1 changes: every operator is then asked again."
+}

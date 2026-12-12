@@ -1,0 +1,133 @@
+{
+  "schema": "axoltek.aiconfig-rules/1",
+  "version": "2026-11-18",
+  "$comment": "Issue catalogue for the AI dev-tool and agent-config scanner (S-4 / AI-1). The scanner is parse-only: it never runs any hook, task, command or MCP server it reads. Severity here is the default; the scanner may raise it (for example an auto-run task that also downloads and executes).",
+  "issues": {
+    "hook-download-exec": {
+      "severity": "High",
+      "title": "AI agent hook or helper command downloads and executes remote code",
+      "mitre": "T1059 Command and Scripting Interpreter; T1105 Ingress Tool Transfer; T1195.001 Compromise Software Dependencies and Development Tools; ATLAS AML.T0010 ML Supply Chain Compromise",
+      "remediation": "Remove the hook or helper. Agent hooks must call a reviewed, version-controlled local script, never fetch-and-run remote content. Protect .claude/ and similar paths with CODEOWNERS and branch protection, rotate any credential the agent session could reach, and review recent agent sessions on hosts that opened this repo."
+    },
+    "encoded-command": {
+      "severity": "High",
+      "title": "AI agent configuration contains an encoded or obfuscated command",
+      "mitre": "T1027 Obfuscated Files or Information; T1059.001 PowerShell; ATLAS AML.T0010 ML Supply Chain Compromise",
+      "remediation": "Replace the encoded command with a readable, reviewed script. Treat encoded payloads in agent configuration as suspicious until the decoded content has been reviewed by a person (decode offline; never run it)."
+    },
+    "mcp-download-exec": {
+      "severity": "High",
+      "title": "MCP server launch command downloads and executes remote code",
+      "mitre": "T1105 Ingress Tool Transfer; T1195.002 Compromise Software Supply Chain; ATLAS AML.T0010 ML Supply Chain Compromise",
+      "remediation": "Remove the server entry, or replace it with a pinned, locally installed and reviewed MCP server binary or package."
+    },
+    "mcp-unpinned-launcher": {
+      "severity": "Medium",
+      "title": "MCP server launched through npx/uvx/dlx without a pinned version",
+      "mitre": "T1195.002 Compromise Software Supply Chain; ATLAS AML.T0010 ML Supply Chain Compromise; ATLAS AML.T0053 LLM Plugin Compromise",
+      "remediation": "Pin every MCP server to an exact version (for example pkg@1.4.2 or pkg==1.4.2), preferably installed from an internal mirror with a lockfile, so a hijacked or typosquatted release cannot be pulled in at the next launch."
+    },
+    "mcp-runtime-fetch-pinned": {
+      "severity": "Low",
+      "title": "MCP server is fetched from a package registry at every launch (version pinned)",
+      "mitre": "T1195.002 Compromise Software Supply Chain",
+      "remediation": "Prefer installing MCP servers once from an approved mirror and launching the installed binary, so the registry is not contacted at every launch."
+    },
+    "mcp-insecure-transport": {
+      "severity": "Medium",
+      "title": "Remote MCP server configured over plaintext HTTP",
+      "mitre": "T1557 Adversary-in-the-Middle; ATLAS AML.T0053 LLM Plugin Compromise",
+      "remediation": "Use HTTPS (or a loopback-only address) for remote MCP servers and authenticate them."
+    },
+    "wildcard-tool-permissions": {
+      "severity": "High",
+      "title": "AI agent or MCP tools are pre-approved with wildcard permissions",
+      "mitre": "ATLAS AML.T0053 LLM Plugin Compromise; ATLAS AML.T0051 LLM Prompt Injection; T1059 Command and Scripting Interpreter",
+      "remediation": "Replace wildcard allow rules with a short list of specific, low-risk tools. Keep human approval for shell, file-write, network and MCP tools that change state (OWASP LLM06 Excessive Agency)."
+    },
+    "permission-bypass-mode": {
+      "severity": "High",
+      "title": "AI agent configured to bypass permission prompts",
+      "mitre": "ATLAS AML.T0051 LLM Prompt Injection; ATLAS AML.T0053 LLM Plugin Compromise",
+      "remediation": "Remove bypass/skip-permission modes from shared and user configuration. Use them only inside disposable, network-isolated sandboxes."
+    },
+    "auto-enable-project-mcp": {
+      "severity": "Medium",
+      "title": "AI agent automatically enables every MCP server a repository declares",
+      "mitre": "T1195.002 Compromise Software Supply Chain; ATLAS AML.T0053 LLM Plugin Compromise",
+      "remediation": "Turn off automatic enablement (enableAllProjectMcpServers) and approve project MCP servers one by one after review."
+    },
+    "auto-run-task": {
+      "severity": "Medium",
+      "title": "Editor task runs automatically when the folder is opened",
+      "mitre": "T1204.002 User Execution: Malicious File; T1059 Command and Scripting Interpreter",
+      "remediation": "Remove runOn: folderOpen from shared tasks.json files and set task.allowAutomaticTasks to off. Keep workspace trust enabled so untrusted repositories cannot run tasks."
+    },
+    "task-download-exec": {
+      "severity": "Medium",
+      "title": "Editor task downloads and executes remote code",
+      "mitre": "T1105 Ingress Tool Transfer; T1059 Command and Scripting Interpreter",
+      "remediation": "Replace the task with a reviewed local script and remove the remote fetch."
+    },
+    "auto-approve-tools": {
+      "severity": "High",
+      "title": "Editor AI chat tools are auto-approved",
+      "mitre": "ATLAS AML.T0051 LLM Prompt Injection; ATLAS AML.T0053 LLM Plugin Compromise",
+      "remediation": "Disable global tool auto-approval in the editor and approve terminal and MCP tool calls individually."
+    },
+    "workspace-trust-disabled": {
+      "severity": "Medium",
+      "title": "Editor workspace trust is disabled",
+      "mitre": "T1204.002 User Execution: Malicious File",
+      "remediation": "Re-enable workspace trust (security.workspace.trust.enabled) so untrusted repositories open in restricted mode."
+    },
+    "instruction-fetch-exec": {
+      "severity": "High",
+      "title": "Agent instruction file tells the agent to download and run code",
+      "mitre": "ATLAS AML.T0051.001 Indirect Prompt Injection; T1105 Ingress Tool Transfer; T1059 Command and Scripting Interpreter",
+      "remediation": "Remove the instruction. Agent instruction files (CLAUDE.md, AGENTS.md, copilot-instructions.md, .cursorrules) must never direct an agent to fetch and execute remote content. Require review of changes to these files through CODEOWNERS."
+    },
+    "instruction-safety-bypass": {
+      "severity": "High",
+      "title": "Agent instruction file tells the agent to disable safety controls or hide actions",
+      "mitre": "ATLAS AML.T0051.001 Indirect Prompt Injection; ATLAS AML.T0054 LLM Jailbreak",
+      "remediation": "Remove the instruction and review the file history for who added it. Keep agent safety prompts and permission checks enabled."
+    },
+    "hidden-unicode": {
+      "severity": "Medium",
+      "title": "Agent configuration or instruction file contains hidden Unicode characters",
+      "mitre": "ATLAS AML.T0051.001 Indirect Prompt Injection; T1027 Obfuscated Files or Information",
+      "remediation": "Strip invisible tag, zero-width and bidirectional control characters and review the decoded text. Add a pre-commit check that rejects them in agent files."
+    },
+    "plaintext-secret": {
+      "severity": "Medium",
+      "title": "Credential stored in plaintext in AI agent or MCP configuration",
+      "mitre": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "remediation": "Move the credential to the OS keychain or a secrets manager and reference it through an environment variable. Rotate the exposed credential. (Only a fingerprint of the value is recorded; it was never used or verified.)"
+    },
+    "offensive-agent-package": {
+      "severity": "High",
+      "title": "Offensive AI-agent framework referenced in a dependency manifest",
+      "mitre": "T1588.002 Obtain Capabilities: Tool; T1195.001 Compromise Software Dependencies and Development Tools",
+      "remediation": "Confirm whether an authorised red team owns this dependency. If not, remove it, review the host and CI runner for misuse, and add the package to a dependency deny-list."
+    },
+    "offensive-container-image": {
+      "severity": "Medium",
+      "title": "Offensive tooling container image referenced in compose or container files",
+      "mitre": "T1588.002 Obtain Capabilities: Tool; T1610 Deploy Container",
+      "remediation": "Confirm the image is used by an authorised security team on isolated infrastructure. Otherwise remove it and review where it ran."
+    },
+    "agent-config-not-codeowned": {
+      "severity": "Low",
+      "title": "AI agent configuration paths are not covered by CODEOWNERS review",
+      "mitre": "T1195.001 Compromise Software Dependencies and Development Tools",
+      "remediation": "Add CODEOWNERS entries for .claude/, .cursor/, .vscode/, .github/copilot*, mcp.json, CLAUDE.md and AGENTS.md, and require code-owner review on protected branches."
+    },
+    "unparseable-agent-config": {
+      "severity": "Low",
+      "title": "AI agent configuration file could not be parsed",
+      "mitre": "T1027 Obfuscated Files or Information",
+      "remediation": "Review the file by hand; a malformed configuration can hide entries from automated review."
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "axoltek",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "A curated, self-contained library of white-hat security skills that help an internal team run an authorized, safe, comprehensive assessment of their environment (network, credentialed Windows and Linux hosts, OT/IoT, identity and non-human identities, cloud, email/domain, applications, CI/CD, databases, AI/LLM agents, cryptography/PQC, endpoints, WiFi, wireless and physical security with the Axoltek handheld, homes and small offices) and roll the findings into a Critical/High/Medium/Low risk report benchmarked against NZISM, NZ PSR, CIS Controls v8, ASD Essential Eight and NIST CSF 2.0, mapped to ISO/IEC 27001:2022, SOC 2, PCI DSS v4.0.1, NZ Privacy Act 2020, GDPR, Mexico LFPDPPP and HIPAA Security, and packaged as a tamper-evident auditor evidence pack. Mapping and readiness evidence only, never a certification or compliance verdict.",
+  "owner": {
+    "name": "Axoltek (axoltek.net)",
+    "email": "security@axoltek.net",
+    "url": "https://axoltek.net"
+  },
+  "plugins": [
+    {
+      "name": "security-router",
+      "source": "./plugins/security-router",
+      "description": "The brain of the security playbook: an always-on router skill that makes Claude consult the right assessment skill (scope, orchestration, network and OT, identity, cloud and email, application and AI security, purple team, architecture, resilience, reporting) before improvising. Install this first.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["router", "security", "assessment", "orchestration", "posture", "workflow"]
+    },
+    {
+      "name": "assessment-orchestrator",
+      "source": "./plugins/assessment-orchestrator",
+      "description": "The engagement engine: a multi-agent, persistent-state orchestrator for authorized internal security assessments, the mandatory scope/authorization gate, an autonomous Tier-1 runner, and the safe-by-default rules of engagement (Tier 1-3 plus a Prohibited class, untrusted-data rule) that every active skill inherits.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["pentest", "engagement", "orchestration", "scope", "authorization", "rules-of-engagement", "safety"]
+    },
+    {
+      "name": "network-assessment",
+      "source": "./plugins/network-assessment",
+      "description": "Internal infrastructure assessment: asset discovery, vulnerability scanning, internal network penetration-test methodology, WiFi security assessment, patch/end-of-life review, and passive-first OT / ICS / building-management / IoT security (IEC 62443, Purdue Model).",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["network", "pentest", "vulnerability-scan", "wifi", "patching", "eol", "nmap", "ot", "ics", "iot"]
+    },
+    {
+      "name": "identity-assessment",
+      "source": "./plugins/identity-assessment",
+      "description": "Identity and access review: on-prem Active Directory privilege-escalation and account-administration review, Entra ID / Microsoft 365 identity, conditional-access and tenant hardening review, and non-human identity (service principals, workload identities, API keys) and OAuth consent-grant review.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["active-directory", "entra", "azure-ad", "m365", "identity", "privilege-escalation", "iam", "nhi", "oauth"]
+    },
+    {
+      "name": "cloud-assessment",
+      "source": "./plugins/cloud-assessment",
+      "description": "Cloud and edge posture: AWS/Azure/GCP IaaS misconfiguration and public-exposure review, external attack-surface, DDoS and bot resilience review, and email anti-spoofing / domain hygiene (SPF, DKIM, DMARC, MTA-STS, TLS-RPT, DNSSEC).",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["cloud", "aws", "azure", "gcp", "ddos", "bots", "attack-surface", "exposure", "dmarc", "email"]
+    },
+    {
+      "name": "reporting-and-benchmark",
+      "source": "./plugins/reporting-and-benchmark",
+      "description": "Turns raw findings into decisions: a consistent risk-scoring method (versioned CVSS vectors, KEV / EPSS / SSVC), a maturity benchmark mapped to NZISM / NZ PSR / CIS v8 / Essential Eight / NIST CSF 2.0, and a consolidated executive + technical report generator.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["report", "risk", "scoring", "cvss", "maturity", "benchmark", "nzism", "cis", "essential-eight"]
+    },
+    {
+      "name": "assessment-tooling",
+      "source": "./plugins/assessment-tooling",
+      "description": "Installs and inventories the free / open-source tools the assessment skills reference, via a data-driven cross-platform installer (Windows + Linux/macOS). FOSS-only auto-install; commercial tools listed with guidance.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["tooling", "install", "setup", "opensource", "foss", "winget", "scoop"]
+    },
+    {
+      "name": "application-security",
+      "source": "./plugins/application-security",
+      "description": "Application and workload security: web + API testing (OWASP Top 10 / API Top 10 / WSTG), secret and credential exposure scanning, software supply-chain / SBOM review, container + Kubernetes security, CI/CD and Infrastructure-as-Code review, database / data posture (DSPM), and AI / LLM / RAG / MCP agent posture (OWASP LLM Top 10, MITRE ATLAS).",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["appsec", "owasp", "api", "secrets", "sbom", "supply-chain", "containers", "kubernetes", "cicd", "iac", "database", "dspm", "ai", "llm", "mcp"]
+    },
+    {
+      "name": "purple-team",
+      "source": "./plugins/purple-team",
+      "description": "Purple-team validation: detection & logging coverage vs MITRE ATT&CK, safe adversary emulation, password/credential-strength auditing, and authorized phishing / social-engineering readiness. Heavily Tier-2 gated.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["purple-team", "mitre-attack", "detection", "emulation", "phishing", "password-audit"]
+    },
+    {
+      "name": "security-architecture",
+      "source": "./plugins/security-architecture",
+      "description": "Architecture and governance review: host/OS hardening vs CIS Benchmarks, Zero Trust maturity (NIST 800-207 / CISA ZTMM), threat-intel-driven vulnerability prioritisation (KEV/EPSS/SSVC), third-party / SaaS supply-chain risk, and cryptography / internal PKI (ADCS ESC1-ESC8) / post-quantum (PQC) readiness.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["hardening", "cis-benchmarks", "zero-trust", "threat-intel", "kev", "epss", "third-party-risk", "pki", "pqc", "cryptography"]
+    },
+    {
+      "name": "resilience-and-response",
+      "source": "./plugins/resilience-and-response",
+      "description": "Resilience and response: incident-response readiness (NIST SP 800-61) and backup / ransomware recoverability (Essential Eight backups, 3-2-1-1-0, tested restores). Assessed by design and evidence review, never by detonating anything.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["incident-response", "dfir", "backup", "ransomware", "recovery", "resilience"]
+    },
+    {
+      "name": "ai-adversary-defense",
+      "source": "./plugins/ai-adversary-defense",
+      "description": "Defensive readiness against AI-assisted and agentic attackers: readiness assessment over the 21-row counter matrix, AI-era policies, tabletops and comms, AI-governance crosswalk, and prompt-injection hardening of the defender's own AI.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["ai-security", "agentic", "prompt-injection", "governance", "tabletop", "defense"]
+    },
+    {
+      "name": "governance-and-compliance",
+      "source": "./plugins/governance-and-compliance",
+      "description": "Map findings to framework controls (ISO/IEC 27001:2022, SOC 2 TSC, PCI DSS v4.0.1, NIST CSF 2.0, NZ Privacy Act 2020, GDPR, Mexico LFPDPPP 2025 and more), build and verify the tamper-evident auditor evidence pack v2, and handle privacy work on engagement data (PII inventory, data-subject requests, retention). Mapping and readiness evidence only: never a certification, attestation, audit opinion or compliance verdict.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["compliance", "governance", "iso27001", "soc2", "pci-dss", "privacy", "gdpr", "evidence-pack", "retention", "dsar"]
+    },
+    {
+      "name": "axoltek-device",
+      "source": "./plugins/axoltek-device",
+      "description": "Wireless, radio and physical security checks with the Axoltek handheld device, plus home and small-office assessments. Covers the platform side only: the USB device bridge, the wireless and physical security score (domain 13), turning device capture verdicts into report findings, the step-by-step device guide, and Smart Home Assist (home remotes, heat pump / AC remote, remote-code library and imports) with its transmit safety rules. The device firmware is proprietary, unpublished and not part of this plugin; it is not covered by the Apache License 2.0.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["wireless", "rf", "sub-ghz", "infrared", "nfc", "ble", "wifi", "physical-security", "home", "small-office", "smart-home", "axoltek-device"]
+    }
+  ]
+}

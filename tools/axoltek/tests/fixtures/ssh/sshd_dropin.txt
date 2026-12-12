@@ -1,0 +1,2 @@
+PasswordAuthentication no
+MaxAuthTries 4

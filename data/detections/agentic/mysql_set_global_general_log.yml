@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: MySQL General Log Redirection From Application Account
+id: 050ccd7f-3658-5841-9540-3def8198c263
+name: agentic_mysql_general_log
+status: experimental
+description: >-
+  Detects SET GLOBAL general_log / general_log_file statements issued by non-DBA
+  accounts. Agentic intrusions poisoned the MySQL general log to write a webshell into a
+  web root. Feed MySQL general or audit logs with a Statement and User field.
+references:
+  - https://attack.mitre.org/techniques/T1505/003/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.persistence
+  - attack.t1505.003
+logsource:
+  product: mysql
+  category: database
+detection:
+  selection:
+    Statement|re: '(?i)set\s+(@@)?global\s+general_log'
+  filter_dba:
+    User|startswith:
+      - root@localhost
+      - dba
+  condition: selection and not filter_dba
+falsepositives:
+  - DBA troubleshooting from a named DBA account (add it to filter_dba)
+level: high
+axoltek:
+  tier: behaviour
+  category: database
+  counter_ids: [C05]
+  mandiant_layer: 2
+  verification: V

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# SC-14: keep the SHA-pinned GitHub Actions and the hash-locked Python dependencies current.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "pip"
+    directory: "/tools/axoltek"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "pip"
+    directory: "/tools/packaging"
+    schedule:
+      interval: "weekly"

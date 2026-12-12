@@ -1,0 +1,115 @@
+{
+  "_comment": "Spanish (es) display text for data/hardening/linux.json. Rule IDs, commands, setting names, values and paths are unchanged.",
+  "AXH-LNX-001": {
+    "title": "SSH permite iniciar sesión directamente como root",
+    "what": "El servidor SSH permite iniciar sesión directamente como root, la cuenta con todos los poderes, con cualquier método habilitado, incluidas las contraseñas.",
+    "why": "root es el único nombre de cuenta que todo atacante sabe que existe. En los servidores accesibles se intenta adivinar su contraseña constantemente, y si se consigue se obtiene el control total de inmediato.",
+    "fix": "Establezca PermitRootLogin en no (o en prohibit-password si de verdad se necesita acceso de root solo con clave) en la configuración del servidor SSH, haga que los administradores inicien sesión con sus propias cuentas y usen sudo, y después recargue sshd.",
+    "verify": "Ejecute sshd -T como administrador y compruebe que permitrootlogin muestra no o prohibit-password; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-002": {
+    "title": "SSH acepta el inicio de sesión con contraseña",
+    "what": "El servidor SSH acepta el inicio de sesión con contraseña en lugar de exigir claves SSH.",
+    "why": "Las contraseñas pueden adivinarse, reutilizarse de otras filtraciones o robarse mediante phishing. El inicio de sesión con claves elimina la adivinación automatizada de contraseñas como vía de entrada.",
+    "fix": "Dé una clave a cada usuario que necesite SSH, después establezca PasswordAuthentication en no en la configuración del servidor SSH y recargue sshd. Antes del cambio, mantenga una vía de acceso probada por consola o fuera de banda.",
+    "verify": "Ejecute sshd -T como administrador y compruebe que passwordauthentication muestra no; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-003": {
+    "title": "SSH permite iniciar sesión en cuentas con la contraseña vacía",
+    "what": "El servidor SSH está configurado para aceptar el inicio de sesión en cuentas que no tienen ninguna contraseña.",
+    "why": "Cualquier cuenta sin contraseña se convierte en una puerta abierta por la que puede pasar cualquiera que llegue al servidor.",
+    "fix": "Establezca PermitEmptyPasswords en no en la configuración del servidor SSH y recargue sshd. Busque también y bloquee las cuentas que tengan la contraseña vacía.",
+    "verify": "Ejecute sshd -T como administrador y compruebe que permitemptypasswords muestra no; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-004": {
+    "title": "No hay ningún firewall de host activo",
+    "what": "No se encontró en funcionamiento ninguno de los firewalls habituales de Linux (ufw, firewalld o nftables) en este equipo.",
+    "why": "Sin un firewall de host, se puede llegar desde la red a todos los servicios que escuchan en la máquina, incluidos los que se iniciaron por error o para pruebas.",
+    "fix": "Active un firewall de host (por ejemplo ufw o firewalld) que permita solo los servicios que este servidor debe ofrecer, como SSH desde las redes de administración, y bloquee todo lo demás de entrada.",
+    "verify": "Ejecute ufw status, firewall-cmd --state o nft list ruleset y compruebe que hay un firewall activo con reglas; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-005": {
+    "title": "Las actualizaciones de seguridad automáticas no están configuradas",
+    "what": "Ni unattended-upgrades ni dnf-automatic están configurados para instalar por sí solos las actualizaciones de seguridad.",
+    "why": "La aplicación manual de parches suele retrasarse u olvidarse, lo que deja abiertos durante semanas fallos conocidos y que se están explotando activamente.",
+    "fix": "Active las actualizaciones de seguridad automáticas (unattended-upgrades en Debian y Ubuntu, dnf-automatic en sistemas de la familia Red Hat), o asegúrese de que una herramienta de gestión de parches las instala con un calendario fijo.",
+    "verify": "Compruebe que APT::Periodic::Unattended-Upgrade es 1 o que dnf-automatic.timer está habilitado; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-006": {
+    "title": "El sistema Linux espera un reinicio tras las actualizaciones",
+    "what": "Se instalaron actualizaciones que solo surten efecto tras un reinicio, y el sistema aún no se ha reiniciado.",
+    "why": "Hasta el reinicio, las bibliotecas o servicios corregidos pueden seguir ejecutándose en su versión antigua y vulnerable.",
+    "fix": "Reinicie el servidor en la próxima ventana de mantenimiento, o reinicie los servicios afectados, y planifique ventanas de reinicio periódicas.",
+    "verify": "Tras el reinicio, compruebe que /var/run/reboot-required ya no existe; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-007": {
+    "title": "Hay un kernel más reciente instalado, pero sigue ejecutándose el antiguo",
+    "what": "Hay instalado un paquete de kernel de Linux más reciente, pero la máquina sigue ejecutando un kernel anterior porque no se ha reiniciado.",
+    "why": "Las actualizaciones del kernel suelen corregir fallos graves que permiten a un usuario normal convertirse en root. No sirven de nada hasta que el nuevo kernel se ejecuta de verdad.",
+    "fix": "Reinicie el sistema con el nuevo kernel en una ventana de mantenimiento, o use un servicio de parches en caliente si es difícil programar reinicios.",
+    "verify": "Compare uname -r con el paquete de kernel instalado más reciente y compruebe que coinciden; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-008": {
+    "title": "Más de una cuenta tiene el ID de usuario 0 de root",
+    "what": "Además de root, al menos otra cuenta tiene el ID de usuario 0, lo que le da el mismo poder total que root.",
+    "why": "Las cuentas adicionales con ID de usuario 0 son una puerta trasera oculta clásica y eluden los controles y el registro habituales del acceso de root.",
+    "fix": "Localice las cuentas adicionales con ID de usuario 0, confirme si alguien las creó a propósito y elimínelas o asígneles un ID de usuario normal. Trate cualquier cuenta sin explicación como un posible compromiso.",
+    "verify": "Ejecute getent passwd y compruebe que solo root tiene el ID de usuario 0; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-009": {
+    "title": "El archivo de hashes de contraseñas /etc/shadow es legible por todos los usuarios",
+    "what": "El archivo que guarda las contraseñas en forma de hash de todas las cuentas locales puede leerlo cualquier usuario del sistema.",
+    "why": "Cualquier usuario o servicio comprometido puede copiar los hashes y descifrarlos sin conexión, lo que a menudo revela las contraseñas de los administradores.",
+    "fix": "Restablezca permisos seguros en /etc/shadow (propietario root, grupo shadow o root, modo 640 o más estricto) y revise quién pudo leerlo mientras estuvo expuesto.",
+    "verify": "Ejecute stat -c %a /etc/shadow y compruebe que el último dígito es 0; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-010": {
+    "title": "No se aplica ningún control de acceso obligatorio (SELinux o AppArmor)",
+    "what": "Ni SELinux en modo enforcing ni AppArmor están activos en este sistema.",
+    "why": "Estas protecciones adicionales limitan lo que puede hacer un servicio atacado. Sin ellas, un solo programa comprometido puede llegar a mucha más parte del sistema.",
+    "fix": "Active la protección que admita su distribución (SELinux en modo enforcing en sistemas de la familia Red Hat, AppArmor en Debian y Ubuntu) y corrija primero los rechazos en modo permissive o complain.",
+    "verify": "Ejecute getenforce o aa-status y compruebe que SELinux está en Enforcing o que hay perfiles de AppArmor cargados; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-011": {
+    "title": "El servicio de auditoría de Linux no está en funcionamiento",
+    "what": "auditd, el servicio de Linux que registra acciones relevantes para la seguridad, como inicios de sesión y cambios de permisos, no está activo.",
+    "why": "Sin registros de auditoría es difícil averiguar qué hizo un intruso o un administrador que se equivocó, y algunos programas de cumplimiento esperan estos registros.",
+    "fix": "Instale y habilite auditd, añada reglas para las acciones que le interesen (inicios de sesión, uso de sudo, cambios en archivos clave) y reenvíe los registros a un almacén central.",
+    "verify": "Ejecute systemctl is-active auditd y compruebe que muestra active; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-012": {
+    "title": "El reenvío IP está activado, por lo que el host puede enrutar tráfico",
+    "what": "El kernel está configurado para reenviar tráfico de red entre interfaces, como hace un router.",
+    "why": "En una máquina que no debe enrutar, el reenvío puede permitir a un atacante usarla para llegar a redes que, de otro modo, estarían separadas.",
+    "fix": "Si esta máquina no es un router, una pasarela VPN ni un host de contenedores, establezca net.ipv4.ip_forward en 0 en un archivo de configuración de sysctl y aplíquelo. Si debe enrutar, déjelo documentado y acepte este resultado.",
+    "verify": "Ejecute sysctl net.ipv4.ip_forward y compruebe que muestra 0 (o que el enrutamiento está documentado como previsto); después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-013": {
+    "title": "La aleatorización de direcciones de memoria (ASLR) está debilitada o desactivada",
+    "what": "La aleatorización del diseño del espacio de direcciones no está en su nivel máximo, por lo que los programas se cargan en direcciones de memoria más predecibles.",
+    "why": "Una disposición de memoria predecible facilita mucho convertir un fallo de software en código de ataque que funcione.",
+    "fix": "Establezca kernel.randomize_va_space en 2 en un archivo de configuración de sysctl y aplíquelo con sysctl --system.",
+    "verify": "Ejecute sysctl kernel.randomize_va_space y compruebe que muestra 2; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-014": {
+    "title": "Hay servicios antiguos de acceso remoto sin cifrar a la escucha",
+    "what": "Al menos un servicio obsoleto que envía datos sin cifrar, como telnet, FTP, rsh, rlogin, rexec o TFTP, está a la escucha de conexiones.",
+    "why": "Estos servicios envían contraseñas y datos en texto claro y tienen controles de inicio de sesión débiles o inexistentes, así que cualquiera en la ruta de red puede capturarlos o abusar de ellos.",
+    "fix": "Detenga y elimine los servicios antiguos y use SSH en su lugar (con SFTP o SCP para transferir archivos). Si un dispositivo de verdad necesita alguno, limítelo a una red separada y protegida por firewall.",
+    "verify": "Ejecute ss -tulnp y compruebe que nada escucha en los puertos 21, 23, 69, 512, 513 o 514; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-015": {
+    "title": "El reloj del sistema no está sincronizado",
+    "what": "El reloj del sistema no se mantiene sincronizado con una fuente de hora fiable.",
+    "why": "Los relojes incorrectos estropean los sistemas de inicio de sesión y los certificados, y hacen que las horas de los registros no sean fiables al reconstruir lo ocurrido en un incidente.",
+    "fix": "Active un servicio de hora, como systemd-timesyncd o chrony, que apunte a sus servidores de hora aprobados.",
+    "verify": "Ejecute timedatectl y compruebe que System clock synchronized muestra yes; después vuelva a ejecutar la comprobación con credenciales."
+  },
+  "AXH-LNX-016": {
+    "title": "Cualquier usuario puede modificar archivos clave de cuentas o de configuración SSH",
+    "what": "La lista de cuentas /etc/passwd o la configuración del servidor SSH pueden ser modificadas por cualquier usuario del sistema.",
+    "why": "Cualquier usuario local o servicio comprometido podría añadir una cuenta root o cambiar cómo funciona el inicio de sesión SSH, lo que equivale al control total de la máquina.",
+    "fix": "Restablezca permisos seguros (propietario root, modo 644 para /etc/passwd y 600 o 644 para /etc/ssh/sshd_config) y revise ambos archivos en busca de cambios que usted no haya hecho.",
+    "verify": "Ejecute stat -c %a en ambos archivos y compruebe que el último dígito es 4 o 0; después vuelva a ejecutar la comprobación con credenciales."
+  }
+}

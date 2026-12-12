@@ -1,0 +1,39 @@
+{
+  "_comment": "Traditional Chinese (zh-Hant, Taiwan usage) display text for mx-lfpdppp-2025.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "MX-PRINCIPLES": {
+    "title": "處理個人資料時遵守資料保護原則",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "MX-PRIVACY-NOTICE": {
+    "title": "在處理個人資料之前或之時向當事人提供隱私聲明",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "MX-SEC-MEASURES": {
+    "title": "為個人資料保持管理、技術和實體方面的安全措施",
+    "assess_note": "僅涉及技術措施；管理和實體措施需要組織證據"
+  },
+  "MX-BREACH-NOTICE": {
+    "title": "發生對當事人有重大影響的外洩時，及時告知受影響的人",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "MX-CONFIDENTIALITY": {
+    "title": "對個人資料保密，包括在關係結束之後",
+    "assess_note": "僅為存取控制和暴露證據；員工保密義務需要組織證據"
+  },
+  "MX-PROCESSOR": {
+    "title": "要求處理者遵守控制者的指示和安全義務",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "MX-TRANSFERS": {
+    "title": "僅在允許的條件下向第三方傳輸個人資料",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "MX-ARCO": {
+    "title": "處理查閱、更正、註銷和反對請求",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  },
+  "MX-RETENTION-BLOCKING": {
+    "title": "在個人資料不再需要時先予以封存，然後刪除",
+    "assess_note": "不在技術掃描範圍內；需要組織提供證據"
+  }
+}

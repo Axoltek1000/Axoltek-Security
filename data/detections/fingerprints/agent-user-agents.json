@@ -1,0 +1,216 @@
+{
+ "_comment": "Agent-like / automation user-agent patterns for AI-scanner fingerprinting (roadmap FP). Case-insensitive substring match. Detection only. weight is the signal strength (0-1) combined by noisy-OR. kind: library | scanner | headless | ai_crawler | empty.",
+ "version": "2026-11-18",
+ "patterns": [
+  {
+   "pattern": "python-httpx",
+   "label": "python-httpx",
+   "kind": "library",
+   "weight": 0.45
+  },
+  {
+   "pattern": "python-requests",
+   "label": "python-requests",
+   "kind": "library",
+   "weight": 0.4
+  },
+  {
+   "pattern": "aiohttp",
+   "label": "aiohttp",
+   "kind": "library",
+   "weight": 0.45
+  },
+  {
+   "pattern": "python-urllib",
+   "label": "python-urllib",
+   "kind": "library",
+   "weight": 0.4
+  },
+  {
+   "pattern": "go-http-client",
+   "label": "Go-http-client",
+   "kind": "library",
+   "weight": 0.4
+  },
+  {
+   "pattern": "node-fetch",
+   "label": "node-fetch",
+   "kind": "library",
+   "weight": 0.35
+  },
+  {
+   "pattern": "undici",
+   "label": "undici",
+   "kind": "library",
+   "weight": 0.35
+  },
+  {
+   "pattern": "axios/",
+   "label": "axios",
+   "kind": "library",
+   "weight": 0.3
+  },
+  {
+   "pattern": "okhttp",
+   "label": "okhttp",
+   "kind": "library",
+   "weight": 0.25
+  },
+  {
+   "pattern": "libwww-perl",
+   "label": "libwww-perl",
+   "kind": "library",
+   "weight": 0.4
+  },
+  {
+   "pattern": "curl/",
+   "label": "curl",
+   "kind": "library",
+   "weight": 0.3
+  },
+  {
+   "pattern": "wget/",
+   "label": "wget",
+   "kind": "library",
+   "weight": 0.3
+  },
+  {
+   "pattern": "headlesschrome",
+   "label": "HeadlessChrome",
+   "kind": "headless",
+   "weight": 0.5
+  },
+  {
+   "pattern": "phantomjs",
+   "label": "PhantomJS",
+   "kind": "headless",
+   "weight": 0.5
+  },
+  {
+   "pattern": "playwright",
+   "label": "Playwright",
+   "kind": "headless",
+   "weight": 0.5
+  },
+  {
+   "pattern": "puppeteer",
+   "label": "Puppeteer",
+   "kind": "headless",
+   "weight": 0.5
+  },
+  {
+   "pattern": "selenium",
+   "label": "Selenium",
+   "kind": "headless",
+   "weight": 0.45
+  },
+  {
+   "pattern": "nuclei",
+   "label": "nuclei",
+   "kind": "scanner",
+   "weight": 0.8
+  },
+  {
+   "pattern": "sqlmap",
+   "label": "sqlmap",
+   "kind": "scanner",
+   "weight": 0.9
+  },
+  {
+   "pattern": "nikto",
+   "label": "Nikto",
+   "kind": "scanner",
+   "weight": 0.85
+  },
+  {
+   "pattern": "fuzz faster u fool",
+   "label": "ffuf",
+   "kind": "scanner",
+   "weight": 0.85
+  },
+  {
+   "pattern": "ffuf",
+   "label": "ffuf",
+   "kind": "scanner",
+   "weight": 0.8
+  },
+  {
+   "pattern": "gobuster",
+   "label": "gobuster",
+   "kind": "scanner",
+   "weight": 0.85
+  },
+  {
+   "pattern": "feroxbuster",
+   "label": "feroxbuster",
+   "kind": "scanner",
+   "weight": 0.85
+  },
+  {
+   "pattern": "dirsearch",
+   "label": "dirsearch",
+   "kind": "scanner",
+   "weight": 0.85
+  },
+  {
+   "pattern": "wfuzz",
+   "label": "wfuzz",
+   "kind": "scanner",
+   "weight": 0.85
+  },
+  {
+   "pattern": "zgrab",
+   "label": "zgrab",
+   "kind": "scanner",
+   "weight": 0.7
+  },
+  {
+   "pattern": "masscan",
+   "label": "masscan",
+   "kind": "scanner",
+   "weight": 0.7
+  },
+  {
+   "pattern": "nmap scripting engine",
+   "label": "Nmap NSE",
+   "kind": "scanner",
+   "weight": 0.8
+  },
+  {
+   "pattern": "wpscan",
+   "label": "WPScan",
+   "kind": "scanner",
+   "weight": 0.85
+  },
+  {
+   "pattern": "interactsh",
+   "label": "interactsh",
+   "kind": "scanner",
+   "weight": 0.8
+  },
+  {
+   "pattern": "gptbot",
+   "label": "GPTBot",
+   "kind": "ai_crawler",
+   "weight": 0.15
+  },
+  {
+   "pattern": "claudebot",
+   "label": "ClaudeBot",
+   "kind": "ai_crawler",
+   "weight": 0.15
+  },
+  {
+   "pattern": "perplexitybot",
+   "label": "PerplexityBot",
+   "kind": "ai_crawler",
+   "weight": 0.15
+  },
+  {
+   "pattern": "ccbot",
+   "label": "CCBot",
+   "kind": "ai_crawler",
+   "weight": 0.15
+  }
+ ]
+}

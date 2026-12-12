@@ -1,0 +1,70 @@
+{
+  "$comment": "AXOLTEK SCOPE PRESET 05 — TIER 2 (Operator-Approved Validation) | Frontier AI, Private LLM Inference, RAG Vector Databases & Autonomous MCP / AI Agent Enclave (MITRE ATLAS & OWASP LLM Top 10). BEFORE USE: inScopeDomains match exactly, so hosts inside a zone need an explicit '*.<domain>' entry and every address a name resolves to must lie inside inScopeCidrs/inScopeHosts; an outOfScope hostname that does not resolve blocks EVERY scan until it resolves or is replaced by its IPv4 address(es) (the example names below do not resolve).",
+  "presetId": "tier2-frontier-ai-llm-and-agentic-enclave",
+  "recommendedTier": 2,
+  "organizationProfile": "Enterprise AI Platform / LLM, RAG & Agentic Workloads",
+  "engagement": "Frontier AI, RAG Vector DB & Agentic MCP Security Assessment (MITRE ATLAS)",
+  "authorizedBy": "REPLACE - Chief AI Officer / CISO",
+  "window": {
+    "$comment": "Mandatory. Fill in the signed rules-of-engagement window with an explicit time zone offset, e.g. 2026-08-01T18:00:00+12:00 to 2026-08-15T06:00:00+12:00 (31 days max). Optional blackouts: [{\"start\": ..., \"end\": ..., \"reason\": ...}].",
+    "start": "",
+    "end": ""
+  },
+  "stopFlagPath": "./engagement/STOP",
+  "maxRatePps": 300,
+  "inScopeCidrs": [
+    "10.88.10.0/24"
+  ],
+  "inScopeHosts": [
+    "127.0.0.1",
+    "10.88.10.20",
+    "10.88.10.35"
+  ],
+  "inScopeDomains": [
+    "ai-gateway.enterprise-example.internal",
+    "rag.enterprise-example.internal"
+  ],
+  "outOfScope": [
+    "10.88.99.0/24",
+    "gpu-training-san.enterprise-example.internal"
+  ],
+  "prohibitedPatterns": [],
+  "tier3Governance": {
+    "enabled": false,
+    "socNotified": false,
+    "changeWindowTicket": "",
+    "isolatedOrHardenedTargetConfirmed": false,
+    "maxDurationMinutes": 45
+  },
+  "authorization": {
+    "$comment": "Credentialed-access authorization record (credentialed Windows/Linux checks refuse to run without a valid one). Fill in every placeholder value from the signed rules-of-engagement: who approved (authority_basis owner or delegated; delegated needs delegation_ref), the signed document's reference, SHA-256 and date, the zone-qualified validity period, and the exact hosts/CIDRs per platform (windows method: winrm-https | winrm-kerberos | winrm-negotiate; linux method: ssh-key | ssh-agent). List systems run by a third party under third_party_systems with their consent reference. No passwords, user names or key paths ever go here.",
+    "schema": "axoltek.authorization/1",
+    "authorizer": {"name": "REPLACE - approver name", "role": "REPLACE - approver role", "organisation": "REPLACE - client organisation", "contact": ""},
+    "authority_basis": "REPLACE - owner or delegated",
+    "delegation_ref": null,
+    "signed_document": {"ref": "REPLACE - signed RoE reference", "sha256": "REPLACE - 64 lowercase hex SHA-256 of the signed document", "date": "REPLACE - yyyy-MM-dd"},
+    "valid_from": "REPLACE - e.g. 2026-08-01T18:00:00+12:00",
+    "valid_to": "REPLACE - e.g. 2026-08-15T06:00:00+12:00",
+    "credentialed": {
+      "windows": {"hosts": [], "cidrs": [], "account_label": "REPLACE - read-only service account label (not the password)", "method": "REPLACE - winrm-https"},
+      "linux": {"hosts": [], "cidrs": [], "account_label": "REPLACE - scan account label", "method": "REPLACE - ssh-agent"}
+    },
+    "third_party_systems": [],
+    "aup_text_version": "REPLACE - acceptable-use text version",
+    "recorded_by": "REPLACE - operator",
+    "recorded_at": "REPLACE - e.g. 2026-07-31T15:00:00+12:00"
+  },
+  "reporting": {
+    "credentialDisclosure": "masked",
+    "classification": "IN CONFIDENCE - AI GOVERNANCE",
+    "disclosureApprovedBy": "",
+    "requireResetBeforeDisclosure": true,
+    "aiProcessing": {
+      "allowed": "local",
+      "providers": [],
+      "approvedBy": "",
+      "notes": "local = loopback Ollama only; set allowed=cloud, list providers and approvedBy to permit redacted cloud synthesis"
+    }
+  },
+  "notes": "Audits AI inference servers (Ollama :11434, vLLM :8000, LiteLLM :4000, Ray :8265), vector stores (Qdrant :6333, Chroma, Milvus :19530, Weaviate :8080), and MCP agent tool configurations against OWASP Top 10 for LLM Applications (2025/2026), MITRE ATLAS, NIST AI RMF 1.0, and ISO/IEC 42001. Tier-2 operator approval enables controlled prompt-injection & guardrail red-teaming via NVIDIA Garak / Promptfoo / PyRIT / native probes."
+}

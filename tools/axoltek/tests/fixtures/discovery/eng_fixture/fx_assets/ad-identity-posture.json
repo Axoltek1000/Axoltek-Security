@@ -1,0 +1,32 @@
+{
+ "domainJoined": true,
+ "domainName": "corp.example.test",
+ "kerberoastableAccountsCount": 2,
+ "kerberoastableAccounts": [
+  "svc-sql",
+  "svc-web"
+ ],
+ "dormantAccountsCount": 0,
+ "passwordsNeverExpireCount": 0,
+ "unconstrainedDelegationCount": 0,
+ "adcsStatus": "measured (3 published template(s) checked)",
+ "adcsEsc1TemplatesCount": 1,
+ "adcsEsc1Templates": [
+  "UserAuth-SAN (enrol: CORP\\Domain Users)"
+ ],
+ "dcsyncNonDefaultHoldersCount": 1,
+ "dcsyncNonDefaultHolders": [
+  "CORP\\svc-legacy-migration"
+ ],
+ "dcsyncDirSyncHolders": [
+  "CORP\\MSOL_0123abcd"
+ ],
+ "tier0NotProtectedCount": 0,
+ "tier0NotProtected": [],
+ "gmsaCount": 0,
+ "ldapSigningNotRequiredDcs": [
+  "dc01.corp.example.test"
+ ],
+ "ldapChannelBindingNotEnforcedDcs": [],
+ "ntlmAuditNotEnabledDcs": null
+}

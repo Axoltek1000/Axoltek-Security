@@ -1,0 +1,71 @@
+{
+  "_comment": "German (de) display text for nz-privacy-act-2020.json. Own-words translation of Axoltek's English paraphrases; IDs unchanged.",
+  "NZPA-IPP-1": {
+    "title": "Personenbezogene Informationen nur für einen rechtmäßigen Zweck und nur bei Bedarf erheben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-2": {
+    "title": "Personenbezogene Informationen, wo praktikabel, direkt bei der betroffenen Person erheben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-3": {
+    "title": "Betroffene über die Erhebung, ihren Grund und ihre Rechte informieren",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-3A": {
+    "title": "Betroffene informieren, wenn ihre Informationen bei jemand anderem erhoben wurden",
+    "assess_note": "Durch den Privacy Amendment Act 2025 hinzugefügt; laut Berichten seit 1. Mai 2026 in Kraft (Inkrafttreten und Wortlaut prüfen)"
+  },
+  "NZPA-IPP-4": {
+    "title": "Personenbezogene Informationen rechtmäßig, fair und ohne unnötiges Eindringen erheben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-5": {
+    "title": "Gespeicherte personenbezogene Informationen mit angemessenen Sicherheitsvorkehrungen schützen",
+    "assess_note": "Nur technische Schutzmaßnahmen (Patches, Verschlüsselung, Zugriffskontrolle, Erreichbarkeit); richtlinien- und personenbezogene Schutzmaßnahmen erfordern einen organisatorischen Nachweis"
+  },
+  "NZPA-IPP-6": {
+    "title": "Betroffenen auf Anfrage Zugang zu den über sie gespeicherten Informationen geben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-7": {
+    "title": "Betroffenen ermöglichen, die Berichtigung ihrer Informationen zu verlangen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-8": {
+    "title": "Vor der Nutzung prüfen, ob personenbezogene Informationen richtig und aktuell sind",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-9": {
+    "title": "Personenbezogene Informationen nicht länger als nötig aufbewahren",
+    "assess_note": "Veraltete oder vergessene Datenspeicher im Prüfumfang sind nur ein Hinweis; der Aufbewahrungsplan erfordert einen organisatorischen Nachweis"
+  },
+  "NZPA-IPP-10": {
+    "title": "Personenbezogene Informationen nur für den Erhebungszweck nutzen, mit wenigen Ausnahmen",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-11": {
+    "title": "Personenbezogene Informationen nur aus eng begrenzten Gründen an andere weitergeben",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-IPP-12": {
+    "title": "Personenbezogene Informationen nur ins Ausland senden, wenn dort ein vergleichbarer Schutz gilt",
+    "assess_note": "Beobachteter KI- oder Cloud-Datenverkehr nach außen und Regionen der Datenhaltung sind nur ein Hinweis; die Rechtsgrundlage jeder Übermittlung erfordert einen organisatorischen Nachweis"
+  },
+  "NZPA-IPP-13": {
+    "title": "Eindeutige Kennungen nur innerhalb der zulässigen Grenzen vergeben und verwenden",
+    "assess_note": "Außerhalb des technischen Scans; die Organisation muss dies nachweisen"
+  },
+  "NZPA-P6-ASSESS": {
+    "title": "Umgehend bewerten, ob eine Datenschutzverletzung voraussichtlich ernsthaften Schaden verursacht",
+    "assess_note": "Pflicht bei Datenschutzverletzungen; die Organisation muss ihren Prozess und etwaige Meldungen nachweisen"
+  },
+  "NZPA-P6-NOTIFY-COMMISSIONER": {
+    "title": "Eine meldepflichtige Datenschutzverletzung so bald wie möglich dem Privacy Commissioner melden",
+    "assess_note": "Pflicht bei Datenschutzverletzungen; die Organisation muss ihren Prozess und etwaige Meldungen nachweisen"
+  },
+  "NZPA-P6-NOTIFY-INDIVIDUALS": {
+    "title": "Betroffene über eine meldepflichtige Datenschutzverletzung informieren oder öffentlich darauf hinweisen",
+    "assess_note": "Pflicht bei Datenschutzverletzungen; die Organisation muss ihren Prozess und etwaige Meldungen nachweisen"
+  }
+}

@@ -1,0 +1,140 @@
+{
+ "agentic_azure_arm_validate": {
+  "positive": [
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "spn-x",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ],
+  "negative": [
+   {
+    "operationName": "Microsoft.Resources/deployments/write",
+    "caller": "spn-x",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:00Z"
+   }
+  ]
+ },
+ "agentic_azure_arm_validate_burst": {
+  "positive": [
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:15Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:30Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:45Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:01:00Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:01:15Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:01:30Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:01:45Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:02:00Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "stolen@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:02:15Z"
+   }
+  ],
+  "negative": [
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:00Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:15Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:30Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:00:45Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:01:00Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:01:15Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:01:30Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:01:45Z"
+   },
+   {
+    "operationName": "Microsoft.Resources/deployments/validate/action",
+    "caller": "pipeline@example.test",
+    "status": "Succeeded",
+    "timestamp": "2026-11-17T10:02:00Z"
+   }
+  ]
+ }
+}

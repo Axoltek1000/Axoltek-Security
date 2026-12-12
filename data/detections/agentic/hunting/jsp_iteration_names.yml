@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: Hunting Lead - Iterated JSP Webshell File Names
+id: 9beb1af3-77e4-5a34-8e43-098954ceaf81
+name: agentic_hunt_jsp_iteration_names
+status: experimental
+description: >-
+  HUNTING LEAD, low confidence. JSP files named like the iterated webshell attempts seen
+  in agentic intrusions (cl1217.jsp, f1219a.jsp, z1219.jsp). Forks rename these
+  artefacts; the rule expires automatically.
+references:
+  - https://attack.mitre.org/techniques/T1505/003/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.persistence
+  - attack.t1505.003
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|re: (?i)[\\/](cl|f|z)\d{3,4}[a-z]?\.jspx?$
+  condition: selection
+falsepositives:
+  - Generated JSP files with numeric names
+level: low
+axoltek:
+  tier: hunting
+  category: webshell
+  expires: '2027-02-16'
+  counter_ids: [C05]
+  mandiant_layer: 2
+  verification: S

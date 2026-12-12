@@ -1,0 +1,97 @@
+{# SPDX-License-Identifier: Apache-2.0
+   SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -#}
+{#- Framework gap view (contract 3.13 / 7.1, unit C5-report-frameworks). Included once per view with `gv`
+    (one model["gap_views"] entry) and `t` in context. Data only: no script, every value autoescaped.
+    Framework title, control ids, attribution and verify_items are reference data and stay English (contract
+    9.1). Control titles are shown in the report language when data/controls/i18n/<lang>/ has them
+    (renderer._display_views; r.title_lang marks the language actually shown), else in English.
+    Statuses, labels and caveats come from CATALOG keys. -#}
+{% set _sum = gv.summary or {} %}
+{% set _rows = gv.rows or [] %}
+{% set _tech = _rows|rejectattr("status", "equalto", "not_assessable")|list %}
+{% set _outside = _rows|selectattr("status", "equalto", "not_assessable")|list %}
+<div class="section-card fw-gap" id="fw-gap-{{ gv.framework|replace('.', '-') }}">
+  <div class="eyebrow">{{ t("gap.section_title", "Framework gap view") }}</div>
+  <h2 class="section-title">{{ gv.title }}{% if gv.version %} <span class="fw-muted">&middot; {{ t("report.fw_version", "Version") }} {{ gv.version }}</span>{% endif %}</h2>
+  <p class="fw-label"><strong>{{ t(gv.label_key or "gap.alignment_label", gv.label or "Alignment indicator, not certification") }}</strong></p>
+  <p class="fw-muted">{{ t("report.fw_section_intro", "How the technical results line up with the frameworks chosen for this report. Only direct evidence sets a control's status.") }}</p>
+
+  {% if gv.caveat_keys %}
+  <div class="fw-caveats" role="note">
+    <strong>{{ t("report.fw_caveats_title", "Read this first") }}</strong>
+    <ul>{% for k in gv.caveat_keys %}<li>{{ t(k, k) }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  {% if gv.available %}
+  <h3 class="fw-sub">{{ t("report.fw_summary_title", "Summary") }}</h3>
+  <div class="fw-summary">
+    {% for st in ["gap_observed", "partial_evidence", "no_gap_observed", "coverage_unknown", "not_assessed", "out_of_cde_scope", "not_assessable"] %}
+    {% if st != "out_of_cde_scope" or _sum.get(st) %}
+    <div class="fw-stat fw-st-{{ st }}"><div class="fw-stat-num">{{ _sum.get(st, 0) }}</div><div class="fw-stat-label">{{ t("gap.status_" + st, st) }}</div></div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  <p class="fw-muted">{{ t(_sum.get("technical_coverage_label_key") or "gap.coverage_label", "Share of technically assessable controls tested") }}:
+    <strong>{% if _sum.get("technical_coverage_pct") is not none %}{{ _sum.get("technical_coverage_pct") }}%{% else %}{{ t("gap.coverage_none", "No technically assessable controls in this view") }}{% endif %}</strong></p>
+
+  {% if _tech %}
+  <div class="tbl-wrap fw-tbl" role="region" tabindex="0" aria-label="{{ gv.title }}">
+  <table class="tbl-compact">
+    <thead><tr>
+      <th>{{ t("gap.col_control", "Control") }}</th><th>{{ t("gap.col_title", "Description") }}</th>
+      <th>{{ t("gap.col_status", "Status") }}</th><th>{{ t("gap.col_findings", "Findings") }}</th>
+      <th>{{ t("gap.col_checks", "Checks") }}</th><th>{{ t("gap.col_evidence", "Verified evidence files") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in _tech %}
+      <tr>
+        <td class="fw-id">{{ r.control_id }}{% if r.ref_note_key %}<div class="fw-muted">{{ t(r.ref_note_key, "(reference to be verified)") }}</div>{% endif %}</td>
+        <td{% if r.title_lang %} lang="{{ r.title_lang }}"{% endif %}>{{ r.title }}{% if r.cde_conditional %}<div class="fw-muted">{{ t("report.fw_cde_only", "Cardholder data environment only") }}</div>{% endif %}</td>
+        <td><span class="fw-st fw-st-{{ r.status }}">{{ t(r.status_key or ("gap.status_" + r.status), r.status) }}</span></td>
+        <td>{% if r.finding_ids %}{{ r.finding_ids|join(", ") }}{% if r.max_severity %}<div class="fw-muted">{{ t("report.fw_max_severity", "Highest severity") }}: {{ r.max_severity }}</div>{% endif %}{% else %}<span class="fw-muted">{{ t("report.fw_none", "None") }}</span>{% endif %}</td>
+        <td>{% if r.direct_check_ids %}<span class="fw-code">{{ r.direct_check_ids|join(", ") }}</span>{% endif %}
+          {% if r.supporting_check_ids %}<div class="fw-muted">{{ t("gap.supporting_label", "Supporting evidence (does not change the status)") }}: <span class="fw-code">{{ r.supporting_check_ids|join(", ") }}</span></div>{% endif %}
+          {% if r.related %}<div class="fw-muted">{{ t("gap.related_via_hub", "Possibly related (via NIST CSF hub)") }}: {% for rel in r.related %}<span class="fw-code">{{ rel.check_id }}</span>{% if rel.via_hub %} ({{ rel.via_hub|join(", ") }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+          {% if not r.direct_check_ids and not r.supporting_check_ids and not r.related %}<span class="fw-muted">{{ t("report.fw_none", "None") }}</span>{% endif %}</td>
+        <td>{{ r.evidence_present or 0 }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+
+  {% if _outside %}
+  <details class="fw-outside">
+    <summary>{{ t("report.fw_outside_scan", "Controls outside the technical scan ({count})")|replace("{count}", _outside|length|string) }}</summary>
+    <p class="fw-muted">{{ t("report.fw_outside_scan_note", "A scan cannot show these. Your organisation evidences them with documents, records or interviews.") }}</p>
+    <div class="tbl-wrap" role="region" tabindex="0" aria-label="{{ t("gap.status_not_assessable", "Outside technical scan - organisation to evidence") }}">
+    <table class="tbl-compact">
+      <thead><tr><th>{{ t("gap.col_control", "Control") }}</th><th>{{ t("gap.col_title", "Description") }}</th><th>{{ t("gap.col_status", "Status") }}</th></tr></thead>
+      <tbody>
+      {% for r in _outside %}
+        <tr><td class="fw-id">{{ r.control_id }}{% if r.ref_note_key %}<div class="fw-muted">{{ t(r.ref_note_key, "(reference to be verified)") }}</div>{% endif %}</td><td{% if r.title_lang %} lang="{{ r.title_lang }}"{% endif %}>{{ r.title }}{% if r.cde_conditional %}<div class="fw-muted">{{ t("report.fw_cde_only", "Cardholder data environment only") }}</div>{% endif %}</td>
+        <td><span class="fw-st fw-st-not_assessable">{{ t("gap.status_not_assessable", "Outside technical scan - organisation to evidence") }}</span>{% if r.related_finding_ids %}<div class="fw-muted">{{ t("gap.col_findings", "Findings") }}: {{ r.related_finding_ids|join(", ") }}</div>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </details>
+  {% endif %}
+
+  {% if gv.unmapped_finding_ids %}
+  <p class="fw-muted"><strong>{{ t("gap.unmapped_findings", "Findings not mapped to a framework control") }}:</strong> {{ gv.unmapped_finding_ids|join(", ") }}</p>
+  {% endif %}
+  {% endif %}
+
+  {% if gv.verify_items %}
+  <div class="fw-verify">
+    <strong>{{ t("report.fw_verify_title", "Points in this reference list still to be checked") }}</strong>
+    <ul lang="en">{% for v in gv.verify_items %}<li>{{ v }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if gv.attribution %}
+  <p class="fw-muted"><strong>{{ t("report.fw_attribution_title", "Source and attribution") }}:</strong> <span lang="en">{{ gv.attribution }}</span></p>
+  {% endif %}
+</div>

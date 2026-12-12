@@ -1,0 +1,9 @@
+{
+  "_comment": "Milestone 3 Wave D, H9 self-check (docs/dev/MILESTONE3-WAVE-DE-CONTRACT.md 3.7). ollama_min_version: a local model server older than this is reported as 'attention' (update it from its official installer). llm_ports: ports the self-check tries on this computer's own non-loopback addresses. connector_test_max_days: a connection test older than this counts as stale.",
+  "_license": "Apache-2.0",
+  "version": "2026-12-11",
+  "ollama_min_version": "0.12.0",
+  "llm_ports": [11434],
+  "connector_test_max_days": 30,
+  "probe_timeout_s": 0.3
+}

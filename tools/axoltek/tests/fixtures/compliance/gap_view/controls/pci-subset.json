@@ -1,0 +1,38 @@
+{
+  "schema": "axoltek.control-catalog/2",
+  "framework": "PCI-DSS-4.0.1",
+  "title": "Synthetic PCI subset",
+  "version": "test",
+  "alignment_note": "Alignment indicator, not certification. Synthetic test catalogue.",
+  "attribution": "Synthetic test catalogue for unit tests only.",
+  "licence_note": "Synthetic ids and titles.",
+  "title_policy": "own-words-paraphrase",
+  "allow_hub_inheritance": false,
+  "verify_items": [
+    "Synthetic subset for tests."
+  ],
+  "last_reviewed": "2026-11-28",
+  "controls": [
+    {
+      "id": "P.1",
+      "title": "Stored card data protected on CDE hosts",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ],
+      "cde_conditional": true
+    },
+    {
+      "id": "P.2",
+      "title": "Patching on all hosts",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "hub_refs": [
+        "ID.RA-01"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+# Axoltek Agentic Intrusion pack (roadmap D-1). Detection content only.
+title: AWS Access Denied Error
+id: 12e7a835-81aa-59c8-8b9d-913d7d6dfbf6
+name: agentic_aws_access_denied
+status: experimental
+description: >-
+  Base rule: an AWS API call that failed with an authorisation error.
+references:
+  - https://attack.mitre.org/techniques/T1580/
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.discovery
+  - attack.t1580
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    errorCode:
+      - AccessDenied
+      - AccessDeniedException
+      - Client.UnauthorizedOperation
+      - UnauthorizedOperation
+  condition: selection
+falsepositives:
+  - Misconfigured applications
+level: informational
+axoltek:
+  tier: behaviour
+  category: cloud
+  counter_ids: [C07]
+  mandiant_layer: 4
+  verification: V
+---
+title: AccessDenied Storm From One Principal
+id: ccec58a5-0c59-5969-b401-be7edd3ee983
+name: agentic_aws_access_denied_storm
+status: experimental
+description: >-
+  Twenty or more authorisation failures by one principal within 5 minutes, typical of an
+  agent enumerating what a stolen key can do.
+author: Axoltek Detection-as-Code Engine
+date: '2026-11-18'
+tags:
+  - attack.discovery
+  - attack.t1580
+correlation:
+  type: event_count
+  rules:
+    - agentic_aws_access_denied
+  group-by:
+    - userIdentity.arn
+  timespan: 5m
+  condition:
+    gte: 20
+falsepositives:
+  - A broken deployment retrying a denied call (one eventName repeated)
+level: high
+axoltek:
+  tier: behaviour
+  category: cloud
+  counter_ids: [C07, C16]
+  mandiant_layer: 4
+  verification: V

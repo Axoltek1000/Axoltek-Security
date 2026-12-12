@@ -1,0 +1,15 @@
+{
+  "runbook_id": "disable-account-entra",
+  "params": {"user": "j.doe@corp.example.internal"},
+  "target_asset": {"name": "j.doe", "role": "user"},
+  "origin": "human",
+  "ticket": "INC-2026-0412",
+  "signals": [
+    {"id": "S1", "source": "defender-for-identity", "kind": "impossible-travel"},
+    {"id": "S2", "source": "sentinel", "kind": "mass-download"}
+  ],
+  "approvals": [
+    {"name": "Aroha Ngata (IR Lead)", "at": "2026-11-18T01:00:00Z"},
+    {"name": "Ben Lee (CISO)", "at": "2026-11-18T01:05:00Z"}
+  ]
+}

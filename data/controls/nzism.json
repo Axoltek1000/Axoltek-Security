@@ -1,0 +1,1285 @@
+{
+  "schema": "axoltek.control-catalog/2",
+  "framework": "NZISM-NZPA",
+  "title": "New Zealand Information Security Manual (NZISM) v3.9 - selected technical and governance sections",
+  "version": "NZISM-3.9",
+  "edition_date": "2025-11",
+  "source": "https://www.nzism.gcsb.govt.nz/",
+  "jurisdiction": "NZ",
+  "alignment_note": "Alignment indicator only, not certification or attestation. Titles are short own-words paraphrases, not the standard's text; IDs are referenced for interoperability only.",
+  "attribution": "New Zealand Information Security Manual (GCSB / NCSC), Crown copyright, licensed under CC BY 4.0. Section numbers referenced; titles are Axoltek's own paraphrases. Attribution: New Zealand Government. No endorsement is implied.",
+  "licence_note": "Section numbers and own-words titles only; NZISM rationale and control text are not reproduced.",
+  "title_policy": "own-words-paraphrase",
+  "completeness": {
+    "scope": "Selected NZISM v3.9 sections relevant to a technical assessment (not the full manual), plus two deprecated Privacy Act entries kept for one release",
+    "expected_count": 51
+  },
+  "allow_hub_inheritance": true,
+  "verify_items": [
+    "Current version recorded as NZISM v3.9 (released April/May 2025, revised November 2025), per NCSC/GCSB on 2026-11-28.",
+    "Section numbers and topics were checked only against the NZISM v3.8 (September 2024) document and the published v3.8 to v3.9 change list (changes in chapters 7, 11.8, 16 and 18.2; no section renumbering seen), not against the v3.9 table of contents. Rows in chapters 7 and 16 and sections 2.4, 10.8, 11.8 and 18.2 are ref_status 'verify' (confidence medium) until checked against v3.9. Re-check on each NZISM release.",
+    "Ids follow real NZISM section numbers. Before this revision, NZISM-14.1, 14.2, 14.3, 16.1, 16.3, 17.1, 18.1 and 20.1 were used with different meanings; see id_migration and legacy_refs. Mappings that used the old meanings need re-pointing.",
+    "NZPA-IPP-5 and NZPA-IPP-10 here are deprecated; use the NZ-Privacy-Act-2020 catalogue.",
+    "The NZISM targets New Zealand government agencies; for other organisations it is a reference baseline only."
+  ],
+  "id_migration": {
+    "NZISM-14.1": {
+      "old_meaning": "Identification and authentication, MFA for privileged access",
+      "now_see": [
+        "NZISM-16.1",
+        "NZISM-16.7"
+      ]
+    },
+    "NZISM-14.2": {
+      "old_meaning": "Privileged account separation, no shared admin accounts",
+      "now_see": [
+        "NZISM-16.3",
+        "NZISM-16.4"
+      ]
+    },
+    "NZISM-14.3": {
+      "old_meaning": "Used by the check map for AI-agent / software configuration findings",
+      "now_see": [
+        "NZISM-14.1",
+        "NZISM-14.4"
+      ]
+    },
+    "NZISM-16.1": {
+      "old_meaning": "Network segregation and internal gateway filtering",
+      "now_see": [
+        "NZISM-18.1",
+        "NZISM-19.3",
+        "NZISM-22.3"
+      ]
+    },
+    "NZISM-16.3": {
+      "old_meaning": "Transport layer security",
+      "now_see": [
+        "NZISM-17.4"
+      ]
+    },
+    "NZISM-17.1": {
+      "old_meaning": "Operating system hardening and application control",
+      "now_see": [
+        "NZISM-14.1",
+        "NZISM-14.2"
+      ]
+    },
+    "NZISM-18.1": {
+      "old_meaning": "Full-disk encryption",
+      "now_see": [
+        "NZISM-17.1"
+      ]
+    },
+    "NZISM-20.1": {
+      "old_meaning": "Centralised event logging and time synchronisation",
+      "now_see": [
+        "NZISM-16.6"
+      ]
+    }
+  },
+  "last_reviewed": "2026-11-28",
+  "reviewed_by": "maintainer",
+  "controls": [
+    {
+      "id": "NZISM-2.4",
+      "title": "Preparation for post-quantum cryptography migration",
+      "group": "Government context",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Inventory of quantum-vulnerable algorithms seen in scope only; the migration plan needs organisational evidence",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 2.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-4.3",
+      "title": "Security audits of systems against their documented controls",
+      "group": "Certification and accreditation",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.IM-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 4.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-5.5",
+      "title": "Standard operating procedures for running systems securely",
+      "group": "Documentation",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.PO-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 5.5 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-6.1",
+      "title": "Regular information security reviews",
+      "group": "Monitoring",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "ID.IM-02",
+        "GV.OV-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 6.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-6.2",
+      "title": "Vulnerability analysis and remediation of systems",
+      "group": "Monitoring",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Vulnerability scan and credentialed patch evidence for the tested scope",
+      "hub_refs": [
+        "ID.RA-01",
+        "ID.RA-08",
+        "PR.PS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 6.2 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-6.3",
+      "title": "Controlled change management for systems",
+      "group": "Monitoring",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 6.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-6.4",
+      "title": "Business continuity and disaster recovery capability",
+      "group": "Monitoring",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Backup configuration evidence only; continuity plans and tests need organisational evidence",
+      "hub_refs": [
+        "PR.DS-11",
+        "RC.RP-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 6.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-7.1",
+      "title": "Detecting information security incidents",
+      "group": "Incidents",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Detection telemetry prerequisites observed in scope only",
+      "hub_refs": [
+        "DE.CM-01",
+        "DE.CM-09",
+        "DE.AE-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 7.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-7.2",
+      "title": "Reporting information security incidents",
+      "group": "Incidents",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.CO-02",
+        "RS.CO-03"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 7.2 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-7.3",
+      "title": "Managing information security incidents",
+      "group": "Incidents",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "RS.MA-01",
+        "RS.MI-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 7.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-9.1",
+      "title": "Security awareness and training for staff",
+      "group": "Personnel",
+      "kind": "control",
+      "nature": "people",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.AT-01",
+        "PR.AT-02"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 9.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-10.8",
+      "title": "Network design, architecture and IP address management",
+      "group": "Infrastructure",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Discovered topology and addressing only; design documentation needs organisational evidence",
+      "hub_refs": [
+        "ID.AM-03",
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 10.8 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-11.8",
+      "title": "Security of multifunction devices and network printers",
+      "group": "Communications devices",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Exposed printer and multifunction device services found in scope only",
+      "hub_refs": [
+        "PR.PS-01",
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 11.8 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-12.1",
+      "title": "Selecting and acquiring evaluated security products",
+      "group": "Product security",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "GV.SC-04",
+        "GV.SC-05"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 12.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-12.2",
+      "title": "Secure installation and configuration of products",
+      "group": "Product security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Configuration and default-setting checks for the tested scope",
+      "hub_refs": [
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 12.2 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-12.4",
+      "title": "Patching and updating of products and firmware",
+      "group": "Product security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Missing-patch and end-of-life evidence for the tested scope",
+      "hub_refs": [
+        "ID.RA-01",
+        "PR.PS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 12.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-12.7",
+      "title": "Supply chain risk in products and services",
+      "group": "Product security",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Software composition and dependency findings only; supplier risk management needs organisational evidence",
+      "hub_refs": [
+        "GV.SC-07",
+        "ID.RA-09"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 12.7 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-13.4",
+      "title": "Sanitising media and IT equipment before reuse or release",
+      "group": "Media",
+      "kind": "control",
+      "nature": "physical",
+      "assessable": "no",
+      "assess_note": "Outside technical scan; the organisation needs to evidence this",
+      "hub_refs": [
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "document",
+        "interview"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 13.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-14.1",
+      "title": "Hardened standard operating environments for workstations and servers",
+      "group": "Software security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Host hardening checks for the tested scope",
+      "hub_refs": [
+        "PR.PS-01",
+        "PR.PS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 14.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-14.3",
+          "status": "pre-v2 Axoltek id with a different meaning: Used by the check map for AI-agent / software configuration findings"
+        },
+        {
+          "ref": "NZISM-17.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Operating system hardening and application control"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-14.2",
+      "title": "Application allow-listing on workstations and servers",
+      "group": "Software security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Allow-listing configuration observed on scanned hosts only",
+      "hub_refs": [
+        "PR.PS-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 14.2 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-17.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Operating system hardening and application control"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-14.3",
+      "title": "Protecting web applications and their configuration",
+      "group": "Software security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Web application and API checks for the tested scope",
+      "hub_refs": [
+        "PR.PS-01",
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 14.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-14.4",
+      "title": "Secure software development practices",
+      "group": "Software security",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Pipeline, repository and agent-configuration findings only; the development process needs organisational evidence",
+      "hub_refs": [
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 14.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-14.3",
+          "status": "pre-v2 Axoltek id with a different meaning: Used by the check map for AI-agent / software configuration findings"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-14.5",
+      "title": "Secure development of web applications",
+      "group": "Software security",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Web application test results only; the development process needs organisational evidence",
+      "hub_refs": [
+        "PR.PS-06"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 14.5 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-15.2",
+      "title": "Email infrastructure protections including sender authentication",
+      "group": "Email security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "SPF, DKIM and DMARC records checked for in-scope domains",
+      "hub_refs": [
+        "PR.DS-02",
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 15.2 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-16.1",
+      "title": "Identification, authentication and authorisation of users",
+      "group": "Access control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Authentication configuration and weak credential checks for the tested scope",
+      "hub_refs": [
+        "PR.AA-01",
+        "PR.AA-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 16.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-14.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Identification and authentication, MFA for privileged access"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-16.3",
+      "title": "Restricting and controlling privileged user access",
+      "group": "Access control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Privileged account and group checks for the tested scope",
+      "hub_refs": [
+        "PR.AA-05",
+        "PR.AA-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 16.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-14.2",
+          "status": "pre-v2 Axoltek id with a different meaning: Privileged account separation, no shared admin accounts"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-16.4",
+      "title": "Privileged access management processes and tooling",
+      "group": "Access control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Technical indicators (for example local administrator password management) only",
+      "hub_refs": [
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 16.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-14.2",
+          "status": "pre-v2 Axoltek id with a different meaning: Privileged account separation, no shared admin accounts"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-16.5",
+      "title": "Securing remote access to systems",
+      "group": "Access control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Exposed remote-access services and their authentication for the tested scope",
+      "hub_refs": [
+        "PR.AA-03",
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 16.5 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-16.6",
+      "title": "Event monitoring, logging and auditing",
+      "group": "Access control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Audit policy, log forwarding and time-sync prerequisites for the tested scope",
+      "hub_refs": [
+        "DE.CM-01",
+        "PR.PS-04"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 16.6 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-20.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Centralised event logging and time synchronisation"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-16.7",
+      "title": "Multi-factor authentication",
+      "group": "Access control",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Directory and cloud MFA configuration observed in scope only",
+      "hub_refs": [
+        "PR.AA-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 16.7 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-14.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Identification and authentication, MFA for privileged access"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-17.1",
+      "title": "Cryptographic fundamentals including encryption of data at rest",
+      "group": "Cryptography",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Disk and storage encryption checks for the tested scope",
+      "hub_refs": [
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 17.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-18.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Full-disk encryption"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-17.2",
+      "title": "Use of approved cryptographic algorithms",
+      "group": "Cryptography",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Algorithms offered by scanned services",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 17.2 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-17.3",
+      "title": "Use of approved cryptographic protocols",
+      "group": "Cryptography",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Protocol versions offered by scanned services",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 17.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-17.4",
+      "title": "Transport Layer Security configuration",
+      "group": "Cryptography",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "TLS version and cipher checks for the tested scope",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 17.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-16.3",
+          "status": "pre-v2 Axoltek id with a different meaning: Transport layer security"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-17.5",
+      "title": "Secure Shell configuration",
+      "group": "Cryptography",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "SSH server configuration checks for the tested scope",
+      "hub_refs": [
+        "PR.DS-02",
+        "PR.AA-03"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 17.5 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-17.9",
+      "title": "Cryptographic key management",
+      "group": "Cryptography",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "TLS key, expiry and exposed-secret findings only; key management processes need organisational evidence",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 17.9 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-18.1",
+      "title": "Network management, including management interfaces and segmentation",
+      "group": "Network security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Exposed management interfaces and reachability between zones for the tested scope",
+      "hub_refs": [
+        "PR.IR-01",
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 18.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-16.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Network segregation and internal gateway filtering"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-18.2",
+      "title": "Wireless local area network security",
+      "group": "Network security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Wireless assessment results for the tested scope",
+      "hub_refs": [
+        "PR.IR-01",
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "medium",
+      "ref_status": "verify",
+      "article_ref": "NZISM section 18.2 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-18.4",
+      "title": "Intrusion detection and prevention",
+      "group": "Network security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Detection coverage indicators only",
+      "hub_refs": [
+        "DE.CM-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 18.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-19.3",
+      "title": "Firewall filtering between security domains",
+      "group": "Gateway security",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Exposed services and host firewall state for the tested scope",
+      "hub_refs": [
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 19.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-16.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Network segregation and internal gateway filtering"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-20.1",
+      "title": "Controls on transferring data between systems and security domains",
+      "group": "Data management",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Unencrypted or unrestricted transfer services found in scope only; transfer approvals need organisational evidence",
+      "hub_refs": [
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 20.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-20.4",
+      "title": "Database security",
+      "group": "Data management",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Database exposure and configuration checks for the tested scope only",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 20.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-21.1",
+      "title": "Security of agency-owned mobile devices",
+      "group": "Working off-site",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Device management and encryption state observed in scope only",
+      "hub_refs": [
+        "PR.PS-01",
+        "PR.DS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 21.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-22.1",
+      "title": "Risk management for cloud computing services",
+      "group": "Enterprise systems",
+      "kind": "control",
+      "nature": "organisational",
+      "assessable": "partial",
+      "assess_note": "Cloud posture findings only; service risk assessment needs organisational evidence",
+      "hub_refs": [
+        "GV.SC-05",
+        "PR.PS-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 22.1 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-22.2",
+      "title": "Virtualisation security",
+      "group": "Enterprise systems",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Hypervisor and container findings only",
+      "hub_refs": [
+        "PR.PS-01",
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 22.2 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-22.3",
+      "title": "Virtual LAN separation",
+      "group": "Enterprise systems",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "VLAN reachability checks for the tested scope",
+      "hub_refs": [
+        "PR.IR-01"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 22.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": [
+        {
+          "ref": "NZISM-16.1",
+          "status": "pre-v2 Axoltek id with a different meaning: Network segregation and internal gateway filtering"
+        }
+      ]
+    },
+    {
+      "id": "NZISM-23.3",
+      "title": "Identity management and access control in public cloud",
+      "group": "Public cloud",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Cloud identity posture checks for the tested scope",
+      "hub_refs": [
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 23.3 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-23.4",
+      "title": "Data protection in public cloud",
+      "group": "Public cloud",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Storage exposure and encryption settings only",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config",
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 23.4 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZISM-23.5",
+      "title": "Logging and alerting in public cloud",
+      "group": "Public cloud",
+      "kind": "control",
+      "nature": "technical",
+      "assessable": "scan",
+      "assess_note": "Cloud audit-log configuration checks for the tested scope",
+      "hub_refs": [
+        "DE.CM-01",
+        "PR.PS-04"
+      ],
+      "evidence_hint": [
+        "scan",
+        "config"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": "NZISM section 23.5 (numbering per v3.8; v3.9 to verify)",
+      "legacy_refs": []
+    },
+    {
+      "id": "NZPA-IPP-5",
+      "title": "Protect held personal information with reasonable security safeguards (deprecated here)",
+      "group": "Privacy (deprecated)",
+      "kind": "principle",
+      "nature": "technical",
+      "assessable": "partial",
+      "assess_note": "Deprecated: use NZ-Privacy-Act-2020 NZPA-IPP-5",
+      "hub_refs": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.AA-05"
+      ],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": null,
+      "legacy_refs": [],
+      "deprecated": true,
+      "superseded_by": {
+        "framework": "NZ-Privacy-Act-2020",
+        "id": "NZPA-IPP-5"
+      }
+    },
+    {
+      "id": "NZPA-IPP-10",
+      "title": "Use personal information only for its collection purpose (deprecated here)",
+      "group": "Privacy (deprecated)",
+      "kind": "principle",
+      "nature": "legal-process",
+      "assessable": "no",
+      "assess_note": "Deprecated: use NZ-Privacy-Act-2020 NZPA-IPP-10",
+      "hub_refs": [],
+      "evidence_hint": [
+        "document"
+      ],
+      "aliases": [],
+      "confidence": "high",
+      "ref_status": "verified",
+      "article_ref": null,
+      "legacy_refs": [],
+      "deprecated": true,
+      "superseded_by": {
+        "framework": "NZ-Privacy-Act-2020",
+        "id": "NZPA-IPP-10"
+      }
+    }
+  ]
+}

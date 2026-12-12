@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+name: Bug report
+description: Something in the platform does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not post security vulnerabilities here** (use SECURITY.md). Do not paste real engagement data,
+        scope files, hostnames, IP addresses, credentials or report contents: describe them or use the
+        synthetic sample engagement in `examples/sample-engagement/`.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands you ran or GUI steps, with any personal or client data removed.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Axoltek version
+      description: The VERSION file, or the version shown in the GUI's About / Legal panel.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: ["Windows", "Linux", "macOS", "Other"]
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Python and PowerShell versions
+      description: Output of `python --version` and `pwsh --version`.
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options: ["From source (git clone)", "Windows installer", ".deb package", "macOS .pkg"]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console or log output
+      description: Redact hostnames, addresses, account names and anything else that identifies a client.
+      render: text

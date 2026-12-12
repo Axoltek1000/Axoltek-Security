@@ -1,0 +1,70 @@
+{
+  "$comment": "AXOLTEK SCOPE PRESET 04 — TIER 2 (Operator-Approved Validation) | Cloud-Native Engineering, Web/API AppSec, Kubernetes Clusters & CI/CD Software Supply Chain. BEFORE USE: inScopeDomains match exactly, so hosts inside a zone need an explicit '*.<domain>' entry and every address a name resolves to must lie inside inScopeCidrs/inScopeHosts; an outOfScope hostname that does not resolve blocks EVERY scan until it resolves or is replaced by its IPv4 address(es) (the example names below do not resolve).",
+  "presetId": "tier2-cloud-native-appsec-k8s-cicd",
+  "recommendedTier": 2,
+  "organizationProfile": "Software / FinTech / Cloud-Native Engineering (AppSec, K8s & CI/CD)",
+  "engagement": "Application Security, Kubernetes CIS Benchmark & CI/CD Supply-Chain Review",
+  "authorizedBy": "REPLACE - VP of Engineering / Head of AppSec",
+  "window": {
+    "$comment": "Mandatory. Fill in the signed rules-of-engagement window with an explicit time zone offset, e.g. 2026-08-01T18:00:00+12:00 to 2026-08-15T06:00:00+12:00 (31 days max). Optional blackouts: [{\"start\": ..., \"end\": ..., \"reason\": ...}].",
+    "start": "",
+    "end": ""
+  },
+  "stopFlagPath": "./engagement/STOP",
+  "maxRatePps": 600,
+  "inScopeCidrs": [
+    "172.24.0.0/22"
+  ],
+  "inScopeHosts": [
+    "198.51.100.80"
+  ],
+  "inScopeDomains": [
+    "staging.app-example.io",
+    "api-staging.app-example.io",
+    "registry.app-example.io"
+  ],
+  "outOfScope": [
+    "payments-prod.app-example.io",
+    "webhooks-stripe-prod.app-example.io",
+    "172.24.3.240/28"
+  ],
+  "prohibitedPatterns": [],
+  "tier3Governance": {
+    "enabled": false,
+    "socNotified": false,
+    "changeWindowTicket": "",
+    "isolatedOrHardenedTargetConfirmed": false,
+    "maxDurationMinutes": 60
+  },
+  "authorization": {
+    "$comment": "Credentialed-access authorization record (credentialed Windows/Linux checks refuse to run without a valid one). Fill in every placeholder value from the signed rules-of-engagement: who approved (authority_basis owner or delegated; delegated needs delegation_ref), the signed document's reference, SHA-256 and date, the zone-qualified validity period, and the exact hosts/CIDRs per platform (windows method: winrm-https | winrm-kerberos | winrm-negotiate; linux method: ssh-key | ssh-agent). List systems run by a third party under third_party_systems with their consent reference. No passwords, user names or key paths ever go here.",
+    "schema": "axoltek.authorization/1",
+    "authorizer": {"name": "REPLACE - approver name", "role": "REPLACE - approver role", "organisation": "REPLACE - client organisation", "contact": ""},
+    "authority_basis": "REPLACE - owner or delegated",
+    "delegation_ref": null,
+    "signed_document": {"ref": "REPLACE - signed RoE reference", "sha256": "REPLACE - 64 lowercase hex SHA-256 of the signed document", "date": "REPLACE - yyyy-MM-dd"},
+    "valid_from": "REPLACE - e.g. 2026-08-01T18:00:00+12:00",
+    "valid_to": "REPLACE - e.g. 2026-08-15T06:00:00+12:00",
+    "credentialed": {
+      "windows": {"hosts": [], "cidrs": [], "account_label": "REPLACE - read-only service account label (not the password)", "method": "REPLACE - winrm-https"},
+      "linux": {"hosts": [], "cidrs": [], "account_label": "REPLACE - scan account label", "method": "REPLACE - ssh-agent"}
+    },
+    "third_party_systems": [],
+    "aup_text_version": "REPLACE - acceptable-use text version",
+    "recorded_by": "REPLACE - operator",
+    "recorded_at": "REPLACE - e.g. 2026-07-31T15:00:00+12:00"
+  },
+  "reporting": {
+    "credentialDisclosure": "masked",
+    "classification": "CONFIDENTIAL - ENGINEERING",
+    "disclosureApprovedBy": "",
+    "requireResetBeforeDisclosure": true,
+    "aiProcessing": {
+      "allowed": "local",
+      "providers": [],
+      "approvedBy": "",
+      "notes": "local = loopback Ollama only; set allowed=cloud, list providers and approvedBy to permit redacted cloud synthesis"
+    }
+  },
+  "notes": "Tailored for pre-production/staging web applications, REST/GraphQL APIs, Kubernetes workloads (Kubescape / Trivy / IMDSv2 hop-limit checks), Terraform/Bicep IaC (Checkov), GitHub Actions SHA-pinning (OWASP CI/CD Top 10), and SBOM/VEX vulnerability correlation (Syft/Grype/OSV-Scanner). Live production payment webhooks are explicitly excluded."
+}

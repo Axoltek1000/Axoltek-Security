@@ -1,0 +1,99 @@
+<!-- translation: lang=ko source=plugins/reporting-and-benchmark/skills/report-cli-and-variants/SKILL.md source-sha256=c7dc16b27bc8 status=machine reviewed-by= -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors -->
+
+# 보고서 CLI와 독자별 버전 (`report-cli-and-variants`)
+
+> 기계 번역이며 원어민 검토를 기다리고 있습니다. 기준이 되는 내용은 영어 `SKILL.md`입니다. 명령, 플래그, 파일 이름, 스킬 이름은 영어 그대로 둡니다. GUI의 정확한 표시 이름은 끝에 있는 "GUI 레이블" 표를 참고하십시오. 본문과 표가 다르면 표를 따르십시오.
+
+모든 Axoltek 실행은 보고서로 끝나지만, 보고서가 다시 필요한 경우가 많습니다. 다른 언어로, 다른 독자를 위해, 다른 프레임워크로, 또는 분석가가 발견 사항을 바꾼 뒤에 말입니다. 다시 만드는 것은 평가 폴더만 읽으므로 안전하고 빠릅니다. 대상에 절대 접속하지 않으므로 Tier도, 새 허가도 필요 없습니다.
+
+좋은 보고서가 무엇을 말해야 하는지는 `posture-report-generator`를 사용하십시오. 이 스킬은 **파일을 만드는 방법**을 다룹니다.
+
+## 만들 수 있는 것
+
+| 산출물 | 용도 | 평가 폴더 안의 파일 |
+|---|---|---|
+| 보안 상태 보고서 | 전체 산출물: 경영진 요약, 위험 등록부, 공격 경로, 성숙도, 로드맵, 적용 범위 | `report/posture-report.html`, `report/posture-report.md` |
+| 개선 계획 | 우선순위 순으로 정리된 쉬운 말의 단계 (Tier 1 안내형, Tier 2 지원형, 실행 전 검토) | `report/remediation-report.html` |
+| 사실 모델 | 보고서에 나오는 모든 숫자를 JSON으로 담은 것. 다른 도구가 읽습니다 | `report/report-model.json` |
+| `board` 버전 | 이사진을 위한 한 쪽짜리: 중요한 몇 가지 | `report/variant-board.html` |
+| `regulator` 버전 | 규제 기관이나 감사인용. `scope.json`의 `reporting.jurisdictions`와 `reporting.sectors`에서 프레임워크를 고릅니다 | `report/variant-regulator.html` |
+| `insurer` 버전 | 흔한 사이버 보험 질문에 대한 답변 | `report/variant-insurer.html` |
+| `itadmin` 버전 | IT 관리자를 위한 월요일 아침 할 일 목록 | `report/variant-itadmin.html`, `report/variant-itadmin.md` |
+| `auditor` 버전 | 감사인 증거 패키지의 HTML 첫 페이지 | `report/variant-auditor.html` |
+
+모든 버전은 같은 사실 모델로 만들어지므로 숫자는 항상 주 보고서와 일치합니다. GUI는 이사회, 규제 기관/감사인, 보험사, IT 관리자 버전을 제공하며, `auditor` 첫 페이지는 명령줄에서 만듭니다.
+
+## 언어
+
+보고서 텍스트는 `en`, `es`, `fr`, `de`, `it`, `pt`, `ja`, `ko`, `zh-Hans`, `zh-Hant`로 만들 수 있습니다. 제목, 레이블, 배너는 검토된 문자열 카탈로그에서 가져옵니다. 통제 ID, 프레임워크 출처 표기, 명령, 파일 이름은 영어 그대로입니다. 프레임워크 통제 제목은 현재 영어 데이터이므로(로캘별 제목은 통제 데이터 파일에 준비할 예정), 번역된 보고서에서 번역된 제목 옆에 영어 통제 제목이 보일 수 있습니다. 이는 예상된 동작이라고 독자에게 알려 주십시오.
+
+## 마스킹 (누가 이름을 볼 수 있는가)
+
+`scope.json`에서 `reporting.credentialDisclosure`를 `full`로 설정하지 않는 한, 평가 중에 발견된 계정 이름, Wi-Fi 네트워크 이름, 호스트 이름은 모든 보고서 파일과 모든 버전에서 `ACCT-01`, `SSID-01`, `HOST-01` 같은 안정적인 토큰으로 바뀝니다. 토큰 대응표는 실수로 공유되지 않도록 `report/` 밖의 `assets/report-mask-map.json`에 기록됩니다. 평가자가 보관하십시오. 보고서를 "읽기 쉽게" 하려고 `full`로 바꾸지 마십시오. 그러려면 `posture-report-generator`에 설명된 승인이 필요합니다.
+
+## Axoltek으로 실행하기
+
+- **GUI:**
+  - 보고서는 실행(`gui.btn_run`, "보안 평가 실행", 도움말 ID `run.controls`)이 끝날 때 GUI 언어 메뉴에서 고른 언어로 자동으로 만들어집니다.
+  - `gui.card_deliverables` 카드("04 · 산출물 & 경영진 허브", 도움말 ID `deliverables`)에서 파일을 엽니다.
+  - 독자별 버전은 "AI 공격자 방어" 카드(`aad.title`)의 `aad.var_title` "대상 독자별 보고서 버전" 섹션(도움말 ID `aad.variants`)에서 만듭니다. `aad.var_board`, `aad.var_regulator`, `aad.var_insurer`, `aad.var_itadmin` 중에서 체크한 다음 `aad.var_build`를 누릅니다. 먼저 완성된 보고서가 있어야 합니다.
+  - 프레임워크 공백 보기는 `wiz.fw_title` "보고서의 프레임워크"(도움말 ID `frameworks`)에서 고른 다음 보고서를 다시 만듭니다.
+- **CLI** (PowerShell, 저장소 루트에서, `$env:PYTHONPATH = 'tools'` 설정 후):
+
+  ```powershell
+  # Full rebuild in Spanish, plus board and IT-admin versions
+  python -m axoltek.report.cli render ./engagement --lang es --variant board,itadmin
+  # Every version at once
+  python -m axoltek.report.cli render ./engagement --variant all
+  # Gap views for chosen frameworks (exact keys; an unknown key stops with exit code 2)
+  python -m axoltek.report.cli render ./engagement --frameworks ISO-27001-2022,PCI-DSS-4.0.1
+  # Rebuild without updating the finding lifecycle (safe for a quick look)
+  python -m axoltek.report.cli render ./engagement --no-lifecycle-write
+  # Facts only
+  python -m axoltek.report.cli model ./engagement
+  # The PowerShell wrapper used by the runner (adds the dry-run file names)
+  ./tools/build-report.ps1 -EngagementDir ./engagement -Lang fr -Variant board
+  ./tools/build-report.ps1 -EngagementDir ./engagement -DryRun
+  ```
+
+  `--demo-mode`(또는 `-DemoMode`)는 함께 제공되는 예시 데이터 전용이며 DEMO DATA 배너를 붙입니다. 실제 평가에는 절대 사용하지 마십시오.
+- **결과 위치:** 위의 표를 참고하십시오. 시험 실행은 `report/posture-report.dryrun.md`와 `.dryrun.html`만 작성하며 실제 보고서를 대체하지 않습니다. 발견 사항의 세부 내용(제목, 설명, 해결 단계)은 모든 언어에서 영어로 유지되며, 번역된 보고서마다 앞부분에 이 사실이 안내됩니다. 이것이 정상임을 읽는 사람에게 알려 주십시오.
+- **Tier:** 필요 없습니다. 다시 만들기는 평가 폴더만 읽습니다.
+- **결과 확인:**
+  1. 명령은 작성한 파일마다 한 줄씩 출력합니다. 각 파일을 열어 보십시오.
+  2. 경영진 요약의 발견 사항 건수가 `report/report-model.json`의 위험 등록부와 같습니다.
+  3. 공유용 사본에서 평가에 나온 실제 호스트 이름이나 계정 이름을 검색하십시오. 마스킹이 켜져 있으면 토큰만 보여야 합니다.
+  4. 이번 실행에서 테스트하지 않은 영역은 "Not assessed"로 표시되고, 공백 보기에는 "Alignment indicator, not certification"(정합성 지표이며 인증이 아님)이 표시됩니다.
+
+## 규칙
+
+- 직접 고치지 말고 다시 만드십시오. 숫자가 틀렸다면 발견 사항 파일이나 분석가 상태를 고친 다음 다시 만들어서, 사실 모델과 모든 버전이 일치하도록 하십시오.
+- 독자의 질문에 답하는 가장 짧은 버전을 공유하십시오. 이사회에는 호스트 이름이 필요 없지만 IT 관리자에게는 필요합니다.
+- 모든 보고서에는 네트워크에 관한 민감한 세부 정보가 들어 있습니다. 보고서를 git에 커밋하지 말고, 사용자가 동의하지 않았다면 보고서 내용을 클라우드 서비스 채팅에 붙여 넣지 마십시오.
+
+---
+
+**언어.** 사용자가 한국어로 쓰면 한국어로 답하십시오. 이 파일은 `SKILL.md`의 한국어판입니다. 여기에 있는 표현과 아래 표의 정확한 GUI 레이블을 사용하십시오. 명령, 플래그, 파일 이름, 스킬 이름은 영어 그대로 둡니다.
+
+## GUI 레이블
+
+<!-- labels:start -->
+<!-- Generated by: python -m axoltek.i18n_tools skill-labels ko (do not edit by hand) -->
+| Key | English | 한국어 |
+|---|---|---|
+| `gui.btn_run` | Run Security Assessment | 보안 평가 실행 |
+| `help.run.controls.title` | Run, Emergency Stop and Start Fresh | 실행, 긴급 중지, 새로 시작 |
+| `gui.card_deliverables` | 04 · Deliverables & Executive Hub | 04 · 산출물 & 경영진 허브 |
+| `help.deliverables.title` | 04 · Deliverables (reports) | 04 · 산출물 (보고서) |
+| `aad.title` | AI-Adversary Defence | AI 공격자 방어 |
+| `aad.var_title` | Audience versions of the report | 대상 독자별 보고서 버전 |
+| `help.aad.variants.title` | Report versions for different readers | 독자별 보고서 버전 |
+| `aad.var_board` | Board | 이사회 |
+| `aad.var_regulator` | Regulator / auditor | 규제 기관 / 감사인 |
+| `aad.var_insurer` | Insurer | 보험사 |
+| `aad.var_itadmin` | IT admin | IT 관리자 |
+| `aad.var_build` | Build selected versions | 선택한 버전 만들기 |
+| `wiz.fw_title` | Frameworks in the report | 보고서의 프레임워크 |
+<!-- labels:end -->
