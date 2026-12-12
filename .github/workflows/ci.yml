@@ -2,6 +2,11 @@
 # SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
 name: Axoltek CI
 
+# Every pull request (from this repository or a fork) runs the FULL local test cycle of tools/tests/README.md:
+# pipeline phases 1-12 on Windows, Linux and macOS x Python 3.11-3.13, Phase 13 (GUI end to end) in all 10 GUI
+# languages on Linux with the pixel-geometry checks and on Windows with the Windows-only scenarios, the war-room
+# responsive test, the sample-report rebuild with its privacy scan, and the release leak gate. Every job is blocking.
+# pull_request (never pull_request_target): a fork's code runs with a read-only token and no secrets.
 on:
   push:
     branches: ["main", "release/**"]
@@ -18,8 +23,9 @@ concurrency:
 
 jobs:
   test:
-    name: Test Suite (${{ matrix.os }})
+    name: Test Suite (${{ matrix.os }}, Python ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -62,24 +68,136 @@ jobs:
       - name: Run Automated Test Pipeline (PowerShell Core)
         shell: pwsh
         run: |
-          # Phase 13 (GUI end-to-end, every language) runs once, in the gui-e2e-smoke job below, not on
-          # every matrix cell.
-          pwsh -NoProfile -File tools/tests/Invoke-TestPipeline.ps1 -Phases 1,2,3,4,5,6,7,8,9,10,11,12
+          # Phase 13 (GUI end-to-end) runs in the GUI E2E jobs below, not on every matrix cell.
+          # The full output is also written to a log file that is uploaded when the job fails.
+          $evidence = Join-Path $env:RUNNER_TEMP 'ci-evidence'
+          New-Item -ItemType Directory -Force -Path $evidence | Out-Null
+          pwsh -NoProfile -File tools/tests/Invoke-TestPipeline.ps1 -Phases 1,2,3,4,5,6,7,8,9,10,11,12 2>&1 |
+            Tee-Object -FilePath (Join-Path $evidence 'pipeline.log')
+          exit $LASTEXITCODE
 
-  gui-e2e-smoke:
-    # Pipeline Phase 13 smoke set: the GUI end-to-end scenarios S1-S11 in English, German and Japanese against
-    # SIMULATED hosts (tools/tests/e2e/gui_sim_launcher.py, test-only injection; nothing leaves the runner's
-    # loopback: the test fails on any non-loopback request). The runner has no CJK fonts, so the pixel-geometry
-    # checks (target size, reflow, text spacing, overflow) are skipped (--text-only); the full 10-language run
-    # with them happens locally and at UAT.
-    #
-    # NON-BLOCKING because this job has never run on GitHub yet (Chrome path, Node selection, no CJK fonts). The
-    # earlier known product failures are fixed and the full local run passes (tools/tests/README.md). Remove
-    # continue-on-error once a run on main is green.
-    name: GUI E2E smoke (en, de, ja; non-blocking)
+      - name: Upload failure evidence (log)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-test-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: ${{ runner.temp }}/ci-evidence
+          retention-days: 14
+          if-no-files-found: ignore
+
+  gui-e2e-linux-lang:
+    # Pipeline Phase 13: GUI end-to-end scenarios S1-S22 against SIMULATED hosts (tools/tests/e2e/gui_sim_launcher.py,
+    # test-only injection; nothing leaves the runner's loopback: the test fails on any non-loopback request). All 10
+    # GUI languages, split over four parallel groups (the full run takes about 40 minutes in one process), WITH the
+    # pixel-geometry checks (S10 target size / reflow / text spacing, S11 overflow), so the Noto and Noto CJK fonts
+    # are installed first. Off Windows, S18/S20/S22 check the "Windows only" answers and S21 is not run (the Windows
+    # job below covers them). The aggregate job "GUI E2E (Linux, 10 languages)" is the one required check for these.
+    name: GUI E2E (Linux, ${{ matrix.label }})
     runs-on: ubuntu-latest
-    continue-on-error: true
-    timeout-minutes: 45
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: "en de es", langs: "en,de,es", key: "en-de-es" }
+          - { label: "fr it pt", langs: "fr,it,pt", key: "fr-it-pt" }
+          - { label: "ja ko", langs: "ja,ko", key: "ja-ko" }
+          - { label: "zh-Hans zh-Hant", langs: "zh-Hans,zh-Hant", key: "zh" }
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --require-hashes -r tools/axoltek/requirements.txt
+
+      - name: Install fonts for the 10 GUI languages
+        # Noto Sans / Serif (Latin: en de es fr it pt), Noto CJK (ja ko zh-Hans zh-Hant) and Noto Color Emoji, from
+        # the Ubuntu archive. Without them Chrome draws CJK text with fallback boxes and the geometry checks lie.
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji
+          fc-cache -f
+          echo "ja: $(fc-list :lang=ja family | head -1)"
+          echo "ko: $(fc-list :lang=ko family | head -1)"
+          echo "zh-cn: $(fc-list :lang=zh-cn family | head -1)"
+          echo "zh-tw: $(fc-list :lang=zh-tw family | head -1)"
+
+      - name: Select Node.js 22+ from the runner tool cache
+        # The tests use Node's built-in fetch and WebSocket (Node 22+) and no npm packages. No setup action is
+        # added: the newest Node already cached on the runner image is put first on PATH.
+        shell: pwsh
+        run: |
+          $bin = Get-ChildItem -Directory -Path (Join-Path $env:RUNNER_TOOL_CACHE 'node') -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } | Sort-Object { [version]$_.Name } -Descending |
+            ForEach-Object { Join-Path $_.FullName 'x64/bin' } | Where-Object { Test-Path (Join-Path $_ 'node') } |
+            Select-Object -First 1
+          if ($bin) { Add-Content -Path $env:GITHUB_PATH -Value $bin; $node = Join-Path $bin 'node' } else { $node = 'node' }
+          $v = & $node --version
+          Write-Host "Node $v"
+          if ([int]($v -replace '^v(\d+)\..*', '$1') -lt 22) { throw "Node.js 22 or newer is needed (found $v)" }
+
+      - name: GUI E2E (pipeline Phase 13, ${{ matrix.label }})
+        shell: pwsh
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          E2E_LANGS: ${{ matrix.langs }}
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'ci-evidence'
+          New-Item -ItemType Directory -Force -Path $evidence | Out-Null
+          pwsh -NoProfile -File tools/tests/Invoke-TestPipeline.ps1 -Phases 13 -RequireBrowser -E2ELangs $env:E2E_LANGS `
+            -E2EResults (Join-Path $evidence 'gui-e2e-results.json') 2>&1 |
+            Tee-Object -FilePath (Join-Path $evidence 'pipeline-phase13.log')
+          exit $LASTEXITCODE
+
+      - name: Upload failure evidence (log + per-scenario JSON results)
+        # The JSON results are scrubbed of the runner's account, machine and profile names by the test itself.
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-gui-e2e-linux-${{ matrix.key }}
+          path: ${{ runner.temp }}/ci-evidence
+          retention-days: 14
+          if-no-files-found: ignore
+
+  gui-e2e-linux:
+    # One stable check for branch protection: green only when every language group above passed.
+    name: GUI E2E (Linux, 10 languages)
+    needs: gui-e2e-linux-lang
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every language group passed
+        shell: bash
+        env:
+          RESULT: ${{ needs.gui-e2e-linux-lang.result }}
+        run: |
+          echo "GUI E2E language groups: $RESULT"
+          test "$RESULT" = "success"
+
+  gui-e2e-windows:
+    # Phase 13 on Windows in English, every scenario, including the Windows-only flows. All of them stay inside the
+    # simulation (checked in tools/tests/e2e/gui_sim_launcher.py and tools/axoltek/swarm/__main__.py): S18 sets up and
+    # removes the Windows task through a recording FAKE schtasks (no task is made); S20 / S22 turn live mode on with a
+    # fixed TEST vault key (never DPAPI or the runner's key store) and act only on the offline FAKE estate; S21 runs
+    # the war room on S20's sandbox engagement; S19's "Do approved steps now" goes to a recording fake that runs
+    # nothing (--exec-outbox, refused outside the temp folder). Every child process is allow-listed by the launcher
+    # (PowerShell scripts, schtasks, netsh and the rest are refused as "not installed"), HOME / USERPROFILE / APPDATA /
+    # LOCALAPPDATA point at a throwaway sandbox below the temp folder, and non-loopback sockets and lookups are refused.
+    name: GUI E2E (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -97,41 +215,197 @@ jobs:
           python -m pip install --require-hashes -r tools/axoltek/requirements.txt
 
       - name: Select Node.js 22+ from the runner tool cache
-        # The test uses Node's built-in fetch and WebSocket (Node 22+) and no npm packages. No setup action is
-        # added: the newest Node already cached on the runner image is put first on PATH.
+        shell: pwsh
+        run: |
+          $bin = Get-ChildItem -Directory -Path (Join-Path $env:RUNNER_TOOL_CACHE 'node') -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } | Sort-Object { [version]$_.Name } -Descending |
+            ForEach-Object { Join-Path $_.FullName 'x64' } | Where-Object { Test-Path (Join-Path $_ 'node.exe') } |
+            Select-Object -First 1
+          if ($bin) { Add-Content -Path $env:GITHUB_PATH -Value $bin; $node = Join-Path $bin 'node.exe' } else { $node = 'node' }
+          $v = & $node --version
+          Write-Host "Node $v"
+          if ([int]($v -replace '^v(\d+)\..*', '$1') -lt 22) { throw "Node.js 22 or newer is needed (found $v)" }
+
+      - name: GUI E2E (pipeline Phase 13, en, S1-S22)
+        # The browser is found at its standard path (Chrome, else Edge; tools/tests/lib/cdp.mjs findBrowser).
+        shell: pwsh
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'ci-evidence'
+          New-Item -ItemType Directory -Force -Path $evidence | Out-Null
+          pwsh -NoProfile -File tools/tests/Invoke-TestPipeline.ps1 -Phases 13 -RequireBrowser -E2ELangs en -E2EScenarios all `
+            -E2EResults (Join-Path $evidence 'gui-e2e-results.json') 2>&1 |
+            Tee-Object -FilePath (Join-Path $evidence 'pipeline-phase13.log')
+          exit $LASTEXITCODE
+
+      - name: Upload failure evidence (log + per-scenario JSON results)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-gui-e2e-windows
+          path: ${{ runner.temp }}/ci-evidence
+          retention-days: 14
+          if-no-files-found: ignore
+
+  warroom:
+    # Milestone 3 war room (contract 5.5 rules 1-9) at every width class, light and dark, en / de / ja, against the
+    # TEST-ONLY fixture host on 127.0.0.1 (tools/tests/e2e/warroom_fixture_server.py), plus the gate-3 browser case.
+    # (Phase 11 of the test matrix calls it too, without -RequireBrowser and without the Node 22 / font set-up, so
+    # there it may skip; this job requires the browser and fails instead.)
+    name: War room (responsive)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --require-hashes -r tools/axoltek/requirements.txt
+
+      - name: Install fonts (Latin and CJK)
         shell: bash
         run: |
-          best=$(ls -d /opt/hostedtoolcache/node/*/x64/bin 2>/dev/null | sort -V | tail -1)
-          if [ -n "$best" ] && [ -x "$best/node" ]; then echo "$best" >> "$GITHUB_PATH"; node="$best/node"; else node=node; fi
-          "$node" --version
-          # Phase 13 with -RequireBrowser fails with a clear message if this is still older than 22.
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji
+          fc-cache -f
 
-      - name: GUI E2E smoke (pipeline Phase 13)
+      - name: Select Node.js 22+ from the runner tool cache
+        shell: pwsh
+        run: |
+          $bin = Get-ChildItem -Directory -Path (Join-Path $env:RUNNER_TOOL_CACHE 'node') -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } | Sort-Object { [version]$_.Name } -Descending |
+            ForEach-Object { Join-Path $_.FullName 'x64/bin' } | Where-Object { Test-Path (Join-Path $_ 'node') } |
+            Select-Object -First 1
+          if ($bin) { Add-Content -Path $env:GITHUB_PATH -Value $bin; $node = Join-Path $bin 'node' } else { $node = 'node' }
+          $v = & $node --version
+          Write-Host "Node $v"
+          if ([int]($v -replace '^v(\d+)\..*', '$1') -lt 22) { throw "Node.js 22 or newer is needed (found $v)" }
+
+      - name: War-room responsive test (all rules, all widths)
+        # --shots also saves five light English screenshots of the fixture page; they are uploaded on failure.
         shell: pwsh
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: |
-          pwsh -NoProfile -File tools/tests/Invoke-TestPipeline.ps1 -Phases 13 -RequireBrowser -E2ELangs en,de,ja -E2ETextOnly
+          $evidence = Join-Path $env:RUNNER_TEMP 'ci-evidence'
+          $shots = Join-Path $evidence 'warroom-shots'
+          New-Item -ItemType Directory -Force -Path $shots | Out-Null
+          node tools/tests/test-warroom-responsive.mjs --require-browser --shots $shots 2>&1 |
+            Tee-Object -FilePath (Join-Path $evidence 'warroom-responsive.log')
+          exit $LASTEXITCODE
 
       - name: War-room gate 3 browser check (AI markup stays inert)
         # The headless-browser half of tools/axoltek/tests/test_wave_d_warroom_gate3.py::test_g3_04_ai_markup_inert.
-        # It needs Chrome and Node 22+, which only this job provisions, so the test-suite matrix skips it in CI
-        # (its server-side twin runs there) and it runs here: first the browser test directly (clear output, with
-        # the browser's own error text on failure), then the pytest case, enabled by AXOLTEK_BROWSER_TESTS=1.
+        # The test-suite matrix skips it (no Node 22 / Chrome set-up there; its server-side twin runs there). Here
+        # the browser test runs directly first (clear output, with the browser's own error text on failure), then
+        # the pytest case, enabled by AXOLTEK_BROWSER_TESTS=1.
         if: ${{ !cancelled() }}
         shell: bash
         env:
           CHROME_PATH: /usr/bin/google-chrome
           AXOLTEK_BROWSER_TESTS: "1"
         run: |
-          node tools/tests/test-warroom-responsive.mjs --gate3 ai_markup_inert --require-browser
-          python -m pytest -q -p no:cacheprovider "tools/axoltek/tests/test_wave_d_warroom_gate3.py::test_g3_04_ai_markup_inert"
+          mkdir -p "$RUNNER_TEMP/ci-evidence"
+          log="$RUNNER_TEMP/ci-evidence/warroom-gate3.log"
+          node tools/tests/test-warroom-responsive.mjs --gate3 ai_markup_inert --require-browser 2>&1 | tee "$log"
+          python -m pytest -q -p no:cacheprovider "tools/axoltek/tests/test_wave_d_warroom_gate3.py::test_g3_04_ai_markup_inert" 2>&1 | tee -a "$log"
+
+      - name: Upload failure evidence (logs + screenshots)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-warroom
+          path: ${{ runner.temp }}/ci-evidence
+          retention-days: 14
+          if-no-files-found: ignore
+
+  sample-report:
+    # Rebuilds the public sample report from the fictional examples/sample-engagement (frozen clock, fixed example
+    # names) into this throwaway checkout and runs the privacy scan on every written file; a scan finding fails the
+    # job. -SkipDocs: the PDF and WebP previews need ffmpeg and an unpinned uv tool install, so they stay a
+    # maintainer step. A difference from the committed files is reported in the step summary, not failed: the
+    # rebuild is NOT reproducible from a fresh checkout yet. axoltek/report/model.py takes each finding's
+    # observed_at from its file's mtime, which a checkout sets to "now" (after the frozen --now clock), so SLA
+    # ages, overdue counts and finding order differ from the committed sample (verified on Ubuntu 24.04).
+    name: Sample report (privacy scan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --require-hashes -r tools/axoltek/requirements.txt
+
+      - name: Rebuild the sample report and scan it (Build-SampleReport.ps1 -SkipDocs)
+        shell: pwsh
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'ci-evidence'
+          New-Item -ItemType Directory -Force -Path $evidence | Out-Null
+          $py = (Get-Command python).Source
+          pwsh -NoProfile -File tools/Build-SampleReport.ps1 -SkipDocs -Python $py 2>&1 |
+            Tee-Object -FilePath (Join-Path $evidence 'sample-report.log')
+          exit $LASTEXITCODE
+
+      - name: Report differences from the committed sample (informational)
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          changed=$(git status --porcelain -- examples/sample-engagement/report docs/samples)
+          if [ -n "$changed" ]; then
+            echo "::notice title=Sample report::The rebuilt sample report differs from the committed files (informational, not a failure)."
+            {
+              echo "### Sample report rebuild differs from the committed files"
+              echo '```'
+              echo "$changed"
+              git diff --stat -- examples/sample-engagement/report docs/samples
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The rebuilt sample report is identical to the committed files."
+          fi
+
+      - name: Collect the rebuilt files for evidence
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-evidence/rebuilt"
+          cp -r examples/sample-engagement/report "$RUNNER_TEMP/ci-evidence/rebuilt/" 2>/dev/null || true
+          cp docs/samples/axoltek-sample-posture-report.html "$RUNNER_TEMP/ci-evidence/rebuilt/" 2>/dev/null || true
+
+      - name: Upload failure evidence (log + rebuilt files)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-sample-report
+          path: ${{ runner.temp }}/ci-evidence
+          retention-days: 14
+          if-no-files-found: ignore
 
   release-hygiene:
     # The same leak gate the maintainer runs before every export (personal paths, keys, tokens).
     # The maintainer's private deny-list is git-ignored, so CI applies the generic rules only.
     name: Release hygiene (leak gate)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -146,4 +420,17 @@ jobs:
       - name: Leak gate (Export-PublicRelease.ps1 -AuditOnly)
         shell: pwsh
         run: |
-          pwsh -NoProfile -File tools/Export-PublicRelease.ps1 -AuditOnly
+          $evidence = Join-Path $env:RUNNER_TEMP 'ci-evidence'
+          New-Item -ItemType Directory -Force -Path $evidence | Out-Null
+          pwsh -NoProfile -File tools/Export-PublicRelease.ps1 -AuditOnly 2>&1 |
+            Tee-Object -FilePath (Join-Path $evidence 'leak-gate.log')
+          exit $LASTEXITCODE
+
+      - name: Upload failure evidence (log)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-release-hygiene
+          path: ${{ runner.temp }}/ci-evidence
+          retention-days: 14
+          if-no-files-found: ignore

@@ -11,7 +11,7 @@ tests, and come with clear licensing.
 
 ## 0. How contributions are accepted (maintainer-gated)
 
-The official repository is curated by the Axoltek maintainers (the `@axoltek/maintainers` team in
+The official repository is curated by the Axoltek maintainers (the code owners listed in
 [`.github/CODEOWNERS`](.github/CODEOWNERS)). How decisions are made is in [`GOVERNANCE.md`](GOVERNANCE.md).
 
 - **Pull requests are welcome, and only maintainers merge them**, at their discretion. Maintainers may decline or
@@ -168,6 +168,56 @@ All code contributions must follow the project safety architecture:
    listed in `THIRD-PARTY-NOTICES.md`. To check REUSE compliance, export the release tree and
    lint it: `pwsh tools/Export-PublicRelease.ps1 -Destination <dir> -Force`, then `reuse lint` in `<dir>`.
 5. **Conduct:** follow the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+
+### What CI checks on your pull request
+
+Every pull request, including one from a fork, runs the same checks automatically. The exact jobs are in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) and
+[`.github/workflows/security.yml`](.github/workflows/security.yml):
+
+- **Test suite** (`ci.yml`): the local test pipeline (`tools/tests/Invoke-TestPipeline.ps1`) on Windows, Linux
+  and macOS with Python 3.11, 3.12 and 3.13, after a hash-locked install and a `pip-audit` scan of the pinned
+  dependencies.
+- **GUI end-to-end** (`ci.yml`): pipeline Phase 13 (the GUI scenarios against simulated hosts on the runner's
+  loopback only) in all 10 languages on Linux, with the layout checks, and in English on Windows, including the
+  Windows-only flows (all against fakes).
+- **War room (responsive)** and **Sample report (privacy scan)** (`ci.yml`): the war-room layout test at every
+  width, and a rebuild of the fictional sample report with its privacy scan. When any `ci.yml` check fails, open
+  the run and download its `evidence-<job>` artifact (logs, GUI test results, war-room screenshots or the
+  rebuilt sample files).
+- **Release hygiene** (`ci.yml`): the leak gate, `tools/Export-PublicRelease.ps1 -AuditOnly` (generic rules).
+- **Workflow safety** (`security.yml`): `tools/ci/check_workflows.py` checks every workflow file: read-only
+  top-level permissions and no job-level write access except `security-events` (CodeQL), no privileged
+  trigger (`pull_request_target`, `workflow_run`, `issue_comment`), every action pinned to a full commit SHA
+  with a `# vX.Y.Z` comment, `persist-credentials: false` on every checkout, pull-request text (title, branch
+  name, body, ...) only through `env:` values or `if:` conditions and never inside a script or action input, no
+  repository secrets (`secrets: inherit` included) and a `timeout-minutes` on every job. On a pull request the
+  check runs twice: with the pull request's copy of the checker and with the **target branch's** copy, so a
+  change that relaxes a rule cannot also rely on it. The test suite runs the same check
+  (`tools/axoltek/tests/test_ci_workflow_safety.py`), so you can run it locally:
+  `python tools/ci/check_workflows.py`.
+- **Dependency review** (`security.yml`): fails if the pull request adds or changes a dependency with a known
+  vulnerability of moderate severity or worse, or under a licence that is not on the Apache-2.0-compatible
+  allow-list in the workflow (GPL, AGPL, LGPL, SSPL and similar licences are refused).
+- **CodeQL** (`security.yml`): static security analysis of the Python, JavaScript/TypeScript and GitHub Actions
+  code (`security-extended` queries). It also runs weekly on `main`. Findings appear as annotations on the pull
+  request.
+
+How this works for outside contributors:
+
+- **Your first runs need a maintainer's approval.** GitHub does not start workflows for a pull request from a
+  new outside contributor until a maintainer approves the run. A maintainer reads the changes to `.github/` and
+  to the scripts CI runs before approving, because the run executes your copy of them. Waiting for approval is
+  normal; you do not need to ping.
+- **Fork runs are sandboxed.** They use `pull_request` (never `pull_request_target`), a read-only token and no
+  repository secrets. A change that only works with secrets or write access will not pass.
+- **Green CI is necessary but not sufficient.** The checks catch known classes of problems; they cannot judge
+  whether a change is safe, honest or wanted. A maintainer still reviews every pull request against the
+  maintainer checklist in the pull-request template, with extra care for installers, workflows, network code,
+  key and trust code (`tools/axoltek/trust/`), remediation command maps and new dependencies. Changes to those
+  areas take longer to review.
+- **Do not weaken a check to make it pass.** Changes to `.github/`, `tools/ci/` or the tests that relax a rule
+  need a separate, explained pull request.
 
 Report security problems privately as described in [`SECURITY.md`](SECURITY.md), not in a
 public issue or pull request.

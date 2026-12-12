@@ -247,7 +247,10 @@ def test_keepalive_keeps_waiting_while_the_run_is_active(bridge):
     ser = FakeSerial([], run_active_probes=2)
     out = bridge._serial_exchange(ser, {"cmd": "subghz_scan"}, timeout_ms=100, keepalive=True)
     assert out == {"status": "ok", "cmd": "subghz_scan", "outcome": "DONE"}
-    assert [w["cmd"] for w in ser.writes].count("run_status") == 3
+    # Two "still active" answers, then "finished": at least three probes. A slow machine may send a few more
+    # while the final reply is still on its way, which is harmless; what matters is that it waited for the run.
+    assert [w["cmd"] for w in ser.writes].count("run_status") >= 3
+    assert ser.active_left < 0                           # every "still active" answer was consumed, then "finished"
     assert bridge._inflight_serial is None
 
 

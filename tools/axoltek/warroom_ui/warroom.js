@@ -727,9 +727,10 @@
     var have = arr(approvals.have).filter(isObj);
     var stateKey = 'wr.state.' + str(card.state);
     head.appendChild(el('p', 'wr-card-state', t(stateKey, { who: have.length ? str(have[0].name, 120) : '' })));
-    region.appendChild(head);
 
-    // Countdown first: visible on every card without scrolling (5.5 rule 9).
+    // Countdown first, above the title: visible on every card without scrolling (5.5 rule 9), however long the
+    // title wraps (a long German title in wide fonts such as Noto pushed it below the fold). The card stays a
+    // region labelled by its title (aria-labelledby), so the order does not change what the card is called.
     var cd = this.countdownText(card);
     var countdown = el('div', 'wr-countdown');
     countdown.appendChild(icon('clock'));
@@ -740,6 +741,7 @@
     cdSr.setAttribute('aria-live', 'polite');
     countdown.appendChild(cdSr);
     region.appendChild(countdown);
+    region.appendChild(head);
 
     if (view.reworded) {
       var badge = el('p', 'wr-chip wr-chip-ai');

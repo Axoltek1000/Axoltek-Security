@@ -20,8 +20,25 @@ does with each device release, in user terms.
   failing.
 - CI: the checkout step is updated (v7.0.1, pinned by commit), so every job runs again. The test runs on Windows,
   Linux and macOS no longer depend on Windows-only behaviour or on the runner's folder or account name. The
-  headless-browser war-room check runs in the GUI end-to-end job, where Chrome is set up, and browser start-up
+  headless-browser war-room check runs in the war-room CI job, where Chrome is set up, and browser start-up
   failures now show the browser's own error output. Test GUIs on Linux keep their state inside the test sandbox.
+- CI runs the full local test cycle on every pull request, including pull requests from forks, and every check
+  now blocks a merge: the end-to-end GUI test in all 10 languages on Linux (with the CJK fonts installed, so the
+  layout checks run too) and in English on Windows (including the Windows-only flows, all against simulated
+  hosts and fakes), the war-room layout test, a rebuild of the sample report with its privacy scan, and the leak
+  gate. When a check fails, its logs (and, for the war room, screenshots) are attached to the run for 14 days.
+- War room: each decision card now shows its countdown at the very top, above the title, so a long title
+  (for example in German, or with wider fonts on Linux) can no longer push the countdown out of view.
+- CI safety checks for contributions: a new workflow checks that every CI workflow stays safe (pinned actions,
+  read-only permissions, no `pull_request_target`, no secrets, timeouts), reviews new dependencies for known
+  vulnerabilities and licences that do not fit Apache-2.0, and runs CodeQL code scanning. The pull request
+  template and `CONTRIBUTING.md` explain what CI checks and what a maintainer still reviews by hand.
+- Security: the CI audit tools now use filelock 4.5.1 (was 4.2.12, hash-locked), which fixes the filelock
+  advisories reported by Dependabot. pip-audit finds no known vulnerabilities in any of the three hash-locked
+  requirement files.
+- Supply chain: Dependabot version updates now wait 7 days after a release (14 for major versions) before
+  proposing it, group minor and patch bumps into one weekly pull request per area, and also cover the CI
+  tooling in `tools/ci`. Security updates still arrive immediately. Nothing merges automatically.
 - Licensing wording: the README (all 10 languages), `NOTICE`, `TRADEMARKS.md`, `docs/LEGAL.md` and the app's About
   window now say plainly that the Axoltek name, logo and mascot are **reserved** trademarks of Axoltek and that
   the Apache License grants no right to use them (section 6); brand media are "Reserved (all rights reserved)".

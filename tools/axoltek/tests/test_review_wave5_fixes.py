@@ -425,9 +425,32 @@ def test_private_signing_key_is_owner_only(tmp_path):
         aces = re.findall(r"\(([^)]*)\)", sddl)
         assert len(aces) == 1, sddl                                             # no SYSTEM, Administrators, logon...
         kind, flags, _rights, _obj, _inh, sid = aces[0].split(";")[:6]
-        assert kind == "A" and "ID" not in flags and sid == me, (sddl, me)      # one allow ACE: the owner only
+        # SDDL may write a well-known account as a short alias (e.g. "LA" for the built-in Administrator, which
+        # GitHub's Windows runners use), so compare the canonical S-1-... form.
+        assert kind == "A" and "ID" not in flags and _canonical_sid(sid) == me, (sddl, me)   # the owner only
     else:
         assert (priv.stat().st_mode & 0o077) == 0
+
+
+def _canonical_sid(text):
+    """'LA', 'BA' or 'S-1-5-...' -> the S-1-... string (SDDL aliases resolved by Windows itself)."""
+    import ctypes
+    from ctypes import wintypes
+    adv, k32 = ctypes.WinDLL("advapi32", use_last_error=True), ctypes.WinDLL("kernel32", use_last_error=True)
+    adv.ConvertStringSidToSidW.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(ctypes.c_void_p)]
+    adv.ConvertSidToStringSidW.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.LPWSTR)]
+    k32.LocalFree.argtypes = [ctypes.c_void_p]
+    psid = ctypes.c_void_p()
+    assert adv.ConvertStringSidToSidW(text, ctypes.byref(psid)), text
+    try:
+        out = wintypes.LPWSTR()
+        assert adv.ConvertSidToStringSidW(psid, ctypes.byref(out))
+        try:
+            return out.value
+        finally:
+            k32.LocalFree(ctypes.cast(out, ctypes.c_void_p))
+    finally:
+        k32.LocalFree(psid)
 
 
 def _current_user_sid():

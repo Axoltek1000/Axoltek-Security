@@ -21,3 +21,16 @@
 /TRADEMARKS.md                              @Axoltek1000
 /DISCLAIMER.md                              @Axoltek1000
 /.github/                                   @Axoltek1000
+# Code that CI runs on a pull request, installers, packaging, command maps and dependency locks.
+/tools/ci/                                  @Axoltek1000
+/tools/axoltek/tests/test_ci_workflow_safety.py @Axoltek1000
+/tools/tests/                               @Axoltek1000
+/tools/Build-SampleReport.ps1               @Axoltek1000
+/tools/install.sh                           @Axoltek1000
+/tools/install*.ps1                         @Axoltek1000
+/tools/packaging/                           @Axoltek1000
+/easy-*                                     @Axoltek1000
+/data/remediation-commands.json             @Axoltek1000
+/data/remediation-commands.schema.json      @Axoltek1000
+/tools/axoltek/requirements*                @Axoltek1000
+/pyproject.toml                             @Axoltek1000

@@ -40,6 +40,21 @@ def test_privacy_scan_never_echoes_a_matched_name(tmp_path):
     assert "WORKSTATION-ZETA" not in problems[0] and "not shown" in problems[0]
 
 
+def test_github_runner_account_is_not_an_identity_value_only_on_github(monkeypatch):
+    # GitHub-hosted runners log in as the fixed public account "runner" ("runneradmin" on Windows); the report
+    # text uses "runner" as an ordinary word. Off GitHub Actions the same account name is still a needle.
+    for key in ("COMPUTERNAME", "USERNAME", "USERDOMAIN", "LOGNAME", "USER"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("USER", "runner")
+    monkeypatch.setenv("COMPUTERNAME", "WORKSTATION-ZETA")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    needles = sample_build._local_identity_needles()
+    assert "runner" not in needles and "WORKSTATION-ZETA" in needles
+    assert str(Path.home()) in needles
+    monkeypatch.delenv("GITHUB_ACTIONS")
+    assert "runner" in sample_build._local_identity_needles()
+
+
 def test_build_refuses_a_folder_without_scope_and_the_real_engagement(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         sample_build.build_sample(tmp_path, sample_build.DEFAULT_NOW)

@@ -4087,7 +4087,8 @@ const S21P = {
     return {
       listed: true, opened: !!card, cards: cards.length,
       raw: (text.match(/\b(wr|adf|help)\.[a-z_]+(\.[a-z_]+)+\b|\{[a-z_]+\}/g) || []).slice(0, 8),
-      countdownFirst: !!(card && card.querySelector(".wr-card-head + .wr-countdown") && card.querySelector(".wr-countdown-text").textContent.trim()),
+      countdownFirst: !!(card && card.firstElementChild && card.firstElementChild.classList.contains("wr-countdown") &&
+        card.querySelector(".wr-countdown + .wr-card-head") && card.querySelector(".wr-countdown-text").textContent.trim()),
       analogy: !!(card && (card.querySelector(".wr-analogy") || {}).textContent),
       slots: card ? card.querySelectorAll(".wr-slot").length : 0,
       log: !!(room && room.querySelector('.wr-log[role="log"][aria-live="polite"]')),

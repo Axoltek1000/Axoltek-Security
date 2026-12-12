@@ -89,6 +89,11 @@ function Test-Case([hashtable]$c) {
   if ($c.ContainsKey('WindowsOnly') -and $c.WindowsOnly -and -not ($PSVersionTable.PSEdition -eq 'Desktop' -or $IsWindows)) {
     Write-Host "  SKIP  $($c.Name) (Windows-only tool)"; return
   }
+  # A Windows-only tool is refused outright on other platforms, before its own argument rules run: the case must
+  # still be denied there, just for that reason.
+  if ($c.ContainsKey('WindowsOnlyDeny') -and $c.WindowsOnlyDeny -and -not ($PSVersionTable.PSEdition -eq 'Desktop' -or $IsWindows)) {
+    $c = $c.Clone(); $c.Reason = 'runs only on windows'
+  }
   $tier  = if ($c.ContainsKey('Tier')) { [int]$c.Tier } else { 1 }
   $task  = if ($c.ContainsKey('TaskId')) { "$($c.TaskId)" } else { '' }
   $scope = if ($c.ContainsKey('Scope')) { "$($c.Scope)" } else { $scopePath }
@@ -391,10 +396,10 @@ try {
     @{ Name = 'prowler --security-h (argparse abbreviation)'; Expect = 'deny'; Tool = 'prowler'; Target = 'aws:123456789012'; Args = @('aws', '--security-h'); Scope = $publicScope; Reason = 'abbreviates the refused flag' }
     @{ Name = 'prowler -Bbucket (attached short value)';   Expect = 'deny'; Tool = 'prowler'; Target = 'aws:123456789012'; Args = @('aws', '-Bevil-bucket'); Scope = $publicScope; Reason = 'attached value or combined options' }
     @{ Name = 'scout --secret-access (argparse abbreviation)'; Expect = 'deny'; Tool = 'scout'; Target = 'aws:123456789012'; Args = @('aws', '--secret-access=x'); Scope = $publicScope; Reason = 'abbreviates the refused flag' }
-    @{ Name = 'pingcastle at Tier 1 (DC: never auto)';     Expect = 'deny'; Tool = 'pingcastle'; Target = $T; Args = @('--healthcheck'); Reason = 'requires Tier 2' }
-    @{ Name = 'pingcastle without --healthcheck';          Expect = 'deny'; Tool = 'pingcastle'; Target = $T; Args = @('--level', 'Full'); Tier = 2; TaskId = 'T2-HARNESS-PING-01'; Reason = 'requires --healthcheck' }
-    @{ Name = 'pingcastle --explore-trust';                Expect = 'deny'; Tool = 'pingcastle'; Target = $T; Args = @('--healthcheck', '--explore-trust'); Tier = 2; TaskId = 'T2-HARNESS-PING-01'; Reason = 'accepts only these flags' }
-    @{ Name = 'pingcastle --server injects a target';      Expect = 'deny'; Tool = 'pingcastle'; Target = $T; Args = @('--healthcheck', '--server', 'dc2.example.test'); Tier = 2; TaskId = 'T2-HARNESS-PING-01'; Reason = 'do not pass --server' }
+    @{ Name = 'pingcastle at Tier 1 (DC: never auto)';     Expect = 'deny'; Tool = 'pingcastle'; Target = $T; Args = @('--healthcheck'); WindowsOnlyDeny = $true; Reason = 'requires Tier 2' }
+    @{ Name = 'pingcastle without --healthcheck';          Expect = 'deny'; Tool = 'pingcastle'; Target = $T; Args = @('--level', 'Full'); Tier = 2; TaskId = 'T2-HARNESS-PING-01'; WindowsOnlyDeny = $true; Reason = 'requires --healthcheck' }
+    @{ Name = 'pingcastle --explore-trust';                Expect = 'deny'; Tool = 'pingcastle'; Target = $T; Args = @('--healthcheck', '--explore-trust'); Tier = 2; TaskId = 'T2-HARNESS-PING-01'; WindowsOnlyDeny = $true; Reason = 'accepts only these flags' }
+    @{ Name = 'pingcastle --server injects a target';      Expect = 'deny'; Tool = 'pingcastle'; Target = $T; Args = @('--healthcheck', '--server', 'dc2.example.test'); Tier = 2; TaskId = 'T2-HARNESS-PING-01'; WindowsOnlyDeny = $true; Reason = 'do not pass --server' }
     @{ Name = 'pingcastle --healthcheck, bound Tier-2 approval'; Expect = 'allow'; Tool = 'pingcastle'; Target = $T; Args = @('--healthcheck'); Tier = 2; TaskId = 'T2-HARNESS-PING-01'; WindowsOnly = $true }
 
     # ---- OAST: no ProjectDiscovery public interactsh servers (requirement row 17) ----

@@ -660,6 +660,27 @@
       "redistributed": false,
       "obligations": "CI only.",
       "conflict": "none"
+    },
+    {
+      "name": "actions/upload-artifact",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "CI only (.github/workflows/ci.yml; uploads failure evidence).",
+      "conflict": "none"
+    },
+    {
+      "name": "actions/dependency-review-action",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "CI only (.github/workflows/security.yml).",
+      "conflict": "none"
+    },
+    {
+      "name": "github/codeql-action",
+      "licence": "MIT",
+      "redistributed": false,
+      "obligations": "CI only (.github/workflows/security.yml). The action is MIT; the CodeQL CLI it downloads is under GitHub's CodeQL terms, which allow use on open-source code in public repositories.",
+      "conflict": "none"
     }
   ],
   "powershell_modules": [

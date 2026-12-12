@@ -1,0 +1,126 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Axoltek (axoltek.net) and contributors
+#
+# Contribution-safety checks. They run on every pull request (forks included), on pushes to main and
+# release branches, and CodeQL also runs weekly so new queries reach code that has not changed.
+#
+# Safety rules for this file (tools/ci/check_workflows.py enforces them for every workflow):
+# - Triggered by pull_request only, never pull_request_target: fork code runs with a read-only token and
+#   no secrets. This workflow uses no secrets at all.
+# - Top-level permissions are read-only; only the CodeQL job asks for security-events: write (to upload
+#   its results to the repository's code-scanning page).
+# - Every action is pinned to a full commit SHA (Dependabot proposes updates); every checkout sets
+#   persist-credentials: false; no pull-request text (title, branch name, ...) is pasted into a script.
+name: Security checks
+
+on:
+  pull_request:
+    branches: ["**"]
+  push:
+    branches: ["main", "release/**"]
+  schedule:
+    # Mondays 03:17 UTC: CodeQL only (the other jobs skip scheduled runs).
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workflow-safety:
+    # The rules above, checked on every workflow file in the pull request (standard library Python, no
+    # installs). The same check runs in the test suite: tools/axoltek/tests/test_ci_workflow_safety.py.
+    name: Workflow safety (pinned actions, permissions, script injection)
+    if: ${{ github.event_name != 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Depth 2 also fetches the parents of the pull request's merge commit, so the base branch's copy of
+          # the checker is available to the next-but-one step.
+          fetch-depth: 2
+
+      - name: Check .github/workflows (this pull request's checker)
+        run: |
+          python3 tools/ci/check_workflows.py
+
+      - name: Check .github/workflows again with the BASE branch's checker
+        # A pull request could relax tools/ci/check_workflows.py in the same change that breaks a rule. The
+        # rules as they are on the target branch (HEAD^1 of the merge commit) are applied too, so that relaxing
+        # a rule needs its own reviewed pull request first. Skipped only when the base has no checker yet.
+        if: ${{ github.event_name == 'pull_request' }}
+        shell: bash
+        run: |
+          base_checker="$RUNNER_TEMP/base_check_workflows.py"
+          if ! git show HEAD^1:tools/ci/check_workflows.py > "$base_checker" 2>/dev/null; then
+            echo "::notice title=Workflow safety::The base branch has no tools/ci/check_workflows.py yet; skipped."
+            exit 0
+          fi
+          shopt -s nullglob
+          files=(.github/workflows/*.yml .github/workflows/*.yaml)
+          python3 -I "$base_checker" "${files[@]}"
+
+  dependency-review:
+    # Blocks a pull request that adds or changes a dependency (Python requirement files, GitHub Actions)
+    # with a known vulnerability of moderate severity or worse, or under a licence that is not on the
+    # allow-list below. The list is permissive licences that are compatible with Apache-2.0; GPL, AGPL,
+    # LGPL, SSPL, BUSL and other copyleft or source-available licences are therefore refused. A maintainer
+    # who accepts an exception records it here (allow-dependencies-licenses) in a reviewed change.
+    name: Dependency review (vulnerabilities, licences)
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Dependency review
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          fail-on-scopes: runtime, development, unknown
+          allow-licenses: >-
+            Apache-2.0, MIT, MIT-0, BSD-2-Clause, BSD-3-Clause, BSD-3-Clause-Clear, ISC, 0BSD,
+            PSF-2.0, Python-2.0, Python-2.0.1, MPL-2.0, Unlicense, CC0-1.0, Zlib, BlueOak-1.0.0,
+            BSL-1.0, X11, NCSA, UPL-1.0
+          comment-summary-in-pr: never
+
+  codeql:
+    # Static analysis of the Python, JavaScript/TypeScript (GUI, war room, tests) and GitHub Actions code,
+    # with the security-extended query suite. Nothing is built (build-mode: none). Results appear on the
+    # repository's Security > Code scanning page and as annotations on the pull request.
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Initialise CodeQL
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+          # Test fixtures hold deliberately unsafe samples (detector inputs); alerts on them are noise.
+          config: |
+            paths-ignore:
+              - tools/axoltek/tests/fixtures
+
+      - name: Analyse
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: "/language:${{ matrix.language }}"

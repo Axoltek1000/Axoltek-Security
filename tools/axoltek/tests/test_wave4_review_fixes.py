@@ -129,10 +129,15 @@ def _flood(monkeypatch):
     return calls
 
 
-def _run_for(loop, seconds):
+def _run_for(loop, seconds, until=None):
+    """Run the loop for `seconds`; with `until`, keep going (up to 15 s) until it is true, so a slow CI machine
+    still sees enough ticks."""
     t = threading.Thread(target=loop.run)
     t.start()
     time.sleep(seconds)
+    deadline = time.monotonic() + 15
+    while until is not None and not until() and time.monotonic() < deadline:
+        time.sleep(0.05)
     loop.stop_evt.set()
     t.join(10)
     assert not t.is_alive()
@@ -144,7 +149,7 @@ def test_an_alert_flood_gives_one_event_pass_within_the_gap(tmp_path, monkeypatc
     log = []
     loop = watch.WatchLoop(e, conductor_factory=_factory(log), tick_s=0.02, heartbeat_s=0.05,
                            light_every_s=3600, event_gap_s=300)
-    _run_for(loop, 1.0)
+    _run_for(loop, 1.0, until=lambda: calls["n"] > 10)
     assert calls["n"] > 10                               # the flood kept coming
     assert log.count("watch-event") == 1                 # ...but only one event pass ran
     assert len(loop.pending) <= 1                        # later alerts were merged into one waiting trigger

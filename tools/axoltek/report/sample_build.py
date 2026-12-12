@@ -195,11 +195,20 @@ ALLOWED_NETS = ("10.50.0.0/16", "192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/
 _IPV4 = re.compile(rb"(?<![0-9A-Za-z.\-])(\d{1,3}(?:\.\d{1,3}){3})(?:/\d{1,2})?(?![0-9A-Za-z\-]|\.\d)")
 
 
+#: The fixed, public account names of GitHub-hosted runners (Linux / macOS "runner", Windows "runneradmin").
+#: They are no one's personal name, and "runner" is an ordinary word in the report text ("the assisted/HITL
+#: runner"), so on GitHub Actions only they are not treated as identity values. The home folder still is.
+_GITHUB_RUNNER_ACCOUNTS = frozenset({"runner", "runneradmin"})
+
+
 def _local_identity_needles() -> List[str]:
     """This computer's own names (kept in memory only, never written): they must not be in a sample file."""
     out = []
+    on_github_runner = os.environ.get("GITHUB_ACTIONS") == "true"
     for key in ("COMPUTERNAME", "USERNAME", "USERDOMAIN", "LOGNAME", "USER"):
         v = (os.environ.get(key) or "").strip()
+        if on_github_runner and v.lower() in _GITHUB_RUNNER_ACCOUNTS:
+            continue
         if len(v) >= 3 and v not in SAMPLE_ENV.values():
             out.append(v)
     try:

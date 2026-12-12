@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import socket
+import ssl
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, List, Tuple
@@ -195,6 +196,14 @@ def test_https_pinned_connection_uses_hostname_for_sni_and_verification(monkeypa
         calls: List[Any] = []
 
         class Ctx:
+            # What http.client.HTTPSConnection reads from a context on Python 3.11 to 3.13.
+            verify_mode = ssl.CERT_REQUIRED
+            check_hostname = True
+            post_handshake_auth = None
+
+            def set_alpn_protocols(self, _protocols):
+                pass
+
             def wrap_socket(self, sock, server_hostname=None):
                 calls.append(server_hostname)
                 return sock

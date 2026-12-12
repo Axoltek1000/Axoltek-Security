@@ -4,7 +4,7 @@ This folder holds the test pipeline (`Invoke-TestPipeline.ps1`, below) and the h
 
 ## Invoke-TestPipeline.ps1 (everything CI runs)
 
-`Invoke-TestPipeline.ps1` runs the same checks as CI (`.github/workflows/ci.yml` calls it: phases 1 to 12 in the test job, Phase 13 in the GUI E2E smoke job), locally and without network access. It needs PowerShell 7.
+`Invoke-TestPipeline.ps1` runs the same checks as CI (`.github/workflows/ci.yml` calls it: phases 1 to 12 in the test job, Phase 13 in the GUI E2E jobs; see "CI" under `test-gui-e2e.mjs` below), locally and without network access. It needs PowerShell 7.
 
 ```powershell
 pwsh -NoProfile -File tools/tests/Invoke-TestPipeline.ps1               # all 13 phases
@@ -159,7 +159,7 @@ node tools/tests/test-gui-e2e.mjs --scenarios S1,S2,S5             # some scenar
 node tools/tests/test-gui-e2e.mjs --scenarios S8                   # S6, S7 and S8 pull in S5 (they need its simulated run)
 node tools/tests/test-gui-e2e.mjs --require-browser                # fail (exit 2) instead of skipping without a browser
 node tools/tests/test-gui-e2e.mjs --json <file>                    # per-language, per-scenario results as JSON
-node tools/tests/test-gui-e2e.mjs --text-only                      # skip the checks that need CJK fonts (CI)
+node tools/tests/test-gui-e2e.mjs --text-only                      # skip the checks that need CJK fonts (machines without them)
 node tools/tests/test-gui-e2e.mjs --verbose                        # print every passing check too
 ```
 
@@ -183,7 +183,18 @@ node tools/tests/test-gui-e2e.mjs --verbose                        # print every
 
 **Loopback transport warnings.** On Windows a small share of loopback requests fail before any HTTP response (`net::ERR_CONNECTION_TIMED_OUT` / `RESET`, `net::ERR_NO_BUFFER_SPACE`), against the plain `gui_server.py` too (about 1 in 100 page-load requests in local measurements). The test retries a GET `fetch` up to twice (a POST only when DevTools reports that its connection was never established, so the server cannot have seen it), reloads a tour picture, and lists such failures as a `WARNING loopback transport` note under S1 (and `transportWarnings` in the JSON). A console line is excused only when it can be tied to such a failure: a "Failed to load resource" line by its URL, a page-side "Failed to fetch" only when a transport failure happened in the 6 seconds before it and no other failure did. Any other failure (a POST reset after it was sent, an HTTP error, another console error) fails S1.
 
-**CI.** The `gui-e2e-smoke` job in `.github/workflows/ci.yml` runs Phase 13 on Ubuntu for `en,de,ja` with `--text-only` (the runner has no CJK fonts, so S10 target size / reflow / text spacing and S11 are skipped there). The full 10-language run with those checks happens locally and at UAT. The job is **non-blocking** (`continue-on-error`) until a run on GitHub has been green; it has not run on GitHub yet.
+**CI.** Every push to `main` / `release/**` and every pull request (forks included; `pull_request` only, read-only token, no secrets) runs the full local cycle in `.github/workflows/ci.yml`. Every job is **blocking** (no `continue-on-error`), and every job uploads its evidence as an artifact named `evidence-<job>` (kept 14 days) when it fails: the pipeline or test log, the GUI E2E JSON results (`--json`, scrubbed of account, machine and profile names), the war-room screenshots (`--shots`) and, for the sample report, the rebuilt files. The GUI E2E test itself takes no screenshots.
+
+| Check name (status check) | What it runs |
+| --- | --- |
+| `Test Suite (<os>, Python <ver>)` | `Invoke-TestPipeline.ps1 -Phases 1..12` on `ubuntu-latest`, `windows-latest`, `macos-latest` x Python 3.11 / 3.12 / 3.13 (9 checks), after the hash-locked install and `pip-audit`. |
+| `GUI E2E (Linux, 10 languages)` | Aggregate of the four `GUI E2E (Linux, <languages>)` groups (`en de es`, `fr it pt`, `ja ko`, `zh-Hans zh-Hant`): Phase 13 with `-RequireBrowser`, all scenarios, **with** the pixel-geometry checks (no `--text-only`). The runner gets `fonts-noto-core`, `fonts-noto-cjk` and `fonts-noto-color-emoji` from the Ubuntu archive first. Off Windows, S18/S20/S22 check the "Windows only" answers and S21 is not run. |
+| `GUI E2E (Windows)` | Phase 13 on `windows-latest`, English, S1-S22 including the Windows-only flows. They stay inside the simulation: S18's Windows task goes to a recording fake `schtasks`, S20/S22 live mode uses a fixed test vault key (never DPAPI) and the offline fake estate, S21 runs on S20's sandbox engagement, S19's "Do approved steps now" goes to a recording fake (`--exec-outbox`, refused outside the temp folder); the launcher refuses every other child process and every non-loopback socket. |
+| `War room (responsive)` | `test-warroom-responsive.mjs --require-browser` (all widths, light and dark, en / de / ja, with the CJK fonts) and the gate-3 browser case (`--gate3 ai_markup_inert` plus its pytest twin with `AXOLTEK_BROWSER_TESTS=1`). |
+| `Sample report (privacy scan)` | `tools/Build-SampleReport.ps1 -SkipDocs` in the throwaway checkout: rebuilds the fictional sample report and fails on any privacy-scan finding. A difference from the committed files is only reported in the step summary: the rebuild is not yet reproducible from a fresh checkout, because each finding's `observed_at` comes from its file's modification time (`axoltek/report/model.py`), which a checkout sets to the checkout time, so SLA ages, overdue counts and finding order differ. On GitHub runners the fixed runner account names (`runner`, `runneradmin`) are not treated as identity values ("runner" is an ordinary word in the report); the home folder still is. The PDF / WebP previews (ffmpeg, PyMuPDF through `uv`) stay a maintainer step. |
+| `Release hygiene (leak gate)` | `tools/Export-PublicRelease.ps1 -AuditOnly` (generic rules; the maintainer's private deny-list is git-ignored). |
+
+Each job runs on the runner's newest cached Node.js 22+ (no setup action) and fails if only an older Node is there. To reproduce a CI job locally, run the same command, for example `pwsh -File tools/tests/Invoke-TestPipeline.ps1 -Phases 13 -RequireBrowser -E2ELangs ja,ko`.
 
 `-E2ELangs` and `-E2EScenarios` accept `en,de,ja` from `pwsh -File`, the same list typed inside a PowerShell session (bound as an array), and `"en de ja"`.
 
