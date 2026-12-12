@@ -258,10 +258,12 @@ class _Quick:
 
 def test_idle_watch_mode_uses_little_cpu_and_memory(tmp_path):
     """Design 13 (footprint): idle CPU < 5% in watch mode, < 500 MB RSS. Measured here with the real loop at its
-    real tick and heartbeat, between passes (the pass itself is a fake). The RSS figure is the whole test process,
-    so it is an upper bound for the watch child."""
+    real tick and heartbeat, between passes (the pass itself is a fake). This runs inside the whole pytest process,
+    whose own size depends on the thousands of tests before it (several hundred MB on macOS runners), so memory is
+    judged by what the idle loop ADDS: its growth must stay far below the 500 MB budget."""
     e = _mini(tmp_path)
     log = []
+    rss_before = _rss_bytes()
     loop = watch.WatchLoop(e, conductor_factory=lambda eng, cfg: _Quick(log), light_every_s=3600)
     th = threading.Thread(target=loop.run, daemon=True)
     th.start()
@@ -278,8 +280,9 @@ def test_idle_watch_mode_uses_little_cpu_and_memory(tmp_path):
     assert not th.is_alive()
     assert cpu < 0.05, f"idle watch CPU {cpu:.1%}"
     rss = _rss_bytes()
-    if rss is not None:
-        assert rss < 500 * 1024 * 1024, f"RSS {rss / 2**20:.0f} MB"
+    if rss is not None and rss_before is not None:
+        grew = rss - rss_before
+        assert grew < 50 * 1024 * 1024, f"idle watch grew RSS by {grew / 2**20:.0f} MB"
 
 
 def test_kev_delta_reaches_a_visible_proposal_within_fifteen_minutes(tmp_path):

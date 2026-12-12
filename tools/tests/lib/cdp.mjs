@@ -239,7 +239,9 @@ export function createHarness() {
       g.stdout.on("data", d => { guiOut += d; own += d; const m = own.match(SIGN_IN_RE); if (m) url = m[0]; });
       g.stderr.on("data", d => { guiOut += d; });
       track(g);
-      for (let i = 0; i < 100 && !url && !spawnErr && g.exitCode === null; i++) await sleep(150);
+      // Up to 60 s: a cold start (no cached bytecode for the large gui_server.py) on a slow CI machine, such as
+      // GitHub's macOS runners, can take well over 15 s before the link is printed.
+      for (let i = 0; i < 400 && !url && !spawnErr && g.exitCode === null; i++) await sleep(150);
       // The sign-in link is printed before start-up finishes; an interpreter whose server then dies (for
       // example a crash on a missing package) must not be picked, so make sure it is still running.
       if (url) { for (let i = 0; i < 10 && g.exitCode === null; i++) await sleep(150); }
@@ -248,6 +250,8 @@ export function createHarness() {
         if (log) console.log(`INFO  GUI started with: ${interpreter}`);
         return { authUrl: url, proc: g, interpreter, port: Number(new URL(url).port), output: () => guiOut };
       }
+      // Not picked: stop it before the next interpreter tries the same port.
+      if (g.exitCode === null) killTree(g);
     }
     startGui.lastOutput = guiOut;
     return null;
