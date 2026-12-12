@@ -108,6 +108,10 @@ def fakes(eng, tmp_path, monkeypatch):
     monkeypatch.setattr(g, "WATCH_LAUNCH", launch)
     monkeypatch.setattr(g, "ALERT_SVC_LAUNCH", launch)
     monkeypatch.setattr(g, "WATCH_TASK_RUNNER", runner)
+    # The task runner is faked, so pretend to be Windows too: on Linux/macOS the product (correctly) refuses with
+    # unsupported_os before it ever reaches the runner. The real refusal is covered by test_schedule_refused_off_windows.
+    from axoltek.swarm import schedule as _schedule
+    monkeypatch.setattr(_schedule, "_is_windows", lambda os_name=None: True)
     return {"launch": launch, "runner": runner, "launch_outbox": tmp_path / "launch-outbox.jsonl",
             "task_outbox": tmp_path / "task-outbox.jsonl"}
 
@@ -332,6 +336,16 @@ def test_schedule_register_and_remove_only_through_the_fake_runner(eng, fakes):
     r = _call("POST", "/api/swarm/watch/unschedule", {"eng": "x"})
     assert r["code"] == 200 and r["data"]["registered"] is False, r
     assert _call("GET", "/api/swarm/watch?eng=x")["data"]["settings"]["schedule"]["on"] is False
+
+
+def test_schedule_refused_off_windows(eng, fakes, monkeypatch):
+    from axoltek.swarm import schedule as _schedule
+    monkeypatch.setattr(_schedule, "_is_windows", lambda os_name=None: False)
+    _enable()
+    r = _call("POST", "/api/swarm/watch/schedule",
+              {"eng": "x", "confirm": True, "cadence": "daily", "time": "02:00", "by": FIRST})
+    assert r["code"] == 409 and r["data"]["error_key"] == "wch.api.unsupported_os", r
+    assert _outbox(fakes["task_outbox"]) == []                       # the runner is never reached
 
 
 # ------------------------------------------------------------------------------------------------ alerts ---

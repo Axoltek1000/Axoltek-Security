@@ -25,7 +25,7 @@
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { TOOLS, createHarness, findBrowser, isLocalUrl, pythonCandidates, sleep, treeSpawnOptions } from "./lib/cdp.mjs";
+import { TOOLS, createHarness, findBrowser, isLocalUrl, killTree, pythonCandidates, sleep, treeSpawnOptions } from "./lib/cdp.mjs";
 
 const argv = process.argv.slice(2);
 const flag = n => argv.includes(n);
@@ -67,18 +67,27 @@ if (!browser) {
 }
 
 // ---- 1. fixture server -------------------------------------------------------------------------------------------
+// Each interpreter gets up to ~30 s (a cold Python start on a CI runner can be slow); how each attempt ended
+// (spawn error, exit code, signal or time-out) is recorded so a failure says why.
 async function startFixture() {
   const script = join(TOOLS, "tests", "e2e", "warroom_fixture_server.py");
   let out = "";
   for (const [py, ...pre] of pythonCandidates()) {
-    let base = null, dead = false;
+    let base = null, spawnErr = null;
+    const who = [py, ...pre].join(" ");
+    out += `--- ${who}\n`;
     const p = spawn(py, [...pre, "-u", script, "0"], { cwd: TOOLS, stdio: ["ignore", "pipe", "pipe"], ...treeSpawnOptions() });
-    p.on("error", () => { dead = true; });
-    p.stdout.on("data", d => { out += d; const m = String(out).match(/WARROOM-FIXTURE (http:\/\/127\.0\.0\.1:\d+)\//); if (m) base = m[1]; });
+    p.on("error", e => { spawnErr = e; });
+    let own = "";
+    p.stdout.on("data", d => { out += d; own += d; const m = own.match(/WARROOM-FIXTURE (http:\/\/127\.0\.0\.1:\d+)\//); if (m) base = m[1]; });
     p.stderr.on("data", d => { out += d; });
     h.track(p);
-    for (let i = 0; i < 100 && !base && !dead && p.exitCode === null; i++) await sleep(150);
+    for (let i = 0; i < 200 && !base && !spawnErr && p.exitCode === null; i++) await sleep(150);
     if (base && p.exitCode === null) return base;
+    const how = spawnErr ? `spawn-error: ${spawnErr.message}` : p.exitCode !== null ? `exit=${p.exitCode}`
+      : p.signalCode ? `signal=${p.signalCode}` : base ? "exited after start" : "timeout (30 s, no address printed)";
+    out += `[${who}] ${how}\n`;
+    if (!spawnErr && p.exitCode === null) killTree(p);
   }
   startFixture.lastOutput = out;
   return null;
@@ -88,9 +97,10 @@ if (!BASE) await h.fail(2, "FAIL  the war-room fixture server did not start.\n" 
 console.log(`INFO  fixture server ${BASE}`);
 
 // ---- 2. browser (internet unreachable: every host name resolves to nothing except loopback) ----------------------
-const page = await h.openBrowser(browser, { width: 1440, height: 900,
+// Up to 3 fresh browsers (lib/cdp.mjs launchBrowser); a failure carries the browser's own error output.
+const page = await h.launchBrowser(browser, { width: 1440, height: 900,
   extraArgs: ["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", "--no-proxy-server"] });
-if (!page) await h.fail(2, "FAIL  could not attach to the headless browser.");
+if (!page) await h.fail(2, "FAIL  could not attach to the headless browser." + (h.openBrowser.lastError ? "\n" + h.openBrowser.lastError : ""));
 const { send, evaluate } = page;
 await send("Page.enable");
 await send("Network.enable");

@@ -347,11 +347,11 @@ and pass on the `NOTICE` file. The third-party licences separately require their
 (a request, not a licence condition) that the attribution in the app and in reports is kept.
 
 **What it does not cover.**
-- **Trademarks.** Apache-2.0 section 6 grants no right to use the Axoltek name, logo or mascot.
-  Unmodified copies, mirrors and forks may keep them. Anyone who distributes or publishes a modified
+- **Trademarks (reserved).** The Axoltek name, logo and mascot are trademarks of Axoltek, and all
+  rights in them are reserved: Apache-2.0 section 6 grants no right to use them. Unmodified copies, mirrors and forks may keep them. Anyone who distributes or publishes a modified
   version, commercial or not, must use its own name and remove or replace the brand media; a factual
   "Based on Axoltek" statement is fine (see [`../TRADEMARKS.md`](../TRADEMARKS.md)).
-- **Brand media** (`LicenseRef-Axoltek-Brand-Assets`, all rights reserved;
+- **Brand media (reserved)** (`LicenseRef-Axoltek-Brand-Assets`, all rights reserved;
   `LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`). Users may show the logo as unmodified Axoltek
   software renders it (in the app, generated reports and evidence packs) and share those outputs,
   including with paying clients.

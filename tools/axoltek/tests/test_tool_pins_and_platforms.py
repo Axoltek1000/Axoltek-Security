@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -212,10 +213,24 @@ def test_pipx_python_and_git_submodules_reach_every_installer(monkeypatch):
     assert 'field "$blk" git_submodules' in sh and "--recurse-submodules --shallow-submodules" in sh
 
 
-@pytest.mark.skipif(not shutil.which("bash") or not shutil.which("jq"), reason="needs bash and jq")
+def _git_bash():
+    """A real bash (Git Bash on Windows; never the WSL stub in System32) or None."""
+    cands = [shutil.which("bash")]
+    if os.name == "nt":
+        cands += [r"C:\Program Files\Git\bin\bash.exe", r"C:\Program Files\Git\usr\bin\bash.exe"]
+    for c in cands:
+        if c and os.path.isfile(c) and "system32" not in c.lower():
+            return c
+    return None
+
+
+@pytest.mark.skipif(not _git_bash() or not shutil.which("jq"), reason="needs bash and jq")
 def test_install_sh_dry_run_uses_the_pins(tmp_path):
-    env = dict(os.environ, AXOLTEK_TOOLS_HOME=str(tmp_path / "th"))
-    out = subprocess.run([shutil.which("bash"), str(TOOLS / "install.sh"), "--tool", "prowler", "--dry-run"],
+    home = (tmp_path / "th").as_posix()
+    if os.name == "nt":        # Git Bash: install.sh needs a POSIX absolute path (/c/...)
+        home = subprocess.run([_git_bash(), "-c", 'cygpath -u "$0"', home], capture_output=True, text=True, timeout=30).stdout.strip()
+    env = dict(os.environ, AXOLTEK_TOOLS_HOME=home)
+    out = subprocess.run([_git_bash(), str(TOOLS / "install.sh"), "--tool", "prowler", "--dry-run"],
                          capture_output=True, text=True, timeout=120, env=env)
     assert "AXOLTEK_RESULT" in out.stdout
     if "-> Prowler (pipx)" in out.stdout:
@@ -306,17 +321,6 @@ GIT_FIRST = {"nikto": ("2.6.1", "program/nikto.pl", "nikto", False), "testssl": 
 GIT_COMMITS = {"nikto": "d201dac320fc5187eac75e723dd07a716196ec5a", "testssl": "4f17be931a9d60f3f987975aea8221f1a8eaf7aa",
                "caldera": "b24f6e7a99cab19cbf417009bda9b9c6c81abc31"}
 LYNIS_MANUAL = ("3.1.7", "2e99f92265760b73fd6b139868eb8d4116624030")     # manual guide only (tool-install-guides.json)
-
-
-def _git_bash():
-    """A real bash (Git Bash on Windows; never the WSL stub in System32) or None."""
-    cands = [shutil.which("bash")]
-    if os.name == "nt":
-        cands += [r"C:\Program Files\Git\bin\bash.exe", r"C:\Program Files\Git\usr\bin\bash.exe"]
-    for c in cands:
-        if c and os.path.isfile(c) and "system32" not in c.lower():
-            return c
-    return None
 
 
 def _sh_functions(*names):
@@ -706,14 +710,23 @@ def test_install_sh_dry_run_plans_git_and_the_launcher_first(tmp_path):
     out = subprocess.run([_git_bash(), str(TOOLS / "install.sh"), "--tool", "nikto", "--dry-run"],
                          capture_output=True, text=True, timeout=120, env=env)
     assert "AXOLTEK_RESULT" in out.stdout
-    if shutil.which("git"):
+    if sys.platform == "darwin":
+        # macOS: the catalog installs Nikto from Homebrew (git-first is the Linux plan)
+        if shutil.which("brew"):
+            assert "-> Nikto (brew)" in out.stdout and "brew install nikto" in out.stdout, out.stdout
+    elif shutil.which("git"):
         assert "-> Nikto (git)" in out.stdout and "--branch 2.6.1" in out.stdout and "then launcher" in out.stdout
-    # Lynis is apt-only on Linux: never a git clone or a launcher, whatever is installed here
+    # Lynis is apt-only on Linux (brew on macOS): never a git clone or a launcher, whatever is installed here
     out = subprocess.run([_git_bash(), str(TOOLS / "install.sh"), "--tool", "lynis", "--dry-run"],
                          capture_output=True, text=True, timeout=120, env=env)
     res = json.loads(out.stdout.split("AXOLTEK_RESULT ", 1)[1].splitlines()[0])
     assert "--branch" not in out.stdout and "then launcher" not in out.stdout and "(git)" not in out.stdout
-    if out.returncode == 0:      # running as root: the plan is the apt package
+    if sys.platform == "darwin":
+        if shutil.which("brew"):
+            assert out.returncode == 0 and "-> Lynis (brew)" in out.stdout, out.stdout
+        else:
+            assert res["status"] == "needs_manager", res
+    elif out.returncode == 0:    # running as root: the plan is the apt package
         assert "-> Lynis (apt)" in out.stdout and "apt-get install -y lynis" in out.stdout, out.stdout
     else:
         assert res["status"] == "needs_manager" and "needs apt" in res["reason"], res
@@ -910,6 +923,10 @@ def test_install_sh_dry_run_shows_the_commit_check(tmp_path):
         home = subprocess.run([_git_bash(), "-c", 'cygpath -u "$0"', home], capture_output=True, text=True, timeout=30).stdout.strip()
     out = subprocess.run([_git_bash(), str(TOOLS / "install.sh"), "--tool", "nikto", "--dry-run"],
                          capture_output=True, text=True, timeout=120, env=dict(os.environ, AXOLTEK_TOOLS_HOME=home))
-    if shutil.which("git"):
+    if sys.platform == "darwin":                # macOS installs Nikto from Homebrew: no clone, so no commit check
+        assert "AXOLTEK_RESULT" in out.stdout, out.stdout
+        if shutil.which("brew"):
+            assert "-> Nikto (brew)" in out.stdout and "then check that HEAD" not in out.stdout, out.stdout
+    elif shutil.which("git"):
         assert f"then check that HEAD is the pinned commit {GIT_COMMITS['nikto']}" in out.stdout, out.stdout
     assert not (tmp_path / "th").exists()

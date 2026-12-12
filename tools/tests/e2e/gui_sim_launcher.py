@@ -8,7 +8,7 @@ tools/tests and is never imported by the product. It:
 
   1. refuses to run unless ``AXOLTEK_E2E_SANDBOX`` names a sub-folder of the system temp directory (not the
      temp directory itself, not inside the repository) and the engagement it drives lies inside that sandbox;
-  2. points HOME / USERPROFILE / LOCALAPPDATA / APPDATA / XDG_DATA_HOME at ``<sandbox>/home`` and the offline
+  2. points HOME / USERPROFILE / LOCALAPPDATA / APPDATA and the XDG_* folders at ``<sandbox>/home`` and the offline
      vulnerability cache at ``<sandbox>/intel-cache`` (the repository's data/intel-cache is never written);
   3. builds ``local:sim-engagement`` from examples/sample-engagement plus the synthetic fixtures in
      ``fixtures/`` (Windows domain hosts 10.99.0.10-13, Windows computers that are not on a domain 10.99.0.14-15
@@ -273,6 +273,9 @@ def sandbox_environ(sandbox: Path, base: Optional[Mapping[str, str]] = None) -> 
                 "LOCALAPPDATA": str(h / "Local"), "APPDATA": str(h / "Roaming"),
                 "XDG_DATA_HOME": str(h / ".local" / "share"), "XDG_CONFIG_HOME": str(h / ".config"),
                 "XDG_CACHE_HOME": str(h / ".cache"),
+                # The GUI's per-user state folder on Linux ($XDG_STATE_HOME) and the legacy runtime folder it may
+                # move from ($XDG_RUNTIME_DIR): never this computer's real ones (same paths as lib/cdp.mjs).
+                "XDG_STATE_HOME": str(h / ".local" / "state"), "XDG_RUNTIME_DIR": str(h / ".run"),
                 # Synthetic operator identity: report masking (report/mask.py) and getpass read these, so the
                 # real machine and account names never reach sandbox engagement files or screenshots.
                 "COMPUTERNAME": SIM_OPERATOR_HOST, "HOSTNAME": SIM_OPERATOR_HOST, "USERDOMAIN": "SIMCORP",
@@ -1323,6 +1326,10 @@ def install_identity_mask(gui: Any, mask: IdentityMask) -> None:
     gui.json = shim
 
 
+GENERIC_ACCOUNT_NAMES = frozenset({"runner", "runneradmin", "root", "user", "admin", "administrator", "ubuntu",
+                                   "vagrant", "docker", "test"})
+
+
 def _files_mentioning(root: Path, needle: Optional[str]) -> List[str]:
     """Relative paths of text files under ``root`` that contain ``needle`` as a word (case-insensitive)."""
     if not needle or len(needle) < 3:
@@ -1445,6 +1452,11 @@ def self_check(sb: Path, cfg: Dict[str, Any], seed: Dict[str, Any],
     out["replayer_calls"] = len(calls)
     out["contacted_outside_fixtures"] = sorted({c["host"] for c in calls if c["kind"] in ("winrm", "ssh", "keyscan")
                                                 and not c["host"].startswith("10.99.0.")})
+    # A generic build-agent account (CI runners use "runner" / "runneradmin") is an ordinary word in report text and
+    # identifies nobody, so the account-name leak check is skipped for it (and the skip is recorded).
+    account = real_identity.get("user")
+    account_generic = bool(account) and account.strip().lower() in GENERIC_ACCOUNT_NAMES
+    out["account_name_check"] = "skipped_generic_account" if account_generic else "checked"
     checks = {
         "feeds_seeded": all(out["feeds"].get(k) for k in ("msrc", "osv", "eol")),
         "keyscan_new_and_changed": out["keyscan"].get("10.99.0.20") == "new" and out["keyscan"].get("10.99.0.22") == "changed",
@@ -1462,7 +1474,7 @@ def self_check(sb: Path, cfg: Dict[str, Any], seed: Dict[str, Any],
         "scope_simulated": SIM_MARK in json.loads((eng / "scope.json").read_text(encoding="utf-8"))["engagement"],
         "report_watermarked": out["report_rc"] == 0 and SIM_MARK in str(out["report_title"] or ""),
         "no_real_machine_name": not _files_mentioning(eng, real_identity.get("host")),
-        "no_real_account_name": not _files_mentioning(eng, real_identity.get("user")),
+        "no_real_account_name": account_generic or not _files_mentioning(eng, account),
         "matching_ran": all(rc == 0 for rc in out["match_rc"].values()),
         "expected_finding_set": out["finding_set"] == EXPECTED_SIM_FINDINGS,
         "gui_json_masked": out["gui"]["leaks"] == [],

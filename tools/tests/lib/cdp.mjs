@@ -16,7 +16,7 @@
 //   ...
 //   await h.cleanup();
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { hostname, tmpdir, userInfo } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -68,13 +68,34 @@ export function pythonCandidates(repo = REPO) {
   ].filter(Boolean);
 }
 
-/** Environment for a GUI under test: a throwaway HOME / USERPROFILE / LOCALAPPDATA / APPDATA so it never writes
- *  instance files, keys or acknowledgements into the operator's real profile. */
 /** A loopback address where nothing listens: test GUIs use it instead of the default local AI port 11434. */
 export const CLOSED_OLLAMA_HOST = "http://127.0.0.1:1";
 
+/** The Linux / BSD per-user folders (XDG base directories) inside the sandbox home `home`, created owner-only
+ *  (0700, as a real $XDG_RUNTIME_DIR is): runtime, state, data, config and cache. Without them a GUI under test
+ *  on Linux would use this computer's real per-user runtime or state folder (it inherits $XDG_RUNTIME_DIR /
+ *  $XDG_STATE_HOME from the test's environment), and seeded test data would land where the GUI never looks. */
+export function sandboxXdgEnv(home) {
+  const env = {
+    XDG_RUNTIME_DIR: join(home, ".run"),
+    XDG_STATE_HOME: join(home, ".local", "state"),
+    XDG_DATA_HOME: join(home, ".local", "share"),
+    XDG_CONFIG_HOME: join(home, ".config"),
+    XDG_CACHE_HOME: join(home, ".cache"),
+  };
+  for (const d of Object.values(env)) {
+    mkdirSync(d, { recursive: true, mode: 0o700 });
+    if (process.platform !== "win32") { try { chmodSync(d, 0o700); } catch {} }
+  }
+  return env;
+}
+
+/** Environment for a GUI under test: a throwaway HOME / USERPROFILE / LOCALAPPDATA / APPDATA and XDG folders
+ *  (sandboxXdgEnv) so it never writes instance files, keys, state or acknowledgements into the operator's real
+ *  profile. */
 export function sandboxEnv(dir, base = process.env) {
-  return { ...base, HOME: dir, USERPROFILE: dir, LOCALAPPDATA: join(dir, "Local"), APPDATA: join(dir, "Roaming") };
+  return { ...base, HOME: dir, USERPROFILE: dir, LOCALAPPDATA: join(dir, "Local"), APPDATA: join(dir, "Roaming"),
+           ...sandboxXdgEnv(dir) };
 }
 
 /**
@@ -230,22 +251,49 @@ export function createHarness() {
   async function openBrowser(browser, { width = 1400, height = 1000, extraArgs = [], timeout = 60000 } = {}) {
     const cdpPort = await freePort();
     const profile = tempDir("axoltek-contrast-");
+    // Chrome's own error output is kept (last 2 KB only) so a browser that never comes up can say why
+    // (openBrowser.lastError); stdout is not needed.
+    let errTail = "", spawnErr = null;
     const proc = track(spawn(browser, ["--headless=new", `--remote-debugging-port=${cdpPort}`, `--user-data-dir=${profile}`,
       "--no-first-run", "--no-default-browser-check", "--disable-gpu", `--window-size=${width},${height}`,
-      ...extraArgs, "about:blank"], { stdio: "ignore", ...treeSpawnOptions() }));
+      ...extraArgs, "about:blank"], { stdio: ["ignore", "ignore", "pipe"], ...treeSpawnOptions() }));
+    proc.on("error", e => { spawnErr = e; });
+    if (proc.stderr) proc.stderr.on("data", d => { errTail = (errTail + d).slice(-2048); });
+    const why = reason => {
+      const exit = proc.exitCode !== null ? `exit code ${proc.exitCode}` : proc.signalCode ? `signal ${proc.signalCode}` : "still running";
+      openBrowser.lastError = `${reason} (browser ${exit}${spawnErr ? `, spawn error: ${spawnErr.message}` : ""})` +
+        (errTail.trim() ? `\n--- browser stderr (last 2 KB) ---\n${errTail.trim()}` : "");
+    };
     let targets = null;
-    for (let i = 0; i < 75 && !targets; i++) {
+    // Stop waiting early when the browser could not start (spawn error, or it exited with an error code); a clean
+    // exit is not taken as failure, since some launchers hand over to another process.
+    for (let i = 0; i < 75 && !targets && !spawnErr && !(proc.exitCode !== null && proc.exitCode !== 0); i++) {
       try { targets = await (await fetch(`http://127.0.0.1:${cdpPort}/json`)).json(); } catch { await sleep(200); }
     }
     const page = targets && targets.find(t => t.type === "page");
-    if (!page) { killTree(proc); return null; }
+    if (!page) { why(targets ? "no page target" : "the DevTools endpoint never answered"); killTree(proc); return null; }
     let client;
-    try { client = await connectPage(page.webSocketDebuggerUrl, { timeout }); } catch (e) { killTree(proc); throw e; }
+    try { client = await connectPage(page.webSocketDebuggerUrl, { timeout }); }
+    catch (e) { why(e.message); killTree(proc); throw e; }
+    openBrowser.lastError = "";
     client.browserProc = proc;
     return client;
   }
 
-  return { procs, dirs, track, tempDir, cleanup, fail, sandboxHome, startGui, openBrowser,
+  /** openBrowser() with up to `attempts` fresh browsers: the DevTools endpoint or WebSocket handshake can fail
+   *  while a browser is still starting (slow CI runners, a loaded machine). Resolves the page client or null;
+   *  each failed attempt is logged with the browser's own error output (openBrowser.lastError). */
+  async function launchBrowser(browser, opts = {}, { attempts = 3 } = {}) {
+    for (let i = 0; i < attempts; i++) {
+      try { const c = await openBrowser(browser, opts); if (c) return c; }
+      catch (e) { openBrowser.lastError ||= e.message; }
+      console.log(`INFO  browser attach attempt ${i + 1} of ${attempts} failed: ${openBrowser.lastError || "unknown reason"}`);
+      await sleep(1000);
+    }
+    return null;
+  }
+
+  return { procs, dirs, track, tempDir, cleanup, fail, sandboxHome, startGui, openBrowser, launchBrowser,
            get cleaned() { return cleaned; } };
 }
 

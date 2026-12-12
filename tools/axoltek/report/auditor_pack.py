@@ -210,13 +210,17 @@ def reverify_evidence_manifest(
             if not rel_path or not expected_hash:
                 continue
             rel_path = str(rel_path)
+            # A manifest written on Windows may store "assets\file.json": on macOS / Linux a backslash is part of a
+            # file name, so the path is read with "/" separators on every OS (a "\\server" or "C:\" path still reads
+            # as absolute and is rejected). The record keeps the original string.
+            fs_rel = rel_path.replace("\\", "/")
             kind = str(entry.get("kind") or "")
 
             if kind in EVENT_MARKER_KINDS:
                 # An event marker (phone enrolled / removed, approver hold, seal revoked) stores a marker hash of
                 # the event, not a file hash, and its path may carry a '#...' suffix: never open it as a file.
                 # The line itself is covered by the manifest's own hash chain (verify_evidence_chain).
-                reason = _rejected_reason(eng_resolved, rel_path.split("#", 1)[0])
+                reason = _rejected_reason(eng_resolved, fs_rel.split("#", 1)[0])
                 records.append({
                     "path": rel_path,
                     "kind": kind,
@@ -229,7 +233,7 @@ def reverify_evidence_manifest(
                     all_ok = False
                 continue
 
-            reason = _rejected_reason(eng_resolved, rel_path)
+            reason = _rejected_reason(eng_resolved, fs_rel)
             if reason is not None:
                 records.append({
                     "path": rel_path,
@@ -241,7 +245,7 @@ def reverify_evidence_manifest(
                 all_ok = False
                 continue
 
-            target_file = eng_resolved / rel_path
+            target_file = eng_resolved / fs_rel
             if not target_file.is_file():
                 records.append({
                     "path": rel_path,

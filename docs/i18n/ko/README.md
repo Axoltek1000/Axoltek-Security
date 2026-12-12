@@ -139,8 +139,8 @@ Axoltek 자체의 코드, 문서, 데이터는 [Apache License 2.0](../../../LIC
 |---|---|
 | 코드 사용, 변경, 공유 | 상업적 사용을 포함한 모든 목적으로 [Apache License 2.0](../../../LICENSE)에 따라 무료로 허용됩니다 |
 | 사본이나 변경한 버전을 공유할 때 | [`LICENSE`](../../../LICENSE)를 포함하고, 저작권·특허·상표·출처 표시 고지와 [`NOTICE`](../../../NOTICE) 파일을 유지하며, 변경한 파일에 변경 사실을 표시하십시오 |
-| Axoltek의 이름, 로고, 마스코트 | 라이선스 대상이 아닙니다. Apache License는 상표권을 부여하지 않습니다(제6조). [`TRADEMARKS.md`](../../../TRADEMARKS.md)를 참고하십시오 |
-| 브랜드 자료(배너, 일러스트, 티저 영상, 로고 파일) | 모든 권리 보유: [`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](../../../LICENSES/LicenseRef-Axoltek-Brand-Assets.txt). 이 저장소의 수정하지 않은 사본 안에서, 또는 뉴스, 리뷰, 교육, 연구에서 수정 없이 보여 줄 수 있으며, 수정하지 않은 Axoltek이 앱과 보고서에 표시하는 그대로 로고를 보여 주고 공유할 수 있습니다. 그 밖의 용도는 `brand@axoltek.net`에 문의하십시오 |
+| Axoltek의 이름, 로고, 마스코트 | 권리 보유: Axoltek의 상표이며 이에 대한 모든 권리가 보유되어 있습니다. Apache License는 이를 사용할 권리를 부여하지 않습니다(제6조). 단, 저작물의 출처를 설명하거나 `NOTICE` 파일을 재현하는 경우는 예외입니다. [`TRADEMARKS.md`](../../../TRADEMARKS.md)를 참고하십시오 |
+| 브랜드 자료(배너, 일러스트, 티저 영상, 로고 파일) | 권리 보유(모든 권리 보유): [`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](../../../LICENSES/LicenseRef-Axoltek-Brand-Assets.txt). 이 저장소의 수정하지 않은 사본 안에서, 또는 뉴스, 리뷰, 교육, 연구에서 수정 없이 보여 줄 수 있으며, 수정하지 않은 Axoltek이 앱과 보고서에 표시하는 그대로 로고를 보여 주고 공유할 수 있습니다. 그 밖의 용도는 `brand@axoltek.net`에 문의하십시오 |
 | 제3자 구성 요소와 데이터 | 각각 고유한 라이선스를 따릅니다: [`THIRD-PARTY-NOTICES.md`](../../../THIRD-PARTY-NOTICES.md) |
 | Axoltek 휴대용 장치 펌웨어 | 이 저장소에 포함되지 않으며 Apache License 2.0의 적용 대상이 아닙니다. 독점 소프트웨어이며 공개되지 않았습니다 |
 

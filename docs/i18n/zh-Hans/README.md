@@ -139,8 +139,8 @@ Axoltek 自有的代码、文档和数据采用 [Apache License 2.0](../../../LI
 |---|---|
 | 使用、修改和分享代码 | 可用于任何目的，包括商业用途，免费，依据 [Apache License 2.0](../../../LICENSE) |
 | 分享副本或修改版时 | 附上 [`LICENSE`](../../../LICENSE)，保留版权、专利、商标和署名声明以及 [`NOTICE`](../../../NOTICE) 文件，并标明你修改过的文件 |
-| Axoltek 的名称、标志和吉祥物 | 不在许可范围内：Apache License 不授予任何商标权（第 6 条）。请参阅 [`TRADEMARKS.md`](../../../TRADEMARKS.md) |
-| 品牌素材（横幅、插图、预告视频、标志文件） | 保留所有权利：[`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](../../../LICENSES/LicenseRef-Axoltek-Brand-Assets.txt)。你可以在本仓库未经修改的副本中，或在新闻、评论、教育或研究中，原样展示它们；你也可以按未经修改的 Axoltek 在应用和报告中显示的样子展示和分享其标志。其他用途请联系 `brand@axoltek.net` |
+| Axoltek 的名称、标志和吉祥物 | 保留：它们是 Axoltek 的商标，Axoltek 保留其全部权利。Apache License 不授予使用它们的任何权利（第 6 条），但用于说明作品来源和复制 `NOTICE` 文件的情形除外。请参阅 [`TRADEMARKS.md`](../../../TRADEMARKS.md) |
+| 品牌素材（横幅、插图、预告视频、标志文件） | 保留（保留所有权利）：[`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](../../../LICENSES/LicenseRef-Axoltek-Brand-Assets.txt)。你可以在本仓库未经修改的副本中，或在新闻、评论、教育或研究中，原样展示它们；你也可以按未经修改的 Axoltek 在应用和报告中显示的样子展示和分享其标志。其他用途请联系 `brand@axoltek.net` |
 | 第三方组件和数据 | 各自保留其自身的许可：[`THIRD-PARTY-NOTICES.md`](../../../THIRD-PARTY-NOTICES.md) |
 | Axoltek 手持设备固件 | 不在本仓库中，也不受 Apache License 2.0 约束：它属于专有产品，未公开发布 |
 

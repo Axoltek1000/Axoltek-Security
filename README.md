@@ -178,8 +178,8 @@ Axoltek's own code, documentation and data are licensed under the [Apache Licens
 |---|---|
 | Using, changing and sharing the code | Allowed for any purpose, including commercial use, free of charge, under the [Apache License 2.0](LICENSE) |
 | When you share copies or changed versions | Include [`LICENSE`](LICENSE), keep the copyright, patent, trademark and attribution notices and the [`NOTICE`](NOTICE) file, and mark the files you changed |
-| The Axoltek name, logo and mascot | Not licensed: the Apache License grants no trademark rights (section 6). See [`TRADEMARKS.md`](TRADEMARKS.md) |
-| Brand media (banner, illustrations, teaser video, logo files) | All rights reserved: [`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](LICENSES/LicenseRef-Axoltek-Brand-Assets.txt). You may show them unmodified in an unmodified copy of this repository, or in news, reviews, education or research, and you may show and share the logo as unmodified Axoltek renders it in the app and in its reports. For anything else ask `brand@axoltek.net` |
+| The Axoltek name, logo and mascot | Reserved: they are trademarks of Axoltek, and all rights in them are reserved. The Apache License grants no right to use them (section 6), except to describe where the work comes from and to reproduce the `NOTICE` file. See [`TRADEMARKS.md`](TRADEMARKS.md) |
+| Brand media (banner, illustrations, teaser video, logo files) | Reserved (all rights reserved): [`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](LICENSES/LicenseRef-Axoltek-Brand-Assets.txt). You may show them unmodified in an unmodified copy of this repository, or in news, reviews, education or research, and you may show and share the logo as unmodified Axoltek renders it in the app and in its reports. For anything else ask `brand@axoltek.net` |
 | Third-party components and data | Each keeps its own licence: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) |
 | Axoltek handheld device firmware | Not in this repository and not covered by the Apache License 2.0: it is proprietary and unpublished |
 

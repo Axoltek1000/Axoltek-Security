@@ -419,11 +419,66 @@ def test_private_signing_key_is_owner_only(tmp_path):
     assert priv.exists() and pub.exists()
     assert not list(tmp_path.glob(".*.tmp"))
     if os.name == "nt":
-        acl = subprocess.run(["icacls", str(priv)], capture_output=True, text=True, errors="replace").stdout
-        assert "(I)" not in acl, acl                      # no inherited ACEs
-        assert acl.count(":(") == 1 or acl.count(":(F)") == 1, acl
+        sddl = _dacl_sddl(priv)
+        me = _current_user_sid()
+        assert sddl.startswith("D:") and "P" in sddl[2:sddl.index("(")], sddl   # protected: nothing inherited
+        aces = re.findall(r"\(([^)]*)\)", sddl)
+        assert len(aces) == 1, sddl                                             # no SYSTEM, Administrators, logon...
+        kind, flags, _rights, _obj, _inh, sid = aces[0].split(";")[:6]
+        assert kind == "A" and "ID" not in flags and sid == me, (sddl, me)      # one allow ACE: the owner only
     else:
         assert (priv.stat().st_mode & 0o077) == 0
+
+
+def _current_user_sid():
+    import ctypes
+    from ctypes import wintypes
+    adv, k32 = ctypes.WinDLL("advapi32", use_last_error=True), ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.GetCurrentProcess.restype = wintypes.HANDLE
+    adv.OpenProcessToken.argtypes = [wintypes.HANDLE, wintypes.DWORD, ctypes.POINTER(wintypes.HANDLE)]
+    adv.GetTokenInformation.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD,
+                                        ctypes.POINTER(wintypes.DWORD)]
+    adv.ConvertSidToStringSidW.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.LPWSTR)]
+    tok = wintypes.HANDLE()
+    assert adv.OpenProcessToken(k32.GetCurrentProcess(), 0x0008, ctypes.byref(tok))      # TOKEN_QUERY
+    try:
+        need = wintypes.DWORD()
+        adv.GetTokenInformation(tok, 1, None, 0, ctypes.byref(need))                      # 1 = TokenUser
+        buf = ctypes.create_string_buffer(need.value)
+        assert adv.GetTokenInformation(tok, 1, buf, need, ctypes.byref(need))
+        psid = ctypes.cast(buf, ctypes.POINTER(ctypes.c_void_p))[0]                       # TOKEN_USER.User.Sid
+        out = wintypes.LPWSTR()
+        assert adv.ConvertSidToStringSidW(psid, ctypes.byref(out))
+        try:
+            return out.value
+        finally:
+            k32.LocalFree(out)
+    finally:
+        k32.CloseHandle(tok)
+
+
+def _dacl_sddl(path):
+    import ctypes
+    from ctypes import wintypes
+    adv, k32 = ctypes.WinDLL("advapi32", use_last_error=True), ctypes.WinDLL("kernel32", use_last_error=True)
+    adv.GetNamedSecurityInfoW.argtypes = [wintypes.LPCWSTR, ctypes.c_int, wintypes.DWORD,
+                                          ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p),
+                                          ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+    adv.GetNamedSecurityInfoW.restype = wintypes.DWORD
+    adv.ConvertSecurityDescriptorToStringSecurityDescriptorW.argtypes = [
+        ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(wintypes.LPWSTR), ctypes.c_void_p]
+    dacl, sd = ctypes.c_void_p(), ctypes.c_void_p()
+    rc = adv.GetNamedSecurityInfoW(str(path), 1, 0x4, None, None, ctypes.byref(dacl), None, ctypes.byref(sd))
+    assert rc == 0, rc                                                     # 1 = SE_FILE_OBJECT, 4 = DACL info
+    try:
+        out = wintypes.LPWSTR()
+        assert adv.ConvertSecurityDescriptorToStringSecurityDescriptorW(sd, 1, 0x4, ctypes.byref(out), None)
+        try:
+            return out.value
+        finally:
+            k32.LocalFree(out)
+    finally:
+        k32.LocalFree(sd)
 
 
 # ---------------------------------------------------------------------------

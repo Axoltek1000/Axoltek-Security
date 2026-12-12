@@ -121,6 +121,11 @@
 //      undo makes an undo plan that needs both people again (A here, B on B's own phone; a plain Approve is refused)
 //      and the undo turns sign-in back on and puts the rule and the method back (fake estate calls only).
 //
+// Platforms: Windows, Linux and macOS. Windows-only features are branched, not failed: off Windows, S18 checks that
+// the Windows task is refused with the translated "Windows only" message (409 wch.api.unsupported_os, nothing set
+// up); S20 and S22 check that live mode stays off with only the "Windows" readiness row not ready, then skip their
+// live flow (live mode needs the Windows vault in this version), and S21 is not run. Each skip is a visible note.
+//
 // Privacy: only synthetic data is typed (10.99.0.0/24 hosts, dummy password). The launcher masks the real account and
 // machine names in every JSON reply; the results file is scrubbed of them as well. No screenshot is taken.
 // Exit codes: 0 = pass (or skipped), 1 = a scenario failed, 2 = harness error.
@@ -129,7 +134,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { REPO, TOOLS, createHarness, findBrowser, freePort, identityNeedles, isLocalUrl, killTree, pythonCandidates, sleep } from "./lib/cdp.mjs";
+import { REPO, TOOLS, createHarness, findBrowser, freePort, identityNeedles, isLocalUrl, killTree, pythonCandidates, sandboxXdgEnv, sleep } from "./lib/cdp.mjs";
 
 // ------------------------------------------------------------------------------------------------ options
 const argv = process.argv.slice(2);
@@ -207,16 +212,11 @@ const BROWSER_ARGS = { width: 1400, height: 1000, extraArgs: [
   "--disable-background-networking", "--disable-component-update", "--disable-sync", "--no-pings",
   "--disable-domain-reliability", "--disable-client-side-phishing-detection", "--disable-default-apps",
   "--disable-extensions", "--metrics-recording-only", "--safebrowsing-disable-auto-update", "--lang=en-US"] };
-// The DevTools WebSocket handshake can fail while the browser is still starting: try a fresh browser up to 3 times.
-async function launchBrowser() {
-  for (let i = 0; i < 3; i++) {
-    try { const c = await h.openBrowser(browser, BROWSER_ARGS); if (c) return c; }
-    catch (e) { console.log(`INFO  browser attach attempt ${i + 1} failed: ${e.message}`); await sleep(1000); }
-  }
-  return null;
-}
+// The DevTools WebSocket handshake can fail while the browser is still starting: try a fresh browser up to 3 times
+// (lib/cdp.mjs launchBrowser, which logs the browser's own error output for each failed attempt).
+const launchBrowser = () => h.launchBrowser(browser, BROWSER_ARGS);
 let conn = await launchBrowser();
-if (!conn) await h.fail(2, "FAIL  could not attach to the headless browser.");
+if (!conn) await h.fail(2, "FAIL  could not attach to the headless browser." + (h.openBrowser.lastError ? "\n" + h.openBrowser.lastError : ""));
 // `page` is a stable facade over the current DevTools client. When the browser dies or its DevTools connection
 // closes (seen under heavy machine load), reattachBrowser() starts a fresh browser and replays the session set-up
 // (the CDP calls made through setup() and every page.on listener), so one lost browser cannot fail every later
@@ -454,7 +454,9 @@ const P = {
     return { tour: m("tutorialModal"), wizard: m("setupWizardModal"), legal: m("legalModal"),
              eng: (document.getElementById("eng-dir") || {}).value || "", lang: document.documentElement.lang };
   },
-  t(key) { return t(key, null); },
+  // Not named "t": call() turns method shorthand into a named function, and inside "function t" the name t would be
+  // the helper itself (endless recursion), not the page's translator.
+  tr(key) { return t(key, null); },
   en(key) { return ((window.__I18N__ || {}).en || {})[key]; },
 };
 
@@ -467,8 +469,7 @@ function seedEnv() {
   const home = join(seedSandbox, "home");
   return { ...process.env, PYTHONPATH: TOOLS, PYTHONIOENCODING: "utf-8", AXOLTEK_E2E_SANDBOX: seedSandbox,
            HOME: home, USERPROFILE: home, LOCALAPPDATA: join(home, "Local"), APPDATA: join(home, "Roaming"),
-           XDG_DATA_HOME: join(home, ".local", "share"), XDG_CONFIG_HOME: join(home, ".config"),
-           XDG_CACHE_HOME: join(home, ".cache") };
+           ...sandboxXdgEnv(home) };
 }
 function engagementDir(sandbox) {
   const home = join(sandbox, "home");
@@ -2390,13 +2391,18 @@ async function s16FakeRequests() {
 const S16_PY = [
   "import json, sys",
   "state, what = sys.argv[1], sys.argv[2]",
+  // "-": the app's own per-user state folder for this platform and environment (the sandbox one here: seedEnv),
+  // so the seed lands where the GUI looks on Windows, Linux and macOS alike.
+  "if state == '-':",
+  "    from axoltek.swarm.ai_config import gui_state_dir",
+  "    state = str(gui_state_dir())",
   "if what == 'seed':",
   "    from axoltek.swarm.eval import save_result",
   "    from axoltek.swarm.eval.corpus import corpus_sha256",
   "    roles = {r: {'status': 'passed', 'score': 0.9, 'baseline': 0.6} for r in ('triage', 'scout', 'scribe', 'scripter')}",
   "    ok = save_result(state, sys.argv[3], {'status': 'passed', 'evaluated_at': '2026-12-05T10:00:00Z',",
   "                                         'corpus_sha256': corpus_sha256(), 'roles': roles, 'synthetic': True})",
-  "    print(json.dumps({'ok': ok}))",
+  "    print(json.dumps({'ok': ok, 'state': state}))",
   "else:",
   "    from axoltek.swarm import fixtures",
   "    if 'ai' in getattr(fixtures, 'SCENARIOS', ()):",
@@ -2535,7 +2541,10 @@ async function s16Wave2(lang, ctx) {
   check(lang, "S16", "the sandbox engagement is selected", eng === S15_ENG, eng);
   const engPath = join(dirname(engagementDir(ctx.sandbox)), "fresh-engagement");
   mkdirSync(engPath, { recursive: true });
-  const stateDir = join(ctx.sandbox, "home", "Local", "axoltek-gui");
+  // The app's per-user state folder differs by platform (LOCALAPPDATA on Windows, the XDG folders elsewhere):
+  // the seed helper resolves it itself in the sandbox environment ("-"), and the check below proves it is inside
+  // the sandbox.
+  const stateDir = "-";
 
   // --- the card: loads, translated, (i) help on every control, off by default, picker lists the fake's models only
   const c0 = await call(S16P.card);
@@ -2574,7 +2583,9 @@ async function s16Wave2(lang, ctx) {
 
   // --- a passing model (sandbox result) can be chosen; AI-written scripts are greyed out on Gentle
   const seed = s16Py([stateDir, "seed", S16_MODELS[1]]);
-  check(lang, "S16", "a passed model check is recorded in the sandbox state folder", seed.ok && seed.data && seed.data.ok, seed.err);
+  const seedIn = !!(seed.data && seed.data.state) && resolve(String(seed.data.state)).toLowerCase().startsWith(resolve(ctx.sandbox).toLowerCase());
+  check(lang, "S16", "a passed model check is recorded in the sandbox state folder", seed.ok && seed.data && seed.data.ok && seedIn,
+        seed.err || (seedIn ? "" : "the state folder is outside the sandbox"));
   const g1 = await call(S16P.set, { ai: "local", speed: "gentle", models: { triage: "", scripter: S16_MODELS[1] } });
   check(lang, "S16", "a checked model can be chosen and saved", g1.reply && g1.reply.status === 200 && g1.saved.models.scripter === S16_MODELS[1], g1);
   const g2 = await call(S16P.set, { scripts: true });
@@ -3310,16 +3321,31 @@ async function s18Wave4(lang, ctx) {
   const n2 = await call(S18P.press, "wch-sched", [false]);
   check(lang, "S18", "setting up the Windows task asks first; Cancel sets up nothing",
         n2.pressed && n2.dialogs.includes("confirm") && n2.out === null && s18Outbox(ctx.sandbox, tOut).filter(e => (e.argv || []).includes("/Create")).length === 0, n2);
-  const n3 = await call(S18P.press, "wch-sched", [true]);
-  const creates = s18Outbox(ctx.sandbox, tOut).slice(nT0).filter(e => (e.argv || []).includes("/Create"));
-  const w4 = await call(S18P.watch);
-  check(lang, "S18", "confirmed, the app sets up the Windows task (recorded by the fake schtasks, nothing made) and says so",
-        n3.pressed && n3.out && n3.out.ok && creates.length === 1 && /schtasks\.exe$/i.test(creates[0].argv[0]) && w4.sched === "1" && w4.unschedShown && w4.schedDis,
-        { out: n3.out && { ok: n3.out.ok, error_key: n3.out.error_key }, creates: creates.length, w4 });
-  const n4 = await call(S18P.press, "wch-unsched", [true]);
-  const deletes = s18Outbox(ctx.sandbox, tOut).slice(nT0).filter(e => (e.argv || []).includes("/Delete"));
-  const w5 = await call(S18P.watch);
-  check(lang, "S18", "removing the Windows task asks first and removes it", n4.pressed && n4.dialogs.includes("confirm") && n4.out && n4.out.ok && deletes.length === 1 && w5.sched === "0", { n4: n4.out && n4.out.ok, deletes: deletes.length });
+  if (process.platform === "win32") {
+    const n3 = await call(S18P.press, "wch-sched", [true]);
+    const creates = s18Outbox(ctx.sandbox, tOut).slice(nT0).filter(e => (e.argv || []).includes("/Create"));
+    const w4 = await call(S18P.watch);
+    check(lang, "S18", "confirmed, the app sets up the Windows task (recorded by the fake schtasks, nothing made) and says so",
+          n3.pressed && n3.out && n3.out.ok && creates.length === 1 && /schtasks\.exe$/i.test(creates[0].argv[0]) && w4.sched === "1" && w4.unschedShown && w4.schedDis,
+          { out: n3.out && { ok: n3.out.ok, error_key: n3.out.error_key }, creates: creates.length, w4 });
+    const n4 = await call(S18P.press, "wch-unsched", [true]);
+    const deletes = s18Outbox(ctx.sandbox, tOut).slice(nT0).filter(e => (e.argv || []).includes("/Delete"));
+    const w5 = await call(S18P.watch);
+    check(lang, "S18", "removing the Windows task asks first and removes it", n4.pressed && n4.dialogs.includes("confirm") && n4.out && n4.out.ok && deletes.length === 1 && w5.sched === "0", { n4: n4.out && n4.out.ok, deletes: deletes.length });
+  } else {
+    // Task Scheduler exists only on Windows (axoltek/swarm/schedule.py): elsewhere the app refuses with a clear,
+    // translated message (409 wch.api.unsupported_os) and nothing is set up.
+    const n3 = await expecting("S18 Windows task off Windows", [{ method: "POST", path: "/api/swarm/watch/schedule", status: 409 }],
+                               () => call(S18P.press, "wch-sched", [true]));
+    const creates = s18Outbox(ctx.sandbox, tOut).slice(nT0).filter(e => (e.argv || []).includes("/Create"));
+    const w4 = await call(S18P.watch);
+    const wantUns = await call(P.tr, "wch.api.unsupported_os");
+    check(lang, "S18", "off Windows, confirming the Windows task is refused with a translated 'Windows only' message and nothing is set up",
+          n3.pressed && n3.dialogs.includes("confirm") && n3.out && !n3.out.ok && n3.out.error_key === "wch.api.unsupported_os" &&
+          creates.length === 0 && w4.sched === "0" && !w4.unschedShown && !!wantUns && w4.msg.includes(wantUns),
+          { out: n3.out && { ok: n3.out.ok, error_key: n3.out.error_key }, creates: creates.length, msg: w4.msg, sched: w4.sched });
+    note(lang, "S18", `the Windows task (Task Scheduler) is Windows-only: set-up refused as expected on ${process.platform}; removing it is checked on Windows`);
+  }
   await call(S18P.saveMode, false);
 
   // --- Alerts and second person: both approvers, the public address, start / stop of the alert service
@@ -3733,6 +3759,7 @@ const S20_B = { id: "approver-second", name: "Approver B" };
 const S20_INC = "INC-20261201-00E2E001";
 const S20_SECRET = "test-hook-secret-not-real-20";
 let s20FullDone = false;
+let s20LiveSkipped = false;   // off Windows: live mode cannot be turned on, so S20's live flow (and S21) is skipped
 function s20Py(args) {
   let last = "";
   for (const [py, ...pre] of pythonCandidates()) {
@@ -3981,13 +4008,25 @@ async function s20Defence(lang, ctx) {
   }
   // ---- live mode ----
   const mo = await call(S20P.modeOn, S20_A.name);
+  if (process.platform !== "win32") {
+    // Live mode needs the Windows vault in this version (axoltek/swarm/session_seal.py readiness row "windows"):
+    // elsewhere only that row is not ready, Turn on stays greyed out and nothing goes live. The live flow (war
+    // room, two-person approval, run; and S21, which continues it) is Windows-only and is not run here.
+    check(lang, "S20", "off Windows, live mode stays off: only the 'Windows' readiness row is not ready and Turn on is greyed out",
+          JSON.stringify(mo.ready) === JSON.stringify(["1", "1", "1", "1", "0"]) && !mo.enabled && mo.mode === "dry_run" && mo.pill === "dry_run", mo);
+    s20LiveSkipped = true;
+    note(lang, "S20", `live mode needs Windows (vault) in this version; live flow skipped on ${process.platform}`);
+    return;
+  }
   check(lang, "S20", "live mode: every readiness row is OK, Turn on asks first, the typed word is cleared and the pill says LIVE",
         mo.ready.every(x => x === "1") && mo.enabled && mo.dialogs.includes("confirm") && mo.mode === "live" && mo.pill === "live" && !mo.gap && mo.typedLeft === "", mo);
   // ---- an alert proposes a plan; the war room ----
   const pl = s20Py(["plan", engPath, ctx.sandbox, S20_INC]);
   check(lang, "S20", "an alert proposes a containment plan (block an outside address)", pl.ok === true && !!pl.plan_id && !!pl.card_id, pl);
   if (!pl.ok) return;
-  // The war room is opened for the incident of the proposed plan (the alert's incident number, as listed).
+  // The war room is opened for the incident of the proposed plan (the alert's incident number, as listed). The
+  // Defence console reloads its lists in the background; wait until the new plan is listed (as S22 does).
+  await s20WaitPlan(pl.plan_id, ["proposed"]);
   const inc = ((await call(S20P.plans)).find(p => p.plan_id === pl.plan_id) || {}).incident_id || "";
   check(lang, "S20", "the proposed plan is listed with its incident number", /^INC-\d{8}-[0-9A-F]{8}$/.test(inc), inc);
   const wo = await call(S20P.warOpen, inc, S20_A.name);
@@ -4123,6 +4162,7 @@ const S21P = {
   },
 };
 async function s21WarRoom(lang, ctx) {
+  if (process.platform !== "win32" || s20LiveSkipped) { note(lang, "S21", `not run: the war-room live flow needs live mode, which needs Windows (vault) in this version (${process.platform})`); return; }
   if (!s20FullDone || !ctxEng20) { note(lang, "S21", "not run: needs S20's full two-person flow (first language) in this run"); return; }
   if (s21Done && !argv.includes("--s20-all-langs")) { note(lang, "S21", "the war-room flow ran in the first language"); return; }
   s21Done = true;
@@ -4236,6 +4276,13 @@ async function s22D1Incident(lang, ctx) {
     check(lang, "S22", `${who.name}: the phone finishes enrolment and the page lists the device`, ph.ok === true && w.done && w.devices === 1, { ph, w });
   }
   const mo = await call(S20P.modeOn, S20_A.name);
+  if (process.platform !== "win32") {
+    // As in S20: live mode needs the Windows vault in this version, so the D1 live flow is Windows-only.
+    check(lang, "S22", "off Windows, live mode stays off: only the 'Windows' readiness row is not ready and Turn on is greyed out",
+          JSON.stringify(mo.ready) === JSON.stringify(["1", "1", "1", "1", "0"]) && !mo.enabled && mo.mode === "dry_run" && mo.pill === "dry_run", mo);
+    note(lang, "S22", `live mode needs Windows (vault) in this version; D1 live flow skipped on ${process.platform}`);
+    return;
+  }
   check(lang, "S22", "live mode: every readiness row is OK, Turn on asks first and the pill says LIVE",
         mo.ready.every(x => x === "1") && mo.dialogs.includes("confirm") && mo.mode === "live" && mo.pill === "live", mo);
   if (mo.mode !== "live") return;
@@ -4348,7 +4395,10 @@ async function runLanguage(lang) {
   mon = newMonitor(lang);
   const sandbox = h.tempDir(`axoltek-e2e-${lang.toLowerCase()}-`);
   seedSandbox = sandbox;
-  const env ={ ...process.env, AXOLTEK_E2E_SANDBOX: sandbox };
+  // The sandbox XDG folders are passed explicitly: the launcher points HOME / LOCALAPPDATA / XDG_DATA_HOME into
+  // the sandbox but would otherwise let the GUI inherit this computer's $XDG_RUNTIME_DIR / $XDG_STATE_HOME (its
+  // per-user state folder on Linux), which is both a leak out of the sandbox and where S16's seed is not.
+  const env ={ ...process.env, AXOLTEK_E2E_SANDBOX: sandbox, ...sandboxXdgEnv(join(sandbox, "home")) };
   // S16: the GUI finds the loopback fake of the local AI service (Advanced loopback OLLAMA_HOST); without it the
   // GUI would look at 127.0.0.1:11434, where a real local AI service of this computer might answer.
   // Without the fake it points at a closed loopback port instead, never at the default 11434.

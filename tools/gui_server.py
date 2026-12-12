@@ -484,6 +484,7 @@ def resolve_eng_dir(raw, allow_examples=False):
     Absolute paths, UNC paths, '..' and symlink/junction escapes are refused (realpath + commonpath).
     The checks compare case-folded paths (os.path.normcase); the path RETURNED keeps its real case, so the
     GUI shows one spelling for every folder (the case-folded form is never displayed)."""
+    import ntpath
     nc = os.path.normcase
     slug = local_slug(raw)
     if slug is not None:
@@ -494,7 +495,10 @@ def resolve_eng_dir(raw, allow_examples=False):
         return ed
     repo = nc(os.path.realpath(REPO_DIR))
     if not isinstance(raw, str) or not raw or len(raw) > 200 or raw.startswith(("\\\\", "//")) \
-       or os.path.isabs(raw) or os.path.splitdrive(raw)[0] or ".." in raw.replace("\\", "/").split("/"):
+       or os.path.isabs(raw) or os.path.splitdrive(raw)[0] or ntpath.splitdrive(raw)[0] \
+       or ".." in raw.replace("\\", "/").split("/"):
+        # ntpath.splitdrive: a pasted Windows path ('C:/Windows') is refused on macOS / Linux too, never turned into
+        # a folder called 'C:' inside the repository.
         raise ValueError("Engagement dir must be a relative path inside the repository.")
     ed = os.path.realpath(os.path.join(REPO_DIR, raw))
     if os.path.commonpath([nc(ed), repo]) != repo:
@@ -513,12 +517,35 @@ def is_loopback_url(raw):
         return False
 
 def user_state_dir():
-    """Per-user directory outside the (possibly shared or cloud-synced) repository, private to this user."""
+    """Per-user directory outside the (possibly shared or cloud-synced) repository, private to this user.
+
+    Windows: %LOCALAPPDATA%/axoltek-gui. macOS: ~/Library/Application Support/axoltek-gui. Linux and other
+    POSIX: $XDG_STATE_HOME/axoltek-gui (default ~/.local/state/axoltek-gui); never $XDG_RUNTIME_DIR, which is
+    wiped at every logout or reboot. Must name the same folder as ``axoltek.swarm.ai_config.gui_state_dir``.
+    A folder left by an earlier version (~/.cache/axoltek-gui, or $XDG_RUNTIME_DIR/axoltek-gui while it still
+    exists) is moved into place once, when the new folder does not exist yet."""
+    home = os.path.expanduser("~")
     if os.name == "nt":
-        base = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local")
+        base = os.environ.get("LOCALAPPDATA") or os.path.join(home, "AppData", "Local")
+    elif sys.platform == "darwin":
+        base = os.path.join(home, "Library", "Application Support")
     else:
-        base = os.environ.get("XDG_RUNTIME_DIR") or os.path.join(os.path.expanduser("~"), ".cache")
+        xdg = os.environ.get("XDG_STATE_HOME") or ""
+        base = xdg if os.path.isabs(xdg) else os.path.join(home, ".local", "state")
     d = os.path.join(base, "axoltek-gui")
+    if os.name != "nt" and not os.path.lexists(d):
+        legacy = [os.path.join(home, ".cache", "axoltek-gui")]
+        rt = os.environ.get("XDG_RUNTIME_DIR") or ""
+        if os.path.isabs(rt):
+            legacy.insert(0, os.path.join(rt, "axoltek-gui"))
+        for old in legacy:
+            try:
+                if os.path.isdir(old) and not os.path.islink(old) and os.stat(old).st_uid == os.getuid():
+                    os.makedirs(base, mode=0o700, exist_ok=True)
+                    os.rename(old, d)          # same file system only; otherwise the app starts afresh
+                    break
+            except OSError:
+                continue
     os.makedirs(d, mode=0o700, exist_ok=True)
     if os.name != "nt":
         os.chmod(d, 0o700)
@@ -19162,7 +19189,7 @@ __LCD_SUBMENU_BUTTONS__
       <p style="margin:0 0 4px">Copyright (C) 2026 Axoltek (axoltek.net) and contributors</p>
       <p style="margin:0 0 10px"><a id="legal-website-url" href="https://www.axoltek.net" target="_blank" rel="noopener" style="color:var(--accent)">www.axoltek.net</a></p>
       <h3 style="font-size:13px;margin:14px 0 4px;color:var(--accent)" data-i18n="legal.licence_title">Licence</h3>
-      <p style="margin:0 0 10px" data-i18n="legal.licence_body">Licensed under the Apache License, Version 2.0 (Apache-2.0). You may use, change and share it, including at work or in a business, as long as you keep the licence text and the copyright and NOTICE notices, and mark the files you changed. The Axoltek name, logo and brand media are not licensed (TRADEMARKS.md).</p>
+      <p style="margin:0 0 10px" data-i18n="legal.licence_body">Licensed under the Apache License, Version 2.0 (Apache-2.0). You may use, change and share it, including at work or in a business, as long as you keep the licence text and the copyright and NOTICE notices, and mark the files you changed. The Axoltek name, logo and brand media are reserved: the licence grants no right to use them (TRADEMARKS.md).</p>
       <h3 style="font-size:13px;margin:14px 0 4px;color:var(--accent)" data-i18n="legal.status_title">Project status</h3>
       <p style="margin:0 0 10px" data-i18n="legal.status_body">Axoltek is a pre-release community edition. It has not been used in production or commercially, and it has not had an independent security audit or penetration test. Try it in a lab or a non-critical environment first and keep your existing security controls. The known limitations are listed in DISCLAIMER.md.</p>
       <h3 style="font-size:13px;margin:14px 0 4px;color:var(--accent)" data-i18n="legal.warranty_title">No warranty</h3>
@@ -19172,7 +19199,7 @@ __LCD_SUBMENU_BUTTONS__
       <p style="margin:0 0 10px"><a id="legal-source-url" href="https://github.com/axoltek/axoltek" target="_blank" rel="noopener" style="color:var(--accent)">https://github.com/axoltek/axoltek</a></p>
       <h3 style="font-size:13px;margin:14px 0 4px;color:var(--accent)" data-i18n="legal.other_title">Other notices</h3>
       <p style="margin:0 0 6px" data-i18n="legal.not_advice">Assessment results are point-in-time indicators. They are not legal advice and not a certification or attestation.</p>
-      <p style="margin:0 0 6px" data-i18n="legal.trademark">Axoltek is an unregistered trademark of Axoltek (axoltek.net). The licence grants no trademark rights.</p>
+      <p style="margin:0 0 6px" data-i18n="legal.trademark">Axoltek is an unregistered trademark of Axoltek (axoltek.net), and all rights in it are reserved. The licence grants no right to use it.</p>
       <p style="margin:0 0 6px" data-i18n="legal.third_party">Third-party components and data keep their own licences and attributions, including Feather icons (MIT), NVD, FIRST EPSS, MITRE ATT&amp;CK, DB-IP geolocation data (CC BY 4.0) and the universal-remote IR library (MIT and CC0-1.0 sets).</p>
       <p style="margin:0 0 10px" data-i18n="legal.firmware">The Axoltek device firmware is proprietary and unpublished. It is not part of this source code and is not covered by the Apache License 2.0.</p>
       <p style="margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 14px">

@@ -230,10 +230,17 @@ def _rss_bytes():
         if not fn(k32.GetCurrentProcess(), ctypes.byref(pmc), pmc.cb):
             return None
         return int(pmc.WorkingSetSize)
+    # Current (not peak) resident size. ru_maxrss is the peak of the whole pytest run, which says nothing about idle
+    # watch mode, so it is not used.
     try:
-        import resource
-        kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        return int(kb) * (1 if sys.platform == "darwin" else 1024)
+        if sys.platform.startswith("linux"):
+            with open("/proc/self/statm", "r", encoding="ascii") as f:
+                resident_pages = int(f.read().split()[1])
+            return resident_pages * os.sysconf("SC_PAGE_SIZE")
+        import subprocess
+        r = subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True, timeout=10,
+                           shell=False)
+        return int(r.stdout.strip()) * 1024 if r.returncode == 0 and r.stdout.strip() else None
     except Exception:
         return None
 

@@ -39,7 +39,11 @@ def append_evidence_manifest(
     sha256: str,
     kind: str = "ai_script"
 ) -> Path:
-    """Append a hash-chained evidence entry to evidence/evidence-manifest.jsonl."""
+    """Append a hash-chained evidence entry to evidence/evidence-manifest.jsonl.
+
+    ``rel_path`` is stored with "/" separators so a manifest made on Windows reads the same on macOS / Linux
+    (nothing else is changed: an absolute or escaping path stays visible to the verifier, which rejects it)."""
+    rel_path = str(rel_path).replace("\\", "/")
     ev_dir, manifest_file, lock_file = _manifest_paths(engagement_dir)
     ev_dir.mkdir(parents=True, exist_ok=True)
 

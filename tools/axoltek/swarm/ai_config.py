@@ -295,11 +295,20 @@ def scripts_state(settings: Dict[str, Any], *, attended: bool, present: bool) ->
 
 def gui_state_dir() -> Path:
     """The app's per-user state folder (where the GUI keeps the release check recorded on this computer).
-    Read only; nothing is created."""
+    Read only; nothing is created. Must name the same folder as ``gui_server.user_state_dir``.
+
+    Windows: %LOCALAPPDATA%/axoltek-gui. macOS: ~/Library/Application Support/axoltek-gui. Linux and other
+    POSIX: $XDG_STATE_HOME/axoltek-gui (default ~/.local/state/axoltek-gui); never $XDG_RUNTIME_DIR, which is
+    wiped at every logout or reboot."""
+    import sys
+    home = os.path.expanduser("~")
     if os.name == "nt":
-        base = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local")
+        base = os.environ.get("LOCALAPPDATA") or os.path.join(home, "AppData", "Local")
+    elif sys.platform == "darwin":
+        base = os.path.join(home, "Library", "Application Support")
     else:
-        base = os.environ.get("XDG_RUNTIME_DIR") or os.path.join(os.path.expanduser("~"), ".cache")
+        xdg = os.environ.get("XDG_STATE_HOME") or ""
+        base = xdg if os.path.isabs(xdg) else os.path.join(home, ".local", "state")
     return Path(base) / "axoltek-gui"
 
 

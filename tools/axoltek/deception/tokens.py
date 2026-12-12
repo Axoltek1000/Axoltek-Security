@@ -16,6 +16,7 @@ written to the plan or the register.
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional
@@ -92,6 +93,11 @@ def refuse_public_location(location: str) -> Optional[str]:
     for pub in PUBLIC_HOSTS:
         if pub in lower:
             return f"location mentions public host '{pub}'; refused"
+    # A Windows UNC share (\\server\share) or drive path (C:\...) names a location on another (Windows) computer
+    # when this one is not Windows: it cannot be inside this repository or a local git work tree, and resolving it
+    # as a POSIX path would wrongly turn it into a relative folder inside the current directory.
+    if os.name != "nt" and (loc.startswith("\\\\") or re.match(r"^[A-Za-z]:[\\/]", loc)):
+        return None
     # Local path: refuse inside a git work tree with a public remote, and inside this repository.
     try:
         p = Path(loc).expanduser()

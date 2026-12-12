@@ -371,6 +371,22 @@ def test_junction_out_of_the_local_root_is_refused(local_root, tmp_path):
         gui_server.resolve_eng_dir("local:escape")
 
 
+def _synced_unless_under(root):
+    """Fake cloud detector: anything outside ``root`` is in OneDrive, ``root`` itself is a plain local folder.
+
+    Decided by real path containment, never by the checkout's folder name (CI clones into ``Axoltek-Security``)."""
+    base = os.path.normcase(os.path.realpath(str(root)))
+
+    def provider(p):
+        cand = os.path.normcase(os.path.realpath(str(p)))
+        try:
+            inside = os.path.commonpath([base, cand]) == base
+        except ValueError:                       # different drives on Windows
+            inside = False
+        return "" if inside else "OneDrive"
+    return provider
+
+
 def _run_payload(eng, **extra):
     return dict({"tier": 1, "engagementDir": eng, "approverName": "Alice Auditor", "aiProvider": "none"}, **extra)
 
@@ -388,7 +404,7 @@ def test_synced_repo_with_local_engagement_runs_with_a_warning(local_root, monke
 
 
 def test_synced_engagement_is_blocked_with_a_way_out(local_root, monkeypatch, run_state):
-    monkeypatch.setattr(gui_server, "cloud_sync_provider", lambda p: "" if "axoltek" in str(p).lower() else "OneDrive")
+    monkeypatch.setattr(gui_server, "cloud_sync_provider", _synced_unless_under(local_root))
     thread = MagicMock()
     monkeypatch.setattr(gui_server.threading, "Thread", MagicMock(return_value=thread))
     out, code = _call("POST", "/api/run-assessment", _run_payload("./engagement"))
@@ -461,7 +477,7 @@ def test_localize_refuses_a_synced_local_root(local_root, monkeypatch):
 
 
 def test_engagement_list_recommends_a_local_folder_when_the_repo_is_synced(local_root, monkeypatch):
-    monkeypatch.setattr(gui_server, "cloud_sync_provider", lambda p: "OneDrive" if "axoltek" not in str(p).lower() else "")
+    monkeypatch.setattr(gui_server, "cloud_sync_provider", _synced_unless_under(local_root))
     (local_root / "acme").mkdir()
     (local_root / "acme" / "scope.json").write_text("{}")
     (local_root / "no-scope").mkdir()
@@ -652,18 +668,27 @@ def test_release_extraction_from_the_hashed_stream(tmp_path):
     good = tmp_path / "good.zip"
     with zipfile.ZipFile(good, "w") as z:
         z.writestr("pkg/tool.exe", b"good")
+    evil = tmp_path / "evil.zip"
+    with zipfile.ZipFile(evil, "w") as z:
+        z.writestr("pkg/tool.exe", b"evil")
     script = tmp_path / "s.ps1"
+    # On Windows the held handle blocks the delete. On Linux/macOS the delete succeeds, so the test swaps in a
+    # different archive at the same path: extraction must still come from the hashed handle, never the path.
     script.write_text(_expand_function_source() + "\n"
                       "$ErrorActionPreference = 'Stop'\n"
                       f"$fs = [IO.File]::Open('{good}', 'Open', 'Read', 'Read')\n"
                       "try {\n"
                       "  $h = [Security.Cryptography.SHA256]::Create(); [void]$h.ComputeHash($fs)\n"
-                      f"  try {{ Remove-Item -LiteralPath '{good}' -Force -ErrorAction Stop; 'DELETED' }} catch {{ 'LOCKED' }}\n"
+                      f"  try {{ Remove-Item -LiteralPath '{good}' -Force -ErrorAction Stop; 'DELETED'; "
+                      f"Copy-Item -LiteralPath '{evil}' -Destination '{good}' -Force }} catch {{ 'LOCKED' }}\n"
                       f"  Expand-ReleaseBinary -Archive '{good}' -Kind zip -Bin tool.exe -OutFile '{tmp_path / 'out.exe'}' -WorkDir '{tmp_path}' -Stream $fs\n"
                       "} finally { $fs.Dispose() }\n", encoding="utf-8")
     r = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-File", str(script)], capture_output=True, text=True, timeout=120)
-    assert (tmp_path / "out.exe").read_bytes() == b"good", r.stderr
-    assert "LOCKED" in r.stdout                        # nobody can swap the archive while it is held
+    assert (tmp_path / "out.exe").read_bytes() == b"good", r.stderr     # always the bytes that were hashed
+    if os.name == "nt":
+        assert "LOCKED" in r.stdout                    # Windows: nobody can swap the archive while it is held
+    else:
+        assert "DELETED" in r.stdout                   # POSIX: the swap happened and still did not matter
 
 
 @pytest.mark.skipif(not shutil.which("pwsh") or os.name != "nt", reason="junctions need Windows + PowerShell 7")

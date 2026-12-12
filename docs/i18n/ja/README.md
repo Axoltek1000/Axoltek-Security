@@ -139,8 +139,8 @@ Axoltek 独自のコード、ドキュメント、データは [Apache License 2
 |---|---|
 | コードの使用・変更・共有 | 商用を含むあらゆる目的で、無料で、[Apache License 2.0](../../../LICENSE) のもとで認められています |
 | 複製や変更版を共有するとき | [`LICENSE`](../../../LICENSE) を添付し、著作権・特許・商標・帰属に関する表示と [`NOTICE`](../../../NOTICE) ファイルを残し、変更したファイルにはその旨を明示してください |
-| Axoltek の名称、ロゴ、マスコット | ライセンスの対象外です。Apache License は商標権を与えません（第 6 条）。[`TRADEMARKS.md`](../../../TRADEMARKS.md) をご覧ください |
-| ブランド素材（バナー、イラスト、ティザー動画、ロゴファイル） | 全権利留保: [`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](../../../LICENSES/LicenseRef-Axoltek-Brand-Assets.txt)。このリポジトリの無改変の複製の中で、またはニュース、レビュー、教育、研究の中で、改変せずに表示できます。また、無改変の Axoltek がアプリやレポートに表示するとおりにロゴを表示し、共有できます。それ以外は `brand@axoltek.net` にお問い合わせください |
+| Axoltek の名称、ロゴ、マスコット | 権利留保: これらは Axoltek の商標であり、すべての権利が留保されています。Apache License はこれらを使用する権利を与えません（第 6 条）。ただし、成果物の出所を説明する場合と `NOTICE` ファイルを再現する場合を除きます。[`TRADEMARKS.md`](../../../TRADEMARKS.md) をご覧ください |
+| ブランド素材（バナー、イラスト、ティザー動画、ロゴファイル） | 権利留保（全権利留保）: [`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](../../../LICENSES/LicenseRef-Axoltek-Brand-Assets.txt)。このリポジトリの無改変の複製の中で、またはニュース、レビュー、教育、研究の中で、改変せずに表示できます。また、無改変の Axoltek がアプリやレポートに表示するとおりにロゴを表示し、共有できます。それ以外は `brand@axoltek.net` にお問い合わせください |
 | サードパーティのコンポーネントとデータ | それぞれ固有のライセンスに従います: [`THIRD-PARTY-NOTICES.md`](../../../THIRD-PARTY-NOTICES.md) |
 | Axoltek ハンドヘルドデバイスのファームウェア | このリポジトリには含まれず、Apache License 2.0 の対象外です。プロプライエタリで非公開です |
 

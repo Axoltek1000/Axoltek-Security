@@ -204,7 +204,16 @@ def _release(eng: Union[str, Path], proposal_id: str, *, names: List[str], now: 
         prop["expires"] = entry.get("expires") or prop.get("expires")
         _save(e, doc)
         return {"ok": True, "state": "released", "register_entry_id": entry.get("id")}
-    except Exception:
+    except Exception as exc:
+        # The deception register refused the plan (register.DeceptionError / tokens.PlanError): reported as a
+        # refusal with its reason, never disguised as a file error.
+        try:
+            from axoltek.deception.register import DeceptionError
+            from axoltek.deception.tokens import PlanError
+            if isinstance(exc, (DeceptionError, PlanError)):
+                return {"ok": False, "error": "refused", "reason": str(exc)[:300]}
+        except Exception:
+            pass
         return {"ok": False, "error": "io_error"}
 
 

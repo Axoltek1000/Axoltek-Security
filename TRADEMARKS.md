@@ -5,8 +5,8 @@
 
 The Axoltek(TM) name, wordmark, logo, mascot imagery and related visual branding are
 **unregistered trademarks** of Axoltek (axoltek.net), the copyright holder named in
-[`NOTICE`](NOTICE). No registration is claimed: the marks are shown
-with (TM), never with (R).
+[`NOTICE`](NOTICE), and Axoltek reserves all rights in them. No registration is claimed: the marks
+are shown with (TM), never with (R).
 
 The source code in this repository is licensed under the Apache License 2.0 (`Apache-2.0`).
 **The licence does not grant any right to use the Axoltek trademarks or branding**: section 6 of
@@ -56,8 +56,8 @@ The banner, feature grid, war-room story, teaser video, preview image and logo f
 screenshots in `tools/axoltek/tutorial/img/` and the sample reports in `examples/` are Apache-2.0, but the logo and
 mascot shown in them stay brand media (REUSE.toml marks them `Apache-2.0 AND LicenseRef-Axoltek-Brand-Assets`).
 
-- They are **not licensed under the Apache License 2.0** or under any other licence that covers
-  the source code. Their terms are in
+- They are **reserved (all rights reserved)**: the Apache License 2.0, and any other licence that
+  covers the source code, grants no right to use them. Their terms are in
   [`LICENSES/LicenseRef-Axoltek-Brand-Assets.txt`](LICENSES/LicenseRef-Axoltek-Brand-Assets.txt) (all rights
   reserved), and [`REUSE.toml`](REUSE.toml) marks them with that licence identifier.
 - The images and video are artwork created with AI-assisted tools under Axoltek's direction, selected and arranged

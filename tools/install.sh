@@ -142,6 +142,7 @@ field() { jq -r --arg k "$2" '.[$k] // empty | tostring' <<<"$1"; }
 manager_order() {
   local p m seen=" "; local -a out=()
   while IFS= read -r p; do
+    p="${p%$'\r'}"   # a native Windows jq.exe (Git Bash) ends lines with CRLF
     [[ "$seen" == *" $p "* ]] && continue
     out+=("$p"); seen+="$p "
   done < <(jq -r --argjson base "$PRIORITY_JSON" '.prefer | if type == "array" then .[] | select(type == "string") | . as $p | select(any($base[]; . == $p)) else empty end' <<<"$1")
@@ -211,6 +212,7 @@ resolve() {
         PLAN_COMMIT="$gcommit"
         PLAN_REQUIRES=()
         while IFS= read -r q; do
+          q="${q%$'\r'}"   # CRLF from a native Windows jq.exe
           [[ "$q" =~ $SAFE_REQUIRE ]] && PLAN_REQUIRES+=("$q")
         done < <(jq -r '.git_requires | if type == "array" then .[] | select(type == "string") else empty end' <<<"$blk")
         gbin="$(field "$blk" git_bin)"
@@ -346,7 +348,7 @@ write_launcher() {
   if [[ -L "$bindir" ]]; then echo "    $bindir is a symbolic link; no launcher written." >&2; return 1; fi
   mkdir -p -- "$bindir"
   if [[ -e "$lf" || -L "$lf" ]]; then
-    if [[ -L "$lf" || ! -f "$lf" ]] || [[ "$(sed -n 2p -- "$lf")" != "$LAUNCHER_MARK"* ]]; then
+    if [[ -L "$lf" || ! -f "$lf" ]] || [[ "$(sed -n -e 2p -- "$lf")" != "$LAUNCHER_MARK"* ]]; then
       echo "    $lf already exists and is not an Axoltek launcher; remove it or rename it first." >&2; return 1
     fi
   fi
@@ -360,7 +362,9 @@ write_launcher() {
     if [[ "$cwd" == "1" ]]; then printf 'cd -- %s || exit 1\n' "$qroot"; fi
     if [[ "$pwd" == "1" ]]; then printf 'PWD=%s; export PWD\n' "$(sh_quote "$(dirname -- "$cur")")"; fi
     printf 'exec %s "$@"\n' "$(sh_quote "$cur")"
-  } >"$tmp" && chmod 0755 -- "$tmp" && mv -f -- "$tmp" "$lf" || { rm -f -- "$tmp"; return 1; }
+  # No '--' after the mode: BSD/macOS chmod stops reading options at the mode, so a later '--' is taken as a file
+  # name ($tmp is always an absolute path under $TOOLS_HOME, so it can never look like an option).
+  } >"$tmp" && chmod 0755 "$tmp" && mv -f -- "$tmp" "$lf" || { rm -f -- "$tmp"; return 1; }
   echo "    launcher $lf -> $cur (not run during install)"
 }
 

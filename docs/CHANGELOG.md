@@ -10,6 +10,23 @@ does with each device release, in user terms.
 
 ## Unreleased
 
+### Linux and macOS fixes, and CI
+- Linux and macOS: making the signing key in the key ceremony works again, the Windows private key is
+  limited to your own account only, Windows file-share and drive paths (for example `\\server\share` or
+  `C:\Shares`) are no longer mistaken for folders inside the Axoltek folder, evidence recorded on Windows
+  checks as intact on Linux and macOS, and the macOS installer writes its tool launchers again.
+- Features that exist only on Windows (the Windows task for "Run while I'm away", and live mode, which needs the
+  Windows vault in this version) say so clearly on other systems. The end-to-end GUI tests check this instead of
+  failing.
+- CI: the checkout step is updated (v7.0.1, pinned by commit), so every job runs again. The test runs on Windows,
+  Linux and macOS no longer depend on Windows-only behaviour or on the runner's folder or account name. The
+  headless-browser war-room check runs in the GUI end-to-end job, where Chrome is set up, and browser start-up
+  failures now show the browser's own error output. Test GUIs on Linux keep their state inside the test sandbox.
+- Licensing wording: the README (all 10 languages), `NOTICE`, `TRADEMARKS.md`, `docs/LEGAL.md` and the app's About
+  window now say plainly that the Axoltek name, logo and mascot are **reserved** trademarks of Axoltek and that
+  the Apache License grants no right to use them (section 6); brand media are "Reserved (all rights reserved)".
+  The licence terms themselves are unchanged.
+
 ### Reports: richer visuals and easier navigation
 - The posture report has a **Contents** list (sticky sidebar on wide screens, collapsible list on narrow ones,
   numbered contents page in print / PDF) and a **Back to top** link after every section. Contents links open the

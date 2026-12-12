@@ -134,29 +134,135 @@ def load_public_key(
     raise ValueError("Unable to parse Ed25519 public key from provided input")
 
 
-def restrict_to_owner(path: Union[str, Path]) -> bool:
-    """Owner-only access to ``path`` (SC-12). POSIX: mode 0600. Windows: os.chmod only toggles the
-    read-only flag, so the inherited DACL is replaced with a single full-control ACE for the current
-    user via icacls. Returns True when the restriction was applied."""
-    p = str(path)
-    if os.name != "nt":
+def _windows_current_user_sid() -> Optional[str]:
+    """The current process token's user SID as a string (``S-1-5-21-...``), or None. Windows only."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+        advapi32 = ctypes.WinDLL("advapi32", use_last_error=True)
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+        kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+        kernel32.LocalFree.argtypes = [ctypes.c_void_p]
+        kernel32.LocalFree.restype = ctypes.c_void_p
+        advapi32.OpenProcessToken.argtypes = [wintypes.HANDLE, wintypes.DWORD, ctypes.POINTER(wintypes.HANDLE)]
+        advapi32.OpenProcessToken.restype = wintypes.BOOL
+        advapi32.GetTokenInformation.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD,
+                                                 ctypes.POINTER(wintypes.DWORD)]
+        advapi32.GetTokenInformation.restype = wintypes.BOOL
+        advapi32.ConvertSidToStringSidW.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+        advapi32.ConvertSidToStringSidW.restype = wintypes.BOOL
+        TOKEN_QUERY, TOKEN_USER_CLASS = 0x0008, 1
+        token = wintypes.HANDLE()
+        if not advapi32.OpenProcessToken(kernel32.GetCurrentProcess(), TOKEN_QUERY, ctypes.byref(token)):
+            return None
         try:
-            os.chmod(p, stat.S_IRUSR | stat.S_IWUSR)
-            return True
-        except OSError:
+            size = wintypes.DWORD(0)
+            advapi32.GetTokenInformation(token, TOKEN_USER_CLASS, None, 0, ctypes.byref(size))
+            if not size.value:
+                return None
+            buf = ctypes.create_string_buffer(size.value)
+            if not advapi32.GetTokenInformation(token, TOKEN_USER_CLASS, buf, size, ctypes.byref(size)):
+                return None
+            # TOKEN_USER = { SID_AND_ATTRIBUTES { PSID Sid; DWORD Attributes; } }: the first field is the SID pointer.
+            psid = ctypes.c_void_p.from_buffer(buf).value
+            out = ctypes.c_void_p()
+            if not psid or not advapi32.ConvertSidToStringSidW(psid, ctypes.byref(out)):
+                return None
+            try:
+                sid = ctypes.wstring_at(out.value)
+            finally:
+                kernel32.LocalFree(out)
+        finally:
+            kernel32.CloseHandle(token)
+        return sid if sid.startswith("S-") else None
+    except Exception:
+        return None
+
+
+def _windows_protected_owner_dacl(p: str, sid: str, is_dir: bool) -> bool:
+    """Replace the DACL of ``p`` with a protected (non-inheriting) DACL holding exactly one full-control ACE for
+    ``sid``. Folders get an inheritable ACE (OICI) so files created in them later start owner-only too."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+        advapi32 = ctypes.WinDLL("advapi32", use_last_error=True)
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.LocalFree.argtypes = [ctypes.c_void_p]
+        kernel32.LocalFree.restype = ctypes.c_void_p
+        advapi32.ConvertStringSecurityDescriptorToSecurityDescriptorW.argtypes = [
+            wintypes.LPCWSTR, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(wintypes.ULONG)]
+        advapi32.ConvertStringSecurityDescriptorToSecurityDescriptorW.restype = wintypes.BOOL
+        advapi32.GetSecurityDescriptorDacl.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.BOOL),
+                                                       ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(wintypes.BOOL)]
+        advapi32.GetSecurityDescriptorDacl.restype = wintypes.BOOL
+        advapi32.SetNamedSecurityInfoW.argtypes = [wintypes.LPWSTR, ctypes.c_int, wintypes.DWORD, ctypes.c_void_p,
+                                                   ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
+        advapi32.SetNamedSecurityInfoW.restype = wintypes.DWORD
+        SDDL_REVISION_1, SE_FILE_OBJECT = 1, 1
+        DACL_SECURITY_INFORMATION, PROTECTED_DACL_SECURITY_INFORMATION = 0x00000004, 0x80000000
+        sddl = f"D:P(A;{'OICI' if is_dir else ''};FA;;;{sid})"
+        psd = ctypes.c_void_p()
+        if not advapi32.ConvertStringSecurityDescriptorToSecurityDescriptorW(sddl, SDDL_REVISION_1,
+                                                                             ctypes.byref(psd), None):
             return False
-    user = os.environ.get("USERNAME") or ""
-    dom = os.environ.get("USERDOMAIN") or ""
-    if not user:
+        try:
+            present, defaulted = wintypes.BOOL(), wintypes.BOOL()
+            pdacl = ctypes.c_void_p()
+            if not advapi32.GetSecurityDescriptorDacl(psd, ctypes.byref(present), ctypes.byref(pdacl),
+                                                      ctypes.byref(defaulted)) or not present or not pdacl:
+                return False
+            rc = advapi32.SetNamedSecurityInfoW(p, SE_FILE_OBJECT,
+                                                DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION,
+                                                None, None, pdacl, None)
+            return rc == 0
+        finally:
+            kernel32.LocalFree(psd)
+    except Exception:
         return False
-    principal = f"{dom}\\{user}" if dom else user
+
+
+def _windows_icacls_owner_only(p: str, sid: Optional[str], is_dir: bool) -> bool:
+    """Fallback when the Win32 calls are unavailable: icacls with the SID (or DOMAIN\\USER)."""
+    if sid:
+        principal = f"*{sid}"
+    else:
+        user = os.environ.get("USERNAME") or ""
+        dom = os.environ.get("USERDOMAIN") or ""
+        if not user:
+            return False
+        principal = f"{dom}\\{user}" if dom else user
+    grant = f"{principal}:(OI)(CI)F" if is_dir else f"{principal}:F"
     try:
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        r = subprocess.run(["icacls", p, "/inheritance:r", "/grant:r", f"{principal}:F"],
+        r = subprocess.run(["icacls", p, "/inheritance:r", "/grant:r", grant],
                            capture_output=True, text=True, errors="replace", timeout=30, creationflags=flags)
         return r.returncode == 0
     except (OSError, ValueError, subprocess.SubprocessError):
         return False
+
+
+def restrict_to_owner(path: Union[str, Path]) -> bool:
+    """Owner-only access to ``path`` (SC-12). Returns True when the restriction was applied.
+
+    POSIX: mode 0700 for a folder (the owner must still be able to enter it) and 0600 for a file.
+    Windows: os.chmod only toggles the read-only flag, so the DACL is replaced with a protected DACL holding
+    exactly one full-control ACE for the current user's SID (no SYSTEM, Administrators or logon-session entries,
+    nothing inherited). icacls is used only when the Win32 calls are unavailable."""
+    p = str(path)
+    is_dir = os.path.isdir(p)
+    if os.name != "nt":
+        try:
+            os.chmod(p, (stat.S_IRWXU) if is_dir else (stat.S_IRUSR | stat.S_IWUSR))
+            return True
+        except OSError:
+            return False
+    if not os.path.exists(p):
+        return False
+    sid = _windows_current_user_sid()
+    if sid and _windows_protected_owner_dacl(p, sid, is_dir):
+        return True
+    return _windows_icacls_owner_only(p, sid, is_dir)
 
 
 def save_keypair(
@@ -180,10 +286,12 @@ def save_keypair(
     # with mode 0600, owner-only DACL on Windows), then atomically moved into place. No window exists
     # in which the PEM is readable with the default umask / inherited ACL.
     tmp_p = priv_p.with_name(f".{priv_p.name}.{os.getpid()}.{os.urandom(4).hex()}.tmp")
+    # A failed restriction is an error, never ignored: no key bytes are written to a file others could read.
     fd = os.open(str(tmp_p), os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
     try:
-        restrict_to_owner(tmp_p)
         with os.fdopen(fd, "wb") as f:
+            if not restrict_to_owner(tmp_p):
+                raise PermissionError(f"could not make the private key file owner-only: {tmp_p}")
             f.write(priv_pem)
         os.replace(tmp_p, priv_p)
     except BaseException:
@@ -192,7 +300,12 @@ def save_keypair(
         except OSError:
             pass
         raise
-    restrict_to_owner(priv_p)
+    if not restrict_to_owner(priv_p):
+        try:
+            priv_p.unlink()
+        except OSError:
+            pass
+        raise PermissionError(f"could not make the private key file owner-only: {priv_p}")
 
     with open(pub_p, "wb") as f:
         f.write(pub_pem)
