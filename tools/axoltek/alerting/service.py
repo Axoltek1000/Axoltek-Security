@@ -1217,12 +1217,19 @@ class Service:
             def do_DELETE(self):  # noqa: N802
                 self._go("DELETE")
 
-        family_v6 = ":" in host
-        cls = ThreadingHTTPServer
-        if family_v6:
-            import socket as _s
+        import socket as _s
+        import socketserver as _ss
 
-            class V6(ThreadingHTTPServer):
+        class _Srv(ThreadingHTTPServer):
+            # Not HTTPServer.server_bind: it asks the resolver for this machine's full name (socket.getfqdn),
+            # which on a Mac with slow reverse DNS stalls start-up by ~30 s, and the name is never used here.
+            def server_bind(self):
+                _ss.TCPServer.server_bind(self)
+                self.server_name, self.server_port = str(self.server_address[0]), int(self.server_address[1])
+
+        cls = _Srv
+        if ":" in host:
+            class V6(_Srv):
                 address_family = _s.AF_INET6
             cls = V6
         srv = cls((host, int(port)), Handler)

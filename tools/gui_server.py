@@ -22,6 +22,7 @@ import time
 import datetime
 import shutil
 import socket
+import socketserver
 import urllib.request
 import urllib.parse
 import threading
@@ -30303,7 +30304,10 @@ class GuiServer(ThreadingHTTPServer):
     def server_bind(self):
         if os.name == "nt" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
             self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        super().server_bind()
+        # Not HTTPServer.server_bind: it asks the resolver for this machine's full name (socket.getfqdn), which on
+        # a Mac with slow reverse DNS stalls start-up by ~30 s, and the name is never used here.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = str(self.server_address[0]), int(self.server_address[1])
 
 def find_running_instance():
     """Port of another GUI of this user serving this same repository, or None (UX-14: no silent second orchestrator).

@@ -28,6 +28,7 @@ Usage:  python warroom_fixture_server.py [port]      (prints "WARROOM-FIXTURE ht
 import json
 import re
 import secrets
+import socketserver
 import sys
 import threading
 import time
@@ -347,7 +348,13 @@ BOOT_JS = """// SPDX-License-Identifier: Apache-2.0
 
 def main(argv):
     port = int(argv[1]) if len(argv) > 1 else 0
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    class _Srv(ThreadingHTTPServer):
+        # Skip HTTPServer's socket.getfqdn() lookup, which stalls ~30 s on a Mac with slow reverse DNS.
+        def server_bind(self):
+            socketserver.TCPServer.server_bind(self)
+            self.server_name, self.server_port = str(self.server_address[0]), int(self.server_address[1])
+
+    srv = _Srv(("127.0.0.1", port), Handler)
     srv.daemon_threads = True
     print("WARROOM-FIXTURE http://127.0.0.1:%d/" % srv.server_address[1], flush=True)
     try:
