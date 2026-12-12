@@ -291,6 +291,7 @@ def test_kev_delta_reaches_a_visible_proposal_within_fifteen_minutes(tmp_path):
     the new KEV line to the event pass's trigger record, plus the worst-case wait the event budget allows."""
     from test_wave4_core_watch import KEV, Net, _estate, _factory    # noqa: F401 (shared fakes)
     from axoltek.swarm.blackboard import load_records
+    from axoltek.swarm.stateio import read_json
     e = _estate(tmp_path)
     net = Net()
     loop = watch.WatchLoop(e, conductor_factory=_factory(tmp_path, net), tick_s=0.05, heartbeat_s=0.1,
@@ -299,7 +300,8 @@ def test_kev_delta_reaches_a_visible_proposal_within_fifteen_minutes(tmp_path):
     th.start()
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
-        doc = json.loads(watch.watch_path(e).read_text(encoding="utf-8")) if watch.watch_path(e).exists() else {}
+        # The product's reader: on Windows a read during the loop's file replace fails, and read_json never raises.
+        doc = read_json(watch.watch_path(e)) or {}
         if loop.passes >= 1 and doc.get("state") == "watching":
             break
         time.sleep(0.05)

@@ -389,6 +389,19 @@ def test_broken_chain_refuses_to_watch(tmp_path):
     assert views.get_watch(e)["stop_reason"] == "error"
 
 
+def _read_live_watch(e, wait_s=5.0):
+    """watch.json while the loop is still writing it. On Windows a read that lands in the instant the file is being
+    replaced fails with PermissionError, so read it the way the product does (stateio.read_json never raises) and
+    retry briefly."""
+    from axoltek.swarm.stateio import read_json
+    deadline = time.monotonic() + wait_s
+    while True:
+        doc = read_json(watch.watch_path(e))
+        if doc is not None or time.monotonic() > deadline:
+            return doc or {}
+        time.sleep(0.02)
+
+
 def test_heartbeat_moves_and_stale_detection(tmp_path):
     e = _estate(tmp_path)
     log = {"dispatch": [], "busy_left": 0}
@@ -400,9 +413,9 @@ def test_heartbeat_moves_and_stale_detection(tmp_path):
         deadline = time.monotonic() + 5
         while (views.get_watch(e).get("state") != "watching" or loop.passes < 1) and time.monotonic() < deadline:
             time.sleep(0.02)
-        first = json.loads(watch.watch_path(e).read_text(encoding="utf-8"))["heartbeat_at"]
+        first = _read_live_watch(e)["heartbeat_at"]
         time.sleep(1.2)
-        second = json.loads(watch.watch_path(e).read_text(encoding="utf-8"))["heartbeat_at"]
+        second = _read_live_watch(e)["heartbeat_at"]
         assert second > first                                    # the heartbeat keeps moving while idle
         from datetime import datetime, timedelta, timezone
         later = datetime.now(timezone.utc) + timedelta(seconds=watch.kill_after_s("gentle") + 60)
