@@ -2475,8 +2475,24 @@ const S16P = {
     if (how === "active") { daiLastAct = Date.now(); await daiPresenceTick(); }
     else if (how === "idle") { daiLastAct = Date.now() - DAI_IDLE_MS - 5000; await daiPresenceTick(); }
     else if (how === "pagehide") { window.dispatchEvent(new Event("pagehide")); }
-    await new Promise(r => setTimeout(r, 700));
-    const d = await daiLoad();
+    else if (how === "pagehide-in-flight") {
+      // A heartbeat is still on its way when the page is left (the 30 s timer can fire at any moment): the
+      // heartbeat must not bring presence back once it lands.
+      daiLastAct = Date.now();
+      const tick = daiPresenceTick();
+      window.dispatchEvent(new Event("pagehide"));
+      await tick;
+    }
+    // Poll for the state the action leads to (present after "active", away otherwise) instead of a fixed wait:
+    // the clear and the heartbeat are network round trips and a slow machine takes longer. Bounded at 8 s.
+    const wantPresent = how === "active";
+    let d = null;
+    for (let i = 0, t0 = Date.now(); Date.now() - t0 < 8000; i++) {
+      if (i) await new Promise(r => setTimeout(r, 200));
+      d = await daiLoad();
+      const st = document.getElementById("dai-presence").getAttribute("data-state");
+      if (d && !!d.present === wantPresent && (st === "present") === wantPresent) break;
+    }
     const el = document.getElementById("dai-presence");
     return { vis: document.visibilityState, present: !!(d && d.present), scripts: d && d.effective ? d.effective.scripts : null,
              state: el.getAttribute("data-state"), text: el.textContent, eff: document.getElementById("dai-effective").textContent,
@@ -2606,9 +2622,18 @@ async function s16Wave2(lang, ctx) {
   check(lang, "S16", "after 10 minutes without mouse or keyboard you count as away and AI-written scripts are off",
         !p2.present && p2.scripts && p2.scripts.on === false && p2.scripts.reason_key === "swarm.scripts.owner_away" && p2.state === "away" && p2.text === p2.wantAway && p2.eff.includes(p2.wantOwnerAway), p2);
   const p3 = await call(S16P.presence, "active");
+  const presFile = join(engPath, "swarm", "presence.json");
+  // The heartbeat file is removed by the app's clear request; poll briefly (bounded) rather than assume its timing.
+  const presFileGone = async () => { for (let i = 0; i < 25 && existsSync(presFile); i++) await sleep(200); return !existsSync(presFile); };
   const p4 = await call(S16P.presence, "pagehide");
+  const p4Gone = await presFileGone();
   check(lang, "S16", "closing or leaving the page clears presence at once (scripts off)",
-        p3.present && !p4.present && p4.scripts && p4.scripts.on === false && !existsSync(join(engPath, "swarm", "presence.json")), { p3: p3.present, p4 });
+        p3.present && !p4.present && p4.scripts && p4.scripts.on === false && p4.state !== "present" && p4Gone, { p3: p3.present, p4, fileGone: p4Gone });
+  const p5 = await call(S16P.presence, "active");
+  const p6 = await call(S16P.presence, "pagehide-in-flight");
+  const p6Gone = await presFileGone();
+  check(lang, "S16", "a heartbeat still on its way when the page is left does not bring presence back",
+        p5.present && !p6.present && p6.scripts && p6.scripts.on === false && p6.state !== "present" && p6Gone, { p5: p5.present, p6, fileGone: p6Gone });
 
   // --- Why? shows the AI block (needs the swarm core's AI demo run)
   const demo = s16Py([engPath, "ai-demo"]);

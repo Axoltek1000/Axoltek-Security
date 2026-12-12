@@ -75,6 +75,18 @@ fi
 [[ -n "$TOOL" && -n "$TARGET" ]] || { echo "--tool and --target are required" >&2; exit 1; }
 command -v jq >/dev/null 2>&1 || { echo "jq is required" >&2; exit 1; }
 NL=$'\n'; CR=$'\r'
+# Windows bash (Git Bash/MSYS2/Cygwin) with a native jq.exe: jq writes text-mode CRLF, so every value read
+# back from it would end in '\r' (subcommand/flag lists, denylist ids, timestamps, engagementId) and the
+# policy checks would silently compare against the wrong strings. jq -b/--binary writes plain LF there.
+# A jq.exe without -b gets its CRs stripped instead (values containing CR are refused by the guard anyway).
+case "$(uname -s 2>/dev/null)" in
+  MINGW*|MSYS*|CYGWIN*)
+    if [[ "$(command jq -b -n '"x"' 2>/dev/null)" == '"x"' ]]; then
+      jq() { command jq -b "$@"; }
+    else
+      jq() { command jq "$@" | tr -d '\r'; }   # pipefail keeps jq's own exit status (-e checks)
+    fi;;
+esac
 GUARD_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)
 DATA_GUARD_DIR="$GUARD_DIR/../../data/guard"
 
@@ -599,7 +611,7 @@ norm_path() {  # absolute, lexically normalised path (no symlink resolution; por
       *) res+=("$seg");;
     esac
   done
-  out="/${res[*]}"
+  out="/${res[*]-}"   # '-': an empty array is "unbound" under set -u in bash < 4.4 (macOS /bin/bash 3.2)
   printf '%s' "$out"
 }
 case "$TOOL_LEAF" in
@@ -1250,7 +1262,8 @@ TOOL_EXEC=""
 IDENT_JSON=$(jq -c --arg n "$TOOL_LEAF" 'first(.tools[] | select(.id == $n or (((.detect.bin // []) | map(ascii_downcase)) | index($n)))) | .detect.identity // empty' "$GUARD_DIR/../tools.json" 2>/dev/null || true)
 if [[ -n "$IDENT_JSON" ]]; then
   ID_MATCH=$(jq -r '.match // ""' <<<"$IDENT_JSON")
-  mapfile -t ID_ARGS < <(jq -r '(.args // [])[] | tostring' <<<"$IDENT_JSON")
+  # bash 3.2 (macOS /bin/bash) has no mapfile: read the lines one by one
+  ID_ARGS=(); while IFS= read -r x; do ID_ARGS+=("$x"); done < <(jq -r '(.args // [])[] | tostring' <<<"$IDENT_JSON")
   ID_EXPECT=$(jq -r '.expect // ""' <<<"$IDENT_JSON")
   ID_OK=1
   (( ${#ID_ARGS[@]} >= 1 && ${#ID_ARGS[@]} <= 3 )) || ID_OK=0

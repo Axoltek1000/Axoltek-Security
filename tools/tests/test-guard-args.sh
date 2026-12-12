@@ -16,6 +16,15 @@ set -uo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 REPO=$(cd "$HERE/../.." && pwd -P)
 command -v jq >/dev/null 2>&1 || { echo "SKIP: jq is not installed (the bash guard requires it)"; exit 0; }
+# Windows bash (Git Bash/MSYS2) with a native jq.exe: -b stops CRLF output (the guard does the same), and
+# MSYS path conversion is switched off for the harness's own jq calls. They only build JSON from values and
+# never open files, and a POSIX path value (the repo folder as an approval target) must be stored exactly as
+# the guard will see it, not rewritten to C:/... on its way into jq.exe.
+case "$(uname -s 2>/dev/null)" in
+  MINGW*|MSYS*|CYGWIN*)
+    if [[ "$(command jq -b -n '"x"' 2>/dev/null)" == '"x"' ]]; then HJQ_B=(-b); else HJQ_B=(); fi
+    jq() { MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1 command jq ${HJQ_B[@]+"${HJQ_B[@]}"} "$@"; };;
+esac
 TMP=$(mktemp -d 2>/dev/null || mktemp -d -t guardh)
 trap 'rm -rf "$TMP"' EXIT
 
@@ -71,21 +80,30 @@ t3appr() { appr "$1" nuclei http://192.0.2.10 "$(jq -n --arg by "$2" --arg ci "$
 # Non-ASCII names as UTF-8 byte escapes (file stays ASCII): fullwidth 'Jane Doe', two distinct CJK names.
 FW_JANE_DOE=$'\xef\xbc\xaa\xef\xbd\x81\xef\xbd\x8e\xef\xbd\x85 \xef\xbc\xa4\xef\xbd\x8f\xef\xbd\x85'
 CJK_A=$'\xe6\x9d\x8e\xe9\x9b\xb7'; CJK_B=$'\xe7\x8e\x8b\xe8\x8a\xb3'
-jq -n --argjson a "$(appr T2-HARNESS-DAST-01 nuclei http://192.0.2.10 '{}')" \
-      --argjson b "$(appr T2-HARNESS-BOUND-01 nuclei http://192.0.2.10 "{\"argsSha256\": \"$SHA_DAST\"}")" \
-      --argjson c "$(appr T2-HARNESS-ENGID-01 nuclei http://192.0.2.10 "{\"argsSha256\": \"$SHA_DAST\", \"engagementId\": \"ENG-HARNESS-A\"}")" \
-      --argjson d "$(appr T2-HARNESS-TH-VERIFY-01 trufflehog "$REPOD" "{\"argsSha256\": \"$SHA_THV\"}")" \
-      --argjson e "$(appr T2-HARNESS-TH-UNBOUND-01 trufflehog "$REPOD" '{}')" \
-      --argjson f "$(t3appr T3-HARNESS-SOD-OK 'Jane Doe' 'John Roe')" \
-      --argjson g "$(t3appr T3-HARNESS-SOD-SPACES 'Jane Doe' 'jane  doe')" \
-      --argjson h "$(t3appr T3-HARNESS-SOD-DOT 'Jane Doe' 'Jane.Doe')" \
-      --argjson i "$(t3appr T3-HARNESS-SOD-JOINED 'Jane Doe' 'JaneDoe')" \
-      --argjson j "$(t3appr T3-HARNESS-SOD-PUNCT ' jane-doe ' 'JANE_DOE.')" \
-      --argjson k "$(t3appr T3-HARNESS-SOD-CISODASH 'Jane Operator' '-')" \
-      --argjson l "$(t3appr T3-HARNESS-SOD-BYDOTS '...' 'Jane Operator')" \
-      --argjson m "$(t3appr T3-HARNESS-SOD-FULLWIDTH 'Jane Doe' "$FW_JANE_DOE")" \
-      --argjson n "$(t3appr T3-HARNESS-SOD-CJK "$CJK_A" "$CJK_B")" \
-      '{tasks: [$a, $b, $c, $d, $e, $f, $g, $h, $i, $j, $k, $l, $m, $n]}' > "$ENG/approvals.json"
+# Binding fields are built by jq, never as hand-escaped JSON inside "$(...)": bash 3.2 (macOS /bin/bash)
+# brace-expanded "{\"argsSha256\": ..., \"engagementId\": ...}" there (the comma split it into two
+# arguments), so approvals.json was never written and every Tier-2/3 case failed. Each entry is computed
+# into a variable first, then assembled.
+bind() { jq -n --arg s "$1" --arg e "${2-}" '{argsSha256: $s} + (if $e == "" then {} else {engagementId: $e} end)'; }
+A_DAST=$(appr T2-HARNESS-DAST-01 nuclei http://192.0.2.10 '{}')
+A_BOUND=$(appr T2-HARNESS-BOUND-01 nuclei http://192.0.2.10 "$(bind "$SHA_DAST")")
+A_ENGID=$(appr T2-HARNESS-ENGID-01 nuclei http://192.0.2.10 "$(bind "$SHA_DAST" ENG-HARNESS-A)")
+A_THV=$(appr T2-HARNESS-TH-VERIFY-01 trufflehog "$REPOD" "$(bind "$SHA_THV")")
+A_THU=$(appr T2-HARNESS-TH-UNBOUND-01 trufflehog "$REPOD" '{}')
+A_SOD_OK=$(t3appr T3-HARNESS-SOD-OK 'Jane Doe' 'John Roe')
+A_SOD_SP=$(t3appr T3-HARNESS-SOD-SPACES 'Jane Doe' 'jane  doe')
+A_SOD_DOT=$(t3appr T3-HARNESS-SOD-DOT 'Jane Doe' 'Jane.Doe')
+A_SOD_JN=$(t3appr T3-HARNESS-SOD-JOINED 'Jane Doe' 'JaneDoe')
+A_SOD_PU=$(t3appr T3-HARNESS-SOD-PUNCT ' jane-doe ' 'JANE_DOE.')
+A_SOD_CD=$(t3appr T3-HARNESS-SOD-CISODASH 'Jane Operator' '-')
+A_SOD_BD=$(t3appr T3-HARNESS-SOD-BYDOTS '...' 'Jane Operator')
+A_SOD_FW=$(t3appr T3-HARNESS-SOD-FULLWIDTH 'Jane Doe' "$FW_JANE_DOE")
+A_SOD_CJK=$(t3appr T3-HARNESS-SOD-CJK "$CJK_A" "$CJK_B")
+jq -n --argjson a "$A_DAST" --argjson b "$A_BOUND" --argjson c "$A_ENGID" --argjson d "$A_THV" --argjson e "$A_THU" \
+      --argjson f "$A_SOD_OK" --argjson g "$A_SOD_SP" --argjson h "$A_SOD_DOT" --argjson i "$A_SOD_JN" \
+      --argjson j "$A_SOD_PU" --argjson k "$A_SOD_CD" --argjson l "$A_SOD_BD" --argjson m "$A_SOD_FW" --argjson n "$A_SOD_CJK" \
+      '{tasks: [$a, $b, $c, $d, $e, $f, $g, $h, $i, $j, $k, $l, $m, $n]}' > "$ENG/approvals.json" ||
+  { echo "HARNESS ERROR: could not build approvals.json"; exit 1; }
 
 PASS=0; FAIL=0
 # case NAME EXPECT(allow|deny) TOOL TARGET TIER TASK SCOPEFILE REASON-REGEX -- ARGS...
@@ -99,11 +117,11 @@ case_() {
     if (( rc == 0 )); then PASS=$((PASS + 1)); echo "  PASS  [allow] $name"; else FAIL=$((FAIL + 1)); echo "  FAIL  [allow] $name -- exit $rc: $(printf '%s' "$out" | grep -m1 DENIED)"; fi
   else
     if (( rc == 2 )) && [[ "$out" =~ $reason ]]; then PASS=$((PASS + 1)); echo "  PASS  [deny ] $name"
-    else FAIL=$((FAIL + 1)); echo "  FAIL  [deny ] $name -- exit $rc, expected /$reason/: $(printf '%s' "$out" | head -3)"; fi
+    else FAIL=$((FAIL + 1)); echo "  FAIL  [deny ] $name -- exit $rc, expected /$reason/: $(printf '%s' "$out" | head -n 3)"; fi
   fi
 }
 T=192.0.2.10; U=http://192.0.2.10
-echo "bash guard harness ($(bash --version | head -1)) - temp: $TMP"
+echo "bash guard harness ($(bash --version | head -n 1)) - temp: $TMP"
 # anchors (existing behaviour)
 case_ 'nmap -sT in scope'                    allow nmap   $T 1 '' scope.json '' -- -sT
 case_ 'nmap -iL refused'                     deny  nmap   $T 1 '' scope.json 'target-injecting' -- -iL x.txt

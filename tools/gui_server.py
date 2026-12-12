@@ -21195,7 +21195,7 @@ setInterval(() => {
 // sections 3 and 7). Settings are saved per user by the app; nothing is typed into a file. Every value from the server
 // is shown with textContent only. ----
 var daiState = null, daiBusy = false, daiPending = false, daiEvalJob = null, daiEvalModel = "", daiEvalTimer = null;
-var daiLastAct = Date.now(), daiPresenceEng = null, daiRunTouched = false, daiRunAuto = false;
+var daiLastAct = Date.now(), daiPresenceEng = null, daiPresenceGen = 0, daiRunTouched = false, daiRunAuto = false;
 const DAI_ROLES = ["triage", "scout", "scribe", "scripter"];
 const DAI_SPEEDS = ["gentle", "normal", "fast"];
 const DAI_EVAL_PILL = { passed: "p-good", safe_only: "p-warn", failed: "p-crit", error: "p-crit", running: "p-faint", untested: "p-faint" };
@@ -21311,17 +21311,29 @@ async function daiPresenceTick() {
   const want = daiPresenceWanted() && daiActive();
   if (daiPresenceEng && (!want || daiPresenceEng !== eng)) await daiPresenceClear();
   if (!want) { daiRenderPresence(); return { sent: false }; }
+  const gen = daiPresenceGen;
   let out = {};
   try {
     const r = await fetch("/api/swarm/presence", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ engagementDir: eng }) });
     try { out = await r.json(); } catch (x) { out = { ok: false }; }
   } catch (x) { out = { ok: false }; }
+  if (gen !== daiPresenceGen) {
+    // Presence was cleared (page hidden or closed, idle) while this heartbeat was still on its way: it must not bring
+    // presence back. The server may have written it after the clear, so it is cleared again for that engagement.
+    if (out.ok) {
+      try { await fetch("/api/swarm/presence/clear", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ engagementDir: eng }) }); }
+      catch (x) { /* the heartbeat expires after 90 seconds anyway */ }
+    }
+    daiRenderPresence();
+    return { sent: true, ok: false, superseded: true };
+  }
   daiPresenceEng = out.ok ? eng : null;
   daiRenderPresence();
   return { sent: true, ok: !!out.ok };
 }
 async function daiPresenceClear() {
-  const eng = daiPresenceEng; if (!eng) return { cleared: false };
+  daiPresenceGen++;   // any heartbeat still on its way is superseded (see daiPresenceTick)
+  const eng = daiPresenceEng; if (!eng) { daiRenderPresence(); return { cleared: false }; }
   daiPresenceEng = null;
   try {
     // keepalive: the request still goes out while the page is being closed.

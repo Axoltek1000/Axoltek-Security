@@ -6,6 +6,7 @@ runner are mocked: no ssh binary is executed and no host is contacted."""
 import base64
 import hashlib
 import io
+import os
 import subprocess
 import threading
 from pathlib import Path
@@ -438,10 +439,27 @@ def test_list_client_keys_never_reads_private(tmp_path, monkeypatch):
 
 
 def test_agent_status():
-    add = "/usr/bin/ssh-add"
+    # The client path must be absolute on the host OS: since Python 3.13 a drive-less rooted path such as
+    # "/usr/bin/ssh-add" is NOT absolute on Windows (ntpath.isabs), and find_ssh_client rightly skips it.
+    # Everything machine-specific (which, runner, is_file, SystemRoot, cwd) is faked here, so the real
+    # ssh-agent / OpenSSH service state of the machine running the test never matters.
+    if os.name == "nt":
+        add, cwd = r"C:\Program Files\OpenSSH\ssh-add.exe", r"C:\nonexistent-cwd"
+    else:
+        add, cwd = "/usr/bin/ssh-add", "/nonexistent-cwd"
     w = lambda n: add
-    st = se.agent_status(lambda a, t: {"exit": 0, "stdout": "256 SHA256:abc k (ED25519)\n256 SHA256:def j (ED25519)\n"},
-                         which=w, system_root="", is_file=lambda p: True, cwd="/nonexistent-cwd")
+    seen = []
+
+    def runner(a, t):
+        seen.append(a)
+        return {"exit": 0, "stdout": "256 SHA256:abc k (ED25519)\n256 SHA256:def j (ED25519)\n"}
+
+    st = se.agent_status(runner, which=w, system_root="", is_file=lambda p: True, cwd=cwd)
     assert st == {"running": True, "keys": 2, "client": True}
+    assert seen == [[add, "-l"]]
+    assert se.agent_status(lambda a, t: {"exit": 1}, which=w, system_root="", is_file=lambda p: True,
+                           cwd=cwd) == {"running": True, "keys": 0, "client": True}
     assert se.agent_status(lambda a, t: {"exit": 2}, which=w, system_root="", is_file=lambda p: True,
-                           cwd="/nonexistent-cwd")["running"] is False
+                           cwd=cwd) == {"running": False, "keys": 0, "client": True}
+    assert se.agent_status(lambda a, t: {"exit": 0}, which=lambda n: None, system_root="",
+                           is_file=lambda p: True, cwd=cwd) == {"running": False, "keys": 0, "client": False}

@@ -16,7 +16,7 @@
 //   ...
 //   await h.cleanup();
 import { spawn, spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { hostname, tmpdir, userInfo } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -155,7 +155,17 @@ export function createHarness() {
   let cleaning = null;
 
   function track(p) { procs.push(p); return p; }
-  function tempDir(prefix) { const d = mkdtempSync(join(tmpdir(), prefix)); dirs.push(d); return d; }
+  // The directory is returned in its canonical (real) form. The temporary folder can be reached through an alias:
+  // an 8.3 short name on Windows (GitHub's Windows runners have TEMP=C:\Users\RUNNER~1\...), a junction or symlink,
+  // or /var -> /private/var on macOS. The app resolves the paths it is given, so a test that compares a path it
+  // built from the alias with one the app reports (e.g. S18's watch child argv) would differ by spelling only.
+  function tempDir(prefix) {
+    const made = mkdtempSync(join(tmpdir(), prefix));
+    let d = made;
+    try { d = realpathSync.native(made); } catch { d = made; }
+    dirs.push(d);
+    return d;
+  }
 
   /** Stop every tracked process tree, wait for the exits, remove the temporary directories. Resolves the
    *  directories that could NOT be removed (also printed as a warning); [] when all are gone. */
