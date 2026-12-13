@@ -153,9 +153,10 @@ small attributed seed files and `manifest.json` beside them do ship), vendored b
 
 ## 4. Build and run
 
-Requirements: Windows (primary) or Linux/macOS; **PowerShell 7+** (`pwsh`); **Python 3.11+** (tested on 3.11/3.12; the GUI launcher
-starts on 3.8+, but the report engine is untested below 3.11) with
-`jinja2`, `jsonschema`, `cryptography` (`pip install -r tools/axoltek/requirements.txt`). Scanning
+Requirements: Windows (primary) or Linux/macOS; **PowerShell 7+** (`pwsh`); **Python 3.11+** (CI tests 3.11, 3.12 and
+3.13; the report engine is not supported below 3.11) with
+`jinja2`, `jsonschema`, `cryptography` (hash-locked in `tools/axoltek/requirements.txt`). You do not have to
+install those yourself or pick the "right" Python: the launchers do it (see *Self-healing Python*, below). Scanning
 tools (nmap, nuclei, …) are installed on demand from the GUI's Security Tools card. The Linux
 credentialed collector uses the system OpenSSH client (8.0 or later); Axoltek adds no SSH library.
 
@@ -170,15 +171,35 @@ pwsh tools/easy-run.ps1 -Gui      # or ./easy-gui.sh on Linux/macOS
    Built per-OS from `tools/packaging/` (Windows `.exe` via Inno Setup, Linux `.deb`, macOS `.pkg`) — see
    `tools/packaging/README.md`. These are release-time artifacts and must be built (and, for Windows,
    Authenticode-signed to avoid SmartScreen) on each target OS; they are **not** checked in.
-2. **From source, double-click `easy-gui.bat`:** it detects Python 3.8+, and if none is found **and winget
-   is present, it offers to install Python automatically** (`winget install Python.Python.3.12`), then
-   launches. The GUI's own module imports are pure stdlib, so it starts on a bare interpreter; the report
-   engine's extra deps (`jinja2`, `cryptography`, `jsonschema`) load lazily when a report is built.
+2. **From source, double-click `easy-gui.bat`** (or `easy-gui.ps1` / `easy-gui.sh`): it first runs
+   `tools/ensure-python-env.ps1` (*Self-healing Python*, below), so the report engine works whichever Python the
+   machine has. Only if that finds nothing does the older discovery run: it detects Python 3.8+, and if none is
+   found **and winget is present, it offers to install Python automatically**
+   (`winget install Python.Python.3.12`), then launches. The GUI's own module imports are pure stdlib, so it
+   starts on a bare interpreter; the report engine's extra deps (`jinja2`, `cryptography`, `jsonschema`) load
+   lazily when a report is built, and the fallback path may therefore start a GUI that cannot build a report.
 3. **First-run wizard:** on an unconfigured machine the GUI opens the Setup Wizard once (after the welcome
    tutorial, gated by `localStorage`), which profiles hardware, discovers providers, lets the operator pick a
    **jurisdiction policy**, and installs Ollama + pulls the recommended models and scanning tools.
 
 The Axoltek device firmware is not part of any installer (see [section 10](#10-axoltek-device-integration)).
+
+**Self-healing Python (`tools/ensure-python-env.ps1`).** A machine can have a Python that is too old, too new
+(a pre-release the dependencies are not tested on), or simply without the report packages; a scan that crashes
+at the report step after hours of work is the worst place to find that out. The script prints the path of one
+verified interpreter on stdout (messages go to stderr; exit 0 = usable, 1 = nothing usable) and tries, in order:
+an activated virtual environment, `<repo>/.venv`, `<repo>/.venv-axoltek`, then any Python on the machine that
+is 3.11+ and already imports `jinja2`, `jsonschema` and `cryptography`. If none qualifies it **builds
+`<repo>/.venv-axoltek`** from, in order of preference: a Python 3.13/3.12/3.11 found on the machine (the tested
+range), a Python 3.13 downloaded by `uv` (no admin rights, nothing system-wide), then a newer Python as a last
+resort; the packages are installed with `pip install --require-hashes` and never unpinned or unhashed. A failed
+build removes its half-built folder (the script deletes only `.venv-axoltek`, nothing else) and tries the next
+option; `-NoCreate` looks without building or touching the network. `easy-gui.*`, `tools/easy-run.ps1` and
+`tools/build-report.ps1` call it and put the result first on `PATH`, and `gui_server.py` does the same for
+the scripts it starts, because the runner calls a bare `python`. `build-report.ps1` also shows the full
+Python traceback when rendering fails (Windows PowerShell 5.1 would otherwise reduce it to its first line).
+`tools/axoltek/tests/test_python_env_bootstrap.py` covers the lookup, the clean failure, the build from a
+package-free Python, the refusal of a tampered hash, and the report in every shipped language.
 
 ### Jurisdiction-gated model download (bootstrap)
 `/api/bootstrap/pull` enforces the selected jurisdiction/security policy **server-side** before any
@@ -438,7 +459,8 @@ pwsh -NoProfile -File tools/tests/Invoke-TestPipeline.ps1
 ```
 
 The hash lock is compiled with `--python-version 3.10 --universal`, so it also resolves for older
-interpreters; the supported floor is still Python 3.11, and CI tests 3.11, 3.12 and 3.13.
+interpreters; the supported floor is still Python 3.11, and CI tests 3.11, 3.12 and 3.13. Newer interpreters
+are not blocked: the bootstrap accepts one whose packages install and import, but prefers the tested range.
 
 Tests use synthetic fixtures only (RFC 5737 / RFC 1918 example addresses, `example.invalid` names).
 Credentialed collectors are tested with injected executors (`executor=`, `runner=`, `opener=`): no

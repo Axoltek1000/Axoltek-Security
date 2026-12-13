@@ -78,6 +78,79 @@ def test_bootstrap_fails_cleanly_when_no_python_exists(tmp_path):
     assert r.stdout.strip() == ""                            # nothing on stdout: callers see "no interpreter"
 
 
+def _pypi_reachable():
+    import socket
+    try:
+        for host in ("pypi.org", "files.pythonhosted.org"):
+            socket.create_connection((host, 443), timeout=8).close()
+        return True
+    except OSError:
+        return False
+
+
+needs_build_env = pytest.mark.skipif(
+    not PWSH or not _pypi_reachable(),
+    reason="needs PowerShell 7 and internet access to PyPI (the bootstrap installs hash-locked packages)")
+
+
+def _bare_python(tmp_path):
+    """A virtual environment with NO packages (no system site-packages): what a fresh machine's Python looks like."""
+    venv = tmp_path / "bare"
+    subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, timeout=300)
+    return venv / ("Scripts" if os.name == "nt" else "bin")
+
+
+def _layout(tmp_path, tamper_jinja2=False):
+    repo = tmp_path / "repo"
+    (repo / "tools" / "axoltek").mkdir(parents=True)
+    shutil.copy(ENSURE, repo / "tools" / "ensure-python-env.ps1")
+    req = (REPO / "tools" / "axoltek" / "requirements.txt").read_text(encoding="utf-8")
+    if tamper_jinja2:
+        # Corrupt every published hash of jinja2: a "tampered or wrong" package must never install.
+        block = re.search(r"^jinja2==.*?(?=^\S)", req, re.S | re.M).group(0)
+        req = req.replace(block, re.sub(r"sha256:[0-9a-f]{64}", "sha256:" + "0" * 64, block))
+    (repo / "tools" / "axoltek" / "requirements.txt").write_text(req, encoding="utf-8")
+    return repo
+
+
+def _run_ensure(repo, bindir, *args):
+    """pwsh by absolute path, PATH holding ONLY the package-free Python: no other interpreter (and no uv) can be found."""
+    env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
+    env["PATH"] = str(bindir) + (os.pathsep + os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32") if os.name == "nt" else "")
+    return subprocess.run([PWSH, "-NoProfile", "-File", str(repo / "tools" / "ensure-python-env.ps1"), *args],
+                          capture_output=True, text=True, env=env, timeout=900)
+
+
+@needs_build_env
+def test_bootstrap_builds_a_private_environment_from_a_package_free_python(tmp_path):
+    bindir = _bare_python(tmp_path)
+    probe = subprocess.run([str(bindir / ("python.exe" if os.name == "nt" else "python")), "-c", "import jinja2"],
+                           capture_output=True, text=True)
+    assert probe.returncode != 0, "the starting Python must have none of the report packages"
+    repo = _layout(tmp_path)
+    r = _run_ensure(repo, bindir)
+    assert r.returncode == 0, r.stderr[-3000:]
+    exe = Path(r.stdout.strip().splitlines()[-1])
+    assert exe.is_file() and repo / ".venv-axoltek" in exe.parents, (exe, r.stderr[-1500:])
+    ok = subprocess.run([str(exe), "-c", "import sys, jinja2, jsonschema, cryptography; sys.exit(0 if sys.version_info >= (3, 11) else 1)"],
+                        capture_output=True, text=True, timeout=120)
+    assert ok.returncode == 0, ok.stderr
+    # Second run reuses it: nothing is rebuilt and nothing is downloaded (-NoCreate would fail otherwise).
+    again = _run_ensure(repo, bindir, "-NoCreate")
+    assert again.returncode == 0 and Path(again.stdout.strip().splitlines()[-1]) == exe, again.stderr[-1500:]
+
+
+@needs_build_env
+def test_bootstrap_refuses_a_tampered_hash_and_leaves_nothing_behind(tmp_path):
+    bindir = _bare_python(tmp_path)
+    repo = _layout(tmp_path, tamper_jinja2=True)
+    r = _run_ensure(repo, bindir)
+    assert r.returncode == 1, "a package that does not match its hash must not be installed"
+    assert r.stdout.strip() == ""                                    # no interpreter is offered
+    assert "hash" in r.stderr.lower()                                # pip's refusal is shown, not swallowed
+    assert not (repo / ".venv-axoltek").exists()                     # the half-built environment is removed
+
+
 def _languages():
     sys.path.insert(0, str(REPO / "tools"))
     try:
