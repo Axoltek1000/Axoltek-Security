@@ -11,9 +11,24 @@ echo "  AXOLTEK SECURITY POSTURE & PURPLE-TEAM PLATFORM - LAUNCHING GUI   "
 echo "======================================================================="
 echo ""
 
-# Use the first interpreter that actually runs Python 3.8+ (ThreadingHTTPServer); "python" may be Python 2.
+# Self-healing Python: tools/ensure-python-env.ps1 (needs PowerShell 7, `pwsh`) finds a Python 3.11+ that has the
+# report packages or builds a private one (.venv-axoltek) from a tested Python (3.11-3.13), downloading one with
+# uv if needed. Its messages go to the terminal; it prints the interpreter path on stdout. Without pwsh, or if it
+# finds nothing, the plain discovery below runs as before.
 PY=""
+if command -v pwsh >/dev/null 2>&1 && [ -f tools/ensure-python-env.ps1 ]; then
+    ENSURED="$(pwsh -NoProfile -File tools/ensure-python-env.ps1 | tail -n 1)" || ENSURED=""
+    if [ -n "$ENSURED" ] && [ -x "$ENSURED" ]; then
+        PY="$ENSURED"
+        # Scripts the GUI starts call a bare `python`: make it this interpreter.
+        PATH="$(dirname "$PY"):$PATH"
+        export PATH
+    fi
+fi
+
+# Use the first interpreter that actually runs Python 3.8+ (ThreadingHTTPServer); "python" may be Python 2.
 for cand in python3 python; do
+    [ -n "$PY" ] && break
     if command -v "$cand" >/dev/null 2>&1 \
        && "$cand" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)' >/dev/null 2>&1; then
         PY="$cand"

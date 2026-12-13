@@ -15,6 +15,13 @@ echo.
 rem CQ-17: prefer the py launcher. "python" on PATH may be the Windows Store alias stub, which only
 rem opens the Store, so every candidate (py -3, python3, python) must actually run Python 3.8+ before it is used.
 set "PYEXE="
+rem Self-healing Python: tools\ensure-python-env.ps1 finds a Python that can run the report engine (3.11+ with
+rem jinja2, jsonschema, cryptography) or builds a private one (.venv-axoltek) from a tested Python (3.11-3.13),
+rem downloading one with uv if needed. It prints the python path on stdout; its messages go to the console.
+rem If it finds nothing, the older discovery below still runs (and still offers the winget install).
+if exist "%~dp0tools\ensure-python-env.ps1" for /f "usebackq delims=" %%P in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\ensure-python-env.ps1"`) do set PYEXE="%%P"
+if defined PYEXE for %%D in (%PYEXE%) do set "PATH=%%~dpD;%PATH%"
+if defined PYEXE goto :haspy
 rem An activated virtual environment (or a .venv next to this file) wins: that is where the user ran
 rem "pip install -r tools\axoltek\requirements.txt", so the GUI must not fall back to the system Python.
 if defined VIRTUAL_ENV if exist "%VIRTUAL_ENV%\Scripts\python.exe" "%VIRTUAL_ENV%\Scripts\python.exe" -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)" >nul 2>&1

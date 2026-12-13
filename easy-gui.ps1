@@ -35,6 +35,18 @@ foreach ($venvRoot in @($env:VIRTUAL_ENV, (Join-Path $scriptDir ".venv"))) {
     if (Test-Path -LiteralPath $venvPy -PathType Leaf) { $pyCands += @{ Exe = $venvPy; Args = @() }; break }
   }
 }
+# Self-healing Python: a verified interpreter (3.11+ with the report packages) or a private environment built by
+# tools/ensure-python-env.ps1, first on PATH so the scripts the GUI starts use it too. Falls back to the list below.
+$ensurePyEnv = Join-Path $scriptDir "tools/ensure-python-env.ps1"
+if (Test-Path -LiteralPath $ensurePyEnv) {
+  try {
+    $ensured = & $ensurePyEnv | Select-Object -Last 1
+    if ($ensured -and (Test-Path -LiteralPath "$ensured")) {
+      $pyCands = @(@{ Exe = "$ensured"; Args = @() }) + $pyCands
+      $env:PATH = (Split-Path "$ensured" -Parent) + [IO.Path]::PathSeparator + $env:PATH
+    }
+  } catch { Write-Warning "Python environment check failed: $($_.Exception.Message)" }
+}
 $pyCands += @(@{ Exe = "py"; Args = @("-3") }, @{ Exe = "python3"; Args = @() }, @{ Exe = "python"; Args = @() })
 foreach ($cand in $pyCands) {
   if (-not (Get-Command $cand.Exe -ErrorAction SilentlyContinue)) { continue }
