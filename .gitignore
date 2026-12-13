@@ -102,6 +102,7 @@ Thumbs.db
 *.log
 __pycache__/
 .venv/
+.venv-axoltek/
 node_modules/
 
 # Local agent session / memory state (may contain engagement context)

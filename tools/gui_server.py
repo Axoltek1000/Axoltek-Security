@@ -30419,6 +30419,13 @@ def main():
     if not 1024 <= port <= 65515:
         print(f"ERROR: port {port} is outside 1024-65515.", file=sys.stderr)
         sys.exit(1)
+    # Every script the GUI starts (the PowerShell runner and report builder call a bare `python`) must use THIS
+    # interpreter, not whichever Python happens to come first on the machine's PATH (e.g. a newer one that has
+    # none of the report packages).
+    _exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+    _path_parts = os.environ.get("PATH", "").split(os.pathsep)
+    if not _path_parts or os.path.normcase(_path_parts[0]) != os.path.normcase(_exe_dir):
+        os.environ["PATH"] = _exe_dir + os.pathsep + os.environ.get("PATH", "")
     missing = missing_python_packages()
     if missing:
         # The GUI still starts (most panels need only the standard library); say what will not work.

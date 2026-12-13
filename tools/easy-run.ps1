@@ -171,6 +171,20 @@ function Find-Python3 {
 $axoToolsBin = Join-Path (Join-Path $HOME '.axoltek-tools') 'bin'
 if ((Test-Path -LiteralPath $axoToolsBin) -and (($env:PATH -split [IO.Path]::PathSeparator) -notcontains $axoToolsBin)) { $env:PATH = $env:PATH.TrimEnd([IO.Path]::PathSeparator) + [IO.Path]::PathSeparator + $axoToolsBin }
 
+# Self-healing Python: use a verified interpreter (or build a private one) and put it FIRST on PATH, so the runner's
+# bare `python` calls (Phase 5 steps, report) never pick a wrong/newer Python that lacks the packages.
+$script:AxoPython = $null
+$ensurePyEnv = Join-Path $PSScriptRoot 'ensure-python-env.ps1'
+if (Test-Path -LiteralPath $ensurePyEnv) {
+  try {
+    $ensured = & $ensurePyEnv | Select-Object -Last 1
+    if ($ensured -and (Test-Path -LiteralPath "$ensured")) {
+      $script:AxoPython = "$ensured"
+      $env:PATH = (Split-Path "$ensured" -Parent) + [IO.Path]::PathSeparator + $env:PATH
+    }
+  } catch { Write-Warning "Python environment check failed: $($_.Exception.Message)" }
+}
+
 # DOM-15: one cloud-sync detector for the whole platform (mirrors axoltek/trust/cloud_sync.py).
 . (Join-Path $PSScriptRoot 'runner/CloudSync.ps1')
 function Test-CloudSyncedPath([string]$Path) { return [bool](Get-CloudSyncProvider $Path) }
@@ -258,7 +272,7 @@ if ($AcceptAup) {
 
 if ($Gui) {
   $guiPy = Join-Path $PSScriptRoot "gui_server.py"
-  $py = Find-Python3
+  $py = if ($script:AxoPython) { @{ Exe = $script:AxoPython; Args = @() } } else { Find-Python3 }
   if (-not $py) {
     # Never fall through to a command-line assessment run when the GUI was requested.
     throw "The GUI needs Python 3.8+ and none was found (the Windows Store 'python' alias stub does not count). Install it from https://www.python.org/downloads/ or 'winget install Python.Python.3.12', then re-run."

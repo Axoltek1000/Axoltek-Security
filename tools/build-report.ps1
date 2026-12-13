@@ -76,30 +76,55 @@ if ($Variant)  { $cliArgs += @('--variant', $Variant) }
 # A dry run never updates the finding lifecycle (lifecycle/triage.json, metrics-history.json).
 if ($DryRun)   { $cliArgs += '--no-lifecycle-write' }
 
-# Pick a launcher: a Python whose runtime deps import, else uv.
+# Pick a launcher. First choice: the verified interpreter from ensure-python-env.ps1 (a Python 3.11+ whose report
+# packages import, or a private environment it builds), so the report works whichever Pythons the machine has.
+# Fallbacks: whatever `python` is on PATH if its deps import, else uv.
 $python = $null
-foreach ($cand in @('python', 'python3', 'py')) {
-  $c = Get-Command $cand -ErrorAction SilentlyContinue
-  if ($c) { $python = $c.Source; break }
-}
 $usePython = $false
-if ($python) {
-  & $python -c "import jinja2, jsonschema, cryptography" 2>$null
-  if ($LASTEXITCODE -eq 0) { $usePython = $true }
+$ensurePyEnv = Join-Path $PSScriptRoot 'ensure-python-env.ps1'
+if (Test-Path -LiteralPath $ensurePyEnv) {
+  try {
+    $ensured = & $ensurePyEnv | Select-Object -Last 1
+    if ($ensured -and (Test-Path -LiteralPath "$ensured")) { $python = "$ensured"; $usePython = $true }
+  } catch { Write-Warning "Python environment check failed: $($_.Exception.Message)" }
+}
+if (-not $usePython) {
+  foreach ($cand in @('python', 'python3', 'py')) {
+    $c = Get-Command $cand -ErrorAction SilentlyContinue
+    if ($c) { $python = $c.Source; break }
+  }
+  if ($python) {
+    & $python -c "import jinja2, jsonschema, cryptography" 2>$null
+    if ($LASTEXITCODE -eq 0) { $usePython = $true }
+  }
 }
 
-if ($usePython) {
-  & $python @cliArgs
-} elseif (Get-Command uv -ErrorAction SilentlyContinue) {
-  # SC-13: the uv fallback resolves the HASH-LOCKED runtime set, never "whatever is newest on PyPI".
-  $uvLock = Join-Path $PSScriptRoot "packaging/runtime-requirements.txt"
-  $uvDeps = if (Test-Path -LiteralPath $uvLock) { @('--with-requirements', $uvLock) } else { @('--with', 'jinja2==3.1.6', '--with', 'cryptography==50.0.2', '--with', 'jsonschema==4.26.0') }
-  & uv run @uvDeps python @cliArgs
-} else {
-  throw "Report v2 needs Python with jinja2, jsonschema and cryptography (pip install -r tools/axoltek/requirements.txt) or the 'uv' launcher on PATH."
+# Run the native command with stderr merged into the output stream and $ErrorActionPreference relaxed.
+# Under Windows PowerShell 5.1 + "Stop", the FIRST stderr line (e.g. "Traceback (most recent call last):")
+# becomes a terminating NativeCommandError, which hid the real Python exception from the log.
+$reportOutput = @()
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+try {
+  if ($usePython) {
+    $reportOutput = & $python @cliArgs 2>&1 | ForEach-Object { "$_" }
+  } elseif (Get-Command uv -ErrorAction SilentlyContinue) {
+    # SC-13: the uv fallback resolves the HASH-LOCKED runtime set, never "whatever is newest on PyPI".
+    $uvLock = Join-Path $PSScriptRoot "packaging/runtime-requirements.txt"
+    $uvDeps = if (Test-Path -LiteralPath $uvLock) { @('--with-requirements', $uvLock) } else { @('--with', 'jinja2==3.1.6', '--with', 'cryptography==50.0.2', '--with', 'jsonschema==4.26.0') }
+    $reportOutput = & uv run @uvDeps python @cliArgs 2>&1 | ForEach-Object { "$_" }
+  } else {
+    $ErrorActionPreference = $prevEap
+    throw "Report v2 needs Python with jinja2, jsonschema and cryptography (pip install -r tools/axoltek/requirements.txt) or the 'uv' launcher on PATH."
+  }
+  $reportRc = $LASTEXITCODE
+} finally {
+  $ErrorActionPreference = $prevEap
 }
-if ($LASTEXITCODE -ne 0) {
-  throw "Report v2 rendering failed with exit code $LASTEXITCODE"
+$reportOutput | ForEach-Object { Write-Host $_ }
+if ($reportRc -ne 0) {
+  $tail = ($reportOutput | Select-Object -Last 15) -join [Environment]::NewLine
+  throw "Report v2 rendering failed with exit code $reportRc. Python output (last lines):$([Environment]::NewLine)$tail"
 }
 Write-Host ("Complete Markdown report written: {0}" -f $Out) -ForegroundColor Green
 Write-Host ("Interactive HTML report written:  {0}" -f $HtmlOut) -ForegroundColor Green
